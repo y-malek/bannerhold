@@ -1,0 +1,1637 @@
+# Bannerhold: Game Design Document
+
+**Version:** 2.5
+**Date:** 2026-10-28
+**Owner:** Youssef
+**Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested
+
+**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.0 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
+**Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
+**Simulation:** the Godot core (`core/`, see `core/README.md`) is the reference. `sim/` is the first Python model; it is kept for history (section 15.0).
+
+---
+
+## 0. How to read this document
+
+- **Sections 1–2:** what the game is.
+- **Sections 3–8:** the match, the economy, combat, factions, and heroes.
+- **Section 9:** the guild career (PvE campaign) and the unlocks.
+- **Sections 10–12:** the opponent AI, multiplayer-ready code, and the PC and Steam Deck targets.
+- **Sections 13–14:** art, tools, and pipeline.
+- **Section 15:** simulation results.
+- **Sections 16–19:** scope, open decisions, the name reference, and the change log.
+
+**Tags used in the tables:**
+- **[SIM]:** the value was tested in simulation: on the Godot core from v2.4 (section 15), in the Python lane model before. Numbers marked "(Python model)" were not re-measured.
+- **[DESIGN]:** the value is a starting point that the Godot build must test.
+
+### 0.1 Decisions applied in v2.1
+
+| # | Decision (Youssef) | Result in this version |
+|---|---|---|
+| 1 | Destroying the Keep is the way to win | Keep kills ended 72% of simulated matches (Python model; 95% on the Godot core, 15.1). Supremacy is no longer a win; it became **Breach**, which exposes the Keep (3.4). |
+| 2 | All factions available from the start; heroes and elite units unlock | No faction unlocks. Hero classes, Elite units, and Legends unlock through the career (9.8). |
+| 3 | PC and Steam Deck | New section 12. The art spec changed for integer scaling on both (13.2). |
+| 4 | Banner win at 100 points | Done. The Banner now also gives its holder +15% damage (3.5). |
+| 5 | Unique, catchy, easy names | Every faction, class, unit, building, skill, relic, edict, and item has a new name (section 18). |
+
+**Additions I proposed in v2.1:**
+- The realm is renamed from "Aethelgard" to **Valewyn** (say "VALE-win"). Accepted in v2.2.
+- Each faction has 2 Elite units.
+
+### 0.2 Decisions closed in v2.2
+
+| # | Decision (Youssef) | Result |
+|---|---|---|
+| 1 | Keep the 32/64 art spec | 640×360 logical view, 32×32 troops, 64×64 heroes (13.2). The HD option is dropped. |
+| 2 | Accept the realm name Valewyn | Used everywhere. A trademark check is still needed before release (18.1). |
+| 3 | Accept the unlock thresholds | 200 / 500 Renown for classes; 3 / 8 faction wins for Elites (9.8) |
+
+### 0.3 Changes in v2.3 (found while writing the data files)
+
+Writing every skill, item, and rule as data exposed these problems. Each fix is in the data files and in this document.
+
+| # | Problem | Fix |
+|---|---|---|
+| 1 | 10 skill picks from a pool of 10: every level 30 hero of a class ended with the same skills, and the last picks had fewer than 3 offers | 1 pick every 4 levels = 7 picks. A level 30 hero owns 7 of 10 pool skills (8.5). |
+| 2 | Unspent Favor converted to Renown 1:1. This paid players to hoard Favor instead of using Crowd Boons, and unlocked the 200 Renown classes in 2–3 matches | 1 Renown per 12 Favor **earned**, spent or not. 200 Renown after about 7 matches, 500 after about 16 (5.2, 9.8). |
+| 3 | The HST formula gave 25% cooldown reduction at the baseline, so listed cooldowns were wrong | HST 100 is neutral; reduction grows above 100 (8.5). |
+| 4 | Stormwright's Mana Guard needed a mana system that does not exist | Replaced with **Charged Air** (8.2). |
+| 5 | Nightfang's Unseen ("ignores the frontage limit") did nothing: frontage limits melee, and Nightfang is ranged | Unseen now makes towers and the Keep attack Nightfang last (8.2). |
+| 6 | The sim's "Striker" baseline was Nightfang, a Skirmisher. The Striker role had no buyout minimum of its own | Role minimums: Vanguard 80, Skirmisher 70, Striker 75, Weaver 60 (8.3). |
+| 7 | "About 3 Mythic offers per career" was wrong: each pool has 1 Mythic | Pity guarantees the Mythic offer by pick 5 (8.5). |
+
+### 0.4 Changes in v2.4 (Godot core built; untested systems tested)
+
+| # | Change | Result |
+|---|---|---|
+| 1 | v2.3 changes accepted (Youssef) | – |
+| 2 | Deterministic Godot core built and tested (11.1) | 30 tests pass, including replays from the command log |
+| 3 | The Python model's results depended on its 0.5 s step (15.0) | The Godot core at 20 Hz is now the reference |
+| 4 | Factions re-tuned on the Godot core with real heroes (7.7) | Overall 46–57%; 4 of 6 pairings still outside 40–60 |
+| 5 | New [DESIGN] runtime rules: hero retreat, no trigger chains, damage-over-time refresh (8.3, `data/README.md`) | Retreat is worth about +19 points |
+| 6 | Every content system tested (15.5) | Fix list in 15.4 and 15.5; nothing changed yet |
+
+### 0.5 Changes in v2.5 (fix batch applied and re-tested)
+
+Decisions (Youssef): apply the fix batch, keep the hero retreat rule, keep the Banner win at 100 points. The budget for flat +10% stat Commons stays open (17 #2). Before-and-after numbers: 15.6.
+
+| # | Change | Result |
+|---|---|---|
+| 1 | Fan of Fangs data bug fixed. 28 pool skills, Galeblade's passive and 6 relics re-priced, in 5 test rounds (8.2, 8.8) | Arena: 76 of 80 pool skills in budget (v2.4: 55); none too strong (v2.4: 13). The other 4 are arena-limited (15.6) |
+| 2 | 11 of 16 Ascended skills re-balanced (8.2) | Every Ascended skill except Sun Duel tests at +3% to +27% in the arena (v2.4: 7 of 16 at +1.4% or less). Sun Duel −14% vs Wide Call +3%; in full matches +1 vs +5 points, within noise |
+| 3 | New [DESIGN] rule: **healers keep heal reach** (8.3, `data/README.md`) | Owl Feather on Lightmender: −40% → −9% in the arena, −13 → −3 points in full matches |
+| 4 | 6 classes raised (VIT and MGT; 8.1) | As a second hero: 43–49% (v2.4: 27–43%). Runebinder needed ×2.3 power; a kit redesign is still open (15.4 #3) |
+| 5 | Legends cut: no birth bonus, home House bonus +10% → +3%, no Peerless affinities, Grave Call and Mountain's Wrath cut (8.10) | +10 to +14 points at home (v2.4: +26 to +38); target +8 to +12 |
+| 6 | 7 Edicts re-priced (8.9) | All 12 between −3 and +9 points (v2.4: −9 to +17) |
+| 7 | 3 contract thresholds raised (`contracts.json`) | Iron Keep 41% of wins (v2.4: 100%), Hero Hunter 28% of matches (77%), Banner Bearer 39% (62%) |
+| 8 | Temperament prices follow measured value (8.7) | – |
+| 9 | Rival hero levels 6 / 15 / 20 / 25 / 29 (9.1) | Win rate from levels alone: 46–54% per division (v2.4: 58–77%) |
+| 10 | Faction balance re-checked at 20 Hz (15.2) | Within 2 points of v2.4; the 4 pairings outside 40–60 are unchanged (15.4 #1) |
+
+---
+
+## 1. Vision
+
+### 1.1 Pitch
+
+*Bannerhold* is a single-lane siege auto-battler with a mercenary guild career. You never control a unit. You choose:
+- what to build,
+- when to hold your Gate,
+- when to pay gold to bring a fallen hero back,
+- which heroes to train across seasons.
+
+You win by breaking the enemy Keep. Every match ends in 10 minutes or less.
+
+### 1.2 Premise
+
+In the realm of **Valewyn**, the Twelve Sovereign Houses outlawed open war. They settle disputes in the **Grand Siege Conclave**, a single-lane coliseum where chartered mercenary guilds fight sanctioned sieges.
+
+- **The Houses lend their troops.** Before each siege, a guild signs a charter with one House and flies its colors. That is why any guild can field any faction.
+- **The heroes belong to the guild.** They are mercenaries the guild hires, trains, and keeps across seasons.
+- **The Banner:** the Conclave plants its banner at the center of the lane. The crowd and the judges favor whoever holds it.
+- **The Bannerhold:** the guild that wins the Conclave Championship raises its own banner over the coliseum for a year.
+
+### 1.3 Design pillars
+
+| Pillar | Meaning | Test |
+|---|---|---|
+| **Command, not control** | All agency is in building, timing, and roster choices. No unit piloting. | A player can explain a win in terms of decisions. |
+| **Break the Keep** | The Keep is the goal. The Banner and the Verdict are backups. | Keep kills end 95% of matches [SIM]. |
+| **Ten-minute sieges** | A hard cap of 10:00. Most matches end at 5½–8 minutes. | Median 7:10; 90% end by 8:09 [SIM]. |
+| **A guild that remembers** | Heroes level, scar, retire, and hold grudges across seasons. | Players name their heroes and remember their stories. |
+| **Read and counter** | Armor types and factions counter each other. Scouting shows what is coming. | The strongest pairing is 70/30 [SIM]. |
+
+### 1.4 Platform, audience, mode
+
+- **Platforms:** PC (Windows and Linux on Steam) and **Steam Deck** (target: Deck Verified). See section 12.
+- **Controls:** mouse and keyboard, full gamepad support, and touchscreen on the Deck.
+- **Mode at launch:** single-player PvE career, plus custom matches vs AI.
+- **Multiplayer:** after launch, in three steps: Ghost Guilds, then co-op, then PvP (section 11).
+- **Audience:** players of Castle Fight, Legion TD 2, Mechabellum, and Eslabong, and management-sim players who like auto-battlers.
+
+---
+
+## 2. Core loops
+
+```
+CAREER LOOP (minutes to hours)
+  Season map → choose a node → scout the rival → choose faction, heroes, relics
+      → MATCH → results (gold, Renown, XP, Favor, injuries, grudges, unlocks)
+      → manage (market, wages, facilities, rest) → next node
+
+MATCH LOOP (≤ 10 minutes)
+  Draft edict → Muster (build) → waves meet → heroes deploy
+      → fight for the Banner → hold / release the Gate → upgrade, siege, Armory, Elite Hall
+      → break the Gate → Breach → break the Keep (or the Verdict at 10:00)
+```
+
+**Links between the loops:**
+
+| Direction | What flows across |
+|---|---|
+| Career → match | Heroes, relics, temperaments, fatigue, scouting, unlocked Elites |
+| Match → career | Prize gold, Renown (from the result and from Favor earned), hero XP, injuries, grudges, sponsor results |
+
+---
+
+## 3. The match
+
+### 3.1 Arena layout
+
+The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirrored.
+
+| Position (tiles from own end) | Element |
+|---|---|
+| 1.5 | **Keep:** 4,500 HP, Fortified, Ward 20, attacks Astral 50 damage per 1.0 s, range 7 |
+| 0–9 | **Build grid:** 14 build tiles beside the path, plus 3 tower slots, 1 Shrine socket, and 1 Elite Hall socket |
+| 8.0 / 8.6 / 9.2 | Tower slots |
+| 8.0 | Spawn point |
+| 10.0 | **Gate:** 3,000 HP, Fortified, Ward 30 |
+| 10–26 | Own field |
+| 26–34 | **Banner ring** (center of the lane, ±4 tiles) |
+| 34–50 | Enemy field |
+
+- Units walk the center path.
+- Barracks sit beside the path, so troops do not attack them.
+- Only Siege units, and heroes set to the Raze priority, target barracks [DESIGN].
+
+### 3.2 Match timeline
+
+| Time | Event | Source |
+|---|---|---|
+| 0:00 | **Muster.** Both sides build. No spawns. | [SIM] |
+| 0:20 | Barracks start to spawn. | [SIM] |
+| 0:45 | **Heroes deploy** for free. | [SIM] |
+| 1:30 | The **Elite Hall** socket opens. | [SIM] |
+| 2:30 | **Mints** unlock. | [SIM] |
+| 3:00 | **Wrathfall** and the **Armory** unlock. | [SIM] |
+| 7:00 | **Siege Bell I:** structures take ×1.25 damage. **Home Ground** ends. | [SIM] |
+| 7:30 | **Final Charge I:** +25% damage, +25% spawn speed, cap +15. | [SIM] |
+| 8:00 | **Siege Bell II** (×1.6). **Muster Bell** ends. Breach needs 9 Supply. | [SIM] |
+| 8:45 | **Final Charge II:** +50% damage, +50% spawn speed, cap +30. | [SIM] |
+| 9:00 | **Siege Bell III** (×2.0). | [SIM] |
+| 10:00 | **Verdict.** | [SIM] |
+
+**Why the late phases exist:**
+- The early game allows comebacks through the Gate, Home Ground, and the Muster Bell.
+- The late game removes those protections step by step, so small leads become decisive.
+- Without these phases, about 25–30% of simulated matches stalled at midfield until 10:00 [SIM] (Python model).
+
+### 3.3 Victory conditions
+
+| Condition | Rule | Share of sim matches (Godot core, 20 Hz) |
+|---|---|---|
+| **Keep** (main goal) | Destroy the enemy Keep. | **95.1%** |
+| **Banner** | Reach 100 Banner Points. | 4.9% |
+| **Verdict at 10:00** | The higher Keep wins if Keep HP differs by more than 5 points. Otherwise more Banner Points wins. Otherwise it is a draw. | 0% |
+
+The Python model gave 72% / 19% / 9%. On the Godot core the Banner and the Verdict almost never end a match (15.0, 15.4 #2).
+
+### 3.4 Breach
+
+- **Trigger:** your units hold **12 Supply** inside the enemy Gate line (9 Supply from 8:00).
+- **Effect:** while the Breach lasts, the enemy Keep **loses all Ward and takes ×2.5 damage**.
+- **Timing:** the first Breach comes at a median 6:50. It happens in 98% of matches [SIM].
+- **Why it exists:** in v2.0, Supremacy won the match instantly, so attackers rarely needed to kill the Keep. Breach keeps the "flood the courtyard" moment and turns it into the way to finish the Keep.
+
+### 3.5 The Banner and Banner Points
+
+Every 5 s, the side with more **Supply** inside the Banner ring holds the Banner. The holder gets:
+- **1 Banner Point**,
+- **2 Favor**,
+- **+15% damage for all its units** until the next check.
+
+**Other points:** destroying an enemy tower or the Gate gives **3 Banner Points**.
+
+**Why the damage bonus:** without it, equal armies stalled at midfield and 22% of matches went to the Verdict. The bonus alone cut that to 13.5%. Together with the earlier Final Charge, Verdicts fell to 9% [SIM] (Python model).
+
+The HUD shows both point totals at all times.
+
+### 3.6 Supply and the unit cap
+
+| Unit | Supply |
+|---|---|
+| Standard troop | 1 |
+| Boneling (Marrowkin fodder) | 0.5 |
+| Siege unit, Bone Colossus, Lava Golem | 2 |
+| Hero | 2 (Banner and Breach only; heroes do not use the cap) |
+
+- **Cap:** 60 Supply of troops and siege per side. It becomes 75 from 7:30 and 90 from 8:45.
+- **At the cap:** a barracks pauses its timer.
+- **Why Supply:** counting heads let cheap swarms win the Banner too easily [SIM].
+
+### 3.7 What the player does (the Architect)
+
+The Architect is the player's role. It is a portrait and a cursor, not a walking unit.
+
+| Action | Rule | Source |
+|---|---|---|
+| **Build** | Click a free build tile. It takes 5 s to build. The first spawn comes after half a spawn interval. | [SIM] |
+| **Upgrade** | Tier 1 → Tier 2, or a Contract for Goldbanner. It takes effect on the next spawn. | [SIM] |
+| **Elite Hall** | 1 per match, in its own socket, from 1:30. Choose which unlocked Elite before the match. | [SIM] |
+| **Sell** | 50% refund, only if the building took no damage in the last 5 s. | [DESIGN] |
+| **Hold / Release Gate** | Hold keeps your units behind your Gate. Release sends them out. | [SIM] |
+| **Sync** | Link barracks so they release together as one wave. | [DESIGN] |
+| **Repair** | 1 gold per 20 HP, up to 50 HP/s on one structure. | [DESIGN] |
+| **Hero buyout** | Pay to bring a fallen hero back now (8.3). | [SIM] |
+| **Wrathfall** | Once per match, from 3:00 (3.11). | [SIM] |
+| **Crowd Boons** | Spend Favor (section 5). | [SIM] for Roaring Cheer |
+| **Captain's Horns** | 3 per match, from 1:00, with a 30 s shared cooldown (3.10). | [DESIGN] |
+| **Priority rules** | Set target priority and stand-off distance per barracks line and per hero. | [DESIGN] |
+
+### 3.8 Barracks, spawns, and the Elite Hall
+
+- **Spawn intervals:** each barracks spawns its unit on a fixed interval: 16–22 s for troops, 24–30 s for Elites, 30–32 s for siege.
+- **Muster Bell:** when 4 or more enemy units stand within 8 tiles outside your Gate, your barracks spawn 25% faster. It ends at 8:00 [SIM].
+- **Build limits:**
+  - 14 build tiles hold barracks, Siege Workshops (max 2), the Sanctum (max 1), and Mints (max 2).
+  - Towers use their own 3 slots.
+  - The Shrine and the Elite Hall use their own sockets.
+- **Why the Elite Hall has its own socket:** with a build-tile cost, Marrowkin built its Elite Hall in only 0–2% of matches, because its cheap Bone Pits filled every tile first [SIM].
+
+### 3.9 The Gate, Home Ground, and frontage
+
+- **The Gate** blocks enemy units. Your own units pass it.
+- **Gate damage:** only Siege units and heroes deal full damage to the Gate. Other troops deal 25% [SIM]. Without this rule, the first big fight at about 2:00 usually decided the match.
+- **A destroyed Gate** stays down for the rest of the match [DESIGN].
+- **Home Ground:** your units within 2 tiles in front of your Gate take 25% less damage, until 7:00 [SIM].
+- **Frontage:** at most 6 melee units per side can strike at one time. The lane is wide but not unlimited. Ranged units have no limit [SIM].
+
+### 3.10 Captain's Horns [DESIGN]
+
+You get 3 Horns per match. They share a 30 s cooldown and unlock at 1:00.
+
+| Horn | Effect |
+|---|---|
+| **Retreat Horn** | All units move back toward your Gate with +20% move speed for 8 s. |
+| **Charge Horn** | Releases a held Gate. Your units get +10% attack speed for 10 s. |
+| **Focus Horn** | All ranged units and heroes attack the target you choose for 10 s. |
+
+### 3.11 Wrathfall
+
+- **Use:** once per match, from 3:00. Choose a point; it hits a 5-tile radius.
+- **Damage:** troops take 200 + 25% of max HP. Heroes take 20% of max HP. Structures take none.
+- **Bounty:** these kills give no gold [SIM].
+- **Why it scales with HP:** a flat 300 damage does not kill most Tier 2 units, which have 450–750 HP.
+
+---
+
+## 4. Economy (in match)
+
+### 4.1 Resources
+
+| Resource | Source | Use |
+|---|---|---|
+| **Gold** | Base income, building income, kill bounties | Everything except Shrines and Boons |
+| **Favor** | Kills, the Banner, destroyed structures | Shrine, Crowd Boons. Favor earned also gives Renown after the match (5.2). |
+
+### 4.2 Income
+
+**Basics:**
+- **Start:** 400 gold.
+- **Income tick:** every 5 s.
+- **Base income:** 10 gold per tick.
+- **Building income:** every building adds untaxed income per tick, equal to the total gold invested in it × its rate.
+
+| Building class | Rate per tick | Example | Payback (untaxed) |
+|---|---|---|---|
+| Barracks and Elite Hall (incl. upgrades) | 3.0% | 150 g → +4.5 per tick | 33 ticks = 2:47 |
+| Siege Workshop | 2.5% | 230 g → +5.75 | 40 ticks = 3:20 |
+| Sanctum | 2.0% | 200 g → +4.0 | 50 ticks = 4:10 |
+| Tower | 1.0% | 140 g → +1.4 | 100 ticks = 8:20 |
+| **Mint** (no troops; max 2; from 2:30) | 4.5% | 160 g → +7.2 | 22 ticks = 1:51 |
+
+### 4.3 Crown Tithe (tax on building income)
+
+| Untaxed building income per tick | Tax on that slice |
+|---|---|
+| 0–25 | 0% |
+| 25–50 | 15% |
+| 50–75 | 30% |
+| 75+ | 45% |
+
+- **Example:** 100 untaxed → 25 + 21.25 + 17.5 + 13.75 = 77.5 net, plus 10 base = 87.5 per tick.
+- **Bounties are not taxed.**
+- **Sim income curve** (mean net per tick): 28.6 at 1:00, 39.4 at 2:00, 54.6 at 3:00, 87.9 at 5:00, 99.3 at 7:00 [SIM] (Python model).
+
+### 4.4 Kill bounties
+
+- **Troops:** 2–10 gold (listed per unit in section 7).
+- **Heroes:** 25 gold.
+
+### 4.5 The Armory (late-game gold sink)
+
+Unlocks at 3:00. Each track has 3 levels, which cost 250, 450, and 700 gold.
+
+| Track | Effect per level |
+|---|---|
+| **Keen Edges** | Troop and siege damage +8% |
+| **Stout Plate** | Troop and siege Ward +8 |
+| **Swift Drills** | Barracks spawn 8% faster |
+
+**Why it exists:** both sides fill all 14 build tiles by about 3:18. Without a sink, they bank thousands of unused gold [SIM].
+
+---
+
+## 5. Favor and Crowd Boons
+
+### 5.1 Favor sources
+
+| Source | Favor |
+|---|---|
+| Enemy troop killed | 0.34 (about 1 per 3 kills) |
+| Enemy hero killed | 10 |
+| Enemy tower or Gate destroyed | 8 |
+| Holding the Banner | 2 per tick |
+
+### 5.2 Favor uses
+
+| Use | Cost | Effect | Source |
+|---|---|---|---|
+| **Shrine** (faction ultimate) | 100 | Section 7 | [SIM] (median 3:16) |
+| **Roaring Cheer** | 40 | All your units +20% damage for 15 s. 45 s cooldown. Requires the Shrine. | [SIM] |
+| **Healing Hymn** | 40 | Heal all your units for 15% of max HP. 45 s cooldown. Requires the Shrine. | [DESIGN] |
+| **Iron Chant** | 40 | Your units take 20% less damage for 10 s. 45 s cooldown. Requires the Shrine. | [DESIGN] |
+
+**Favor → Renown:** after the match, every 12 Favor **earned** gives 1 **Renown** (rounded down). Favor counts whether you spent it or not, so a Crowd Boon costs no Renown.
+
+- **Sim data:** a side earns 268 Favor per match on average (winners 358, losers 178; 1,000 matches, Godot core) [SIM]. That is about 22 Renown per match from Favor. The Python model gave 305.
+- **Why not 1:1 for unspent Favor (v2.2):** it paid players to skip Boons, and it reached 200 Renown in 2–3 matches.
+
+---
+
+## 6. Combat rules
+
+### 6.1 Damage pipeline
+
+```
+damage = base damage
+       × hero power (heroes only, section 8.5)
+       × attack-vs-armor multiplier (6.2)
+       × (1 − Ward / (Ward + 100))
+       × modifiers (passives, Banner, Roaring Cheer, Final Charge; Siege Bell and Breach for structures)
+```
+
+**Ward examples:**
+
+| Ward | Damage reduction |
+|---|---|
+| 20 | 16.7% |
+| 50 | 33% |
+| 100 | 50% |
+| 300 | 75% |
+
+### 6.2 Attack vs armor matrix [SIM]
+
+| Attack ↓ / Armor → | Unarmored | Light | Medium | Heavy | Fortified | Champion |
+|---|---|---|---|---|---|---|
+| **Blade** | 1.25 | 1.00 | **1.35** | 0.75 | 0.50 | 1.00 |
+| **Pierce** | **1.35** | **1.50** | 0.80 | 0.65 | 0.35 | 1.00 |
+| **Arcane** | 0.85 | 1.20 | 0.80 | **1.50** | 0.50 | 1.00 |
+| **Siege** | 1.00 | 0.50 | 0.50 | 0.75 | **2.00** | 0.75 |
+| **Astral** | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+**What beats what:**
+- Blade beats Medium.
+- Pierce beats Light and swarms.
+- Arcane beats Heavy.
+- Siege beats structures.
+- Astral is neutral. Only the Keep, some Sanctum effects, and some hero skills use it.
+
+**Armor types:** Champion armor is for heroes. Fortified is for structures and siege engines.
+
+### 6.3 Other rules
+
+| Rule | Value | Source |
+|---|---|---|
+| **Splash** | Extra targets within the splash radius take 60%, up to the listed count | [SIM] |
+| **Death burst** | Max 3 targets | [SIM] |
+| **Rot** (Marrowkin) | A unit hit by Rot receives 50% less healing for 4 s | [SIM] |
+| **Healing** | Heals the lowest-HP% ally within 5 tiles | [SIM] |
+| **Stuns** | 2 s maximum. A unit stunned again within 10 s is stunned 50% shorter. | 2 s [SIM]; repeat rule [DESIGN] |
+| **Miss chance** | Capped at 30% | [DESIGN] |
+| **Dodge** | Capped at 30% | [DESIGN] |
+
+### 6.4 Hero blunders [DESIGN]
+
+- **Decision tick:** heroes make one combat decision per second.
+- **Variance:** each hero's blunder chance varies by ±15% of its value, rolled at birth.
+- **Behavior:** blunders follow a pattern for each temperament (8.7), so players can learn them and counter them with priority rules.
+- **Visibility:** every blunder shows an icon above the hero and one line in the combat log.
+- **Replays:** all randomness comes from one seeded generator per match, so a match replays exactly.
+
+---
+
+## 7. Factions
+
+All four factions are open from the first match. Elite units unlock per faction (9.8).
+
+### 7.1 Launch roster
+
+| Faction | Say it | Identity | Strong vs | Weak vs |
+|---|---|---|---|---|
+| **Sunmarch** | SUN-march | Sun knights, heavy shields, healers, long-range siege | Marrowkin | Goldbanner |
+| **Marrowkin** | MARROW-kin | Undead swarm, Rot, death economy | Goldbanner (slightly) | Sunmarch, Brimhorn |
+| **Goldbanner Company** | GOLD-banner | Mercenary companies built around heroes | Sunmarch, Brimhorn | – |
+| **Brimhorn Clans** | BRIM-horn | Volcanic war-clans, cleaving bruisers, quakes | Sunmarch | Goldbanner |
+
+Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
+
+**How to read the unit tables:**
+- **Interval:** seconds between attacks.
+- **Range:** tiles.
+- **Speed:** tiles per second.
+- **Bounty:** gold paid to the killer.
+- **Costs:** upgrade costs are added to the base cost.
+
+### 7.2 Sunmarch
+
+**Fantasy:** a sunlit order of knights and priests. Durable, patient, hard to break.
+
+- **Passive: Dawn Wall.** Heavy troops take 15% less damage when 2 or more other Heavy allies are within 1.5 tiles.
+- **Strong at:** holding the Banner with Heavy lines, healing through attrition, siege from range.
+- **Weak against:** fast hero dives (Goldbanner).
+
+| Building | Cost | Spawn | Output | Tier 2 upgrade |
+|---|---|---|---|---|
+| Squire Hall | 150 | 18 s | 1 Squire | Knight Hall +190 → Sun Knight |
+| Archer Lodge | 140 | 18 s | 1 Bowman | Lightbow Gallery +170 → Lightbow |
+| Chapel | 170 | 20 s | 1 Acolyte | Dawn Chapel +200 → Dawn Priest |
+| Sunforge (siege) | 230 | 30 s | 1 Trebuchet | – |
+| Lantern Tower | 140 | – | 1,400 HP; Pierce 30 per 1.0 s; range 6.5 | – |
+| Sun Altar (Sanctum) | 200 | – | Every 10 s: heals the 4 most injured allies for 100 | – |
+| **Shrine: Dawn Cathedral** | 100 Favor | – | Every 4th spawn of each barracks adds 1 extra unit | – |
+| Elite: Lancer Stable | 260 | 24 s | 1 Dawn Lancer | – |
+| Elite: Seraph Spire | 280 | 26 s | 1 Sun Seraph | – |
+
+| Unit | Tier | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed | Bounty | Special |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Squire | T1 | Heavy | 25 | 378 | Blade | 12.9 | 1.2 | 0.8 | 1.8 | 4 | Dawn Wall |
+| Sun Knight | T2 | Heavy | 45 | 742 | Blade | 24.6 | 1.2 | 0.8 | 1.8 | 7 | Dawn Wall |
+| Bowman | T1 | Light | 5 | 230 | Pierce | 22 | 1.5 | 5.5 | 2.0 | 4 | – |
+| Lightbow | T2 | Light | 10 | 422 | Arcane | 41.9 | 1.4 | 6.0 | 2.0 | 6 | Arrows of light |
+| Acolyte | T1 | Light | 5 | 276 | Arcane | 20.3 | 1.6 | 5.0 | 2.0 | 4 | Heals 20.8 every 2.5 s |
+| Dawn Priest | T2 | Light | 10 | 503 | Arcane | 41.9 | 1.6 | 5.5 | 2.0 | 6 | Heals 40 every 2.5 s |
+| Trebuchet | Siege | Fortified | 10 | 378 | Siege | 67.3 | 3.5 | 9.0 | 1.2 | 8 | Targets structures first |
+| Dawn Lancer | Elite | Heavy | 35 | 680 | Blade | 28.9 | 1.3 | 0.8 | 2.6 | 8 | Fast heavy cavalry |
+| Sun Seraph | Elite | Light | 10 | 519 | Arcane | 37 | 1.6 | 6.5 | 2.0 | 8 | Heals 74.5 every 3 s |
+
+### 7.3 Marrowkin
+
+**Fantasy:** a bone-court of the restless dead. Many cheap bodies; every death feeds them; their touch rots.
+
+- **Passive: Boneyard.**
+  - Every troop that dies in Marrowkin's half gives 1 Bone. This counts both sides, but never raised units.
+  - At 12 Bones, 3 Bonelings rise at the Gate. Raised units count toward the cap.
+- **Passive: Rot.** Bonelings, Rotbellies, Grave Witches, and Liches apply Rot. Their target receives 50% less healing for 4 s.
+- **Strong at:** grinding fights near its own half; wearing down Heavy lines with Arcane.
+- **Weak against:** steady Heavy lines with Pierce support (Sunmarch) and cleave (Brimhorn).
+
+| Building | Cost | Spawn | Output | Tier 2 upgrade |
+|---|---|---|---|---|
+| Bone Pit | 90 | 18 s | 2 Bonelings | Rot Pit +170 → 1 Rotbelly + 1 Boneling |
+| Archer Crypt | 130 | 18 s | 1 Bone Archer | Ghost Crypt +160 → Ghost Archer |
+| Witch Crypt | 180 | 20 s | 1 Grave Witch | Lich Tomb +210 → Lich |
+| Stitchery (siege) | 250 | 30 s | 1 Stitch Giant | – |
+| Skull Tower | 160 | – | 1,200 HP; Arcane 34 per 1.2 s; range 6 | – |
+| Wither Stone (Sanctum) | 200 | – | Enemy troops within 12 tiles of the Marrowkin Gate take 5 damage per second (ignores Ward) | – |
+| **Shrine: Necropolis** | 100 Favor | – | Bone threshold 12 → 8. Each raise adds 1 Rotbelly. | – |
+| Elite: Colossus Pit | 300 | 30 s | 1 Bone Colossus | – |
+| Elite: Wailing Tomb | 260 | 24 s | 1 Banshee | – |
+
+| Unit | Tier | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed | Bounty | Special |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Boneling | T1 | Unarmored | 0 | 99 | Blade | 7 | 1.0 | 0.8 | 2.2 | 2 | Supply 0.5; Rot |
+| Rotbelly | T2 | Heavy | 20 | 614 | Blade | 16.6 | 1.3 | 0.8 | 1.8 | 6 | Rot; death burst 40 to max 3 within 1.5 |
+| Bone Archer | T1 | Light | 5 | 222 | Pierce | 22.4 | 1.4 | 5.5 | 2.0 | 3 | – |
+| Ghost Archer | T2 | Light | 10 | 406 | Arcane | 44.1 | 1.3 | 6.0 | 2.0 | 6 | Spectral arrows |
+| Grave Witch | T1 | Light | 5 | 390 | Arcane | 39 | 1.8 | 5.0 | 2.0 | 4 | Rot |
+| Lich | T2 | Light | 10 | 785 | Arcane | 69.5 | 1.8 | 5.5 | 2.0 | 7 | Rot; raises 1 Boneling per kill (6 s cooldown) |
+| Stitch Giant | Siege | Fortified | 15 | 906 | Siege | 48.8 | 2.5 | 1.0 | 1.4 | 8 | Melee siege |
+| Bone Colossus | Elite | Heavy | 30 | 1,619 | Blade | 37 | 1.5 | 1.0 | 1.6 | 10 | Supply 2; splash 3; death burst 80 |
+| Banshee | Elite | Light | 5 | 526 | Arcane | 49.5 | 1.8 | 5.0 | 2.2 | 7 | Wail: splash 3 within 1.5 |
+
+### 7.4 Goldbanner Company
+
+**Fantasy:** sellswords loyal to coin and to their captains. Their troops are cheap; their heroes are the army.
+
+- **Passive: Hired Heroes.**
+  - A 3rd hero slot, which needs the Paymaster.
+  - Hero buyout costs 30% less, and free return is 40% faster.
+- **Passive: Company Colors.** Heroes deal 10% more damage while 3 or more friendly troops are within 3 tiles.
+- **No Tier 2.** Instead, each barracks can take a **Veteran Contract** for +90 gold: its troops get +40% HP and +30% damage.
+- **Strong at:** early hero pressure and fast dives on Light backlines.
+- **Weak against:** losing its heroes together.
+
+| Building | Cost | Spawn | Output | Upgrade |
+|---|---|---|---|---|
+| Sellsword Hall | 120 | 18 s | 1 Sellsword | Veteran Contract +90 |
+| Pike Yard | 150 | 20 s | 1 Pikeman | Veteran Contract +90 |
+| Crossbow Range | 130 | 18 s | 1 Crossbow | Veteran Contract +90 |
+| Mage Tent | 170 | 22 s | 1 Hedge Mage | Veteran Contract +90 |
+| Ram Shed (siege) | 200 | 30 s | 1 Ram | – |
+| Guard Post (tower) | 130 | – | 1,200 HP; Pierce 26 per 1.0 s; range 6 | – |
+| Paymaster (Sanctum) | 180 | – | +3 gold per tick per living hero. Free return 30% faster. Unlocks the 3rd hero. | – |
+| **Shrine: Hall of Gold** | 100 Favor | – | Heroes +15% HP and damage. The next buyout is free. | – |
+| Elite: Errant Hall | 260 | 24 s | 1 Knight Errant | – |
+| Elite: Longbow Range | 260 | 24 s | 1 Longbow Captain | – |
+
+| Unit | Tier | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed | Bounty | Special |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sellsword | T1 | Medium | 15 | 305 | Blade | 15.7 | 1.1 | 0.8 | 2.0 | 4 | – |
+| Pikeman | T1 | Heavy | 30 | 598 | Blade | 17.2 | 1.4 | 1.5 | 1.8 | 4 | Reach |
+| Crossbow | T1 | Light | 5 | 251 | Pierce | 27.2 | 1.6 | 5.5 | 2.0 | 4 | – |
+| Hedge Mage | T1 | Light | 5 | 357 | Arcane | 37.4 | 2.0 | 5.0 | 2.0 | 4 | Splash 3 within 1.5 |
+| Ram | Siege | Fortified | 15 | 659 | Siege | 50.2 | 2.5 | 1.0 | 1.5 | 7 | Melee siege |
+| Knight Errant | Elite | Heavy | 40 | 841 | Blade | 31.3 | 1.2 | 0.9 | 2.0 | 8 | Wandering champion |
+| Longbow Captain | Elite | Light | 10 | 578 | Pierce | 60.7 | 1.6 | 7.5 | 2.0 | 7 | Longest troop range |
+
+### 7.5 Brimhorn Clans
+
+**Fantasy:** horned war-clans from the fire mountains. They cleave through crowds and hit harder as they bleed.
+
+- **Passive: Ember Blood.** Troops deal +1% damage per 4% missing HP, up to +20%.
+- **Strong at:** cleaving massed fronts and shaking the enemy front line with quakes.
+- **Weak against:** Medium armor suffers from Blade-heavy armies.
+
+| Building | Cost | Spawn | Output | Tier 2 upgrade |
+|---|---|---|---|---|
+| Ironjaw Den | 140 | 16 s | 1 Ironjaw | Skullsplitter Pit +190 → Skullsplitter |
+| Harpoon Lodge | 150 | 18 s | 1 Harpooner | Storm Lodge +170 → Storm Harpooner |
+| Ash Tent | 170 | 20 s | 1 Ash Shaman | Flame Circle +200 → Flame Seer |
+| Mammoth Pen (siege) | 260 | 32 s | 1 War Mammoth | – |
+| Spike Tower | 150 | – | 1,300 HP; Pierce 30 per 1.0 s; range 6 | – |
+| Quake Totem (Sanctum) | 220 | – | Every 30 s: the 10 most advanced enemy troops take 60 damage and are stunned for 2 s | – |
+| **Shrine: War Forge** | 100 Favor | – | Troops +15% attack speed, +10% move speed | – |
+| Elite: Lava Forge | 300 | 28 s | 1 Lava Golem | – |
+| Elite: Wyvern Roost | 270 | 24 s | 1 Wyvern Rider | – |
+
+| Unit | Tier | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed | Bounty | Special |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ironjaw | T1 | Medium | 15 | 257 | Blade | 14.7 | 1.1 | 0.8 | 2.1 | 4 | Cleave 3 within 1.0 |
+| Skullsplitter | T2 | Heavy | 25 | 478 | Blade | 26.3 | 1.1 | 0.8 | 2.1 | 7 | Cleave 4 within 1.2 |
+| Harpooner | T1 | Medium | 10 | 277 | Pierce | 22.3 | 1.5 | 5.0 | 2.0 | 4 | – |
+| Storm Harpooner | T2 | Medium | 15 | 478 | Pierce | 42.1 | 1.4 | 5.5 | 2.0 | 6 | – |
+| Ash Shaman | T1 | Light | 5 | 336 | Arcane | 34.1 | 1.8 | 5.0 | 2.0 | 4 | Splash 2 within 1.0 |
+| Flame Seer | T2 | Light | 10 | 596 | Arcane | 59.1 | 1.8 | 5.5 | 2.0 | 7 | Splash 3 within 1.5 |
+| War Mammoth | Siege | Fortified | 20 | 1,170 | Siege | 49.8 | 2.5 | 1.2 | 1.5 | 9 | Melee siege |
+| Lava Golem | Elite | Heavy | 30 | 1,251 | Blade | 28.7 | 1.4 | 1.0 | 1.6 | 10 | Supply 2; splash 3; death burst 70 |
+| Wyvern Rider | Elite | Medium | 15 | 603 | Pierce | 44.5 | 1.4 | 4.5 | 2.8 | 8 | Fastest unit |
+
+### 7.6 Elite units
+
+- **Sidegrades, not upgrades.** Each Elite line sits on the Tier 2 gold budget, so an unlock adds options, not raw power.
+- **Build rule:** you can build one Elite Hall per match, in its own socket.
+- **Sim check:** each Elite unit's win rate is 43–55% [SIM]. The weakest are the Bone Colossus (43%) and the Sun Seraph (44%).
+
+### 7.7 How the factions were balanced
+
+1. **One gold budget.** Every Tier 1 line delivers the same combat value per 100 gold. Tier 2 and Elites deliver 10% less per gold but more per build tile. Siege delivers less, because it exists to break structures (`sim/budget.py`, `sim/normalize.py`).
+2. **Faction power factors.** Each faction's troops (HP, damage and healing together) are scaled until win rates converge near 50%. v2.4 re-tuned them on the Godot core in full hero mode (`tools/autotune.py`; 15.0). Factors vs the budget:
+
+   | Faction | v2.1 (Python model) | v2.4 (Godot core) |
+   |---|---|---|
+   | Sunmarch | 0.95 | 0.91 |
+   | Marrowkin | 1.01 | 1.07 |
+   | Goldbanner | 1.18 | 1.15 |
+   | Brimhorn | 1.10 | 1.13 |
+
+   The unit tables in 7.2–7.5 show the v2.4 numbers.
+
+3. **Measured fixes in v2.1:**
+   - **Rotbelly death burst cut from 60 to 40.** Experiments showed it alone swung Marrowkin vs Brimhorn from 10% to 76%.
+   - **Rot added to Marrowkin.** Unit healing alone swung Sunmarch vs Marrowkin from 41% to 83%.
+   - **Sunmarch unit heals −30%, other stats +4%.** This moved power from healing into stats.
+   - **Brimhorn cleave raised** (Ironjaw 3 targets, Skullsplitter 4) and the **Quake Totem** now damages as well as stuns. Both give Brimhorn anti-swarm tools.
+   - **Ghost Archer deals Arcane damage.** It mirrors Sunmarch's Lightbow.
+
+### 7.8 Faction roadmap (after launch)
+
+| Faction | Say it | Merged from v1 | Rule it breaks | Signature |
+|---|---|---|---|---|
+| **Thornwild** | THORN-wild | Sylvaneth, Verdant Briarheart | Terrain | Plants briar slow zones in the lane |
+| **Moonspire** | MOON-spire | Aurelian, Primordial Conflux | Mana | One shared mana pool for all casters |
+| **Voidmaw** | VOID-maw | Abyssal Maw, Tidecaller | Sacrifice | Sacrifice own units for power spikes |
+| **Cogwrights** | COG-rites | Clockwork, Dune-Viper | Repair | Overclock barracks: faster spawns that damage the building |
+| **Silver Ledger** | SIL-ver LEJ-er | New | Economy | Borrows gold against future income |
+| **Glass Court** | GLASS court | New, plus Mist-Walkers | Information | Decoy buildings fool scouting and targeting |
+| **Frostwake** | FROST-wake | Rimeguard | Time | Waves of lane-wide slow; glacial artillery |
+| **Starfallen** | STAR-fallen | v1 Star-Forged Exiles | – | Campaign boss faction, AI-only at first |
+
+Every new faction must pass the budget check and a simulated 45–55% win rate before release.
+
+---
+
+## 8. Heroes
+
+### 8.1 Roles and launch classes
+
+| Role | Lane position | Starting class | Unlockable class |
+|---|---|---|---|
+| **Vanguard** | Front: absorbs and controls | **Ironwall** | **Brightshield** |
+| **Skirmisher** | Flank: hunts the backline | **Nightfang** | **Galeblade** |
+| **Weaver** | Back: heals or casts | **Lightmender** | **Runebinder** |
+| **Striker** | Middle: bursts and finishes | **Gravecutter** | **Stormwright** |
+
+Heroes have no faction. They fight for whichever House the guild flies.
+
+**Simulation baselines:** the Python sim used Ironwall (Vanguard), Nightfang (Skirmisher), and Lightmender (Weaver) at level 10. Ironwall and Nightfang keep those level 10 numbers, and the validator checks it. v2.5 raised Lightmender and 5 other classes from Godot core tests (15.6).
+
+### 8.2 Class skills [DESIGN]
+
+Each class has:
+- a **signature skill** with 2 **Ascended** evolutions (choose 1 at rank 3),
+- a **passive**,
+- a pool of 10 skills (6 Common, 3 Rare, 1 Mythic).
+
+Three pool examples per class are shown. All 116 skills, with exact numbers, are in `data/skills.json`.
+
+| Class | Signature (Ascended choices) | Passive | Common | Rare | Mythic |
+|---|---|---|---|---|---|
+| **Ironwall** | **Iron Sweep:** cleave 60 to up to 4 within 1.5, every 10 s (*Iron Storm:* hits 6 within 2, +10 damage / *Iron Verdict:* +60% vs heroes, cooldown −2 s) | **Shelter:** allies within 2 tiles take 5% less damage | **Brace:** −20% damage taken for 4 s after Iron Sweep | **Taunting Roar:** enemies within 3 attack Ironwall for 2 s | **Unbroken:** once per life, survive a killing blow, heal 35% max HP and gain a 20% HP shield |
+| **Brightshield** | **Challenge:** taunt enemies within 3 for 3 s, every 15 s (*Sun Duel:* also taunts the nearest enemy hero within 6 for 5 s / *Wide Call:* radius 5, −15% damage from taunted enemies) | **Shield Bash:** hits interrupt channels | **Sun Ward:** +15 Ward above 50% HP | **Rebuke:** taunted enemies take +15% damage | **Dawnbreak:** Challenge heals allies within 3 for 5% max HP |
+| **Nightfang** | **Shadow Leap:** jump to the lowest-HP Light or Unarmored enemy within range +2, +20% damage on it (*Twin Fangs:* after Shadow Leap, +25% attack speed for 4 s / *Deep Leap:* range +4) | **Unseen:** enemy towers and the Keep attack Nightfang last | **Venom Edge:** hits slow attack speed 15% for 3 s | **Second Leap:** a kill resets Shadow Leap | **Night Hunt:** +30% damage to targets not attacking Nightfang |
+| **Galeblade** | **Gale Flurry:** 3 fast strikes at +15% damage, every 8 s (*Whirlwind:* hits up to 2 within 1 / *Cutting Wind:* +60% damage, +40% more vs siege) | **Siegebane:** +15% damage vs siege units, +10% dodge | **Wind Step:** +20% dodge for 2 s after Gale Flurry | **Crosswind:** Gale Flurry strikes 4 times | **Tempest Dance:** Gale Flurry repeats once if the target dies |
+| **Lightmender** | **Mending Light:** heal 70 every 2.5 s (*Bright Ring:* heals 2 targets / *Deep Mend:* +60% on targets below 30% HP) | **Steady Hands:** heals scale with VIT, not MGT: healing × (0.5 + VIT / 170) | **Warm Glow:** healed allies take 5% less damage for 2 s | **Dawn Pulse:** every 4th heal also heals all within 2 tiles for 15 | **Rebirth:** once per life, bring a fallen allied hero back at 70% HP, free |
+| **Runebinder** | **Rune Chain:** cycles Fire (AoE 40), Frost (slow 30% for 3 s), Star (Astral bolt 80) (*Rune Storm:* cooldown −1 s / *True Name:* Star hits 2) | **Runic Focus:** +10% damage vs Heavy | **Quick Script:** runes cast 8% faster | **Rune of Ruin:** Fire burns 6 per second for 3 s | **Grand Glyph:** every 3rd cycle casts all three runes at once |
+| **Gravecutter** | **Final Cut:** execute a target below 15% HP; a kill resets it (*Reaping Arc:* 2 targets below 20% / *Soul Toll:* +1 Favor and heal 5% per Final Cut kill) | **Grim Focus:** +20% damage vs targets below 35% HP | **Bloodletting:** hits bleed 2 per second for 3 s | **Harvest:** each kill heals 4% max HP | **Death's Door:** execute threshold 25% HP |
+| **Stormwright** | **Chain Storm:** 3 s channel; lightning chains to 5 targets (*Thunderhead:* 7 targets / *Static Field:* slows move and attack 30% for 3 s) | **Charged Air:** +15% attack speed for 4 s after Chain Storm ends | **Static:** every 5th hit stuns for 1 s | **Overcharge:** +25% damage on the first chain | **Eye of the Storm:** takes 40% less damage while channeling; Chain Storm +8% damage |
+
+### 8.3 Heroes in the match [SIM]
+
+**Basic rules:**
+- **Cap:** 2 heroes per match. Goldbanner gets 3; the third needs the Paymaster.
+- **Deploy:** free at 0:45, from any barracks.
+- **Free return:** a fallen hero comes back for free after 45 s, plus 15 s for each earlier death in this match.
+- **Kill reward:** 25 gold and 10 Favor for the killer.
+- **Retreat [DESIGN]:** below 25% HP a hero falls back behind its front line for up to 10 s. After 2 s without damage it regains 3% max HP per second, and it returns at 50% HP. The Frenzied blunder cancels a retreat. Measured effect in 15.5.
+
+**Buyout (pay to return now):**
+- **Price:** `max(role minimum, 4 × current net income per tick) × (1 + 0.25 × (deaths − 1))`.
+- **Role minimums:** Vanguard 80, Skirmisher 70, Striker 75, Weaver 60. The sim tested the first three through their baseline classes; Striker 75 is [DESIGN].
+- **Availability:** only while the free return is 15 s or more away.
+- **Why it scales with income:** in v1, a flat fee cost 4.2 minutes of income early and 0.5 minutes late.
+
+### 8.4 Baseline hero stats (sim, "level 10 equivalent")
+
+| Baseline | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed |
+|---|---|---|---|---|---|---|---|---|
+| Ironwall (Vanguard) | Champion | 60 | 1,500 | Blade | 38 | 1.2 | 0.9 | 1.9 |
+| Nightfang (Skirmisher) | Champion | 25 | 950 | Pierce | 50 | 1.3 | 5.5 | 2.2 |
+| Lightmender (Weaver), sim stand-in | Champion | 20 | 850 | Arcane | 26 | 1.5 | 5.5 | 2.0 |
+
+The Lightmender class differs from its stand-in since v2.5: 1,090 HP and damage 33 (VIT 109, MGT 128 at level 10; 15.6).
+
+### 8.5 Stats and progression [DESIGN]
+
+| Stat | Effect |
+|---|---|
+| **VIT** | Max HP = 10 × VIT |
+| **MGT** | Damage multiplier = MGT / 100. Healing multiplier = 0.5 + MGT / 200. |
+| **WRD** | Ward (6.1) |
+| **HST** | Cooldown reduction = (HST − 100) / (HST + 200), from 0% to 40%. Move speed × (1 + (HST − 100) / 1,000), max +25%. HST 100 is neutral. |
+
+**Why HST 100 is neutral:** every class has HST of about 100 at level 10 (Galeblade and Gravecutter 105). So the cooldowns in 8.2 are the real cooldowns of a level 10 hero. The v2.2 formula gave 25% reduction at HST 100, so every listed cooldown was wrong.
+
+**Levels and growth:**
+- **Levels:** 1–30.
+- **XP:** level L → L+1 needs 60 + 15 × L XP; 8,265 XP to reach level 30. A match gives 150 XP, +75 for a win, +10 per hero takedown. That is about 40 matches to level 30. A 5-season career has about 60 matches, so a hero who plays 2 of 3 matches reaches level 30 in the last season.
+- **Growth per level:** class growth × affinity for each stat. Affinities are Frail ×0.6, Normal ×1.0, Strong ×1.3, and Peerless ×1.6.
+- **Example:** Ironwall gains VIT +3.08, MGT +2.05, WRD +1.0, and HST +0.89 per level before affinity.
+- **Power target:** a level 30 hero with normal affinities has about 3× the power (HP × damage) of a level 1 hero. With Ward growth, effective power is 3.2–3.6×, depending on the class.
+
+**Skill picks:**
+- Every 4 levels (4, 8, … 28), choose 1 of 3 offers from the class pool. That is 7 picks per career, so a level 30 hero owns 7 of the 10 pool skills.
+- **Offer odds per slot:** Mythic 8%, Rare 25%, Common 67%. If that rarity has no skill left, the slot rolls the next lower rarity.
+- **Pity:** after 4 picks without a Mythic offer, the next pick includes the Mythic. So every hero sees the Mythic by pick 5.
+- **Offers not chosen** go back to the pool.
+- **Dead picks are skipped:** a skill that does nothing for the hero's build is not offered. The list of such pairs is made when the career code is built. (The v2.4 example, Crosswind after Whirlwind, stopped being one when Crosswind became "Gale Flurry strikes 4 times".)
+
+**Re-Oath:** at the War School, reset a hero to level 1 and re-roll one affinity. It costs gold and one season of rest.
+
+### 8.6 Fatigue and Scars [DESIGN]
+
+| Event | Fatigue |
+|---|---|
+| Play a match | +12% |
+| Sit out a match | −8% |
+| Rest node | −25% |
+
+| Fatigue | Effect |
+|---|---|
+| 30%+ | −10% HP and damage |
+| 60%+ | −20% HP and damage; blunder chance ×1.5 |
+
+- **Scars:** a hero who dies 3 or more times in one match rolls for a Scar. A Scar is a lasting trait with one upside and one downside.
+- **Example:** "Burned Hand": −10% attack speed, +15% damage vs Brimhorn.
+
+### 8.7 Temperaments [DESIGN]
+
+| Temperament | Blunder | Bonus | Blunder behavior | Market price |
+|---|---|---|---|---|
+| Steady | 2% | – | Hesitates for 1 s | ×1.00 |
+| Strategist | 3% | Skill cooldowns −10% | Uses a skill on a low-value target | ×1.05 |
+| Sentinel | 3% | Damage taken −8% | Holds position when the line moves | ×1.15 |
+| Challenger | 4% | +15% damage vs targets above 50% HP | Duels the strongest enemy in range | ×1.20 |
+| Outrider | 5% | Max HP +12% | Drifts to the lane edge | ×0.95 |
+| Executioner | 6% | +25% damage vs targets below 35% HP | Chases a low-HP target 3 tiles | ×1.25 |
+| Frenzied | 8% | +25% attack speed below 50% HP | Does not retreat when low | ×1.15 |
+| Bloodthirsty | 10% | +20% damage at all times | Chases past the frontline | ×0.95 |
+
+### 8.8 Relics (launch: 12) [DESIGN]
+
+| Relic | Effect |
+|---|---|
+| **Dawnstar Locket** | All overhealing becomes a shield for 8 s; +8% max HP |
+| **Hollow Brand** | Every 3rd hit on the same target deals +20 Astral |
+| **Swift Hourglass** | After a skill: +10% attack speed for 4 s (stacks 3) |
+| **Sunstone Ring** | +10% damage |
+| **Banner Sash** | This hero counts as 4 Supply for the Banner |
+| **Lucky Coin** | First death each match: free return in 15 s |
+| **Wardstone** | +15 Ward |
+| **Stag Heart** | +12% max HP |
+| **Ember Fang** | Attacks burn for 2 damage per second for 3 s |
+| **Owl Feather** | Ranged heroes: +1 tile range and +1 tile heal range |
+| **Thorn Mail** | Reflects 25% of melee damage taken; +5 Ward |
+| **King's Purse** | Hero takedowns give +25 gold |
+
+### 8.9 Edicts (launch: 12) [DESIGN]
+
+Before a match, each side drafts 1 of 3 random Edicts. Each aims for a net value of 0 to +10 points.
+
+| Edict | Upside | Downside |
+|---|---|---|
+| **Eagle Eye** | Ranged troops +15% range | Melee troops −8% HP |
+| **Master Smiths** | Tier 2 upgrades and Contracts −25% cost | Tier 1 barracks +5% cost |
+| **Blood Haste** | Troops +12% move and attack speed | Base income −15% |
+| **Gate Crusher** | Siege +25% damage vs Gate and towers | Workshops +30 gold |
+| **Iron Phalanx** | Heavy troops +15 Ward | Light troops −5% damage |
+| **Wind Pact** | Heroes +15% move speed, buyout −10% | Heroes −5% HP |
+| **Wellspring** | Healing +20% | Sanctum cooldowns +20% |
+| **Moon Shield** | Heroes block one hit over 15% max HP per life | Heroes −2% damage |
+| **Stone Gate** | Gate +25% HP | Towers +20% cost |
+| **Open Field** | +1 build tile | No towers |
+| **High Banner** | +1 extra Banner Point every 3rd held tick | Breach needs +2 Supply |
+| **Crowd Darling** | Favor gain +30% | Wrathfall unlocks at 3:30 |
+
+### 8.10 Legends (named heroes) [DESIGN]
+
+Each Legend is a rival boss in the career first. Beat them in their Boss Citadel and they offer to join. A Legend gets +3% stats when the guild flies their home House (v2.4: +10% at birth and +10% at home; cut in v2.5, 15.6). Legends have Strong affinities at most: Valen VIT and WRD, Rook HST and MGT; Sable and Borr none.
+
+| Legend | Home | Role | Signature |
+|---|---|---|---|
+| **Valen the Bright** | Sunmarch | Vanguard | **Sunrise:** once per match, brings back all fallen allied heroes at 30% HP |
+| **Sable, the Pale Queen** | Marrowkin | Weaver | **Grave Call:** every 45 s, raises 1 Boneling beside her |
+| **Captain Rook** | Goldbanner | Skirmisher | **Pay Day:** your side earns 50% more gold from enemy hero takedowns |
+| **Borr Ashfist** | Brimhorn | Vanguard | **Mountain's Wrath:** below 30% HP, a fire nova deals 75 in 3 tiles (once per life) |
+
+---
+
+## 9. The guild career (PvE campaign)
+
+### 9.1 Structure
+
+- **Length:** 5 seasons: Division IV → III → II → I → the Conclave Championship. An endless mode opens after that.
+- **Season shape:** each season is one story chapter of the Twelve Houses. It is a branching map of 15–20 nodes, similar to Slay the Spire or FTL.
+- **Season size:** about 12 matches, which takes about 2–2.5 hours.
+- **Conclave Rule Rotation:** each season the Conclave changes 2 rules, for example "towers pay double tithe".
+- **Rival hero levels** (average per division): 6 / 15 / 20 / 25 / 29. They track the player's expected hero levels at mid-season, so levels alone do not decide matches (15.5). Difficulty rises through the AI levers in section 10, not through a level edge. [SIM] for the level-gap curve; [DESIGN] for the career.
+
+### 9.2 Node types
+
+| Node | What happens |
+|---|---|
+| League fixture | Standard match vs a rival guild |
+| Sponsor contract | Standard match plus a condition (9.5) |
+| Tournament | 3 matches in a row; fatigue carries over |
+| Hold the Breach | Waves only, no enemy Architect. Survive N waves. |
+| Escort | Your siege engine walks to the enemy Keep. Protect it. |
+| Boss Citadel | A Keep with unique mechanics, held by a Legend (8.10) |
+| Grudge match | A rematch vs a rival hero with a grudge |
+| Market | Buy and sell mercenaries |
+| Event | A text event with a choice |
+| Rest | Fatigue −25%; injury recovery |
+
+### 9.3 Treasury and wages
+
+- **Income:** prize gold, sponsor gold, and sold heroes. (Renown is not gold; it only unlocks classes, 9.8.)
+- **Costs:** weekly wages, facilities, healers, and market buyouts.
+- **Advisor guideline:** keep wages under 45% of average income, with a reserve of 2,000 gold. This is advice, not a rule.
+- **Fail state:** bankruptcy is the main fail state.
+- **Safety net:** if you cannot field a full squad, free temporary recruits fill the slots. They cannot carry relics.
+- **Ironman:** optional mode with one save and no reloads.
+
+### 9.4 Roster and facilities
+
+**Roster:** 8–12 heroes. 2 play each match; Goldbanner fields 3.
+
+| Facility | Effect |
+|---|---|
+| **War School** | Bench heroes gain XP. One free respec per hero. Re-Oath. |
+| **Relic Vault** | Relic slots per hero: 1 → 2 → 3 |
+| **Spy Tower** | Scouting accuracy 40% → 65% → 90%. Reveals hidden stats on the market. |
+| **Healer's House** | Faster injury recovery. Fatigue recovery +5% per level. |
+
+### 9.5 Sponsor contracts
+
+The Houses pay for wins that meet a condition. For example:
+- "Win with 2 towers or fewer."
+- "Your Vanguard must not die."
+- "Break the Keep before 7:00."
+
+Failing costs reputation with that House.
+
+### 9.6 Scouting and counter-pick
+
+- **Before a match** you see the rival's likely faction, heroes, and personality. Accuracy depends on the Spy Tower level.
+- **Then you choose** your faction, heroes, relics, and Elite.
+- **Why it matters:** matchups move win rates by up to 20 points from 50% [SIM].
+
+### 9.7 Rivals, grudges, and stories
+
+- **Rival personalities:** Rusher, Builder, Banker, Turtle, Hero-carry.
+  - The simulation measured three of the matching AI styles: rush wins 63%, balanced 50%, economy-first 37% [SIM].
+- **Grudges:** heroes who kill each other become rivals. Each gets +10% damage vs the other.
+- **Text content:** headlines and taunts are text. Claude can write them in bulk; you review them.
+- **Retirement:** retired heroes become staff (coach, scout, quartermaster).
+
+### 9.8 Progression and unlocks
+
+All four factions and their base units are open from the start. Progression unlocks **heroes** and **Elite units**.
+
+| Unlock | How |
+|---|---|
+| **Starting classes** | Ironwall, Nightfang, Lightmender, Gravecutter |
+| Brightshield, Galeblade | 200 Renown |
+| Runebinder, Stormwright | 500 Renown |
+| **Elite I** of a faction (Lancer Stable, Colossus Pit, Errant Hall, Lava Forge) | 3 career wins with that faction |
+| **Elite II** of a faction (Seraph Spire, Wailing Tomb, Longbow Range, Wyvern Roost) | 8 career wins with that faction |
+| **Legends** | Beat them in their Boss Citadel (Seasons 2–4) |
+| Future classes | Post-launch updates |
+
+- **Why Elites unlock per faction:** it rewards trying every House.
+- **Why it is safe:** Elites are sidegrades (7.6), so unlocking them does not make a guild stronger, only more flexible.
+- **Custom matches vs AI** offer an "all unlocked" option.
+- **Status:** thresholds confirmed in v2.2. During the career slice (milestone 5), tune only how fast Renown and wins come in, not the thresholds.
+
+**Renown sources:**
+
+| Source | Renown |
+|---|---|
+| Match win | 10 (Division IV) to 20 (Championship) |
+| Favor earned in the match | 1 per 12 Favor (about 22 per match, 5.2) |
+| Sponsor contract met | 15 |
+| Tournament win | 40 |
+| Boss Citadel win | 40 |
+
+**Pace check** (`tools/validate_data.py`): at a 50% win rate, with sim Favor and about 2 contracts per season, the guild reaches 200 Renown after about 7 matches (mid Season 1) and 500 after about 17 (early Season 2), with the Godot core's Favor numbers. Targets: about 6 and 15. The Favor number comes from AI-vs-AI matches; measure real players in the career slice.
+
+---
+
+## 10. Opponent AI
+
+| Layer | Behavior |
+|---|---|
+| **Heroes** | Deploy at 0:45. Free return when ready. Buyout when the free return is 15 s or more away and gold allows. |
+| **Shrine and Boons** | Build the Shrine at 100 Favor. Roaring Cheer when 10 or more enemies are near the front. |
+| **Wrathfall** | Cast at the densest enemy cluster when it holds 8 or more units. |
+| **Gate Hold** | Hold when 6 or more enemies are within 8 tiles of the Gate and fewer allies are outside. Release at 1.3× the pressure, after 30 s, or if the Gate falls. |
+| **Towers** | Build when 3 or more enemies are near the Gate. |
+| **Planned build** | Utility scores per action: barracks per line, upgrades after a style time, siege (double weight when stalled at the enemy Gate), Sanctum, Mint, Armory, Elite Hall. Save for the top action; after 12 s, take the best affordable one. |
+| **Style** | Rush, balanced, or economy-first, plus ±30% random line weights per match |
+
+**Difficulty levers:**
+- decision interval (2 s → 0.5 s)
+- score noise (±30% → ±5%)
+- scouting accuracy
+- counter-pick logic
+- a learned build book per matchup
+
+The AI never gets bonus stats.
+
+---
+
+## 11. Multiplayer-ready architecture
+
+Build these rules into the first prototype:
+
+1. **Fixed tick:** the simulation runs at 20 ticks per second, separate from rendering.
+2. **Integer or fixed-point math** in the simulation. `sin`, `cos`, and `pow` can differ across platforms, and lockstep play then goes out of sync.
+3. **Commands only:** every player action is a command with a tick number.
+4. **Own seeded random generator** in the simulation. Never use the global `randf()` for gameplay.
+5. **No Godot physics or Area2D signals** for gameplay logic.
+6. **Checksums:** hash the simulation state every N ticks. Automated tests replay saved matches.
+
+**What these rules give you:**
+- replays,
+- headless AI-vs-AI balance runs,
+- reproducible bugs,
+- Ghost Guilds (async), then co-op, then PvP with normalized heroes.
+
+**Deck benefit:** a deterministic simulation can save at any tick. That makes Deck suspend and resume safe (12.5).
+
+---
+
+### 11.1 Status (v2.4)
+
+All six rules are built into `core/` and tested by `tests/run_tests.gd` (30 tests):
+- 20 ticks per second; every time is in milliseconds.
+- Integer fixed point (× 1000). Floats only at match setup.
+- Every Architect and AI action is a logged command. The AI has its own random generator, so a replay needs only the seed, the setup and the command log.
+- One gameplay generator (xoshiro128**). Its output matches an independent Python implementation.
+- No Godot physics, nodes or signals in the core.
+- A checksum every simulated second. A replay with the AI off gives the same checksum at every second, in stand-in and full hero modes.
+
+Not built yet: Captain's Horns, Repair, Sell, Sync, priority rules, rendering, input.
+
+---
+
+## 12. Platforms: PC and Steam Deck
+
+### 12.1 Targets
+
+| Platform | Target |
+|---|---|
+| PC | Windows and Linux (native Godot export) on Steam. 1080p is the main target (about half of Steam users); 1440p and 4K supported. |
+| Steam Deck | **Deck Verified.** 1280×800 native, 60 fps target, with a 30 fps battery mode. Ship the native Linux build and test the Windows build under Proton too. |
+
+### 12.2 Resolution and scaling
+
+Pixel art stays crisp only at whole-number scale factors. The game renders the world at a small **logical resolution** and scales it by an integer:
+
+| Screen | Logical world view | Scale |
+|---|---|---|
+| 1920×1080 | 640×360 | ×3 |
+| 2560×1440 | 640×360 | ×4 |
+| 3840×2160 | 640×360 | ×6 |
+| Steam Deck 1280×800 | 640×400 (the extra 40 rows show more of the battlefield) | ×2 |
+| Other sizes | Largest integer scale that fits; the rest becomes a border | – |
+
+- **UI layer:** the UI renders separately at native resolution, so text is always sharp.
+- **Text size:** the smallest text is **12 px at 1280×800**. Valve's minimum is 9 px; it recommends 12 px.
+
+### 12.3 Camera
+
+- **View:** the view shows 40 of the 60 lane tiles: your base, the Banner, and part of the enemy field.
+- **Minimap:** a strip across the top shows the whole lane with unit dots, Gate and Keep health, and the Banner.
+- **Snap views:** **Home** (your base) and **Front** (the Banner and the enemy Gate), on the bumpers or the Q/E keys.
+- **Follow mode** (optional): the camera tracks your frontline.
+
+### 12.4 Controls
+
+| Input | Gamepad / Deck | Mouse and keyboard |
+|---|---|---|
+| Select build tile | D-pad (tiles snap) or left stick cursor | Mouse |
+| Build or confirm | A | Left click |
+| Cancel or back | B | Right click / Esc |
+| Hold / Release Gate | X | Space |
+| Captain's Horns (radial menu) | Y (hold) | 1 / 2 / 3 |
+| Crowd Boons (radial menu) | RT (hold) | 4 / 5 / 6 |
+| Wrathfall | LT (aim), then A | W, then click |
+| Camera snap Home / Front | LB / RB | Q / E |
+| Camera pan | Right stick | Edge scroll / arrow keys |
+| Codex overlay | View button | Tab |
+| Pause | Menu button | Esc |
+| Touch | Tap to select, drag to pan | – |
+
+### 12.5 Deck Verified checklist
+
+- [ ] The default controller configuration reaches all content without a keyboard or mouse.
+- [ ] On-screen glyphs match the active input device (Deck, Xbox, or keyboard).
+- [ ] The smallest text is 12 px or more at 1280×800.
+- [ ] It defaults to 1280×800 and also supports 1280×720.
+- [ ] It runs at a playable frame rate in the default settings. Target: 60 fps with 360 units in the match (12.6).
+- [ ] There is no separate launcher.
+- [ ] Hero naming uses the Steam on-screen keyboard.
+- [ ] Suspend and resume work mid-match. The game auto-saves the simulation state each pause.
+
+### 12.6 Performance budget [DESIGN]
+
+- **Renderer:** Godot's Compatibility renderer. The game is 2D-only, so it does not need Vulkan features.
+- **Unit load:** worst case is 90 Supply per side during Final Charge II. That is about 180 troops for most matches, and up to 360 when both sides field Bonelings (Supply 0.5).
+- **Draw costs:** one texture atlas per faction, pooled projectiles, no per-unit lights.
+- **Effects:** particle caps per effect type.
+- **Simulation cost:** the simulation runs at 20 Hz, independent of frame rate.
+
+---
+
+## 13. Art direction and asset spec
+
+### 13.1 View and style
+
+- **Look:** pixel art, low top-down view, horizontal lane.
+- **Facing:** every unit faces east. The engine mirrors sprites for the enemy side.
+- **Team colors:** a palette-swap shader, so one sprite serves both teams.
+- **Outlines:** 1 px dark outline on all units and structures.
+
+### 13.2 Sizes (changed in v2.1 for integer scaling)
+
+| Asset | Canvas | Visible size |
+|---|---|---|
+| Troops and siege | 32×32 | Silhouette about 20 px |
+| Elite troops | 32×32 (Colossus and Lava Golem: 48×48) | – |
+| Heroes and Legends | 64×64 | Silhouette about 38 px (2× troop height) |
+| Barracks, towers, Sanctums, Mints | 32×32 | – |
+| Shrine, Elite Hall | 48×48 | – |
+| Keep | 64×64 | – |
+| Gate, Banner | 16×32 | – |
+| Lane tiles | 16×16 | – |
+| Icons | 16×16 and 32×32 | – |
+| Portraits | 64×64 | – |
+
+**Why smaller than v2.0 (64/128):**
+- At a 640×360 logical view, these sizes scale ×3 on 1080p and ×2 on the Deck, with no blur.
+- PixelLab's Pro text animation gives **16 frames** at 32 and 64 px, but only 4 frames at 65–128 px.
+
+**The trade-off:** less detail per unit than an HD spec.
+
+**Decided (v2.2): keep 32/64.** The HD option (logical 1280×720 with 64/128 sprites) is dropped. It would scale ×1.5 on 1080p, where about half of Steam users play, and it costs about 2–3× more to generate and clean.
+
+### 13.3 Animations
+
+| Asset | Animations (frames) |
+|---|---|
+| Troop | Idle 4, walk 6, attack 6, death 6 |
+| Hero | Idle 4, walk 6, attack 6, skill 6–8, hit 3, death 6 |
+| Tier 2 troop | Tier 1 base with armor overlays and a new palette, plus its own attack |
+| Veteran Contract | Palette and banner overlay only |
+| Structures | 3 damage states (100%, 50%, 25%) and a construction state |
+
+### 13.4 Launch asset count (estimate)
+
+| Group | Count |
+|---|---|
+| Troops, siege, and Elites | 34 types → 136 animations |
+| Hero classes | 8 → 48 animations |
+| Legends | 4 → 24 animations |
+| Structures | 56 sprites × 3 states (states made by editing) |
+| Lane tilesets and props | 4 tilesets, about 20 props |
+| Icons | About 140 |
+| Portraits and crests | About 30 |
+| Effects | About 25 animations |
+
+### 13.5 Consistency rules
+
+1. Make 3–5 "golden" sprites first, cleaned by hand. Use them as the style reference.
+2. One base palette plus one 16–24 color palette per faction. A script quantizes every output.
+3. Fixed canvases; feet on the same pixel row.
+4. Save every PixelLab character ID and skeleton. Always animate from the saved character.
+5. Store files as `assets/units/<faction>/<unit>/<anim>.png` plus a JSON manifest. A script builds Godot `SpriteFrames`.
+6. **Human review gate:** Youssef reviews every batch in the game at 1× (on the Deck too) before import.
+
+---
+
+## 14. Tools and pipeline
+
+### 14.1 Art platform: PixelLab
+
+v2.0 compared PixelLab and SpriteCook in detail. The decision stands.
+
+**Why PixelLab:**
+- It draws on a true pixel grid at exact sizes.
+- Its skeletons and template animations can be reused across characters.
+- It supports side and low top-down views.
+- It is cheaper per finished animation.
+
+**SpriteCook's problem:** it runs general image models plus a grid cleanup pass. One competitor's test asked for 64×64 and got 72×72 with 576 colors.
+
+**Updated cost estimate for the v2.1 asset list.** Assumptions: retries ×2.5; a PixelLab character costs about 4 generations, a template animation about 1, a Pro animation 20, and an image about 1. SpriteCook charges 8 credits per image and 26 per animation.
+
+| | PixelLab | SpriteCook |
+|---|---|---|
+| Volume | About 7,100 generations | About 27,600 credits |
+| Plan | Tier 3 ($50) for 1 month, or Tier 2 ($24) for 2 months | About 4 months of Archmage ($70) |
+| Total | **About $50** | **About $276** |
+
+**Pixel size:** the smaller 32/64 spec suits PixelLab well. Pro animations at these sizes give 16 frames.
+
+**Risks and fixes:**
+
+| Risk | Fix |
+|---|---|
+| Frame drift | Animate from saved characters; reject frames more than 2 px off the pivot |
+| Generation caps unclear | Check the account page on day 1; track generations per finished asset |
+| MCP needs a subscription | Do the style test in the free trial; subscribe for production |
+| Terms | Confirm commercial terms before release |
+
+### 14.2 Engine and Godot MCP
+
+- **Engine:** Godot 4.7.2 (official build, SHA-512 checked), pinned for the whole project. Compatibility renderer.
+- **MCP:** Coding-Solo `godot-mcp` (free, MIT). It runs the project and returns debug output. The cloud build used the Godot command line directly, which is what the MCP calls.
+- **Screenshots:** a debug script saves the game view as PNG. This needs a windowed run.
+- **Balance runs:** `python3 tools/batch.py table --mode full --tick 100` starts one headless Godot process per CPU core (`tools/sim_batch.gd`). Sweeps run at 10 Hz; results at 10 Hz and 20 Hz agree within sampling noise (15.0).
+- **Speed:** about 3.6 s of CPU for one full-mode match at 20 Hz, 1.8 s at 10 Hz, 0.15 s for an arena skirmish. Four cores run about 1,000 full matches in 30 minutes at 10 Hz.
+- **Deck testing:** build the Linux export and run it on the Deck through Steam (Steamworks dev build or Deck Dev Kit tools).
+
+### 14.3 Audio
+
+Audio is outside the single art subscription.
+- **ElevenLabs** is connected to your account. It makes sound effects and music; paid plans include commercial rights.
+- **Free option:** Claude can script retro sound effects with an sfxr-style generator.
+
+### 14.4 Repository layout
+
+```
+bannerhold/
+  project.godot            Godot 4.7.2 project (the repository root is the project root)
+  GDD_Bannerhold.md        this document
+  core/                    deterministic match simulation (GDScript, no nodes); core/README.md
+  tests/run_tests.gd       determinism, replay, data and command tests
+  tools/sim_batch.gd       headless batch runner (one shard per process)
+  tools/batch.py           parallel batches, summaries, comparisons
+  tools/autotune.py        faction power tuning on the Godot core
+  tools/experiments.py     content tests (arena and full matches)
+  tools/report.py          builds results/TEST_REPORT.md
+  results/                 summaries of every run this document cites
+  data/README.md           file list, units, effect vocabulary, how to validate
+  data/balance.json        match rules, economy, factions (tested in sim/)
+  data/skills.json         116 hero skills
+  data/heroes.json         stat formulas, progression, 8 classes, 4 Legends
+  data/temperaments.json   8 temperaments
+  data/relics.json         12 relics
+  data/edicts.json         12 Edicts
+  data/contracts.json      16 sponsor contracts
+  data/conclave_rules.json 12 season rules (patches to balance.json)
+  data/career.json         divisions, season map, nodes, facilities, rivals, unlocks
+  tools/validate_data.py   checks all data files and the section 8 tables
+  sim/                     first Python model (history; Godot ignores it via .gdignore)
+  view/                    rendering, UI, audio (not started)
+  assets/                  art by faction and unit, with manifests (not started)
+```
+
+---
+
+## 15. Balance status (Godot core)
+
+**Method:**
+- **Reference:** the Godot core (`core/`) in full hero mode. Each faction fields its default heroes at level 10 (signature, passive and Rank 2; no pool picks, no relics; Steady temperament). AI vs AI, fixed seeds, sides alternate.
+- **Tick rate:** sweeps run at 10 Hz; the reference results run at 20 Hz, the game's rate. The two agree within sampling noise (15.0).
+- **Not modeled yet:** lane width and flanking paths, Captain's Horns, Repair, Sync, selling, priority rules.
+- **Result files:** `results/` (summaries) and `results/TEST_REPORT.md` (every content test). `sim/results*.json` are the old Python results.
+
+**Sampling error:** ±1.6 points for an overall faction rate (1,000 matches), ±5 points for one pairing (100 matches), ±2.9 points for one content test (300 matches).
+
+### 15.0 From the Python model to the Godot core
+
+| Measure | Python (2 Hz) | Godot (2 Hz) | Godot (10 Hz) | Godot (20 Hz) | Godot, full heroes (10 Hz, before tuning) |
+|---|---|---|---|---|---|
+| Keep destroyed | 72.0% | 73.5% | 95.3% | 97.5% | 96.3% |
+| Banner | 19.1% | 17.7% | 4.7% | 2.5% | 3.7% |
+| Verdict | 8.8% | 8.7% | 0.0% | 0.0% | 0.0% |
+| Sunmarch wins | 50.7% | 48.3% | 58.7% | 59.3% | 70.7% |
+| Marrowkin wins | 46.3% | 51.3% | 70.7% | 65.3% | 37.3% |
+| Goldbanner Company wins | 52.3% | 55.7% | 32.0% | 33.3% | 54.3% |
+| Brimhorn Clans wins | 50.7% | 44.7% | 38.7% | 42.0% | 37.7% |
+| Median length | 7:23 | 7:21 | 7:16 | 7:15 | 7:02 |
+| 90th percentile | 9:49 | 9:49 | 8:28 | 8:21 | 8:13 |
+
+The first four columns use the 3 simulation stand-in heroes and the old target rule (below).
+
+**What this shows:**
+1. **The port is faithful.** At the Python model's 0.5 s step, the Godot core gives the same endings (within 1.5 points), the same match lengths, and faction rates within 5 points (Brimhorn 6).
+2. **The Python results depended on its 0.5 s step.** At 10 Hz and 20 Hz the Keep ends 95%+ of matches, the Banner about 3%, and the Verdict none; faction rates move by up to 24 points. 10 Hz and 20 Hz agree, so the model has converged and 2 Hz was too coarse.
+3. **One cause found** (how much of the shift it explains is not measured): in a coarse step many units die at once. A unit checked only the two enemies next to it; if both had died earlier in the same step, it found no target and walked forward instead of attacking. The core now searches past dead units.
+4. **Real heroes move faction balance by up to 33 points** (full hero mode, before tuning: Sunmarch 71%, Marrowkin 37%). Heroes now have passives, Rank 2, skills and the retreat rule (8.3). This comparison also includes the target-search fix, because the stand-in run came before it.
+5. **The factions were re-tuned on the Godot core** (`tools/autotune.py`, full hero mode, 10 Hz, steps of at most ±3%):
+
+   | Faction | Factor before (Python) | Factor now |
+   |---|---|---|
+   | Sunmarch | 0.953 | 0.913 |
+   | Marrowkin | 1.013 | 1.066 |
+   | Goldbanner | 1.180 | 1.155 |
+   | Brimhorn | 1.100 | 1.130 |
+
+6. **Win rates are steep in troop power.** In the first tuning attempt, a 10% cut flipped Sunmarch from 74% to 22% (the other factions changed at the same time). With steps of 3%, a faction moved by about 10–15 points per round. Faction balance is fragile: every unit change needs a re-run.
+
+### 15.1 Match length and endings
+
+| Measure | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
+|---|---|---|
+| Median length | 7:10 | 7:18 |
+| 10th / 90th percentile | 5:28 / 8:09 | 5:35 / 8:13 |
+| **Keep destroyed** | 95.2% | 95.0% |
+| Banner (100 points) | 4.8% | 5.0% |
+| Verdict | 0.0% | 0.0% |
+| Draw | 0.0% | 0.0% |
+
+### 15.2 Faction win rates
+
+The v2.5 hero changes did not move faction balance: every faction and pairing is within 2 points of v2.4 (Lightmender, the only changed class in a default line-up, is Goldbanner's third hero).
+
+| Faction | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
+|---|---|---|
+| Sunmarch | 47.7% | 53.0% |
+| Marrowkin | 57.0% | 54.7% |
+| Goldbanner Company | 49.3% | 49.7% |
+| Brimhorn Clans | 46.0% | 42.7% |
+
+| Pairing (first faction wins) | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
+|---|---|---|
+| Sunmarch vs Marrowkin | 38.0% | 51.0% |
+| Sunmarch vs Goldbanner | 39.0% | 41.0% |
+| Sunmarch vs Brimhorn | 66.0% | 67.0% |
+| Marrowkin vs Goldbanner | 69.0% | 72.0% |
+| Marrowkin vs Brimhorn | 40.0% | 43.0% |
+| Goldbanner vs Brimhorn | 56.0% | 62.0% |
+
+**Side bias:** mirror matches give side 0 48.7% (400 matches).
+
+| AI style | Win rate |
+|---|---|
+| balanced | 50.6% |
+| greed | 37.1% |
+| rush | 62.1% |
+
+### 15.3 Typical match rhythm (medians, first time either side does it, 10 Hz)
+
+| Event | Time |
+|---|---|
+| First Tier 2 upgrade | 2:33 |
+| First Shrine | 3:16 |
+| First Wrathfall | 3:00 |
+| Build grid full | 3:18 (100% of matches) |
+| First Siege Workshop | 3:55 (84% of matches) |
+| First Armory level | 4:25 (99% of matches) |
+| First tower | 2:45 |
+| First Gate destroyed | 5:25 |
+| First Breach | 6:50 (98% of matches) |
+
+### 15.4 Known issues and next steps (v2.5)
+
+| # | Issue | Evidence | Status or next step |
+|---|---|---|---|
+| 1 | **4 of 6 pairings are outside 40–60** | Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz, v2.5) | Open. Matchup levers per unit, as in v2.1 (7.7), measured with `tools/diag.py` |
+| 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
+| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ends at 43% (±2.9) | Raised with stats in v2.5 (stopgap). Next: find why Runebinder's damage does not win matches (`tools/diag.py` per hero), then redesign its kit and take back the extra stats |
+| 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54%. Check with real XP when the career is built |
+| 5 | **Economy-first play is weak** | AI style win rates: rush 62%, balanced 51%, economy-first 37% | Open. As in v2.1: test a Mint without a build tile |
+| 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | Open. Accept, or make the Breach weaker so the Keep's HP counts |
+| 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | Open decision (17 #2) |
+| 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
+| 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
+| 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Check whether Galeblade attacks Gates and towers at all |
+| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6) | Accept, or remove the +3% home bonus (about −5 points) |
+| 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | Watch; raise Reaping Arc if a second test agrees |
+### 15.5 Content tests (v2.4)
+
+Every system that the Python model did not cover, tested on the Godot core. These are the v2.4 results, before the fix batch; v2.5 results are in 15.6. Full tables: `results/TEST_REPORT.md`. Reproduce: `tools/run_all_tests.sh`.
+
+**Two test tiers:**
+- **Arena:** a short skirmish. Each side has 1 hero, 8 troops (Heavy, Medium, Unarmored, Light) and 1 siege unit, in 2 waves. The treated hero has one item; the other hero is the same class without it. 120 paired seeds per item. The result is converted to **equivalent hero power** (HP × damage) with a calibration curve from plain stat boosts. The rarity budget (8.2): Common +5%, Rare +10%, Mythic +18%.
+- **Full matches:** mirror matches; the treated side alternates. 250–300 matches per item. "Points" = win rate − 50%.
+
+| System | Result | Verdict |
+|---|---|---|
+| **Pool skills** (80) | 55 in budget, 13 too strong, 11 too weak, 1 harmful (Taunting Roar −3% in the arena, but +6 points in full matches). Median power: Common +6.9%, Rare +12.6%, Mythic +13.2% | Tiers roughly hold; Mythics are under budget |
+| Too strong (power) | Fan of Fangs +68%, Marked for Death +48%, Sanctuary +46%, Dawnbreak +45%, Crosswind +45%, Warm Glow +43%, Storm Edge +33%, Bloodletting +31%, Shining Blow +26%, Forked Bolt +23%, High Voltage +20%, Steady Guard +19% | Cut |
+| Too weak or no effect | Unbroken (Mythic, 0 in full matches), Stand Firm (0), Riposte (needs a dodge source; +2 with one), Widow Maker, Last Bastion, Rune Ward, Eye of the Storm (Mythic), Lightning Rod, Crippling Fang, Siege Breaker (0 in full matches) | Raise or redesign |
+| **Data bug** | Fan of Fangs hits its own target a second time; its text says "also hits … enemies within 1.5 tiles of the target" | Add `exclude_target` |
+| **Budget definition** | A flat "+10% HP" or "+10% damage" Common is +10% power by definition, twice the Common budget (measured +7% to +14%) | Decide: +5% stat Commons, or a +10% Common budget |
+| **Ascended pairs** (arena power) | Wide Call +12% vs Sun Duel −39% (full matches: −3 vs +2 points); Whirlwind +66% vs Cutting Wind 0%; Deep Leap +12% vs Twin Fangs 0%; True Name +13% vs Rune Storm −1%; Thunderhead +8% vs Static Field +1%; Deep Mend +30% vs Bright Ring +25%; Iron Storm +5% vs Iron Verdict +4% | 5 of 8 pairs are not real choices |
+| **Relics** | Hollow Brand +36% to +55% on every class. Owl Feather −40% on Lightmender: its stand-off distance (6.2 tiles) passes its heal range (5). In full matches Owl Feather on Lightmender is −13 points. Thorn Mail and Dawnstar Locket under budget | Cut Hollow Brand; fix Owl Feather for healers |
+| **Temperaments** | Every temperament beats Steady by +2% to +22%, except Bloodthirsty on Ironwall (−15%) and Outrider on Lightmender (−12%). Frenzied is +5% to +9% but costs ×0.90 | Blunders cost less than the bonuses; re-price or raise blunder costs |
+| **Classes** | As a second hero: Runebinder 27%, Gravecutter 37%, Lightmender 40%, Brightshield 42%, Stormwright 43%, Galeblade 43% (±2.8). Gravecutter as Vanguard: 29% | Raise the 6 weak classes (4 unlockable, plus the starting classes Gravecutter and Lightmender); done in v2.5 (15.6) |
+| **Hero levels** | Level 1 vs 10: 25% (stats only) / 20% (with picks). Level 5: 36% / 30%. Level 20: 72% / 88%. Level 30: 88% / 98% | See 15.4 #4 |
+| **Retreat rule** | A side without it wins 31.3% (±2.7) | Keep; it is worth about +19 points |
+| **Crowd Boons** | An AI that also uses Healing Hymn and Iron Chant: 51.0% (±2.9). They compete with Roaring Cheer for Favor | Sidegrades; no change |
+| **Edicts** (target 0 to +10) | In target: Eagle Eye +9, Blood Haste +6, Stone Gate +6, Gate Crusher +1, Wellspring +1. About 0: Iron Phalanx, High Banner, Crowd Darling −1, Wind Pact −2. Harmful: Master Smiths −7, Moon Shield −9. Too strong: Open Field +17 | Fix 3; nudge 4. High Banner triples Banner wins (13%) |
+| **Legends** (level 20, home House, vs the same class at level 20) | Valen 82%, Sable 77%, Rook 76%, Borr 88% | +26 to +38 points; the +10% birth and +10% home bonuses compound to about +46% power |
+| **Match-only items** (points) | Banner Sash +11, Wardstone +7 (reference), Lucky Coin +6, Taunting Roar +6, King's Purse +4, Rebirth +4 (Mythic, under budget), Siege Breaker 0, Soul Toll −4 | Rebirth, Siege Breaker and Soul Toll need more value |
+| **Arena-limited effects, re-tested in full matches** (points) | Whirlwind +13 vs Cutting Wind +3; Reaping Arc +2; Riposte with Light Feet +2 over Light Feet alone; Sun Duel +2 vs Wide Call −3; Unbroken 0 (Mythic); Stand Firm 0; Dawnstar Locket 0; Lightning Rod −3; Owl Feather on Lightmender −13 | Unbroken, Stand Firm and Dawnstar Locket show no value; Owl Feather confirmed harmful; Sun Duel is neutral in matches (harmful only in the arena) |
+| **Conclave rules** | Only Short Banner changes how matches end (Banner 18%). Heavy Gates +12 s median; Rich Purses −13 s; Short Mercy −15 s; Brittle Keeps changes nothing (15.4 #6). No rule moves faction balance beyond sampling noise (±9 points at 200 matches) | Keep; re-check Brittle Keeps |
+| **Contracts** (how often the AI meets them) | Too easy: Iron Keep (100% of wins), Hero Hunter (77% of matches), Banner Bearer (62%). Depends on AI habits: Steady Hands 0% and Lean Armory 3% (the AI always uses Wrathfall and buys Armory) | Raise 3 thresholds |
+| **Renown pace** | 268 Favor per match (winner 358, loser 178) → about 30 Renown per match in Division IV, counting wins and contracts: 200 Renown after about 7 matches, 500 after about 17 | On target |
+
+
+### 15.6 The v2.5 fix batch: before and after
+
+Same tests as 15.5, on the v2.5 data. Full tables: `results/TEST_REPORT.md`. The v2.4 results are in `results/v2.4/`; `python3 tools/compare_v24.py` prints the comparison.
+
+**How the fixes were made:** 5 rounds of change and re-test. Rounds 1 and 2 re-priced the items on the v2.4 fix list. Round 3 cut 3 Lightmender items that became too strong with the healer-reach rule. Raising the classes changed some items' value on those classes: round 4 cut 4 of them and raised 1, and round 5 cut Soul Toll after its full-match test. Each change was sized from the measured excess, then measured again.
+
+**Pool skills and relics (arena, equivalent hero power)**
+
+| Verdict | Skills v2.4 | Skills v2.5 | Relics v2.4 | Relics v2.5 |
+|---|---|---|---|---|
+| In budget | 55 | 76 | 14 | 23 |
+| Too strong | 13 | 0 | 5 | 1 (Sunstone Ring on Ironwall, open decision 17 #2) |
+| Too weak | 11 | 3 | 16 | 11 |
+| Harmful | 1 | 1 | 1 | 1 (Owl Feather on Lightmender, −9%; −3 points in full matches) |
+
+The 3 "too weak" skills (Unbroken, Rebirth, Siege Breaker) and 10 of the 11 "too weak" relics act only in full matches (Banner, gold, Favor, a second death) or not at all for that class (Owl Feather on a melee hero). The 11th is Dawnstar Locket on Lightmender (+3%). Taunting Roar is −3% in the arena and +6 points in full matches.
+
+| Item (budget) | v2.4 | v2.5 |
+|---|---|---|
+| Fan of Fangs (10%, data bug) | +68% | +7% |
+| Marked for Death (10%) | +48% | +6% |
+| Sanctuary (10%) | +46% | +10% |
+| Dawnbreak (Mythic, 18%) | +45% | +20% |
+| Crosswind (10%) | +44% | +9% |
+| Warm Glow (5%) | +43% | +10% |
+| Storm Edge (10%) | +33% | +9% |
+| Bloodletting (5%) | +31% | +12% |
+| Hollow Brand (relic, 10%) | +36% to +55% | +7% to +14% |
+| Eye of the Storm (Mythic, 18%) | +5% | +14% |
+| Widow Maker (10%) | +1% | +15% |
+| Crippling Fang (10%) | −6% | +1% |
+| Owl Feather on Lightmender (5%) | −40% | −9% |
+
+**Ascended pairs**
+
+| Pair | Arena v2.4 | Arena v2.5 | Full matches v2.4 (points) | Full matches v2.5 (points) |
+|---|---|---|---|---|
+| Iron Storm / Iron Verdict | +5% / +4% | +21% / +13% | – | – |
+| Sun Duel / Wide Call | −39% / +12% | −14% / +3% | +2 / −3 | +1 / +5 |
+| Twin Fangs / Deep Leap | 0% / +12% | +12% / +12% | – | – |
+| Whirlwind / Cutting Wind | +66% / 0% | +27% / +23% | +13 / +3 | +3 / +11 |
+| Rune Storm / True Name | −1% / +13% | +22% / +9% | – | – |
+| Static Field / Thunderhead | +1% / +8% | +6% / +5% | – | – |
+| Bright Ring / Deep Mend | +25% / +30% | +21% / +24% | – | – |
+| Reaping Arc / Soul Toll | 0% / 0% | +10% / +12% | +2 / −4 | −1 / +7 |
+
+Sun Duel stays below Wide Call in the arena (the cause is not checked); in full matches the two are within noise of each other (±3.2).
+
+**Classes** (second hero slot vs Nightfang, 300 matches each on new seeds, ±2.9; Nightfang itself: 49.0%)
+
+| Class | v2.4 | Power raise (VIT and MGT) | v2.5 |
+|---|---|---|---|
+| Brightshield | 41.7% | ×1.67 (×1.29 each) | 47.3% |
+| Galeblade | 43.3% | ×1.34 (×1.16 each) | 46.3% |
+| Lightmender | 40.3% | ×1.64 (×1.28 each) | 46.7% |
+| Runebinder | 27.3% | ×2.30 (×1.52 each) | 43.3% |
+| Gravecutter | 36.7% | ×1.75 (×1.32 each) | 48.3% |
+| Stormwright | 42.7% | ×1.39 (×1.18 each) | 49.0% |
+| Gravecutter as Vanguard | 28.7% | – | 46.3% |
+| Brightshield / Galeblade as Vanguard | 40.0% / 39.3% | – | 51.3% / 51.7% |
+
+**Method:** each class was run at ×1.0, ×1.25 and ×1.5 power (HP and damage × √p); the raise is where the curve crosses 50%. Gravecutter and Runebinder did not reach 50% at ×1.5, so they were also run at ×1.75 to ×2.5 on a second seed set. Kit changes for those two (damage, cooldown, a stronger Grim Focus, a faster Final Cut, Star aimed at the weakest or a Light enemy) moved nothing (15.4 #3).
+
+**Legends** (level 20, home House, vs the same class at level 20)
+
+| Legend | v2.4 | v2.5 changes | v2.5 |
+|---|---|---|---|
+| Valen the Bright | +32 | No birth bonus; home +3% | +14 |
+| Captain Rook | +26 | No birth bonus; home +3% | +12 |
+| Sable, the Pale Queen | +27 | Also: MGT Peerless → Normal; Grave Call 1 Boneling every 45 s (was 2 every 20 s) | +10 |
+| Borr Ashfist | +38 | Also: VIT Peerless → Normal; Mountain's Wrath 150 → 75 | +11 |
+
+250 matches each (±3), on seeds that were not used to choose the changes. On the seed set used to choose them, Sable and Borr measured +12 and +16 (400 matches each); the differences are within noise. Without the +3% home bonus, Valen and Rook measured +8.5 each, so removing it would land every Legend in the +8 to +12 target, at the cost of the home-House feature.
+
+**Edicts** (target 0 to +10 points; ±2.9): Eagle Eye +9, Blood Haste +6, Stone Gate +6, Open Field +5 (v2.4 +17), Gate Crusher +1, Wellspring +1, Crowd Darling +1, Master Smiths 0 (v2.4 −7), Iron Phalanx −1, High Banner −1, Wind Pact −2, Moon Shield −3 (v2.4 −9). The last four are within noise of 0. High Banner still gives the most Banner wins (12%).
+
+**Other full-match items** (points, ±3.2): Banner Sash +11, Wardstone +7, Lucky Coin +6, Taunting Roar +6, King's Purse +4, Riposte with Light Feet +4 over Light Feet alone, Unbroken +3, Lightning Rod +3 (v2.4 −3), Dawnstar Locket +3, Rebirth +2, Stand Firm +1, Siege Breaker 0, Owl Feather on Lightmender −3 (v2.4 −13).
+
+**Scale:** one item moves a full match much less than the arena suggests. A ×1.25 power boost on a second hero is worth +0.4 to +6 points, +2.4 on average (class sweep), so a Mythic at its 18% budget should give about +2 points. By that scale Unbroken (+3) and Rebirth (+2) are in budget. Siege Breaker (0) still does nothing in either test; the cause is not checked.
+
+**Career levels:** with rival levels 6 / 15 / 20 / 25 / 29, the expected level gap gives the player 46–54% per division from levels alone (v2.4: 58–77%).
+
+**Contracts** (how often the AI meets them): Iron Keep 41% of wins (v2.4 100%), Hero Hunter 28% of matches (77%), Banner Bearer 39% (62%).
+
+**Not re-run in v2.5:** the Elites table, the match timeline, the retreat, Crowd Boon, level-gap and Conclave tests. They use the default heroes (Ironwall, Nightfang; Lightmender only as Goldbanner's third hero), which v2.5 did not change except Lightmender. Of the Edicts, only the 7 changed ones were re-run. The re-run baseline matches v2.4 within 2 points, and the "no Edict" control gives the same result as in v2.4.
+
+---
+
+## 16. Scope and milestones
+
+### 16.1 In the launch version
+
+- 4 factions, each with 3 barracks lines, siege, a tower, a Sanctum, a Shrine, and 2 Elites
+- 8 hero classes (4 to unlock), 4 Legends, 8 temperaments, 12 relics, 12 edicts, about 100 skills
+- PvE career: 5 seasons, branching season maps, 10 node types, 5 rival personalities
+- Custom match vs AI with 4–5 rule presets
+- PC (Windows and Linux) and Steam Deck
+
+### 16.2 Not in the launch version
+
+- All multiplayer (section 11)
+- Steam Workshop hero export
+- 8v8 and 2v2 formats
+- The 8 roadmap factions and 12 roadmap classes
+
+### 16.3 Milestones
+
+| # | Milestone | Done when |
+|---|---|---|
+| 1 | Data and docs | `data/*.json` holds every number; the GDD matches it |
+| 2 | Deterministic core | Headless Godot matches match `sim/` within ±5 points; replays pass checksum tests. **Done in v2.4** (15.0): the port matches `sim/` at the same 2 Hz step; replays pass. |
+| 3 | Art bake-off | 5 golden sprites pass review at 1× on PC and on the Deck |
+| 4 | Vertical slice | 2 factions, 4 heroes, full match UI, controller support. 5–10 outside players test it. |
+| 5 | Career slice | One season map, market, fatigue, rivals, unlocks |
+| 6 | Content complete | 4 factions, 5 seasons, Deck Verified checklist passed, Steam page, demo |
+| 7 | Launch, then Ghost Guilds | – |
+
+---
+
+## 17. Open decisions
+
+| # | Question | Default |
+|---|---|---|
+| 1 | Price and business model | Premium, no microtransactions |
+| 2 | Budget for flat +10% stat Commons (Blessed Plate, Sunstone Ring and others: +7% to +14% power, twice the Common budget) | Treat them as +10% items; move them to Rare or cut them to +5%. Not changed in v2.5. |
+
+**Closed in v2.5 (Youssef):** keep the Banner win at 100 points; apply the content fix batch (done, 15.6); keep the hero retreat rule. See 0.5.
+
+**Closed in v2.2:** art spec (32/64), realm name (Valewyn), unlock thresholds. See 0.2.
+
+---
+
+## 18. Name reference
+
+### 18.1 Naming rules
+
+1. One or two plain English words, joined. Max 3 syllables per word.
+2. No apostrophes, no hyphens, no silent letters, no "ae" or "y" fantasy spellings.
+3. Each faction has a word family:
+
+   | Faction | Word family |
+   |---|---|
+   | Sunmarch | sun, dawn, light |
+   | Marrowkin | bone, grave, rot |
+   | Goldbanner | coin, contract, company |
+   | Brimhorn | ember, horn, iron |
+
+4. Different first syllables across factions and classes, so names do not blur together.
+5. **Uniqueness:** web searches found no existing game using these names:
+   - Factions: Sunmarch, Marrowkin, Goldbanner, Brimhorn.
+   - Classes: Ironwall, Nightfang, Galeblade, Lightmender, Runebinder, Gravecutter, Stormwright.
+
+   Two first choices already existed and were replaced:
+   - **Stormsinger** is a D&D prestige class.
+   - **Sunwarden** is a class spec in a WoW-based project.
+
+   Checked in v2.2:
+   - **Valewyn:** no match found. The closest is "Valeune", a user-made world on fables.gg.
+   - **Brightshield:** appears only as a character's surname (Loric Brightshield) in *Spelljammer: Pirates of Realmspace* (1992). It is not a class name, so the risk is low.
+
+   Not yet checked: the roadmap names and the unit names. A web search is not a trademark search. Clear the final names before release.
+
+### 18.2 Old → new names
+
+| Type | v2.0 / v1 name | v2.1 name |
+|---|---|---|
+| Realm | Aethelgard | Valewyn |
+| Faction | Solaris Covenant | Sunmarch |
+| Faction | Ossuary Covenant | Marrowkin |
+| Faction | Oathsworn Free Companies | Goldbanner Company |
+| Faction | Krag'mar Ironbloods | Brimhorn Clans |
+| Campaign faction | Star-Forged Exiles | Starfallen |
+| Class | Dread-Vanguard | Ironwall |
+| Class | Dawn-Templar | Brightshield |
+| Class | Night-Stalker | Nightfang |
+| Class | Zephyr-Duelist | Galeblade |
+| Class | Luminar Confessor | Lightmender |
+| Class | Runic Savant | Runebinder |
+| Class | Soul-Reaper | Gravecutter |
+| Class | Storm-Caller | Stormwright |
+| Roadmap classes | Rift-Gauntlet, Crag-Breaker, Dusk-Weaver, Sun-Hierophant, Cinder-Monk, Siege-Taur, Sun-Dragoon, Chrono-Warden, Pit-Grappler, Aether-Artificer, Rime-Reaver, Bone-Strider | Voidfist, Stonebreaker, Shadeweaver, Dawncaller, Ashmonk, Ironhorn, Skylancer, Hourwarden, Pitfighter, Gearmage, Frostguard, Bonerunner |
+| Legend | High Justiciar Valerius | Valen the Bright |
+| Legend | Gor'thak the Ash-Titan | Borr Ashfist |
+| Legend | (new) | Sable, the Pale Queen; Captain Rook |
+| Ability | Sky-Wrath | Wrathfall |
+| Ability | Captain's Calls (Fall Back, All In, Focus) | Captain's Horns (Retreat Horn, Charge Horn, Focus Horn) |
+| Boon | Rally, Second Wind, Iron Resolve | Roaring Cheer, Healing Hymn, Iron Chant |
+| Economy | Counting House | Mint |
+| Armory | Forged Steel, Tempered Plate, Drill Masters | Keen Edges, Stout Plate, Swift Drills |
+| Objective | Supremacy (win) | Breach (exposes the Keep) |
+| Objective | Conclave Points | Banner Points |
+| Passive | Shieldwall | Dawn Wall |
+| Passive | Bone Harvest | Boneyard (+ Rot) |
+| Passive | Free Companies, Company Banner | Hired Heroes, Company Colors |
+| Passive | Bloodrage | Ember Blood |
+| Upgrade | Oath | Veteran Contract |
+| Facilities | War-College, Reliquary, Spymaster's Observatory, Apothecary | War School, Relic Vault, Spy Tower, Healer's House |
+| Relics | Amulet of the Dawn-Star, Void-Brand, Chrono-Pendulum, Solstice Medallion, Bannerman's Sash, Iron Oath | Dawnstar Locket, Hollow Brand, Swift Hourglass, Sunstone Ring, Banner Sash, Lucky Coin (+6 new) |
+| Edicts | Hawkeye Vigil, Forgemaster's Surge, Blood-Tithe Haste, Cagebreaker Focus, Phalanx Extension, Gale-Rider's Pact, Leyline Surge, Aether Barrier, Bastion Ward, Unwalled Decree, Banner Zeal, Crowd Darling | Eagle Eye, Master Smiths, Blood Haste, Gate Crusher, Iron Phalanx, Wind Pact, Wellspring, Moon Shield, Stone Gate, Open Field, High Banner, Crowd Darling |
+
+Unit and building renames per faction are in the section 7 tables. The data file uses the new names as IDs.
+
+---
+
+## 19. Change log
+
+### 19.0 v2.4 → v2.5
+
+| Change | Why |
+|---|---|
+| Fix batch applied: pool skills, Ascended skills, relics, Edicts, temperament prices, contract thresholds, rival levels (0.5) | Request (Youssef): apply the fix batch |
+| 6 classes raised (`heroes.json` v0.2.0; 8.1). Lightmender no longer matches its sim stand-in; the validator reports that as a note | Class tests (15.6) |
+| Legend bonuses and kits cut (8.10) | Legends were +26 to +38 points (15.5) |
+| New [DESIGN] runtime rule: healers keep heal reach (8.3) | Owl Feather pushed Lightmender out of heal range |
+| Retreat rule and the Banner win at 100 points kept; open decisions renumbered (17) | Decisions (Youssef) |
+| Section 15 updated: v2.5 baseline (15.1, 15.2), known issues (15.4), before and after (15.6). v2.4 results kept in `results/v2.4/` | Re-test of the fix batch |
+| Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
+
+### 19.1 v2.3 → v2.4
+
+| Change | Why |
+|---|---|
+| Godot 4.7.2 project at the repository root; deterministic core in `core/`; tests, batch tools, tuning and experiments in `tests/` and `tools/` | Request (Youssef): start the Godot build |
+| Section 15 rewritten with Godot core results; new 15.5 content tests | Request (Youssef): test what was not tested |
+| Faction troop stats re-tuned (`balance.json` v0.4.0; tables in 7.2–7.5) | The old tuning depended on the Python model's 0.5 s step |
+| Victory shares, timeline, Favor and Renown pace updated to Godot core numbers | Measured |
+| Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
+| New open decisions 2–5 (17) | Findings that need Youssef's call |
+
+### 19.2 v2.2 → v2.3
+
+| Change | Why |
+|---|---|
+| 8 content data files written (`data/`), plus `data/README.md` and `tools/validate_data.py` | Request (Youssef): write the data files |
+| Skill picks every 4 levels (7 picks), not every 3 (10 picks) | 10 picks from a pool of 10 gave every hero of a class the same skills |
+| Renown from Favor: 1 per 12 Favor earned, not 1:1 for unspent Favor | The old rule rewarded hoarding Favor and was about 3× too fast |
+| HST formula: 100 is neutral | The old formula gave 25% cooldown reduction at the baseline |
+| Stormwright passive: Charged Air replaces Mana Guard | No mana system exists |
+| Nightfang passive Unseen: structures target it last | The old effect did nothing on a ranged hero |
+| Role buyout minimums for all 4 roles; baselines named by class | The sim "Striker" was Nightfang, a Skirmisher |
+| Healing Hymn and Iron Chant: 45 s cooldown, require the Shrine; dodge cap 30% | Missing values, now set in `balance.json` |
+| Sable's Grave Call raises Bonelings beside her; Pay Day wording | Matches the data |
+| Mythic offer statement corrected | Each pool has 1 Mythic; pity shows it by pick 5 |
+| Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
+| No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
+
+### 19.3 v2.1 → v2.2
+
+| Change | Why |
+|---|---|
+| Art spec fixed at 32/64; HD option dropped | Decision (Youssef) |
+| Realm name Valewyn confirmed; name check added for Valewyn and Brightshield | Decision (Youssef) |
+| Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
+| No rule or number changes | Balance results in section 15 still apply |
+
+### 19.4 v2.0 → v2.1
+
+| Change | Why |
+|---|---|
+| Supremacy win → **Breach** (Keep loses Ward, takes ×2.5) | Decision 1. Keep kills rose from 2.5% to 72%. |
+| Keep HP 6,000 → 4,500 | So Breach can finish a Keep in time |
+| Banner win 80 → **100**, plus a +15% damage bonus for the holder | Decision 4. The bonus and the earlier Final Charge cut Verdicts from 22% to 9%. |
+| Final Charge moved to 7:30 and 8:45 | Fewer stalemates |
+| All factions open; heroes, Elites, and Legends unlock | Decision 2 |
+| 8 Elite units, Elite Hall socket | Decision 2; sidegrades on the Tier 2 budget |
+| PC and Steam Deck section; 640×360 logical view; 32/64 sprites | Decision 3 |
+| Every name changed | Decision 5 |
+| Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
+
+### 19.5 v1 → v2.0 (summary)
+
+| Change | Why |
+|---|---|
+| 10:00 hard cap, phases, rebuilt economy | Matches had no length limit |
+| Click-to-build Architect | Removed the walking avatar and Blink |
+| Favor and the Armory replaced Aether-Timber | Fewer resources |
+| Free hero return plus income-scaled buyout | Replaced the flat respawn fee |
+| Gate rules, Home Ground, Muster Bell, frontage, Supply, unit cap | Stopped snowballs found in the simulation |
+| Original attack and armor names, moderate multipliers, no Divine armor | Removed the Warcraft III naming and the hard counters |
+| 4 launch factions + roadmap; 8 classes | Scope |
+| Levels 1–30; 8 rebalanced temperaments | Simpler, with no trap choices |
+| Rare Mythic skills; edicts with real trade-offs | Fixed the v1 numbers |
+| PvE first | Multiplayer comes later |
+
+---
+
+## Appendix: sources
+
+**Platform and players:**
+- [Steamworks: Steam Deck compatibility](https://partner.steamgames.com/doc/steamdeck/compat)
+- [Blendo Games: planning for Deck verification](https://blendogames.com/news/post/2026-02-19-steamdeckverification/)
+- [Guru3D: Steam survey, June 2026](https://www.guru3d.com/story/steam-june-survey-16gb-ram-gains-ground-as-32gb-adoption-slows/)
+- [Budgetloadout: average gaming PC specs 2026](https://budgetloadout.com/?p=9632)
+- [Godot forum: fullscreen scaling](https://forum.godotengine.org/t/how-to-get-scaling-to-work-properly-in-fullscreen/72894/5)
+- [itch.io: 640×360 pixel art base](https://itch.io/post/15960844)
+
+**Name checks:**
+- [D&D Beyond: Stormsinger](https://www.dndbeyond.com/classes/2240467-arcane-tradition-stormsinger)
+- [EN World: Frostburn Stormsinger](https://www.enworld.org/threads/magical-aptitude-case-closed.106652/)
+- [Conquest of Azeroth: Sun Cleric (Sunwarden)](https://conquest-of-azeroth.wiki/es/classes/sun-cleric/)
+- [fables.gg: Valeune](https://fables.gg/worlds/valeune-qgfl0wlegoev/lore/valeune-core-world-summary)
+- [VideoGameGeek: Loric Brightshield](https://videogamegeek.com/videogamecharacter/27031/loric-brightshield)
+
+**Art tools:**
+- [PixelLab: Animate with text (Pro)](https://www.pixellab.ai/docs/tools/animate-with-text-pro)
+- [PixelLab: skeleton animation](https://www.pixellab.ai/docs/tools/skeleton-animation)
+- [SpriteCook vs PixelLab (vendor)](https://www.spritecook.ai/compare/pixellab)
+- [Ludo: pixel art generator comparison](https://ludo.ai/compare/best-ai-pixel-art-generators)
+- [Sprite AI: generator test](https://www.sprite-ai.art/blog/best-pixel-art-generators-2026)
+- [Cinevva: AI pixel art generators guide](https://app.cinevva.com/guides/ai-pixel-art-generators)

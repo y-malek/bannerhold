@@ -1,0 +1,652 @@
+{
+  "version": "0.2.0",
+  "notes": "Guild career (PvE campaign). Values are [DESIGN].",
+  "start": {
+    "treasury": 3000,
+    "roster": [
+      {
+        "class": "ironwall",
+        "level": 2
+      },
+      {
+        "class": "nightfang",
+        "level": 2
+      },
+      {
+        "class": "lightmender",
+        "level": 2
+      },
+      {
+        "class": "gravecutter",
+        "level": 1
+      }
+    ],
+    "temperament_exclude": [
+      "bloodthirsty"
+    ],
+    "factions_open": "all"
+  },
+  "divisions": [
+    {
+      "id": "div4",
+      "name": "Division IV",
+      "guilds": 8,
+      "rival_avg_level": 6,
+      "ai": {
+        "decision_interval_s": 2.0,
+        "noise": 0.3
+      },
+      "win_prize": 600,
+      "renown_win": 10
+    },
+    {
+      "id": "div3",
+      "name": "Division III",
+      "guilds": 8,
+      "rival_avg_level": 15,
+      "ai": {
+        "decision_interval_s": 1.5,
+        "noise": 0.22
+      },
+      "win_prize": 800,
+      "renown_win": 12
+    },
+    {
+      "id": "div2",
+      "name": "Division II",
+      "guilds": 8,
+      "rival_avg_level": 20,
+      "ai": {
+        "decision_interval_s": 1.0,
+        "noise": 0.15
+      },
+      "win_prize": 1100,
+      "renown_win": 14
+    },
+    {
+      "id": "div1",
+      "name": "Division I",
+      "guilds": 8,
+      "rival_avg_level": 25,
+      "ai": {
+        "decision_interval_s": 0.75,
+        "noise": 0.1
+      },
+      "win_prize": 1500,
+      "renown_win": 16
+    },
+    {
+      "id": "championship",
+      "name": "Conclave Championship",
+      "guilds": 8,
+      "rival_avg_level": 29,
+      "ai": {
+        "decision_interval_s": 0.5,
+        "noise": 0.05
+      },
+      "win_prize": 2500,
+      "renown_win": 20
+    }
+  ],
+  "league": {
+    "points": {
+      "win": 3,
+      "draw": 1,
+      "loss": 0
+    },
+    "promote_top": 2,
+    "relegate_bottom": 2,
+    "loss_prize_mult": 0.4
+  },
+  "season_map": {
+    "columns": 8,
+    "nodes_per_column": [
+      2,
+      3
+    ],
+    "total_nodes": [
+      16,
+      20
+    ],
+    "matches_target": 12,
+    "guaranteed": {
+      "tournament": 1,
+      "rest": 2,
+      "market": 2,
+      "boss_citadel_from_season": 2
+    },
+    "final_node": "division_playoff"
+  },
+  "node_types": {
+    "league_fixture": {
+      "match": true,
+      "prize_mult": 1.0
+    },
+    "sponsor_contract": {
+      "match": true,
+      "prize_mult": 1.0,
+      "contract": true
+    },
+    "tournament": {
+      "match": true,
+      "matches": 3,
+      "prize_mult_winner": 3.0,
+      "prize_mult_per_win": 0.5,
+      "renown_winner": 40,
+      "fatigue_carries": true
+    },
+    "hold_the_breach": {
+      "match": true,
+      "waves": 12,
+      "wave_interval_s": 40,
+      "first_wave_supply": 8,
+      "supply_per_wave": 3,
+      "enemy_architect": false,
+      "prize_mult": 1.0
+    },
+    "escort": {
+      "match": true,
+      "escort_unit": {
+        "hp": 4000,
+        "armor": "fortified",
+        "ward": 30,
+        "speed": 0.8
+      },
+      "win": "escort reaches the enemy Keep",
+      "prize_mult": 1.2
+    },
+    "boss_citadel": {
+      "match": true,
+      "legend": true,
+      "prize_mult": 2.0,
+      "renown_win": 40
+    },
+    "grudge_match": {
+      "match": true,
+      "grudge_bonus": 0.1,
+      "prize_mult": 1.0,
+      "renown_win_bonus": 10
+    },
+    "market": {
+      "match": false,
+      "listings": [
+        6,
+        10
+      ]
+    },
+    "event": {
+      "match": false,
+      "choices": [
+        2,
+        3
+      ]
+    },
+    "rest": {
+      "match": false,
+      "fatigue_add": -0.25,
+      "injury_nodes": -1
+    }
+  },
+  "boss_citadels": {
+    "sunlit_keep": {
+      "legend": "valen_the_bright",
+      "faction": "sunmarch",
+      "mechanic": {
+        "type": "keep_regen",
+        "pct_max_hp": 0.02,
+        "every_s": 10,
+        "while": "legend_alive"
+      },
+      "text": "The Keep heals 2% of its max HP every 10 s while Valen lives."
+    },
+    "bone_throne": {
+      "legend": "sable_pale_queen",
+      "faction": "marrowkin",
+      "mechanic": {
+        "type": "keep_raise",
+        "unit": "boneling",
+        "count": 6,
+        "every_s": 60
+      },
+      "text": "Every 60 s, the Keep raises 6 Bonelings."
+    },
+    "rooks_gate": {
+      "legend": "captain_rook",
+      "faction": "goldbanner",
+      "mechanic": {
+        "type": "gate_rebuild",
+        "hp_pct": 0.5,
+        "delay_s": 45,
+        "times": 1
+      },
+      "text": "The Gate rebuilds once at 50% HP, 45 s after it falls."
+    },
+    "ash_peak": {
+      "legend": "borr_ashfist",
+      "faction": "brimhorn",
+      "mechanic": {
+        "type": "lava_rain",
+        "targets": 6,
+        "damage": 120,
+        "every_s": 45
+      },
+      "text": "Every 45 s, lava hits 6 random enemy troops for 120 damage."
+    }
+  },
+  "treasury": {
+    "wage_guideline": 0.45,
+    "reserve_guideline": 2000,
+    "bankrupt_when": "treasury below 0 at a season end",
+    "safety_net": {
+      "temp_recruit_level": "division rival_avg_level − 2",
+      "can_carry_relics": false
+    },
+    "ironman_option": true
+  },
+  "market": {
+    "hero_price": {
+      "base": 400,
+      "per_level": 0.12,
+      "formula": "base × (1 + per_level × (level − 1)) × temperament price_mult × mean affinity multiplier"
+    },
+    "wage_per_node": 0.03,
+    "sell_refund": 0.6
+  },
+  "renown": {
+    "favor_per_renown": 12,
+    "favor_basis": "earned",
+    "sources": [
+      "match win (division renown_win)",
+      "Favor earned in the match ÷ favor_per_renown, rounded down",
+      "contract",
+      "tournament win",
+      "boss citadel win"
+    ],
+    "notes": "Favor earned counts whether it was spent or not, so spending Favor on Crowd Boons costs no Renown.",
+    "pace_model": {
+      "favor_earned_per_match": 268,
+      "favor_source": "Godot core, full hero mode, 20 Hz, 1,000 matches, mean of both sides (results/experiments/favor.json)",
+      "win_rate": 0.5,
+      "other_renown_per_match": 2.5,
+      "other_notes": "about 2 contract nodes per 12-match season × 15 Renown",
+      "targets_matches": {
+        "200": 6,
+        "500": 15
+      }
+    }
+  },
+  "fatigue": {
+    "play": 0.12,
+    "sit_out": -0.08,
+    "rest_node": -0.25,
+    "thresholds": [
+      {
+        "at": 0.3,
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "max_hp",
+            "mult": 0.9
+          },
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "mult": 0.9
+          }
+        ]
+      },
+      {
+        "at": 0.6,
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "max_hp",
+            "mult": 0.8
+          },
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "mult": 0.8
+          },
+          {
+            "type": "modifier",
+            "stat": "blunder_chance",
+            "mult": 1.5
+          }
+        ]
+      }
+    ]
+  },
+  "injuries": {
+    "trigger_deaths_in_match": 2,
+    "chance": 0.25,
+    "nodes_out": [
+      1,
+      2
+    ]
+  },
+  "scars": {
+    "trigger_deaths_in_match": 3,
+    "chance": 0.35,
+    "list": {
+      "burned_hand": {
+        "name": "Burned Hand",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "attack_speed",
+            "add": -0.1
+          },
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "add": 0.15,
+            "when": {
+              "target_faction": [
+                "brimhorn"
+              ]
+            }
+          }
+        ],
+        "text": "−10% attack speed; +15% damage vs Brimhorn."
+      },
+      "cracked_shield": {
+        "name": "Cracked Shield",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "ward",
+            "add": -10
+          },
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "add": 0.1
+          }
+        ],
+        "text": "−10 Ward; +10% damage."
+      },
+      "old_limp": {
+        "name": "Old Limp",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "move_speed",
+            "add": -0.1
+          },
+          {
+            "type": "modifier",
+            "stat": "max_hp",
+            "add": 0.08
+          }
+        ],
+        "text": "−10% move speed; +8% max HP."
+      },
+      "haunted": {
+        "name": "Haunted",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "blunder_chance",
+            "add": 0.02
+          },
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "add": 0.15,
+            "when": {
+              "target_faction": [
+                "marrowkin"
+              ]
+            }
+          }
+        ],
+        "text": "+2% blunder chance; +15% damage vs Marrowkin."
+      },
+      "crowd_scar": {
+        "name": "Crowd Scar",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "market_price",
+            "mult": 0.85
+          },
+          {
+            "type": "modifier",
+            "stat": "favor_from_kills",
+            "mult": 1.1
+          }
+        ],
+        "text": "Market price −15%; +10% Favor from this hero's kills."
+      },
+      "shaky_hand": {
+        "name": "Shaky Hand",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "healing_done",
+            "add": -0.1
+          },
+          {
+            "type": "modifier",
+            "stat": "attack_speed",
+            "add": 0.1
+          }
+        ],
+        "text": "−10% healing done; +10% attack speed."
+      },
+      "iron_jaw": {
+        "name": "Iron Jaw",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "add": -0.05
+          },
+          {
+            "type": "modifier",
+            "stat": "cc_duration_taken",
+            "add": -0.15
+          }
+        ],
+        "text": "−5% damage; stuns and slows 15% shorter."
+      },
+      "grudge_mark": {
+        "name": "Grudge Mark",
+        "effects": [
+          {
+            "type": "modifier",
+            "stat": "damage",
+            "add": 0.2,
+            "when": {
+              "target_is_grudge_rival": true
+            }
+          }
+        ],
+        "text": "+20% damage vs the hero who caused this scar."
+      }
+    }
+  },
+  "grudges": {
+    "kills_to_form": 2,
+    "bonus": 0.1
+  },
+  "facilities": {
+    "war_school": {
+      "name": "War School",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1500,
+          "bench_xp_share": 0.25,
+          "free_respec": true
+        },
+        {
+          "level": 2,
+          "cost": 3000,
+          "bench_xp_share": 0.4,
+          "re_oath": true
+        },
+        {
+          "level": 3,
+          "cost": 5000,
+          "bench_xp_share": 0.6
+        }
+      ]
+    },
+    "relic_vault": {
+      "name": "Relic Vault",
+      "base_slots": 1,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1200,
+          "relic_slots": 2
+        },
+        {
+          "level": 2,
+          "cost": 2500,
+          "relic_slots": 3
+        }
+      ]
+    },
+    "spy_tower": {
+      "name": "Spy Tower",
+      "base_accuracy": 0.4,
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "scout_accuracy": 0.65,
+          "reveals": [
+            "temperament_variance"
+          ]
+        },
+        {
+          "level": 2,
+          "cost": 2200,
+          "scout_accuracy": 0.9,
+          "reveals": [
+            "affinities"
+          ]
+        }
+      ]
+    },
+    "healers_house": {
+      "name": "Healer's House",
+      "levels": [
+        {
+          "level": 1,
+          "cost": 1000,
+          "injury_recovery": 0.25,
+          "rest_bonus": -0.05
+        },
+        {
+          "level": 2,
+          "cost": 2000,
+          "injury_recovery": 0.5,
+          "rest_bonus": -0.1
+        },
+        {
+          "level": 3,
+          "cost": 3500,
+          "injury_recovery": 0.75,
+          "rest_bonus": -0.15
+        }
+      ]
+    }
+  },
+  "rivals": {
+    "rusher": {
+      "name": "Rusher",
+      "ai_style": "rush",
+      "bias": {
+        "tower": 0.8,
+        "hold": 0.8,
+        "buyout": 1.0,
+        "siege": 1.1
+      }
+    },
+    "builder": {
+      "name": "Builder",
+      "ai_style": "balanced",
+      "bias": {
+        "tower": 1.0,
+        "hold": 1.0,
+        "buyout": 1.0,
+        "siege": 1.0
+      }
+    },
+    "banker": {
+      "name": "Banker",
+      "ai_style": "greed",
+      "bias": {
+        "tower": 1.0,
+        "hold": 1.1,
+        "buyout": 0.8,
+        "siege": 0.9
+      }
+    },
+    "turtle": {
+      "name": "Turtle",
+      "ai_style": "balanced",
+      "bias": {
+        "tower": 1.6,
+        "hold": 1.4,
+        "buyout": 1.0,
+        "siege": 0.8
+      }
+    },
+    "hero_carry": {
+      "name": "Hero-carry",
+      "ai_style": "balanced",
+      "bias": {
+        "tower": 0.9,
+        "hold": 1.0,
+        "buyout": 1.6,
+        "siege": 1.0
+      }
+    }
+  },
+  "unlocks": {
+    "classes": {
+      "start": [
+        "ironwall",
+        "nightfang",
+        "lightmender",
+        "gravecutter"
+      ],
+      "renown": [
+        {
+          "at": 200,
+          "classes": [
+            "brightshield",
+            "galeblade"
+          ]
+        },
+        {
+          "at": 500,
+          "classes": [
+            "runebinder",
+            "stormwright"
+          ]
+        }
+      ]
+    },
+    "elites": {
+      "wins_with_faction": [
+        {
+          "at": 3,
+          "slot": 0
+        },
+        {
+          "at": 8,
+          "slot": 1
+        }
+      ],
+      "notes": "slot 0/1 index the elites list of each faction in balance.json."
+    },
+    "legends": "beat the Legend's Boss Citadel",
+    "custom_match_all_unlocked": true
+  }
+}

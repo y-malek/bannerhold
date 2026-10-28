@@ -1,0 +1,289 @@
+{
+  "version": "0.2.0",
+  "notes": "Before a match, each side drafts 1 of 3 random Edicts. Target net value: 0 to +10 points. Not yet tested in the simulation.",
+  "draft": {
+    "offered": 3,
+    "picked": 1
+  },
+  "edicts": {
+    "eagle_eye": {
+      "name": "Eagle Eye",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "range",
+          "mult": 1.15,
+          "scope": "troops",
+          "filter": {
+            "ranged": true
+          }
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "mult": 0.92,
+          "scope": "troops",
+          "filter": {
+            "ranged": false
+          }
+        }
+      ],
+      "text": "Ranged troops +15% range. Melee troops −8% HP."
+    },
+    "master_smiths": {
+      "name": "Master Smiths",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "upgrade_cost",
+          "mult": 0.75,
+          "scope": "economy"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "t1_barracks_cost",
+          "mult": 1.05,
+          "scope": "economy"
+        }
+      ],
+      "text": "Tier 2 upgrades and Contracts cost 25% less. Tier 1 barracks cost 5% more."
+    },
+    "blood_haste": {
+      "name": "Blood Haste",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "move_speed",
+          "mult": 1.12,
+          "scope": "troops"
+        },
+        {
+          "type": "modifier",
+          "stat": "attack_speed",
+          "mult": 1.12,
+          "scope": "troops"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "base_income",
+          "mult": 0.85,
+          "scope": "economy"
+        }
+      ],
+      "text": "Troops +12% move and attack speed. Base income −15%."
+    },
+    "gate_crusher": {
+      "name": "Gate Crusher",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "mult": 1.25,
+          "when": {
+            "target_kind": [
+              "gate",
+              "tower"
+            ]
+          },
+          "scope": "troops",
+          "filter": {
+            "kind": [
+              "siege"
+            ]
+          }
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "workshop_cost",
+          "add": 30,
+          "scope": "economy"
+        }
+      ],
+      "text": "Siege deals 25% more damage to the Gate and towers. Siege Workshops cost 30 gold more."
+    },
+    "iron_phalanx": {
+      "name": "Iron Phalanx",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 15,
+          "scope": "troops",
+          "filter": {
+            "armor": [
+              "heavy"
+            ]
+          }
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "mult": 0.95,
+          "scope": "troops",
+          "filter": {
+            "armor": [
+              "light"
+            ]
+          }
+        }
+      ],
+      "text": "Heavy troops +15 Ward. Light troops deal 5% less damage."
+    },
+    "wind_pact": {
+      "name": "Wind Pact",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "move_speed",
+          "mult": 1.15,
+          "scope": "heroes"
+        },
+        {
+          "type": "modifier",
+          "stat": "buyout_cost",
+          "mult": 0.9,
+          "scope": "economy"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "mult": 0.95,
+          "scope": "heroes"
+        }
+      ],
+      "text": "Heroes +15% move speed and 10% cheaper buyouts. Heroes −5% HP."
+    },
+    "wellspring": {
+      "name": "Wellspring",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "healing_done",
+          "mult": 1.2,
+          "scope": "side"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "sanctum_cooldown",
+          "mult": 1.2,
+          "scope": "structures"
+        }
+      ],
+      "text": "All healing +20%. Sanctum cooldowns +20%."
+    },
+    "moon_shield": {
+      "name": "Moon Shield",
+      "upside": [
+        {
+          "type": "block_big_hit",
+          "scope": "heroes",
+          "threshold_pct_max_hp": 0.15,
+          "per": "life"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "mult": 0.98,
+          "scope": "heroes"
+        }
+      ],
+      "text": "Each life, heroes block the first hit larger than 15% of their max HP. Heroes deal 2% less damage."
+    },
+    "stone_gate": {
+      "name": "Stone Gate",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "gate_hp",
+          "mult": 1.25,
+          "scope": "structures"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "tower_cost",
+          "mult": 1.2,
+          "scope": "economy"
+        }
+      ],
+      "text": "Gate +25% HP. Towers cost 20% more."
+    },
+    "open_field": {
+      "name": "Open Field",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "build_tiles",
+          "add": 1,
+          "scope": "economy"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "tower_slots",
+          "mult": 0,
+          "scope": "economy"
+        }
+      ],
+      "text": "+1 build tile. No towers."
+    },
+    "high_banner": {
+      "name": "High Banner",
+      "upside": [
+        {
+          "type": "banner_bonus",
+          "every_n_ticks": 3,
+          "extra_points": 1,
+          "scope": "side"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "breach_supply",
+          "add": 2,
+          "scope": "rules"
+        }
+      ],
+      "text": "Every 3rd tick you hold the Banner gives 1 extra point. Your Breach needs 2 more Supply."
+    },
+    "crowd_darling": {
+      "name": "Crowd Darling",
+      "upside": [
+        {
+          "type": "modifier",
+          "stat": "favor_gain",
+          "mult": 1.3,
+          "scope": "side"
+        }
+      ],
+      "downside": [
+        {
+          "type": "modifier",
+          "stat": "wrathfall_unlock_s",
+          "add": 30,
+          "scope": "rules"
+        }
+      ],
+      "text": "Favor gain +30%. Your Wrathfall unlocks 30 s later."
+    }
+  }
+}

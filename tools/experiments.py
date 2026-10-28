@@ -1,0 +1,701 @@
+#!/usr/bin/env python3
+"""Tests for the systems the lane simulation never covered, on the Godot core.
+
+Arena tier (short skirmish, low noise): skills, relics, temperaments.
+    The treated side's hero gets one item; the other side's hero (same class) does not.
+    The mean HP margin is converted to "equivalent hero power" with a calibration
+    curve built from plain stat boosts (power = HP x damage).
+Match tier (full matches, win rate): classes, levels, retreat rule, Edicts,
+    Conclave rules, Crowd Boons, Legends, match-only items, contracts, Renown pace.
+
+    python3 tools/experiments.py pilot
+    python3 tools/experiments.py calib --n 160
+    python3 tools/experiments.py arena --n 160
+    python3 tools/experiments.py classes --n 400
+    ... (see main())
+Results go to results/experiments/<name>.json.
+"""
+import argparse
+import json
+import math
+import os
+import random
+import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import batch  # noqa: E402
+
+RES = os.path.join(batch.ROOT, "results", "experiments")
+TICK = 100
+FACS = batch.FACTIONS
+H = batch.load("heroes")
+SK = {s["id"]: s for s in batch.load("skills")["skills"]}
+TEMPS = batch.load("temperaments")["temperaments"]
+RELICS = batch.load("relics")["relics"]
+EDICTS = batch.load("edicts")["edicts"]
+RULES = batch.load("conclave_rules")["rules"]
+CONTRACTS = batch.load("contracts")["contracts"]
+CAREER = batch.load("career")
+
+# One small skirmish per side: hero + Heavy, Medium, Unarmored and Light troops and a siege unit,
+# twice (at 0 s and 25 s). Small enough that the hero decides a large part of the result.
+ARENA = {
+    "units": [["sunmarch", "squire", 2, 27.0], ["goldbanner", "sellsword", 2, 27.0], ["marrowkin", "boneling", 2, 27.5],
+              ["sunmarch", "bowman", 2, 24.0], ["sunmarch", "trebuchet", 1, 21.0]],
+    "hero_x": 25.0, "waves": 2, "wave_ms": 25000, "time_ms": 80000,
+}
+ARENA_FACTION = "brimhorn"     # its passive affects troops only, the same on both sides
+POWER_POINTS = [0.9, 1.1, 1.2, 1.4]
+# Items that act on structures, economy, the Banner or hero returns: arena cannot show them.
+MATCH_ONLY = {"siege_breaker", "soul_toll", "banner_sash", "kings_purse", "lucky_coin", "unseen"}
+
+
+def save(name, obj):
+    os.makedirs(RES, exist_ok=True)
+    with open(os.path.join(RES, name + ".json"), "w") as fh:
+        json.dump(obj, fh, indent=2)
+
+
+def load_res(name):
+    with open(os.path.join(RES, name + ".json")) as fh:
+        return json.load(fh)
+
+
+def hero(cls, level=10, **kw):
+    h = {"class": cls, "level": level, "temperament": "steady"}
+    h.update(kw)
+    return h
+
+
+def se(p, n):
+    return math.sqrt(max(p * (1 - p), 1e-9) / n)
+
+
+# ------------------------------------------------------------------ arena tier
+def arena_job(seed, treated_side, a_spec, b_spec):
+    specs = [a_spec, b_spec] if treated_side == 0 else [b_spec, a_spec]
+    return {"seed": seed, "factions": [ARENA_FACTION, ARENA_FACTION], "tick_ms": TICK, "hero_mode": "full",
+            "ai": [False, False], "heroes": [[specs[0]], [specs[1]]], "arena": ARENA, "_treated": treated_side}
+
+
+def run_arena(items, n, tag, seed0=70000):
+    """items: {name: (treated_spec, control_spec)}. Every item runs on the same seeds and sides.
+    The effect is paired: margin(item) - margin(control) per seed, where the control is the
+    same fight with two identical heroes (control_spec on both sides).
+    Returns {name: {effect, se, win}}."""
+    controls = {}
+    for name, (a, b) in items.items():
+        ck = json.dumps(b, sort_keys=True)
+        controls.setdefault(ck, b)
+    jobs = []
+    for name, (a, b) in items.items():
+        for i in range(n):
+            j = arena_job(seed0 + i, i % 2, a, b)
+            j["_item"] = name
+            jobs.append(j)
+    for ck, b in controls.items():
+        for i in range(n):
+            j = arena_job(seed0 + i, i % 2, b, b)
+            j["_item"] = "ctrl:" + ck
+            jobs.append(j)
+    res = batch.run(jobs, tag)
+    margins = {}
+    wins = {}
+    for j, r in zip(jobs, res):
+        sign = 1 if j["_treated"] == 0 else -1
+        margins.setdefault(j["_item"], []).append(sign * r["margin"] / 1000)
+        w = 0.5 if r["winner"] == -1 else float(r["winner"] == j["_treated"])
+        wins.setdefault(j["_item"], []).append(w)
+    out = {}
+    for name, (a, b) in items.items():
+        ctrl = margins["ctrl:" + json.dumps(b, sort_keys=True)]
+        dif = [x - y for x, y in zip(margins[name], ctrl)]
+        out[name] = {"effect": statistics.mean(dif), "se": statistics.stdev(dif) / math.sqrt(len(dif)),
+                     "win": statistics.mean(wins[name])}
+    return out
+
+
+def calib_items(cls, level):
+    items = {}
+    for p in POWER_POINTS:
+        k = math.sqrt(p)
+        items[f"{cls}@{level}:p{p}"] = (hero(cls, level, hp_mult=k, dmg_mult=k), hero(cls, level))
+    return items
+
+
+def power_equiv(margin, curve):
+    """Interpolate a paired effect to a power multiplier on a calibration curve [(p, effect)]."""
+    pts = sorted(curve + [(1.0, 0.0)], key=lambda x: x[0])
+    for (p0, m0), (p1, m1) in zip(pts, pts[1:]):
+        if m0 <= margin <= m1 and m1 > m0:
+            return p0 + (p1 - p0) * (margin - m0) / (m1 - m0)
+    # extrapolate from the nearest segment
+    (p0, m0), (p1, m1) = (pts[0], pts[1]) if margin < pts[0][1] else (pts[-2], pts[-1])
+    return p0 + (p1 - p0) * (margin - m0) / (m1 - m0) if m1 != m0 else 1.0
+
+
+def cmd_pilot(a):
+    items = calib_items("ironwall", 10)
+    r = run_arena({k: items[k] for k in list(items)[-3:]}, a.n, "pilot")
+    print(json.dumps(r, indent=2))
+
+
+def _curve(cal, cls, level):
+    pts = []
+    for k, v in cal.items():
+        c, rest = k.split("@")
+        lv, p = rest.split(":p")
+        if c == cls and int(lv) == level:
+            pts.append((float(p), v["effect"]))
+    return pts
+
+
+def cmd_arena(a):
+    """Calibration and items in one run, on the same seeds."""
+    items = {}
+    for cls in H["classes"]:
+        for lvl in (10, 20):
+            items.update(calib_items(cls, lvl))
+    budget = {"common": 5, "rare": 10, "mythic": 18}
+    meta = {}
+    for cls, c in H["classes"].items():
+        for sid in c["pool"]:
+            items[f"skill:{sid}"] = (hero(cls, 10, skills=[sid]), hero(cls, 10))
+            meta[f"skill:{sid}"] = {"class": cls, "level": 10, "budget": budget[SK[sid]["rarity"]], "rarity": SK[sid]["rarity"]}
+        for sid in c["ascended"]:
+            items[f"ascended:{sid}"] = (hero(cls, 20, ascended=sid), hero(cls, 20))
+            meta[f"ascended:{sid}"] = {"class": cls, "level": 20, "budget": None, "rarity": "ascended"}
+    for rid, rel in RELICS.items():
+        for cls in ("ironwall", "nightfang", "lightmender"):
+            items[f"relic:{rid}@{cls}"] = (hero(cls, 10, relics=[rid]), hero(cls, 10))
+            meta[f"relic:{rid}@{cls}"] = {"class": cls, "level": 10, "budget": budget[rel["rarity"]], "rarity": rel["rarity"]}
+    for tid in TEMPS:
+        for cls in ("ironwall", "nightfang", "lightmender"):
+            items[f"temperament:{tid}@{cls}"] = (hero(cls, 10, temperament=tid), hero(cls, 10))
+            meta[f"temperament:{tid}@{cls}"] = {"class": cls, "level": 10, "budget": None, "rarity": "temperament"}
+    if a.only:
+        items = {k: v for k, v in items.items() if ":p" in k or any(x in k for x in a.only.split(","))}
+    r = run_arena(items, a.n, "arena_items")
+    cal = {k: v for k, v in r.items() if ":p" in k}
+    save("calibration", cal)
+    for k, v in sorted(cal.items()):
+        print(f"{k:28} effect {v['effect']:+.3f} ±{v['se']:.3f}")
+    out = {}
+    for k, v in r.items():
+        if k not in meta:
+            continue
+        mt = meta[k]
+        p = power_equiv(v["effect"], _curve(cal, mt["class"], mt["level"]))
+        lo = power_equiv(v["effect"] - 2 * v["se"], _curve(cal, mt["class"], mt["level"]))
+        hi = power_equiv(v["effect"] + 2 * v["se"], _curve(cal, mt["class"], mt["level"]))
+        out[k] = v | mt | {"power_pct": round((p - 1) * 100, 1), "power_lo": round((lo - 1) * 100, 1),
+                           "power_hi": round((hi - 1) * 100, 1)}
+    if a.only:
+        old = load_res("arena_items")
+        old.update(out)
+        out = old
+    save("arena_items", out)
+    for k, v in sorted(out.items()):
+        print(f"{k:40} power {v['power_pct']:+6.1f}% [{v['power_lo']:+.1f}, {v['power_hi']:+.1f}] budget {v['budget']}  win {v['win']:.2f}")
+
+
+# ------------------------------------------------------------------ match tier
+def mirror_jobs(name, n, treat, seed0, extra=None):
+    """Mirror matches; the treated side alternates. treat(job, side, faction) edits the job for that side."""
+    jobs = []
+    for i in range(n):
+        fac = FACS[i % 4]
+        side = (i // 4) % 2
+        job = {"seed": seed0 + i, "factions": [fac, fac], "tick_ms": TICK, "hero_mode": "full",
+               "heroes": [batch.default_heroes(fac), batch.default_heroes(fac)], "_item": name, "_treated": side}
+        if extra:
+            job.update(extra)
+        treat(job, side, fac)
+        jobs.append(job)
+    return jobs
+
+
+def summarize_mirror(jobs, res):
+    out = {}
+    for j, r in zip(jobs, res):
+        o = out.setdefault(j["_item"], {"n": 0, "w": 0.0, "t": [], "ends": {}})
+        o["n"] += 1
+        o["t"].append(r["t"] / 1000)
+        o["ends"][r["reason"]] = o["ends"].get(r["reason"], 0) + 1
+        if r["winner"] == -1:
+            o["w"] += 0.5
+        elif r["winner"] == j["_treated"]:
+            o["w"] += 1
+    for k, o in out.items():
+        p = o["w"] / o["n"]
+        o.update({"win": round(p, 3), "se": round(se(p, o["n"]), 3), "median_s": statistics.median(o["t"])})
+        del o["t"], o["w"]
+    return out
+
+
+def run_mirror(spec, n, tag, seed0, extra=None):
+    jobs = []
+    for name, treat in spec.items():
+        jobs += mirror_jobs(name, n, treat, seed0, extra)
+    res = batch.run(jobs, tag)
+    out = summarize_mirror(jobs, res)
+    for k, v in out.items():
+        print(f"{k:34} win {v['win']:.3f} ±{v['se']:.3f}  median {v['median_s']:.0f}s  ends {v['ends']}")
+    return out, jobs, res
+
+
+def _set_slot(slot, cls):
+    def f(job, side, fac):
+        hs = [dict(h) for h in job["heroes"][side]]
+        hs[slot] = hero(cls, 10)
+        job["heroes"][side] = hs
+    return f
+
+
+def cmd_classes(a):
+    spec = {f"second:{c}": _set_slot(1, c) for c in H["classes"]}
+    spec.update({f"first:{c}": _set_slot(0, c) for c in ("brightshield", "gravecutter", "galeblade")})
+    out, _, _ = run_mirror(spec, a.n, "classes", a.seed0 or 81000)
+    save("classes", out)
+
+
+def _levels(level, built):
+    def f(job, side, fac):
+        rnd = random.Random(job["seed"] * 31 + level)
+        for sd in (0, 1):
+            lv = level if sd == side else 10
+            hs = []
+            for h in batch.default_heroes(fac):
+                spec = hero(h["class"], lv)
+                if built:
+                    c = H["classes"][h["class"]]
+                    spec["skills"] = rnd.sample(c["pool"], lv // 4)
+                    if lv >= 20:
+                        spec["ascended"] = rnd.choice(c["ascended"])
+                hs.append(spec)
+            job["heroes"][sd] = hs
+    return f
+
+
+def cmd_class_sweep(a):
+    """Second-slot class test with stat boosts: find the power multiplier that brings each class to 50%."""
+    classes = a.only.split(",") if a.only else ["brightshield", "galeblade", "lightmender", "runebinder", "gravecutter", "stormwright"]
+    points = [float(x) for x in a.points.split(",")]
+    spec = {}
+    for c in classes:
+        for p in points:
+            k = math.sqrt(p)
+            def f(job, side, fac, c=c, k=k):
+                hs = [dict(h) for h in job["heroes"][side]]
+                hs[1] = hero(c, 10, hp_mult=k, dmg_mult=k) if k != 1.0 else hero(c, 10)
+                job["heroes"][side] = hs
+            spec[f"{c}:p{p}"] = f
+    out, _, _ = run_mirror(spec, a.n, "class_sweep", 81000)
+    old = load_res("class_sweep") if os.path.exists(os.path.join(RES, "class_sweep.json")) else {}
+    old.update(out)
+    save("class_sweep", old)
+
+
+STAR_LOW = {"skill": "rune_chain", "path": "effects.0.steps.2.target", "set": {"type": "lowest_hp_enemy", "count": 1}}
+STAR_LIGHT = {"skill": "rune_chain", "path": "effects.0.steps.2.target",
+              "set": {"type": "lowest_hp_enemy", "count": 1, "range_bonus": 2, "filter": {"armor": ["light", "unarmored"]}}}
+# v2.5 candidates for classes that stat boosts do not fix (second slot, like class_sweep).
+KIT_VARIANTS = {
+    "gravecutter:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
+    "gravecutter:hp1.5": {"hp_mult": 1.5},
+    "gravecutter:grim40": {"patches": [{"skill": "grim_focus", "path": "effects.0.add", "set": 0.4},
+                                       {"skill": "grim_focus", "path": "effects.0.when.target_hp_below", "set": 0.5}]},
+    "gravecutter:cut6": {"patches": [{"skill": "final_cut", "path": "trigger.cd_s", "set": 6}]},
+    "runebinder:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
+    "runebinder:hp1.5": {"hp_mult": 1.5},
+    "runebinder:cd4": {"patches": [{"skill": "rune_chain", "path": "trigger.cd_s", "set": 4}]},
+    "runebinder:fire80": {"patches": [{"skill": "rune_chain", "path": "effects.0.steps.0.effects.0.amount", "set": 80},
+                                      {"skill": "rune_chain", "path": "effects.0.steps.0.target.radius", "set": 2}]},
+    "nightfang:no_unseen": {"patches": [{"skill": "unseen", "path": "effects", "set": []}]},
+    # round 2: bracket the stat fit; Star rune aimed at the weakest enemy in range
+    "gravecutter:p1.75": {"hp_mult": 1.75 ** 0.5, "dmg_mult": 1.75 ** 0.5},
+    "runebinder:p2.5": {"hp_mult": 2.5 ** 0.5, "dmg_mult": 2.5 ** 0.5},
+    "runebinder:star_low": {"patches": [STAR_LOW]},
+    "runebinder:star_low_p1.5": {"patches": [STAR_LOW], "hp_mult": 1.5 ** 0.5, "dmg_mult": 1.5 ** 0.5},
+    "runebinder:star_low_p2.0": {"patches": [STAR_LOW], "hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
+    # round 3: Star rune hunts the backline like Shadow Leap (Light and Unarmored, range + 2)
+    "runebinder:star_light": {"patches": [STAR_LIGHT]},
+    "runebinder:star_light_p1.5": {"patches": [STAR_LIGHT], "hp_mult": 1.5 ** 0.5, "dmg_mult": 1.5 ** 0.5},
+    "runebinder:star_light_p2.0": {"patches": [STAR_LIGHT], "hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
+}
+
+
+def cmd_kit_sweep(a):
+    """Second-slot test of kit and stat variants (KIT_VARIANTS); merged into kit_sweep.json."""
+    spec = {}
+    for name, extra in KIT_VARIANTS.items():
+        if a.only and name not in a.only.split(","):
+            continue
+        c = name.split(":")[0]
+        def f(job, side, fac, c=c, extra=extra):
+            hs = [dict(h) for h in job["heroes"][side]]
+            hs[1] = dict(hero(c, 10), **extra)
+            job["heroes"][side] = hs
+        spec[name] = f
+    out, _, _ = run_mirror(spec, a.n, "kit_sweep", a.seed0 or 81000)
+    old = load_res("kit_sweep") if os.path.exists(os.path.join(RES, "kit_sweep.json")) else {}
+    if a.seed0:
+        out = {f"{k}@seed{a.seed0}": v for k, v in out.items()}
+    old.update(out)
+    save("kit_sweep", old)
+
+
+def cmd_levels(a):
+    spec = {}
+    for lv in (1, 5, 20, 30):
+        spec[f"stats:L{lv}_vs_L10"] = _levels(lv, False)
+        spec[f"built:L{lv}_vs_L10"] = _levels(lv, True)
+    out, _, _ = run_mirror(spec, a.n, "levels", 82000)
+    save("levels", out)
+
+
+def cmd_retreat(a):
+    def off(job, side, fac):
+        rt = [True, True]
+        rt[side] = False
+        job["hero_retreat"] = rt
+    out, _, _ = run_mirror({"retreat_off": off}, a.n, "retreat", 83000)
+    save("retreat", out)
+
+
+def cmd_edicts(a):
+    def ed(eid):
+        def f(job, side, fac):
+            e = ["", ""]
+            e[side] = eid
+            job["edicts"] = e
+        return f
+    spec = {f"edict:{e}": ed(e) for e in EDICTS if not a.only or e in a.only.split(",")}
+    spec["edict:none"] = lambda job, side, fac: None
+    out, _, _ = run_mirror(spec, a.n, "edicts", 84000)
+    if a.only:
+        old = load_res("edicts")
+        old.update(out)
+        out = old
+    save("edicts", out)
+
+
+def cmd_boons(a):
+    def allb(job, side, fac):
+        b = [False, False]
+        b[side] = True
+        job["ai_all_boons"] = b
+    out, jobs, res = run_mirror({"all_boons": allb}, a.n, "boons", 85000)
+    used = {"treated": [], "control": []}
+    for j, r in zip(jobs, res):
+        st = r["stats_a"] if j["_treated"] == 0 else r["stats_b"]
+        sc = r["stats_b"] if j["_treated"] == 0 else r["stats_a"]
+        used["treated"].append(st["boons_used"])
+        used["control"].append(sc["boons_used"])
+    out["all_boons"]["boons_used_treated"] = statistics.mean(used["treated"])
+    out["all_boons"]["boons_used_control"] = statistics.mean(used["control"])
+    save("boons", out)
+    print(out["all_boons"])
+
+
+def cmd_legends(a):
+    spec = {}
+    for lid, lg in H["legends"].items():
+        def f(job, side, fac, lid=lid, lg=lg):
+            hs = [dict(h) for h in job["heroes"][side]]
+            other = [dict(h) for h in job["heroes"][1 - side]]
+            slot = 0 if H["classes"][lg["class"]]["role"] == "vanguard" else 1
+            hs[slot] = {"legend": lid, "level": 20}
+            other[slot] = hero(lg["class"], 20)
+            hs = [dict(h, level=20) for h in hs]
+            other = [dict(h, level=20) for h in other]
+            job["heroes"][side] = hs
+            job["heroes"][1 - side] = other
+            job["factions"] = [lg["home"], lg["home"]]
+        spec[f"legend:{lid}"] = f
+    out, _, _ = run_mirror(spec, a.n, "legends", 86000)
+    save("legends", out)
+
+
+GRAVE_1PER = {cd: [{"skill": "grave_call", "path": "trigger.cd_s", "set": int(cd)},
+                    {"skill": "grave_call", "path": "effects.0.count", "set": 1}] for cd in ("30", "45")}
+# v2.5 Legend kit candidates, run at birth 0 / home +5% (legend_kit)
+LEGEND_VARIANTS = {
+    "valen_the_bright:base": {},
+    "captain_rook:base": {},
+    "sable_pale_queen:1per30": {"patches": [{"skill": "grave_call", "path": "trigger.cd_s", "set": 30},
+                                            {"skill": "grave_call", "path": "effects.0.count", "set": 1}]},
+    "sable_pale_queen:1per20": {"patches": [{"skill": "grave_call", "path": "effects.0.count", "set": 1}]},
+    "sable_pale_queen:2per40": {"patches": [{"skill": "grave_call", "path": "trigger.cd_s", "set": 40}]},
+    "borr_ashfist:vit_strong": {"legend_affinities": {"vit": "strong"}},
+    "borr_ashfist:vit_strong_nova100": {"legend_affinities": {"vit": "strong"},
+                                        "patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 100}]},
+    "borr_ashfist:vit_normal": {"legend_affinities": {}},
+    # round 2: take Sable and Borr apart (skill, affinity, temperament)
+    "sable_pale_queen:no_skill": {"patches": [{"skill": "grave_call", "path": "effects", "set": []}]},
+    "sable_pale_queen:mgt_normal": {"legend_affinities": {}},
+    "sable_pale_queen:steady": {"legend_temperament": "steady"},
+    "sable_pale_queen:mgt_normal_steady": {"legend_affinities": {}, "legend_temperament": "steady"},
+    "borr_ashfist:steady": {"legend_temperament": "steady"},
+    "borr_ashfist:no_nova": {"patches": [{"skill": "mountains_wrath", "path": "effects", "set": []}]},
+    "borr_ashfist:vit_normal_steady": {"legend_affinities": {}, "legend_temperament": "steady"},
+    # round 3: Strong instead of Peerless (like Valen and Rook), plus a signature cut
+    "sable_pale_queen:mgt_strong_1per30": {"legend_affinities": {"mgt": "strong"}, "patches": GRAVE_1PER["30"]},
+    "sable_pale_queen:mgt_strong_1per45": {"legend_affinities": {"mgt": "strong"}, "patches": GRAVE_1PER["45"]},
+    "sable_pale_queen:mgt_normal_1per30": {"legend_affinities": {}, "patches": GRAVE_1PER["30"]},
+    "borr_ashfist:vit_strong_nova75": {"legend_affinities": {"vit": "strong"},
+                                       "patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 75}]},
+    # round 4 (data already has Sable Normal + 1 per 30 s, Borr Strong + nova 75)
+    "sable_pale_queen:normal_1per45": {"patches": GRAVE_1PER["45"]},
+    "borr_ashfist:vit_normal_nova75": {"legend_affinities": {}},
+    "borr_ashfist:vit_normal_nova100": {"legend_affinities": {},
+                                        "patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 100}]},
+}
+
+
+def cmd_legend_kit(a):
+    """Legend kit variants (LEGEND_VARIANTS) at --bonus birth:home (one pair); merged into legend_kit.json."""
+    b, h = (float(x) for x in a.bonus.split(",")[0].split(":"))
+    spec = {}
+    for name, extra in LEGEND_VARIANTS.items():
+        if a.only and name not in a.only.split(","):
+            continue
+        lid = name.split(":")[0]
+        lg = H["legends"][lid]
+        def f(job, side, fac, lid=lid, lg=lg, extra=extra):
+            slot = 0 if H["classes"][lg["class"]]["role"] == "vanguard" else 1
+            hs = [dict(x, level=20) for x in job["heroes"][side]]
+            other = [dict(x, level=20) for x in job["heroes"][1 - side]]
+            hs[slot] = dict({"legend": lid, "level": 20, "legend_birth": b, "legend_home": h}, **extra)
+            other[slot] = hero(lg["class"], 20)
+            job["heroes"][side] = hs
+            job["heroes"][1 - side] = other
+            job["factions"] = [lg["home"], lg["home"]]
+        spec[f"{name}@{b}:{h}"] = f
+    out, _, _ = run_mirror(spec, a.n, "legend_kit", a.seed0 or 87000)
+    old = load_res("legend_kit") if os.path.exists(os.path.join(RES, "legend_kit.json")) else {}
+    old.update(out)
+    save("legend_kit", old)
+
+
+def cmd_legend_sweep(a):
+    """Legends with other (birth, home) stat bonuses. --bonus "0:0,0.05:0.05" (birth:home pairs)."""
+    spec = {}
+    for pair in a.bonus.split(","):
+        b, h = (float(x) for x in pair.split(":"))
+        for lid, lg in H["legends"].items():
+            if a.only and lid not in a.only.split(","):
+                continue
+            def f(job, side, fac, lid=lid, lg=lg, b=b, h=h):
+                slot = 0 if H["classes"][lg["class"]]["role"] == "vanguard" else 1
+                hs = [dict(x, level=20) for x in job["heroes"][side]]
+                other = [dict(x, level=20) for x in job["heroes"][1 - side]]
+                hs[slot] = {"legend": lid, "level": 20, "legend_birth": b, "legend_home": h}
+                other[slot] = hero(lg["class"], 20)
+                job["heroes"][side] = hs
+                job["heroes"][1 - side] = other
+                job["factions"] = [lg["home"], lg["home"]]
+            spec[f"legend:{lid}@{b}:{h}"] = f
+    out, _, _ = run_mirror(spec, a.n, "legend_sweep", 86000)
+    old = load_res("legend_sweep") if os.path.exists(os.path.join(RES, "legend_sweep.json")) else {}
+    old.update(out)
+    save("legend_sweep", old)
+
+
+def cmd_match_items(a):
+    def add_skill(cls, slot, **kw):
+        def f(job, side, fac):
+            for sd in (0, 1):
+                hs = [dict(h) for h in job["heroes"][sd]]
+                base = hero(cls, kw.get("level", 10))
+                hs[slot] = dict(base, **({k: v for k, v in kw.items() if k != "level"} if sd == side else {}))
+                job["heroes"][sd] = hs
+        return f
+    spec = {
+        "skill:siege_breaker": add_skill("galeblade", 1, skills=["siege_breaker"]),
+        "ascended:soul_toll": add_skill("gravecutter", 1, level=20, ascended="soul_toll"),
+        "relic:banner_sash": add_skill("ironwall", 0, relics=["banner_sash"]),
+        "relic:kings_purse": add_skill("nightfang", 1, relics=["kings_purse"]),
+        "relic:lucky_coin": add_skill("ironwall", 0, relics=["lucky_coin"]),
+        "relic:wardstone": add_skill("ironwall", 0, relics=["wardstone"]),
+        "skill:rebirth": add_skill("lightmender", 1, skills=["rebirth"]),
+        "skill:taunting_roar": add_skill("ironwall", 0, skills=["taunting_roar"]),
+    }
+    if a.only:
+        spec = {k: v for k, v in spec.items() if k.split(":", 1)[1].split("@")[0] in a.only.split(",")}
+    out, _, _ = run_mirror(spec, a.n, "match_items", 87000)
+    if a.only:
+        old = load_res("match_items")
+        old.update(out)
+        out = old
+    save("match_items", out)
+
+
+def cmd_match_items2(a):
+    """Effects the arena cannot show (structures, CC, deaths, ally revives, siege)."""
+    def treat(cls, slot, level=10, treated=None, control=None):
+        def f(job, side, fac):
+            for sd in (0, 1):
+                hs = [dict(h) for h in job["heroes"][sd]]
+                extra = treated if sd == side else (control or {})
+                hs[slot] = dict(hero(cls, level), **extra)
+                job["heroes"][sd] = hs
+        return f
+    spec = {
+        "skill:unbroken": treat("ironwall", 0, treated={"skills": ["unbroken"]}),
+        "skill:stand_firm": treat("ironwall", 0, treated={"skills": ["stand_firm"]}),
+        "skill:riposte+light_feet": treat("galeblade", 1, treated={"skills": ["light_feet", "riposte"]}, control={"skills": ["light_feet"]}),
+        "ascended:reaping_arc": treat("gravecutter", 1, 20, treated={"ascended": "reaping_arc"}),
+        "ascended:cutting_wind": treat("galeblade", 1, 20, treated={"ascended": "cutting_wind"}),
+        "ascended:whirlwind": treat("galeblade", 1, 20, treated={"ascended": "whirlwind"}),
+        "skill:lightning_rod": treat("stormwright", 1, treated={"skills": ["lightning_rod"]}),
+        "ascended:sun_duel": treat("brightshield", 0, 20, treated={"ascended": "sun_duel"}),
+        "ascended:wide_call": treat("brightshield", 0, 20, treated={"ascended": "wide_call"}),
+        "relic:dawnstar_locket@ironwall": treat("ironwall", 0, treated={"relics": ["dawnstar_locket"]}),
+        "relic:owl_feather@lightmender": treat("lightmender", 1, treated={"relics": ["owl_feather"]}),
+    }
+    if a.only:
+        spec = {k: v for k, v in spec.items() if k.split(":", 1)[1].split("@")[0].split("+")[0] in a.only.split(",")}
+    out, _, _ = run_mirror(spec, a.n, "match_items2", 89000)
+    if a.only:
+        old = load_res("match_items2")
+        old.update(out)
+        out = old
+    save("match_items2", out)
+
+
+def cmd_conclave(a):
+    rows = {}
+    base = batch.run(batch.table_jobs(a.runs, tick_ms=TICK, seed0=88000, mode="full"), "conclave_base")
+    rows["none"] = batch.summarize(base)
+    for rid in RULES:
+        res = batch.run(batch.table_jobs(a.runs, tick_ms=TICK, seed0=88000, mode="full", extra={"conclave": [rid]}), f"conclave_{rid}")
+        rows[rid] = batch.summarize(res)
+    out = {}
+    for rid, s in rows.items():
+        ov = s["overall"]
+        widest = max(s["pairs"].items(), key=lambda kv: abs(kv[1]["winrate_first"] - 0.5))
+        out[rid] = {"median_s": s["duration_median_s"], "p90_s": s["duration_p90_s"], "ends": s["end_reasons"],
+                    "overall": ov, "spread": round(max(ov.values()) - min(ov.values()), 3),
+                    "widest": [widest[0], widest[1]["winrate_first"]]}
+        print(f"{rid:18} median {s['duration_median_s']:5.0f}s p90 {s['duration_p90_s']:5.0f}s ends {s['end_reasons']} "
+              f"spread {out[rid]['spread']:.3f} widest {widest[0]} {widest[1]['winrate_first']}")
+    save("conclave", out)
+
+
+def cmd_baseline(a):
+    """Full-mode table at the reference settings; feeds contracts and the Renown pace."""
+    res = batch.run(batch.table_jobs(a.runs, tick_ms=a.tick, seed0=90000, mode="full"), f"baseline_{a.tick}")
+    s = batch.summarize(res)
+    save(f"baseline_{a.tick}", {"summary": s})
+    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json"), "w") as fh:
+        json.dump(res, fh)
+    print(json.dumps(s, indent=2))
+
+
+def _contract_ok(c, r, side):
+    st = r["stats_a" if side == 0 else "stats_b"]
+    win = r["winner"] == side
+    if c["requires_win"] and not win:
+        return False
+    for cond in c["conditions"]:
+        stat, op, val = cond["stat"], cond["op"], cond["value"]
+        if stat == "win_reason":
+            have = r["reason"] if win else "loss"
+        elif stat == "match_time_s":
+            have = r["t"] / 1000
+        elif stat == "banner_points":
+            have = r["points_a" if side == 0 else "points_b"]
+        elif stat == "keep_hp_pct_end":
+            have = r["keep_a" if side == 0 else "keep_b"] / 1000
+        elif stat == "faction":
+            return None
+        else:
+            have = st[stat]
+        ok = {"<": have < val, "<=": have <= val, "==": have == val, ">=": have >= val, ">": have > val}[op]
+        if not ok:
+            return False
+    return True
+
+
+def cmd_contracts(a):
+    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json")) as fh:
+        rows = json.load(fh)
+    out = {}
+    for cid, c in CONTRACTS.items():
+        hit, wins, n = 0, 0, 0
+        for r in rows:
+            for side in (0, 1):
+                ok = _contract_ok(c, r, side)
+                if ok is None:
+                    continue
+                n += 1
+                hit += ok
+                wins += r["winner"] == side
+        if n == 0:
+            out[cid] = {"rate": None, "note": "depends on the sponsor"}
+            continue
+        out[cid] = {"rate_all": round(hit / n, 3), "rate_given_win": round(hit / max(1, wins), 3) if c["requires_win"] else None}
+        print(f"{cid:20} met in {hit / n:6.1%} of matches" + (f", {hit / max(1, wins):6.1%} of wins" if c["requires_win"] else ""))
+    save("contracts", out)
+    # Renown pace from measured Favor
+    fav = [r["favor_a"] / 1000 for r in rows] + [r["favor_b"] / 1000 for r in rows]
+    won = [r["favor_a" if r["winner"] == 0 else "favor_b"] / 1000 for r in rows if r["winner"] >= 0]
+    lost = [r["favor_b" if r["winner"] == 0 else "favor_a"] / 1000 for r in rows if r["winner"] >= 0]
+    rn = CAREER["renown"]
+    per = 0.5 * CAREER["divisions"][0]["renown_win"] + statistics.mean(fav) / rn["favor_per_renown"] + rn["pace_model"]["other_renown_per_match"]
+    pace = {"favor_mean": round(statistics.mean(fav), 1), "favor_winner": round(statistics.mean(won), 1),
+            "favor_loser": round(statistics.mean(lost), 1), "renown_per_match_div4": round(per, 1)}
+    save("favor", pace)
+    print(pace)
+
+
+def cmd_career(a):
+    """Player hero levels vs division rival levels, with the measured level-gap curve (levels.json)."""
+    lv = load_res("levels")
+    pts = sorted([(int(k.split(":L")[1].split("_")[0]) - 10, v["win"]) for k, v in lv.items() if k.startswith("built:")] + [(0, 0.5)])
+    xp = H["progression"]["xp_per_match"]
+    per = xp["played"] + 0.5 * xp["win_bonus"] + 1.5 * xp["per_hero_takedown"]
+    def level_at(total):
+        L, need = 1, 0
+        while L < H["progression"]["level_cap"]:
+            step = 60 + 15 * L
+            if total < need + step:
+                break
+            need += step
+            L += 1
+        return L
+    def win(dl):
+        if dl <= pts[0][0]:
+            return pts[0][1]
+        for (x0, w0), (x1, w1) in zip(pts, pts[1:]):
+            if x0 <= dl <= x1:
+                return w0 + (w1 - w0) * (dl - x0) / (x1 - x0)
+        return pts[-1][1]
+    m = CAREER["season_map"]["matches_target"]
+    out = {"assumes": {"share_played": 2 / 3, "xp_per_match_played": per}, "divisions": {}}
+    for si, dv in enumerate(CAREER["divisions"]):
+        player = level_at(per * (si * m + m / 2) * 2 / 3)
+        gap = player - dv["rival_avg_level"]
+        out["divisions"][dv["id"]] = {"rival": dv["rival_avg_level"], "player_mid": player, "gap": gap, "win_from_levels": round(win(gap), 3)}
+        print(f"{dv['name']:22} rival L{dv['rival_avg_level']:2} player L{player:2} gap {gap:+d} win {win(gap):.0%}")
+    save("career_levels", out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd")
+    ap.add_argument("--n", type=int, default=160)
+    ap.add_argument("--runs", type=int, default=20)
+    ap.add_argument("--tick", type=int, default=TICK)
+    ap.add_argument("--only", default="")
+    ap.add_argument("--points", default="1.25,1.5")
+    ap.add_argument("--bonus", default="0:0,0.05:0.05")
+    ap.add_argument("--seed0", type=int, default=0, help="first seed (classes, kit_sweep); 0 = the command's default")
+    a = ap.parse_args()
+    globals()["cmd_" + a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

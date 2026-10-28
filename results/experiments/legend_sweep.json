@@ -1,0 +1,82 @@
+{
+  "legend:valen_the_bright@0.0:0.0": {
+    "n": 200,
+    "ends": {
+      "keep": 197,
+      "banner": 3
+    },
+    "win": 0.585,
+    "se": 0.035,
+    "median_s": 403.35
+  },
+  "legend:sable_pale_queen@0.0:0.0": {
+    "n": 200,
+    "ends": {
+      "keep": 192,
+      "banner": 8
+    },
+    "win": 0.775,
+    "se": 0.03,
+    "median_s": 462.85
+  },
+  "legend:captain_rook@0.0:0.0": {
+    "n": 200,
+    "ends": {
+      "keep": 192,
+      "banner": 8
+    },
+    "win": 0.585,
+    "se": 0.035,
+    "median_s": 433.55
+  },
+  "legend:borr_ashfist@0.0:0.0": {
+    "n": 200,
+    "ends": {
+      "keep": 199,
+      "banner": 1
+    },
+    "win": 0.785,
+    "se": 0.029,
+    "median_s": 417.85
+  },
+  "legend:valen_the_bright@0.05:0.05": {
+    "n": 200,
+    "ends": {
+      "keep": 196,
+      "banner": 4
+    },
+    "win": 0.7,
+    "se": 0.032,
+    "median_s": 395.75
+  },
+  "legend:sable_pale_queen@0.05:0.05": {
+    "n": 200,
+    "ends": {
+      "keep": 180,
+      "banner": 20
+    },
+    "win": 0.77,
+    "se": 0.03,
+    "median_s": 454.2
+  },
+  "legend:captain_rook@0.05:0.05": {
+    "n": 200,
+    "ends": {
+      "keep": 190,
+      "banner": 10
+    },
+    "win": 0.7,
+    "se": 0.032,
+    "median_s": 425.20000000000005
+  },
+  "legend:borr_ashfist@0.05:0.05": {
+    "n": 200,
+    "ends": {
+      "keep": 198,
+      "banner": 2
+    },
+    "win": 0.875,
+    "se": 0.023,
+    "median_s": 392.5
+  }
+}

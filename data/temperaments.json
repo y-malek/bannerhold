@@ -1,0 +1,145 @@
+{
+  "version": "0.2.0",
+  "notes": "Every hero has one temperament. Blunder chance varies by ±15% of its value at birth. Heroes make one combat decision per second. Price multipliers follow measured value (v2.5): about 1 + 2 × the hero power the temperament adds over Steady.",
+  "variance": 0.15,
+  "decision_tick_s": 1.0,
+  "temperaments": {
+    "steady": {
+      "name": "Steady",
+      "blunder": 0.02,
+      "bonus": [],
+      "behavior": {
+        "type": "hesitate",
+        "duration_s": 1
+      },
+      "price_mult": 1.0,
+      "text": "No bonus. Blunder: hesitates for 1 s."
+    },
+    "strategist": {
+      "name": "Strategist",
+      "blunder": 0.03,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "cooldown",
+          "add": -0.1
+        }
+      ],
+      "behavior": {
+        "type": "waste_skill"
+      },
+      "price_mult": 1.05,
+      "text": "Skill cooldowns 10% shorter. Blunder: uses a skill on a low-value target."
+    },
+    "sentinel": {
+      "name": "Sentinel",
+      "blunder": 0.03,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "damage_taken",
+          "add": -0.08
+        }
+      ],
+      "behavior": {
+        "type": "hold_position",
+        "duration_s": 3
+      },
+      "price_mult": 1.15,
+      "text": "Takes 8% less damage. Blunder: holds position for 3 s when the line moves."
+    },
+    "challenger": {
+      "name": "Challenger",
+      "blunder": 0.04,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.15,
+          "when": {
+            "target_hp_above": 0.5
+          }
+        }
+      ],
+      "behavior": {
+        "type": "duel_strongest",
+        "duration_s": 3
+      },
+      "price_mult": 1.2,
+      "text": "+15% damage to targets above 50% HP. Blunder: duels the strongest enemy in range for 3 s."
+    },
+    "outrider": {
+      "name": "Outrider",
+      "blunder": 0.05,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.12
+        }
+      ],
+      "behavior": {
+        "type": "drift_edge",
+        "duration_s": 2
+      },
+      "price_mult": 0.95,
+      "text": "+12% max HP. Blunder: drifts to the lane edge for 2 s."
+    },
+    "executioner": {
+      "name": "Executioner",
+      "blunder": 0.06,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.25,
+          "when": {
+            "target_hp_below": 0.35
+          }
+        }
+      ],
+      "behavior": {
+        "type": "chase_low",
+        "distance_tiles": 3
+      },
+      "price_mult": 1.25,
+      "text": "+25% damage to targets below 35% HP. Blunder: chases a low-HP target 3 tiles."
+    },
+    "frenzied": {
+      "name": "Frenzied",
+      "blunder": 0.08,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "attack_speed",
+          "add": 0.25,
+          "when": {
+            "self_hp_below": 0.5
+          }
+        }
+      ],
+      "behavior": {
+        "type": "no_retreat"
+      },
+      "price_mult": 1.15,
+      "text": "+25% attack speed below 50% HP. Blunder: does not retreat when low."
+    },
+    "bloodthirsty": {
+      "name": "Bloodthirsty",
+      "blunder": 0.1,
+      "bonus": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.2
+        }
+      ],
+      "behavior": {
+        "type": "overchase",
+        "distance_tiles": 3
+      },
+      "price_mult": 0.95,
+      "text": "+20% damage. Blunder: chases 3 tiles past the frontline."
+    }
+  }
+}

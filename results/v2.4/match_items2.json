@@ -1,0 +1,112 @@
+{
+  "skill:unbroken": {
+    "n": 250,
+    "ends": {
+      "keep": 241,
+      "banner": 9
+    },
+    "win": 0.504,
+    "se": 0.032,
+    "median_s": 436.15
+  },
+  "skill:stand_firm": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.5,
+    "se": 0.032,
+    "median_s": 436.35
+  },
+  "skill:riposte+light_feet": {
+    "n": 250,
+    "ends": {
+      "keep": 246,
+      "banner": 4
+    },
+    "win": 0.516,
+    "se": 0.032,
+    "median_s": 419.0
+  },
+  "ascended:reaping_arc": {
+    "n": 250,
+    "ends": {
+      "keep": 241,
+      "banner": 9
+    },
+    "win": 0.52,
+    "se": 0.032,
+    "median_s": 416.29999999999995
+  },
+  "ascended:cutting_wind": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.528,
+    "se": 0.032,
+    "median_s": 422.9
+  },
+  "ascended:whirlwind": {
+    "n": 250,
+    "ends": {
+      "keep": 246,
+      "banner": 4
+    },
+    "win": 0.632,
+    "se": 0.031,
+    "median_s": 414.79999999999995
+  },
+  "skill:lightning_rod": {
+    "n": 250,
+    "ends": {
+      "keep": 242,
+      "banner": 8
+    },
+    "win": 0.468,
+    "se": 0.032,
+    "median_s": 418.05
+  },
+  "ascended:sun_duel": {
+    "n": 250,
+    "ends": {
+      "keep": 242,
+      "banner": 8
+    },
+    "win": 0.516,
+    "se": 0.032,
+    "median_s": 447.4
+  },
+  "ascended:wide_call": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.472,
+    "se": 0.032,
+    "median_s": 439.15
+  },
+  "relic:dawnstar_locket@ironwall": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.5,
+    "se": 0.032,
+    "median_s": 436.35
+  },
+  "relic:owl_feather@lightmender": {
+    "n": 250,
+    "ends": {
+      "keep": 247,
+      "banner": 3
+    },
+    "win": 0.368,
+    "se": 0.031,
+    "median_s": 429.79999999999995
+  }
+}

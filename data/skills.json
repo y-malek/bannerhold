@@ -1,0 +1,2652 @@
+{
+  "version": "0.2.0",
+  "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them.",
+  "rarity_budget": {
+    "common": "about +5% hero power",
+    "rare": "about +10% hero power",
+    "mythic": "about +18% hero power, or a unique effect"
+  },
+  "skills": [
+    {
+      "id": "iron_sweep",
+      "name": "Iron Sweep",
+      "class": "ironwall",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 10
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 1.5,
+        "max": 4,
+        "center": "self"
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "weapon",
+          "amount": 60
+        }
+      ],
+      "text": "Cleaves 60 damage into up to 4 enemies within 1.5 tiles, every 10 s."
+    },
+    {
+      "id": "iron_storm",
+      "name": "Iron Storm",
+      "class": "ironwall",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "iron_sweep",
+          "path": "target.max",
+          "set": 6
+        },
+        {
+          "type": "modify_skill",
+          "skill": "iron_sweep",
+          "path": "target.radius",
+          "set": 2
+        },
+        {
+          "type": "modify_skill",
+          "skill": "iron_sweep",
+          "path": "effects.0.amount",
+          "add": 10
+        }
+      ],
+      "evolves": "iron_sweep",
+      "text": "Iron Sweep hits up to 6 enemies within 2 tiles and deals +10 damage."
+    },
+    {
+      "id": "iron_verdict",
+      "name": "Iron Verdict",
+      "class": "ironwall",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.6,
+          "when": {
+            "target_kind": [
+              "hero"
+            ]
+          },
+          "source_skill": "iron_sweep"
+        },
+        {
+          "type": "modify_skill",
+          "skill": "iron_sweep",
+          "path": "trigger.cd_s",
+          "add": -2
+        }
+      ],
+      "evolves": "iron_sweep",
+      "text": "Iron Sweep deals +60% damage to heroes, and its cooldown is 2 s shorter."
+    },
+    {
+      "id": "shelter",
+      "name": "Shelter",
+      "class": "ironwall",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "aura",
+          "radius": 2,
+          "applies_to": "allies",
+          "stat": "damage_taken",
+          "add": -0.05
+        }
+      ],
+      "text": "Allies within 2 tiles take 5% less damage."
+    },
+    {
+      "id": "brace",
+      "name": "Brace",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "iron_sweep"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "damage_taken",
+          "add": -0.2,
+          "duration_s": 4,
+          "target": "self"
+        }
+      ],
+      "text": "After Iron Sweep, take 20% less damage for 4 s."
+    },
+    {
+      "id": "thick_hide",
+      "name": "Thick Hide",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.1
+        }
+      ],
+      "text": "+10% max HP."
+    },
+    {
+      "id": "heavy_swing",
+      "name": "Heavy Swing",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "iron_sweep",
+          "path": "effects.0.amount",
+          "add": 15
+        }
+      ],
+      "text": "Iron Sweep deals +15 damage."
+    },
+    {
+      "id": "stand_firm",
+      "name": "Stand Firm",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "cc_duration_taken",
+          "add": -0.4
+        },
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 6
+        }
+      ],
+      "text": "Stuns and slows on Ironwall last 40% shorter. +6 Ward."
+    },
+    {
+      "id": "shoulder_check",
+      "name": "Shoulder Check",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 6
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "stun",
+          "duration_s": 0.5
+        }
+      ],
+      "text": "Every 6th hit stuns the target for 0.5 s."
+    },
+    {
+      "id": "iron_skin",
+      "name": "Iron Skin",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 10
+        }
+      ],
+      "text": "+10 Ward."
+    },
+    {
+      "id": "taunting_roar",
+      "name": "Taunting Roar",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 12
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 3,
+        "max": 99,
+        "center": "self"
+      },
+      "effects": [
+        {
+          "type": "taunt",
+          "duration_s": 2
+        }
+      ],
+      "text": "Every 12 s, enemies within 3 tiles must attack Ironwall for 2 s."
+    },
+    {
+      "id": "rallying_wall",
+      "name": "Rallying Wall",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "shelter",
+          "path": "effects.0.radius",
+          "add": 1
+        },
+        {
+          "type": "modify_skill",
+          "skill": "shelter",
+          "path": "effects.0.add",
+          "set": -0.1
+        }
+      ],
+      "text": "Shelter reaches 1 more tile and reduces damage by 10%."
+    },
+    {
+      "id": "last_bastion",
+      "name": "Last Bastion",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_hp_below",
+        "below": 0.4,
+        "per": "life"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "ward",
+          "add": 50,
+          "duration_s": 8,
+          "target": "self"
+        }
+      ],
+      "text": "The first time Ironwall drops below 40% HP each life, gain +50 Ward for 8 s."
+    },
+    {
+      "id": "unbroken",
+      "name": "Unbroken",
+      "class": "ironwall",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "on_lethal_damage",
+        "per": "life"
+      },
+      "effects": [
+        {
+          "type": "survive_lethal",
+          "hp": 1
+        },
+        {
+          "type": "heal",
+          "pct_max_hp": 0.35
+        },
+        {
+          "type": "shield",
+          "pct_max_hp": 0.2,
+          "duration_s": 5,
+          "target": "self"
+        }
+      ],
+      "text": "Once per life, survive a killing blow, heal 35% of max HP and gain a shield of 20% max HP for 5 s."
+    },
+    {
+      "id": "challenge",
+      "name": "Challenge",
+      "class": "brightshield",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 15
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 3,
+        "max": 99,
+        "center": "self"
+      },
+      "effects": [
+        {
+          "type": "taunt",
+          "duration_s": 3
+        }
+      ],
+      "text": "Every 15 s, enemies within 3 tiles must attack Brightshield for 3 s."
+    },
+    {
+      "id": "sun_duel",
+      "name": "Sun Duel",
+      "class": "brightshield",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "challenge"
+      },
+      "target": {
+        "type": "nearest_enemy_hero",
+        "range": 6
+      },
+      "effects": [
+        {
+          "type": "taunt",
+          "duration_s": 5
+        }
+      ],
+      "evolves": "challenge",
+      "text": "Challenge also makes the nearest enemy hero within 6 tiles attack Brightshield for 5 s."
+    },
+    {
+      "id": "wide_call",
+      "name": "Wide Call",
+      "class": "brightshield",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "challenge",
+          "path": "target.radius",
+          "set": 5
+        },
+        {
+          "type": "modifier",
+          "stat": "damage_taken",
+          "add": -0.15,
+          "when": {
+            "target_is_taunted_by_self": true
+          }
+        }
+      ],
+      "evolves": "challenge",
+      "text": "Challenge reaches enemies within 5 tiles. Brightshield takes 15% less damage from enemies it taunts."
+    },
+    {
+      "id": "shield_bash",
+      "name": "Shield Bash",
+      "class": "brightshield",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "interrupt"
+        }
+      ],
+      "text": "Hits interrupt enemy channels."
+    },
+    {
+      "id": "sun_ward",
+      "name": "Sun Ward",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 15,
+          "when": {
+            "self_hp_above": 0.5
+          }
+        }
+      ],
+      "text": "+15 Ward while above 50% HP."
+    },
+    {
+      "id": "blessed_plate",
+      "name": "Blessed Plate",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.1
+        }
+      ],
+      "text": "+10% max HP."
+    },
+    {
+      "id": "shining_blow",
+      "name": "Shining Blow",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 4
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "arcane",
+          "amount": 10
+        }
+      ],
+      "text": "Every 4th hit deals +10 Arcane damage."
+    },
+    {
+      "id": "steady_guard",
+      "name": "Steady Guard",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage_taken",
+          "add": -0.08,
+          "when": {
+            "attacker_range_min": 3
+          }
+        }
+      ],
+      "text": "Takes 8% less damage from attackers 3 or more tiles away."
+    },
+    {
+      "id": "quick_challenge",
+      "name": "Quick Challenge",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "challenge",
+          "path": "trigger.cd_s",
+          "add": -3
+        }
+      ],
+      "text": "Challenge cooldown is 3 s shorter."
+    },
+    {
+      "id": "guiding_light",
+      "name": "Guiding Light",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "aura",
+          "radius": 2,
+          "applies_to": "allies",
+          "stat": "damage",
+          "add": 0.05
+        }
+      ],
+      "text": "Allies within 2 tiles deal 5% more damage."
+    },
+    {
+      "id": "rebuke",
+      "name": "Rebuke",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage_taken",
+          "add": 0.15,
+          "when": {
+            "target_is_taunted_by_self": true
+          },
+          "scope": "enemies"
+        }
+      ],
+      "text": "Enemies taunted by Brightshield take 15% more damage from all sources."
+    },
+    {
+      "id": "sanctuary",
+      "name": "Sanctuary",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "challenge"
+      },
+      "effects": [
+        {
+          "type": "shield",
+          "pct_max_hp": 0.02,
+          "duration_s": 4,
+          "target": "self"
+        }
+      ],
+      "text": "Challenge also gives Brightshield a shield of 2% max HP for 4 s."
+    },
+    {
+      "id": "judgment",
+      "name": "Judgment",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.2,
+          "when": {
+            "target_kind": [
+              "hero"
+            ]
+          }
+        }
+      ],
+      "text": "+20% damage to enemy heroes."
+    },
+    {
+      "id": "dawnbreak",
+      "name": "Dawnbreak",
+      "class": "brightshield",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "challenge"
+      },
+      "target": {
+        "type": "allies_in_radius",
+        "radius": 3,
+        "include_self": true
+      },
+      "effects": [
+        {
+          "type": "heal",
+          "pct_max_hp": 0.05
+        }
+      ],
+      "text": "Challenge heals allies within 3 tiles for 5% of their max HP."
+    },
+    {
+      "id": "shadow_leap",
+      "name": "Shadow Leap",
+      "class": "nightfang",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 6
+      },
+      "target": {
+        "type": "lowest_hp_enemy",
+        "count": 1,
+        "filter": {
+          "armor": [
+            "light",
+            "unarmored"
+          ]
+        },
+        "range_bonus": 2
+      },
+      "effects": [
+        {
+          "type": "leap"
+        },
+        {
+          "type": "mark",
+          "damage_taken_add": 0.2,
+          "from": "self",
+          "duration_s": 6
+        }
+      ],
+      "text": "Every 6 s, leap toward the lowest-HP Light or Unarmored enemy within range +2 tiles and deal +20% damage to it for 6 s."
+    },
+    {
+      "id": "twin_fangs",
+      "name": "Twin Fangs",
+      "class": "nightfang",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "shadow_leap"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "attack_speed",
+          "add": 0.25,
+          "duration_s": 4,
+          "target": "self"
+        }
+      ],
+      "evolves": "shadow_leap",
+      "text": "After Shadow Leap, +25% attack speed for 4 s."
+    },
+    {
+      "id": "deep_leap",
+      "name": "Deep Leap",
+      "class": "nightfang",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "shadow_leap",
+          "path": "target.range_bonus",
+          "set": 4
+        }
+      ],
+      "evolves": "shadow_leap",
+      "text": "Shadow Leap searches range +4 tiles."
+    },
+    {
+      "id": "unseen",
+      "name": "Unseen",
+      "class": "nightfang",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "threat",
+          "structures_target_last": true
+        }
+      ],
+      "text": "Enemy towers and the Keep attack Nightfang last."
+    },
+    {
+      "id": "venom_edge",
+      "name": "Venom Edge",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "slow",
+          "attack": 0.15,
+          "duration_s": 3
+        }
+      ],
+      "text": "Hits slow the target's attack speed by 15% for 3 s."
+    },
+    {
+      "id": "keen_eye",
+      "name": "Keen Eye",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "range",
+          "add": 1
+        }
+      ],
+      "text": "+1 tile range."
+    },
+    {
+      "id": "quick_fangs",
+      "name": "Quick Fangs",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "attack_speed",
+          "add": 0.1
+        }
+      ],
+      "text": "+10% attack speed."
+    },
+    {
+      "id": "shadow_cloak",
+      "name": "Shadow Cloak",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "shadow_leap"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "damage_taken",
+          "add": -0.15,
+          "duration_s": 3,
+          "target": "self"
+        }
+      ],
+      "text": "After Shadow Leap, take 15% less damage for 3 s."
+    },
+    {
+      "id": "cruel_aim",
+      "name": "Cruel Aim",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.1,
+          "when": {
+            "target_hp_below": 0.5
+          }
+        }
+      ],
+      "text": "+10% damage to targets below 50% HP."
+    },
+    {
+      "id": "first_blood",
+      "name": "First Blood",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.25,
+          "when": {
+            "first_hit_on_target": true
+          }
+        }
+      ],
+      "text": "The first hit on a new target deals +25% damage."
+    },
+    {
+      "id": "second_leap",
+      "name": "Second Leap",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_kill"
+      },
+      "effects": [
+        {
+          "type": "reset_cooldown",
+          "skill": "shadow_leap"
+        }
+      ],
+      "text": "A kill resets Shadow Leap."
+    },
+    {
+      "id": "crippling_fang",
+      "name": "Crippling Fang",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "shadow_leap"
+      },
+      "target": {
+        "type": "skill_target",
+        "skill": "shadow_leap"
+      },
+      "effects": [
+        {
+          "type": "slow",
+          "move": 0.3,
+          "attack": 0.4,
+          "duration_s": 4
+        }
+      ],
+      "text": "Shadow Leap slows its target's move speed by 30% and attack speed by 40% for 4 s."
+    },
+    {
+      "id": "fan_of_fangs",
+      "name": "Fan of Fangs",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 5
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 1.5,
+        "max": 2,
+        "center": "target",
+        "exclude_target": true
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "weapon",
+          "mult": 0.3
+        }
+      ],
+      "text": "Every 5th attack also hits up to 2 enemies within 1.5 tiles of the target for 30% damage."
+    },
+    {
+      "id": "night_hunt",
+      "name": "Night Hunt",
+      "class": "nightfang",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.3,
+          "when": {
+            "target_not_attacking_self": true
+          }
+        }
+      ],
+      "text": "+30% damage to targets that are not attacking Nightfang."
+    },
+    {
+      "id": "gale_flurry",
+      "name": "Gale Flurry",
+      "class": "galeblade",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 8
+      },
+      "target": {
+        "type": "current_target",
+        "extra_targets": 0
+      },
+      "effects": [
+        {
+          "type": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "type": "damage",
+              "atk": "weapon",
+              "mult": 1.15
+            }
+          ]
+        }
+      ],
+      "text": "Every 8 s, strike the target 3 times at 115% damage."
+    },
+    {
+      "id": "whirlwind",
+      "name": "Whirlwind",
+      "class": "galeblade",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "gale_flurry",
+          "path": "target",
+          "set": {
+            "type": "enemies_in_radius",
+            "radius": 1,
+            "max": 2,
+            "center": "self"
+          }
+        }
+      ],
+      "evolves": "gale_flurry",
+      "text": "Gale Flurry hits up to 2 enemies within 1 tile."
+    },
+    {
+      "id": "cutting_wind",
+      "name": "Cutting Wind",
+      "class": "galeblade",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.6,
+          "source_skill": "gale_flurry"
+        },
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.4,
+          "when": {
+            "target_kind": [
+              "siege"
+            ]
+          },
+          "source_skill": "gale_flurry"
+        }
+      ],
+      "evolves": "gale_flurry",
+      "text": "Gale Flurry deals 60% more damage, and another 40% more to siege units."
+    },
+    {
+      "id": "siegebane",
+      "name": "Siegebane",
+      "class": "galeblade",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.15,
+          "when": {
+            "target_kind": [
+              "siege"
+            ]
+          }
+        },
+        {
+          "type": "modifier",
+          "stat": "dodge",
+          "add": 0.1
+        }
+      ],
+      "text": "+15% damage to siege units and +10% dodge."
+    },
+    {
+      "id": "wind_step",
+      "name": "Wind Step",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "gale_flurry"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "dodge",
+          "add": 0.2,
+          "duration_s": 2,
+          "target": "self"
+        }
+      ],
+      "text": "After Gale Flurry, +20% dodge for 2 s."
+    },
+    {
+      "id": "keen_blade",
+      "name": "Keen Blade",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.08
+        }
+      ],
+      "text": "+8% damage."
+    },
+    {
+      "id": "light_feet",
+      "name": "Light Feet",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "move_speed",
+          "add": 0.1
+        },
+        {
+          "type": "modifier",
+          "stat": "dodge",
+          "add": 0.05
+        }
+      ],
+      "text": "+10% move speed and +5% dodge."
+    },
+    {
+      "id": "deep_cuts",
+      "name": "Deep Cuts",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "gale_flurry"
+      },
+      "target": {
+        "type": "skill_target",
+        "skill": "gale_flurry"
+      },
+      "effects": [
+        {
+          "type": "dot",
+          "kind": "bleed",
+          "dps": 6,
+          "duration_s": 3,
+          "atk": "astral"
+        }
+      ],
+      "text": "Gale Flurry makes its target bleed for 6 damage per second for 3 s."
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "gale_flurry",
+          "path": "trigger.cd_s",
+          "add": -1.5
+        }
+      ],
+      "text": "Gale Flurry cooldown is 1.5 s shorter."
+    },
+    {
+      "id": "riposte",
+      "name": "Riposte",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_dodge"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "damage",
+          "add": 0.3,
+          "duration_s": 2,
+          "target": "self"
+        }
+      ],
+      "text": "After a dodge, the next hit within 2 s deals +30% damage."
+    },
+    {
+      "id": "crosswind",
+      "name": "Crosswind",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "gale_flurry",
+          "path": "effects.0.times",
+          "set": 4
+        }
+      ],
+      "text": "Gale Flurry strikes 4 times."
+    },
+    {
+      "id": "storm_edge",
+      "name": "Storm Edge",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 4
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "astral",
+          "amount": 12
+        }
+      ],
+      "text": "Every 4th hit deals +12 Astral damage."
+    },
+    {
+      "id": "siege_breaker",
+      "name": "Siege Breaker",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.6,
+          "when": {
+            "target_kind": [
+              "gate",
+              "tower",
+              "keep"
+            ]
+          }
+        }
+      ],
+      "text": "+60% damage to the Gate, towers and the Keep."
+    },
+    {
+      "id": "tempest_dance",
+      "name": "Tempest Dance",
+      "class": "galeblade",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "repeat_skill",
+          "skill": "gale_flurry",
+          "times": 1,
+          "when": {
+            "target_died": true
+          }
+        }
+      ],
+      "text": "If Gale Flurry kills its target, it repeats once on a new target."
+    },
+    {
+      "id": "mending_light",
+      "name": "Mending Light",
+      "class": "lightmender",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 2.5
+      },
+      "target": {
+        "type": "lowest_hp_pct_ally",
+        "range": 5,
+        "count": 1
+      },
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 70
+        }
+      ],
+      "text": "Every 2.5 s, heal the most injured ally within 5 tiles for 70."
+    },
+    {
+      "id": "bright_ring",
+      "name": "Bright Ring",
+      "class": "lightmender",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "mending_light",
+          "path": "target.count",
+          "set": 2
+        }
+      ],
+      "evolves": "mending_light",
+      "text": "Mending Light heals 2 allies."
+    },
+    {
+      "id": "deep_mend",
+      "name": "Deep Mend",
+      "class": "lightmender",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "healing_done",
+          "add": 0.6,
+          "when": {
+            "target_hp_below": 0.3
+          },
+          "source_skill": "mending_light"
+        }
+      ],
+      "evolves": "mending_light",
+      "text": "Mending Light heals 60% more on allies below 30% HP."
+    },
+    {
+      "id": "steady_hands",
+      "name": "Steady Hands",
+      "class": "lightmender",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "heal_scaling",
+          "stat": "vit",
+          "base": 0.5,
+          "divisor": 170
+        }
+      ],
+      "text": "Heals scale with VIT, not MGT: healing multiplier = 0.5 + VIT / 170."
+    },
+    {
+      "id": "warm_glow",
+      "name": "Warm Glow",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_heal"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "damage_taken",
+          "add": -0.05,
+          "duration_s": 2,
+          "target": "healed"
+        }
+      ],
+      "text": "Allies healed by Lightmender take 5% less damage for 2 s."
+    },
+    {
+      "id": "quick_prayer",
+      "name": "Quick Prayer",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "mending_light",
+          "path": "trigger.cd_s",
+          "add": -0.15
+        }
+      ],
+      "text": "Mending Light cooldown is 0.15 s shorter."
+    },
+    {
+      "id": "bright_hands",
+      "name": "Bright Hands",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "healing_done",
+          "add": 0.1
+        }
+      ],
+      "text": "+10% healing done."
+    },
+    {
+      "id": "gentle_aura",
+      "name": "Gentle Aura",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "aura",
+          "radius": 3,
+          "applies_to": "allies",
+          "stat": "regen_hp_per_s",
+          "add": 6
+        }
+      ],
+      "text": "Allies within 3 tiles regenerate 6 HP per second."
+    },
+    {
+      "id": "cleanse",
+      "name": "Cleanse",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_heal"
+      },
+      "target": {
+        "type": "healed"
+      },
+      "effects": [
+        {
+          "type": "cleanse",
+          "removes": [
+            "rot",
+            "slow"
+          ]
+        }
+      ],
+      "text": "Mending Light removes Rot and slows from its target."
+    },
+    {
+      "id": "radiant_bolt",
+      "name": "Radiant Bolt",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "lowest_hp_pct_ally",
+        "range": 3,
+        "count": 1
+      },
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 8
+        }
+      ],
+      "text": "Each hit heals the most injured ally within 3 tiles for 8."
+    },
+    {
+      "id": "dawn_pulse",
+      "name": "Dawn Pulse",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "every_n_heals",
+        "n": 4
+      },
+      "target": {
+        "type": "allies_in_radius",
+        "radius": 2,
+        "include_self": true,
+        "center": "target"
+      },
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 15
+        }
+      ],
+      "text": "Every 4th heal also heals all allies within 2 tiles of the target for 15."
+    },
+    {
+      "id": "guardian_light",
+      "name": "Guardian Light",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_heal"
+      },
+      "effects": [
+        {
+          "type": "shield",
+          "pct_max_hp": 0.1,
+          "duration_s": 3,
+          "target": "healed",
+          "when": {
+            "target_hp_below": 0.25
+          }
+        }
+      ],
+      "text": "Healing an ally below 25% HP also shields them for 10% max HP for 3 s."
+    },
+    {
+      "id": "lifeline",
+      "name": "Lifeline",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "healing_done",
+          "add": 0.5,
+          "when": {
+            "target_kind": [
+              "hero"
+            ]
+          }
+        }
+      ],
+      "text": "+50% healing on allied heroes."
+    },
+    {
+      "id": "rebirth",
+      "name": "Rebirth",
+      "class": "lightmender",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "on_ally_hero_death",
+        "per": "life"
+      },
+      "target": {
+        "type": "fallen_ally_hero"
+      },
+      "effects": [
+        {
+          "type": "revive",
+          "hp_pct": 0.7,
+          "cost": "free"
+        }
+      ],
+      "text": "Once per life, bring a fallen allied hero back at 70% HP for free."
+    },
+    {
+      "id": "rune_chain",
+      "name": "Rune Chain",
+      "class": "runebinder",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 6
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "cycle",
+          "order": [
+            "fire",
+            "frost",
+            "star"
+          ],
+          "all_runes_every_nth_cycle": 0,
+          "steps": [
+            {
+              "rune": "fire",
+              "target": {
+                "type": "enemies_in_radius",
+                "radius": 1.5,
+                "max": 99,
+                "center": "target"
+              },
+              "effects": [
+                {
+                  "type": "damage",
+                  "atk": "arcane",
+                  "amount": 40
+                }
+              ]
+            },
+            {
+              "rune": "frost",
+              "target": {
+                "type": "enemies_in_radius",
+                "radius": 1,
+                "max": 99,
+                "center": "target"
+              },
+              "effects": [
+                {
+                  "type": "slow",
+                  "move": 0.3,
+                  "attack": 0.3,
+                  "duration_s": 3
+                }
+              ]
+            },
+            {
+              "rune": "star",
+              "target": {
+                "type": "current_target"
+              },
+              "effects": [
+                {
+                  "type": "damage",
+                  "atk": "astral",
+                  "amount": 80
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Every 6 s, cast the next rune: Fire deals 40 Arcane within 1.5 tiles; Frost slows by 30% within 1 tile for 3 s; Star deals 80 Astral to one target."
+    },
+    {
+      "id": "rune_storm",
+      "name": "Rune Storm",
+      "class": "runebinder",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "trigger.cd_s",
+          "add": -1
+        }
+      ],
+      "evolves": "rune_chain",
+      "text": "Rune Chain cooldown is 1 s shorter."
+    },
+    {
+      "id": "true_name",
+      "name": "True Name",
+      "class": "runebinder",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.2.target",
+          "set": {
+            "type": "enemies_in_radius",
+            "radius": 6,
+            "max": 2,
+            "center": "self"
+          }
+        }
+      ],
+      "evolves": "rune_chain",
+      "text": "The Star rune hits 2 targets."
+    },
+    {
+      "id": "runic_focus",
+      "name": "Runic Focus",
+      "class": "runebinder",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.1,
+          "when": {
+            "target_armor": [
+              "heavy"
+            ]
+          }
+        }
+      ],
+      "text": "+10% damage to Heavy targets."
+    },
+    {
+      "id": "quick_script",
+      "name": "Quick Script",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "trigger.cd_s",
+          "mult": 0.92
+        }
+      ],
+      "text": "Runes cast 8% faster."
+    },
+    {
+      "id": "sharp_glyphs",
+      "name": "Sharp Glyphs",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.08
+        }
+      ],
+      "text": "+8% damage."
+    },
+    {
+      "id": "wide_fire",
+      "name": "Wide Fire",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.0.target.radius",
+          "add": 0.5
+        }
+      ],
+      "text": "The Fire rune radius is 0.5 tiles larger."
+    },
+    {
+      "id": "deep_frost",
+      "name": "Deep Frost",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.1.effects.0.duration_s",
+          "add": 2
+        }
+      ],
+      "text": "The Frost rune slow lasts 2 s longer."
+    },
+    {
+      "id": "star_focus",
+      "name": "Star Focus",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.2.effects.0.amount",
+          "add": 20
+        }
+      ],
+      "text": "The Star rune deals +20 damage."
+    },
+    {
+      "id": "rune_ward",
+      "name": "Rune Ward",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "rune_chain"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "ward",
+          "add": 20,
+          "duration_s": 5,
+          "target": "self"
+        }
+      ],
+      "text": "After each rune, +20 Ward for 5 s."
+    },
+    {
+      "id": "rune_of_ruin",
+      "name": "Rune of Ruin",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.0.effects",
+          "add": [
+            {
+              "type": "dot",
+              "kind": "burn",
+              "dps": 6,
+              "duration_s": 3,
+              "atk": "arcane"
+            }
+          ]
+        }
+      ],
+      "text": "The Fire rune burns for 6 damage per second for 3 s."
+    },
+    {
+      "id": "frost_lock",
+      "name": "Frost Lock",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.steps.1.effects",
+          "add": [
+            {
+              "type": "stun",
+              "duration_s": 1,
+              "when": {
+                "target_slowed": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "The Frost rune stuns for 1 s if the target is already slowed."
+    },
+    {
+      "id": "echo_rune",
+      "name": "Echo Rune",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "repeat_skill",
+          "skill": "rune_chain",
+          "times": 1,
+          "chance": 0.2
+        }
+      ],
+      "text": "Each rune has a 20% chance to cast twice."
+    },
+    {
+      "id": "grand_glyph",
+      "name": "Grand Glyph",
+      "class": "runebinder",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "rune_chain",
+          "path": "effects.0.all_runes_every_nth_cycle",
+          "set": 3
+        }
+      ],
+      "text": "Every 3rd cycle casts all three runes at once."
+    },
+    {
+      "id": "final_cut",
+      "name": "Final Cut",
+      "class": "gravecutter",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 12
+      },
+      "target": {
+        "type": "lowest_hp_enemy",
+        "count": 1,
+        "range_bonus": 0,
+        "filter": {
+          "hp_below": 0.15
+        }
+      },
+      "effects": [
+        {
+          "type": "execute",
+          "below_hp": 0.15
+        },
+        {
+          "type": "reset_cooldown",
+          "skill": "final_cut",
+          "when": {
+            "target_died": true
+          }
+        }
+      ],
+      "text": "Every 12 s, execute an enemy in range below 15% HP. A kill resets the cooldown."
+    },
+    {
+      "id": "reaping_arc",
+      "name": "Reaping Arc",
+      "class": "gravecutter",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "target.count",
+          "set": 2
+        },
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "effects.0.below_hp",
+          "set": 0.2
+        },
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "target.filter.hp_below",
+          "set": 0.2
+        }
+      ],
+      "evolves": "final_cut",
+      "text": "Final Cut executes enemies below 20% HP and can execute 2 targets."
+    },
+    {
+      "id": "soul_toll",
+      "name": "Soul Toll",
+      "class": "gravecutter",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "on_kill",
+        "source_skill": "final_cut"
+      },
+      "effects": [
+        {
+          "type": "gain",
+          "resource": "favor",
+          "amount": 1
+        },
+        {
+          "type": "heal",
+          "pct_max_hp": 0.05,
+          "target": "self"
+        }
+      ],
+      "evolves": "final_cut",
+      "text": "Each Final Cut kill gives 1 Favor and heals Gravecutter for 5% max HP."
+    },
+    {
+      "id": "grim_focus",
+      "name": "Grim Focus",
+      "class": "gravecutter",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.2,
+          "when": {
+            "target_hp_below": 0.35
+          }
+        }
+      ],
+      "text": "+20% damage to targets below 35% HP."
+    },
+    {
+      "id": "bloodletting",
+      "name": "Bloodletting",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "dot",
+          "kind": "bleed",
+          "dps": 2,
+          "duration_s": 3,
+          "atk": "astral"
+        }
+      ],
+      "text": "Hits make the target bleed for 2 damage per second for 3 s."
+    },
+    {
+      "id": "grim_edge",
+      "name": "Grim Edge",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.08
+        }
+      ],
+      "text": "+8% damage."
+    },
+    {
+      "id": "scent_of_blood",
+      "name": "Scent of Blood",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "attack_speed",
+          "add": 0.1,
+          "when": {
+            "target_hp_below": 0.5
+          }
+        }
+      ],
+      "text": "+10% attack speed against targets below 50% HP."
+    },
+    {
+      "id": "hardened",
+      "name": "Hardened",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.1
+        }
+      ],
+      "text": "+10% max HP."
+    },
+    {
+      "id": "quick_cut",
+      "name": "Quick Cut",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "trigger.cd_s",
+          "add": -2
+        }
+      ],
+      "text": "Final Cut cooldown is 2 s shorter."
+    },
+    {
+      "id": "dread",
+      "name": "Dread",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_kill"
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 2,
+        "max": 99,
+        "center": "self"
+      },
+      "effects": [
+        {
+          "type": "debuff",
+          "stat": "damage",
+          "add": -0.1,
+          "duration_s": 3
+        }
+      ],
+      "text": "Each kill makes enemies within 2 tiles deal 10% less damage for 3 s."
+    },
+    {
+      "id": "harvest",
+      "name": "Harvest",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_kill"
+      },
+      "effects": [
+        {
+          "type": "heal",
+          "pct_max_hp": 0.04,
+          "target": "self"
+        }
+      ],
+      "text": "Each kill heals Gravecutter for 4% max HP."
+    },
+    {
+      "id": "marked_for_death",
+      "name": "Marked for Death",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 3
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "mark",
+          "damage_taken_add": 0.06,
+          "from": "all",
+          "duration_s": 3
+        }
+      ],
+      "text": "Every 3rd hit marks the target: it takes 6% more damage from all sources for 3 s."
+    },
+    {
+      "id": "widow_maker",
+      "name": "Widow Maker",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.4,
+          "when": {
+            "target_kind": [
+              "hero"
+            ]
+          }
+        }
+      ],
+      "text": "+40% damage to enemy heroes."
+    },
+    {
+      "id": "deaths_door",
+      "name": "Death's Door",
+      "class": "gravecutter",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "effects.0.below_hp",
+          "set": 0.25
+        },
+        {
+          "type": "modify_skill",
+          "skill": "final_cut",
+          "path": "target.filter.hp_below",
+          "set": 0.25
+        }
+      ],
+      "text": "Final Cut executes targets below 25% HP."
+    },
+    {
+      "id": "chain_storm",
+      "name": "Chain Storm",
+      "class": "stormwright",
+      "slot": "signature",
+      "rarity": "core",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 14
+      },
+      "target": {
+        "type": "chain",
+        "count": 5,
+        "jump_range": 2
+      },
+      "effects": [
+        {
+          "type": "channel",
+          "duration_s": 3,
+          "pulses": 6,
+          "effects": [
+            {
+              "type": "damage",
+              "atk": "arcane",
+              "amount": 20
+            }
+          ]
+        }
+      ],
+      "text": "Every 14 s, channel for 3 s: 6 pulses of lightning deal 20 Arcane each and chain to 5 enemies."
+    },
+    {
+      "id": "thunderhead",
+      "name": "Thunderhead",
+      "class": "stormwright",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "chain_storm",
+          "path": "target.count",
+          "set": 7
+        }
+      ],
+      "evolves": "chain_storm",
+      "text": "Chain Storm chains to 7 enemies."
+    },
+    {
+      "id": "static_field",
+      "name": "Static Field",
+      "class": "stormwright",
+      "slot": "ascended",
+      "rarity": "core",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "chain_storm",
+          "path": "effects.0.effects",
+          "add": [
+            {
+              "type": "slow",
+              "move": 0.3,
+              "attack": 0.3,
+              "duration_s": 3
+            }
+          ]
+        }
+      ],
+      "evolves": "chain_storm",
+      "text": "Chain Storm slows its targets' move and attack speed by 30% for 3 s."
+    },
+    {
+      "id": "charged_air",
+      "name": "Charged Air",
+      "class": "stormwright",
+      "slot": "passive",
+      "rarity": "core",
+      "trigger": {
+        "type": "on_skill_end",
+        "skill": "chain_storm"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "attack_speed",
+          "add": 0.15,
+          "duration_s": 4,
+          "target": "self"
+        }
+      ],
+      "text": "After Chain Storm ends, +15% attack speed for 4 s."
+    },
+    {
+      "id": "static",
+      "name": "Static",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 5
+      },
+      "target": {
+        "type": "current_target"
+      },
+      "effects": [
+        {
+          "type": "stun",
+          "duration_s": 1
+        }
+      ],
+      "text": "Every 5th hit stuns the target for 1 s."
+    },
+    {
+      "id": "conductor",
+      "name": "Conductor",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.08
+        }
+      ],
+      "text": "+8% damage."
+    },
+    {
+      "id": "quick_charge",
+      "name": "Quick Charge",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "chain_storm",
+          "path": "trigger.cd_s",
+          "add": -2
+        }
+      ],
+      "text": "Chain Storm cooldown is 2 s shorter."
+    },
+    {
+      "id": "insulated",
+      "name": "Insulated",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 10
+        }
+      ],
+      "text": "+10 Ward."
+    },
+    {
+      "id": "forked_bolt",
+      "name": "Forked Bolt",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 1,
+        "max": 1,
+        "center": "target",
+        "exclude_target": true
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "weapon",
+          "mult": 0.15
+        }
+      ],
+      "text": "Each hit also strikes 1 enemy within 1 tile of the target for 15% damage."
+    },
+    {
+      "id": "high_voltage",
+      "name": "High Voltage",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "common",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "chain_storm",
+          "path": "effects.0.effects.0.amount",
+          "add": 1.5
+        }
+      ],
+      "text": "Chain Storm pulses deal +1.5 damage."
+    },
+    {
+      "id": "overcharge",
+      "name": "Overcharge",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.25,
+          "when": {
+            "first_chain_target": true
+          },
+          "source_skill": "chain_storm"
+        }
+      ],
+      "text": "The first enemy hit by each Chain Storm pulse takes 25% more damage."
+    },
+    {
+      "id": "storm_shield",
+      "name": "Storm Shield",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "chain_storm"
+      },
+      "effects": [
+        {
+          "type": "shield",
+          "pct_max_hp": 0.15,
+          "duration_s": 3,
+          "target": "self"
+        }
+      ],
+      "text": "Starting Chain Storm gives a shield of 15% max HP for 3 s."
+    },
+    {
+      "id": "lightning_rod",
+      "name": "Lightning Rod",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "rare",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modify_skill",
+          "skill": "chain_storm",
+          "path": "target.count",
+          "add": 1
+        },
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.5,
+          "when": {
+            "target_kind": [
+              "siege"
+            ]
+          },
+          "source_skill": "chain_storm"
+        }
+      ],
+      "text": "Chain Storm chains to 1 more enemy and deals 50% more damage to siege units."
+    },
+    {
+      "id": "eye_of_the_storm",
+      "name": "Eye of the Storm",
+      "class": "stormwright",
+      "slot": "pool",
+      "rarity": "mythic",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage_taken",
+          "add": -0.4,
+          "when": {
+            "self_channeling": true
+          }
+        },
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.08,
+          "source_skill": "chain_storm"
+        }
+      ],
+      "text": "Takes 40% less damage while channeling Chain Storm, and Chain Storm deals 8% more damage."
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise",
+      "class": null,
+      "slot": "legend",
+      "rarity": "legend",
+      "trigger": {
+        "type": "on_ally_hero_death",
+        "per": "match"
+      },
+      "target": {
+        "type": "fallen_ally_hero",
+        "count": 99
+      },
+      "effects": [
+        {
+          "type": "revive",
+          "hp_pct": 0.3,
+          "cost": "free"
+        }
+      ],
+      "legend": "valen_the_bright",
+      "text": "Once per match, when an allied hero falls, bring back every fallen allied hero at 30% HP."
+    },
+    {
+      "id": "grave_call",
+      "name": "Grave Call",
+      "class": null,
+      "slot": "legend",
+      "rarity": "legend",
+      "trigger": {
+        "type": "cooldown",
+        "cd_s": 45
+      },
+      "target": {
+        "type": "self"
+      },
+      "effects": [
+        {
+          "type": "raise",
+          "faction": "marrowkin",
+          "unit": "boneling",
+          "count": 1
+        }
+      ],
+      "legend": "sable_pale_queen",
+      "text": "Every 45 s, raise 1 Boneling beside Sable."
+    },
+    {
+      "id": "pay_day",
+      "name": "Pay Day",
+      "class": null,
+      "slot": "legend",
+      "rarity": "legend",
+      "trigger": {
+        "type": "passive"
+      },
+      "effects": [
+        {
+          "type": "bounty_mult",
+          "kind": "hero",
+          "mult": 1.5,
+          "scope": "side"
+        }
+      ],
+      "legend": "captain_rook",
+      "text": "Your side earns 50% more gold from enemy hero takedowns."
+    },
+    {
+      "id": "mountains_wrath",
+      "name": "Mountain's Wrath",
+      "class": null,
+      "slot": "legend",
+      "rarity": "legend",
+      "trigger": {
+        "type": "on_hp_below",
+        "below": 0.3,
+        "per": "life"
+      },
+      "target": {
+        "type": "enemies_in_radius",
+        "radius": 3,
+        "max": 99,
+        "center": "self"
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "astral",
+          "amount": 75
+        }
+      ],
+      "legend": "borr_ashfist",
+      "text": "The first time Borr drops below 30% HP each life, a fire nova deals 75 Astral to enemies within 3 tiles."
+    }
+  ]
+}

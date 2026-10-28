@@ -1,0 +1,249 @@
+{
+  "none": {
+    "median_s": 428.25,
+    "p90_s": 491.2700000000001,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.617,
+      "marrowkin": 0.4,
+      "goldbanner": 0.533,
+      "brimhorn": 0.45
+    },
+    "spread": 0.217,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.7
+    ]
+  },
+  "tower_tithe": {
+    "median_s": 429.65,
+    "p90_s": 489.09000000000003,
+    "ends": {
+      "banner": 0.035,
+      "keep": 0.965
+    },
+    "overall": {
+      "sunmarch": 0.533,
+      "marrowkin": 0.5,
+      "goldbanner": 0.567,
+      "brimhorn": 0.4
+    },
+    "spread": 0.167,
+    "widest": [
+      "goldbanner vs brimhorn",
+      0.7
+    ]
+  },
+  "lean_purses": {
+    "median_s": 431.05,
+    "p90_s": 497.66,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.6,
+      "marrowkin": 0.45,
+      "goldbanner": 0.467,
+      "brimhorn": 0.483
+    },
+    "spread": 0.15,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.7
+    ]
+  },
+  "rich_purses": {
+    "median_s": 415.0,
+    "p90_s": 478.59000000000003,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.717,
+      "marrowkin": 0.433,
+      "goldbanner": 0.433,
+      "brimhorn": 0.417
+    },
+    "spread": 0.3,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.8
+    ]
+  },
+  "short_mercy": {
+    "median_s": 412.85,
+    "p90_s": 485.96999999999997,
+    "ends": {
+      "banner": 0.015,
+      "keep": 0.985
+    },
+    "overall": {
+      "sunmarch": 0.617,
+      "marrowkin": 0.433,
+      "goldbanner": 0.55,
+      "brimhorn": 0.4
+    },
+    "spread": 0.217,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.65
+    ]
+  },
+  "heavy_gates": {
+    "median_s": 440.1,
+    "p90_s": 500.43,
+    "ends": {
+      "banner": 0.005,
+      "keep": 0.995
+    },
+    "overall": {
+      "sunmarch": 0.583,
+      "marrowkin": 0.467,
+      "goldbanner": 0.533,
+      "brimhorn": 0.417
+    },
+    "spread": 0.166,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.65
+    ]
+  },
+  "brittle_keeps": {
+    "median_s": 428.1,
+    "p90_s": 491.09,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.617,
+      "marrowkin": 0.4,
+      "goldbanner": 0.533,
+      "brimhorn": 0.45
+    },
+    "spread": 0.217,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.7
+    ]
+  },
+  "pricey_returns": {
+    "median_s": 432.5,
+    "p90_s": 503.61,
+    "ends": {
+      "banner": 0.045,
+      "keep": 0.955
+    },
+    "overall": {
+      "sunmarch": 0.667,
+      "marrowkin": 0.433,
+      "goldbanner": 0.55,
+      "brimhorn": 0.35
+    },
+    "spread": 0.317,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.75
+    ]
+  },
+  "crowd_fever": {
+    "median_s": 427.35,
+    "p90_s": 491.96000000000004,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.583,
+      "marrowkin": 0.483,
+      "goldbanner": 0.533,
+      "brimhorn": 0.4
+    },
+    "spread": 0.183,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.75
+    ]
+  },
+  "conclave_stipend": {
+    "median_s": 428.45000000000005,
+    "p90_s": 481.75,
+    "ends": {
+      "banner": 0.025,
+      "keep": 0.975
+    },
+    "overall": {
+      "sunmarch": 0.617,
+      "marrowkin": 0.483,
+      "goldbanner": 0.3,
+      "brimhorn": 0.6
+    },
+    "spread": 0.317,
+    "widest": [
+      "marrowkin vs goldbanner",
+      0.8
+    ]
+  },
+  "short_banner": {
+    "median_s": 425.65,
+    "p90_s": 489.83000000000004,
+    "ends": {
+      "banner": 0.18,
+      "keep": 0.82
+    },
+    "overall": {
+      "sunmarch": 0.6,
+      "marrowkin": 0.4,
+      "goldbanner": 0.55,
+      "brimhorn": 0.45
+    },
+    "spread": 0.2,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.7
+    ]
+  },
+  "wide_lane": {
+    "median_s": 431.85,
+    "p90_s": 491.39,
+    "ends": {
+      "banner": 0.04,
+      "keep": 0.96
+    },
+    "overall": {
+      "sunmarch": 0.617,
+      "marrowkin": 0.517,
+      "goldbanner": 0.5,
+      "brimhorn": 0.367
+    },
+    "spread": 0.25,
+    "widest": [
+      "sunmarch vs marrowkin",
+      0.7
+    ]
+  },
+  "mint_ban": {
+    "median_s": 433.1,
+    "p90_s": 495.0,
+    "ends": {
+      "banner": 0.03,
+      "keep": 0.97
+    },
+    "overall": {
+      "sunmarch": 0.633,
+      "marrowkin": 0.4,
+      "goldbanner": 0.55,
+      "brimhorn": 0.417
+    },
+    "spread": 0.233,
+    "widest": [
+      "goldbanner vs brimhorn",
+      0.8
+    ]
+  }
+}

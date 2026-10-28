@@ -1,0 +1,113 @@
+{
+  "second:ironwall": {
+    "n": 300,
+    "ends": {
+      "keep": 296,
+      "banner": 4
+    },
+    "win": 0.497,
+    "se": 0.029,
+    "median_s": 428.6
+  },
+  "second:brightshield": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.417,
+    "se": 0.028,
+    "median_s": 430.25
+  },
+  "second:nightfang": {
+    "n": 300,
+    "ends": {
+      "keep": 292,
+      "banner": 8
+    },
+    "win": 0.487,
+    "se": 0.029,
+    "median_s": 437.6
+  },
+  "second:galeblade": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.433,
+    "se": 0.029,
+    "median_s": 423.8
+  },
+  "second:lightmender": {
+    "n": 300,
+    "ends": {
+      "keep": 291,
+      "verdict": 1,
+      "banner": 8
+    },
+    "win": 0.403,
+    "se": 0.028,
+    "median_s": 422.45
+  },
+  "second:runebinder": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.273,
+    "se": 0.026,
+    "median_s": 413.5
+  },
+  "second:gravecutter": {
+    "n": 300,
+    "ends": {
+      "keep": 285,
+      "banner": 15
+    },
+    "win": 0.367,
+    "se": 0.028,
+    "median_s": 415.6
+  },
+  "second:stormwright": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.427,
+    "se": 0.029,
+    "median_s": 431.7
+  },
+  "first:brightshield": {
+    "n": 300,
+    "ends": {
+      "keep": 291,
+      "banner": 9
+    },
+    "win": 0.4,
+    "se": 0.028,
+    "median_s": 427.25
+  },
+  "first:gravecutter": {
+    "n": 300,
+    "ends": {
+      "keep": 287,
+      "banner": 13
+    },
+    "win": 0.287,
+    "se": 0.026,
+    "median_s": 421.1
+  },
+  "first:galeblade": {
+    "n": 300,
+    "ends": {
+      "keep": 283,
+      "banner": 17
+    },
+    "win": 0.393,
+    "se": 0.028,
+    "median_s": 430.0
+  }
+}

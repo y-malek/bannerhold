@@ -1,0 +1,261 @@
+{
+  "version": "0.2.0",
+  "notes": "Persistent hero items. A hero can carry 1 relic, 2 with Relic Vault level 1, 3 with level 2. No duplicates on one hero.",
+  "market_price": {
+    "common": 400,
+    "rare": 900
+  },
+  "relics": {
+    "dawnstar_locket": {
+      "name": "Dawnstar Locket",
+      "rarity": "rare",
+      "effects": [
+        {
+          "type": "overheal_shield",
+          "ratio": 1.0,
+          "duration_s": 8
+        },
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.08
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "All overhealing on this hero becomes a shield for 8 s. +8% max HP."
+    },
+    "hollow_brand": {
+      "name": "Hollow Brand",
+      "rarity": "rare",
+      "trigger": {
+        "type": "every_n_hits",
+        "n": 3,
+        "same_target": true
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "atk": "astral",
+          "amount": 20
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "Every 3rd hit on the same target deals +20 Astral damage."
+    },
+    "swift_hourglass": {
+      "name": "Swift Hourglass",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_skill",
+        "skill": "any"
+      },
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "attack_speed",
+          "add": 0.07,
+          "duration_s": 4,
+          "target": "self",
+          "max_stacks": 3
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "After any skill: +7% attack speed for 4 s, stacking up to 3 times."
+    },
+    "sunstone_ring": {
+      "name": "Sunstone Ring",
+      "rarity": "common",
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "damage",
+          "add": 0.1
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "+10% damage."
+    },
+    "banner_sash": {
+      "name": "Banner Sash",
+      "rarity": "rare",
+      "effects": [
+        {
+          "type": "supply_override",
+          "context": "banner",
+          "supply": 4
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "This hero counts as 4 Supply for the Banner."
+    },
+    "lucky_coin": {
+      "name": "Lucky Coin",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_death",
+        "per": "match"
+      },
+      "effects": [
+        {
+          "type": "free_return",
+          "delay_s": 15
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "The first time this hero falls each match, they return for free after 15 s."
+    },
+    "wardstone": {
+      "name": "Wardstone",
+      "rarity": "common",
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 15
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "+15 Ward."
+    },
+    "stag_heart": {
+      "name": "Stag Heart",
+      "rarity": "common",
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "max_hp",
+          "add": 0.12
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "+12% max HP."
+    },
+    "ember_fang": {
+      "name": "Ember Fang",
+      "rarity": "common",
+      "trigger": {
+        "type": "on_hit"
+      },
+      "effects": [
+        {
+          "type": "dot",
+          "kind": "burn",
+          "dps": 2,
+          "duration_s": 3,
+          "atk": "astral"
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "Hits burn the target for 2 damage per second for 3 s."
+    },
+    "owl_feather": {
+      "name": "Owl Feather",
+      "rarity": "common",
+      "effects": [
+        {
+          "type": "modifier",
+          "stat": "range",
+          "add": 1,
+          "when": {
+            "self_ranged": true
+          }
+        },
+        {
+          "type": "modifier",
+          "stat": "heal_range",
+          "add": 1
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "Ranged heroes only: +1 tile range and +1 tile heal range."
+    },
+    "thorn_mail": {
+      "name": "Thorn Mail",
+      "rarity": "rare",
+      "effects": [
+        {
+          "type": "reflect",
+          "ratio": 0.25,
+          "when": {
+            "attacker_range_max": 2
+          }
+        },
+        {
+          "type": "modifier",
+          "stat": "ward",
+          "add": 5
+        }
+      ],
+      "sources": [
+        "contract",
+        "event",
+        "market"
+      ],
+      "text": "Reflects 25% of melee damage taken back to the attacker. +5 Ward."
+    },
+    "kings_purse": {
+      "name": "King's Purse",
+      "rarity": "rare",
+      "trigger": {
+        "type": "on_kill",
+        "when": {
+          "target_kind": [
+            "hero"
+          ]
+        }
+      },
+      "effects": [
+        {
+          "type": "gain",
+          "resource": "gold",
+          "amount": 25
+        }
+      ],
+      "sources": [
+        "boss",
+        "tournament"
+      ],
+      "text": "Each enemy hero this hero takes down gives +25 gold."
+    }
+  }
+}

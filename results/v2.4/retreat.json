@@ -1,0 +1,12 @@
+{
+  "retreat_off": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.313,
+    "se": 0.027,
+    "median_s": 424.3
+  }
+}

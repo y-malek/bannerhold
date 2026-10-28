@@ -1,0 +1,38 @@
+{
+  "assumes": {
+    "share_played": 0.6666666666666666,
+    "xp_per_match_played": 202.5
+  },
+  "divisions": {
+    "div4": {
+      "rival": 6,
+      "player_mid": 7,
+      "gap": 1,
+      "win_from_levels": 0.538
+    },
+    "div3": {
+      "rival": 15,
+      "player_mid": 15,
+      "gap": 0,
+      "win_from_levels": 0.5
+    },
+    "div2": {
+      "rival": 20,
+      "player_mid": 20,
+      "gap": 0,
+      "win_from_levels": 0.5
+    },
+    "div1": {
+      "rival": 25,
+      "player_mid": 24,
+      "gap": -1,
+      "win_from_levels": 0.459
+    },
+    "championship": {
+      "rival": 29,
+      "player_mid": 28,
+      "gap": -1,
+      "win_from_levels": 0.459
+    }
+  }
+}

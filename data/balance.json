@@ -1,0 +1,1221 @@
+{
+  "version": "0.4.0",
+  "notes": "Bannerhold balance data v0.4.0 (GDD v2.4). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction.",
+  "damage_matrix": {
+    "armor_types": [
+      "unarmored",
+      "light",
+      "medium",
+      "heavy",
+      "fortified",
+      "champion"
+    ],
+    "blade": [
+      1.25,
+      1.0,
+      1.35,
+      0.75,
+      0.5,
+      1.0
+    ],
+    "pierce": [
+      1.35,
+      1.5,
+      0.8,
+      0.65,
+      0.35,
+      1.0
+    ],
+    "arcane": [
+      0.85,
+      1.2,
+      0.8,
+      1.5,
+      0.5,
+      1.0
+    ],
+    "siege": [
+      1.0,
+      0.5,
+      0.5,
+      0.75,
+      2.0,
+      0.75
+    ],
+    "astral": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "ward_constant": 100,
+  "match": {
+    "length_s": 600,
+    "muster_s": 20,
+    "lane_tiles": 60,
+    "keep_x": 1.5,
+    "gate_x": 10.0,
+    "spawn_x": 8.0,
+    "tower_x": [
+      8.0,
+      8.6,
+      9.2
+    ],
+    "siege_bell": [
+      [
+        420,
+        1.25
+      ],
+      [
+        480,
+        1.6
+      ],
+      [
+        540,
+        2.0
+      ]
+    ],
+    "keep": {
+      "hp": 4500,
+      "armor": "fortified",
+      "ward": 20,
+      "atk": "astral",
+      "dmg": 50,
+      "cd": 1.0,
+      "range": 7.0
+    },
+    "favor": {
+      "troop_kill": 0.34,
+      "hero_kill": 10,
+      "structure_kill": 8,
+      "control_per_tick": 2,
+      "shrine_cost": 100,
+      "roaring_cheer": {
+        "cost": 40,
+        "dmg_bonus": 0.2,
+        "duration_s": 15,
+        "cooldown_s": 45,
+        "requires_shrine": true
+      },
+      "healing_hymn": {
+        "cost": 40,
+        "heal_pct": 0.15,
+        "cooldown_s": 45,
+        "requires_shrine": true
+      },
+      "iron_chant": {
+        "cost": 40,
+        "damage_taken_add": -0.2,
+        "duration_s": 10,
+        "cooldown_s": 45,
+        "requires_shrine": true
+      }
+    },
+    "gate": {
+      "hp": 3000,
+      "armor": "fortified",
+      "ward": 30,
+      "atk": "blade",
+      "dmg": 0,
+      "cd": 99,
+      "range": 0
+    },
+    "home_ground": {
+      "reach": 2.0,
+      "reduction": 0.25,
+      "until_s": 420
+    },
+    "gate_breakers": [
+      "siege",
+      "hero"
+    ],
+    "gate_troop_mult": 0.25,
+    "frontage": 6,
+    "muster_bell": {
+      "min_enemies": 4,
+      "spawn_mult": 1.25,
+      "until_s": 480
+    },
+    "unit_cap": 60,
+    "final_charge": [
+      {
+        "start_s": 450,
+        "dmg_mult": 1.25,
+        "spawn_mult": 1.25,
+        "cap_bonus": 15
+      },
+      {
+        "start_s": 525,
+        "dmg_mult": 1.5,
+        "spawn_mult": 1.5,
+        "cap_bonus": 30
+      }
+    ],
+    "banner": {
+      "radius": 4.0,
+      "points_per_tick": 1,
+      "win_points": 100,
+      "structure_points": 3,
+      "keep_margin": 0.05,
+      "holder_dmg_bonus": 0.15
+    },
+    "death_burst_max_targets": 3,
+    "supply_notes": "Troops 1, Thralls 0.5, siege 2, heroes 2 (heroes do not use the cap).",
+    "breach": {
+      "supply": 12,
+      "late": [
+        [
+          480,
+          9
+        ]
+      ],
+      "keep_damage_mult": 2.5,
+      "notes": "While the attacker holds this much Supply inside the enemy Gate line, the enemy Keep loses all Ward and takes x2.5 damage."
+    },
+    "rot_heal_cut": 0.5,
+    "wrathfall": {
+      "unlock_s": 180,
+      "troop_dmg": 200,
+      "troop_pct": 0.25,
+      "hero_pct": 0.2,
+      "radius": 5.0,
+      "min_targets": 8
+    },
+    "captains_horns": {
+      "count": 3,
+      "unlock_s": 60,
+      "shared_cooldown_s": 30,
+      "horns": {
+        "retreat_horn": {
+          "move_speed_add": 0.2,
+          "duration_s": 8
+        },
+        "charge_horn": {
+          "attack_speed_add": 0.1,
+          "duration_s": 10,
+          "releases_gate_hold": true
+        },
+        "focus_horn": {
+          "duration_s": 10,
+          "applies_to": [
+            "ranged_troops",
+            "heroes"
+          ]
+        }
+      }
+    },
+    "stun_repeat": {
+      "window_s": 10,
+      "duration_mult": 0.5
+    },
+    "miss_chance_cap": 0.3,
+    "dodge_cap": 0.3
+  },
+  "economy": {
+    "start_gold": 400,
+    "tick_s": 5,
+    "base_income": 10,
+    "income_rate": {
+      "barracks": 0.03,
+      "workshop": 0.025,
+      "sanctum": 0.02,
+      "tower": 0.01,
+      "mint": 0.045
+    },
+    "tax_brackets": [
+      [
+        25,
+        0.0
+      ],
+      [
+        50,
+        0.15
+      ],
+      [
+        75,
+        0.3
+      ],
+      [
+        1000000000,
+        0.45
+      ]
+    ],
+    "sell_refund": 0.5,
+    "build_tiles": 14,
+    "tower_slots": 3,
+    "armory": {
+      "unlock_s": 180,
+      "costs": [
+        250,
+        450,
+        700
+      ],
+      "tracks": {
+        "keen_edges": {
+          "per_level": 0.08,
+          "effect": "troop and siege damage +8% per level"
+        },
+        "stout_plate": {
+          "per_level": 8,
+          "effect": "troop and siege Ward +8 per level"
+        },
+        "swift_drills": {
+          "per_level": 0.08,
+          "effect": "barracks spawn 8% faster per level"
+        }
+      }
+    },
+    "mint": {
+      "cost": 160,
+      "max": 2,
+      "unlock_s": 150
+    },
+    "elite_hall": {
+      "unlock_s": 90,
+      "max": 1,
+      "uses_build_tile": false
+    },
+    "repair": {
+      "gold_per_hp": 0.05,
+      "max_hp_per_s": 50
+    },
+    "sell_no_damage_window_s": 5
+  },
+  "heroes": {
+    "unlock_s": 45,
+    "kill_bounty": 25,
+    "types": {
+      "ironwall": {
+        "armor": "champion",
+        "ward": 60,
+        "hp": 1500,
+        "atk": "blade",
+        "dmg": 38,
+        "cd": 1.2,
+        "range": 0.9,
+        "speed": 1.9,
+        "skill": {
+          "type": "cleave",
+          "every_s": 10,
+          "dmg": 60,
+          "radius": 1.5,
+          "max": 4
+        },
+        "buyout_min": 80
+      },
+      "nightfang": {
+        "armor": "champion",
+        "ward": 25,
+        "hp": 950,
+        "atk": "pierce",
+        "dmg": 50,
+        "cd": 1.3,
+        "range": 5.5,
+        "speed": 2.2,
+        "skill": {
+          "type": "flank",
+          "bonus": 0.2,
+          "extra_range": 2.0
+        },
+        "buyout_min": 70
+      },
+      "lightmender": {
+        "armor": "champion",
+        "ward": 20,
+        "hp": 850,
+        "atk": "arcane",
+        "dmg": 26,
+        "cd": 1.5,
+        "range": 5.5,
+        "speed": 2.0,
+        "skill": {
+          "type": "heal",
+          "every_s": 2.5,
+          "amount": 70,
+          "range": 5.0
+        },
+        "buyout_min": 60
+      }
+    },
+    "free_return_s": 45,
+    "free_return_per_death_s": 15,
+    "buyout_income_ticks": 4,
+    "buyout_death_step": 0.25,
+    "buyout_min_wait_s": 15,
+    "notes": "types = simulation stand-ins for the classes ironwall, nightfang and lightmender at level 10. The game reads class data from heroes.json; tools/validate_data.py checks that the two agree."
+  },
+  "factions": {
+    "sunmarch": {
+      "name": "Sunmarch",
+      "heroes": [
+        "ironwall",
+        "nightfang"
+      ],
+      "passive": {
+        "type": "shieldwall",
+        "reduction": 0.15,
+        "radius": 1.5,
+        "min_allies": 2,
+        "name": "Dawn Wall"
+      },
+      "units": {
+        "squire": {
+          "armor": "heavy",
+          "ward": 25,
+          "hp": 378,
+          "atk": "blade",
+          "dmg": 12.9,
+          "cd": 1.2,
+          "range": 0.8,
+          "speed": 1.8,
+          "bounty": 4
+        },
+        "sun_knight": {
+          "armor": "heavy",
+          "ward": 45,
+          "hp": 742,
+          "atk": "blade",
+          "dmg": 24.6,
+          "cd": 1.2,
+          "range": 0.8,
+          "speed": 1.8,
+          "bounty": 7
+        },
+        "bowman": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 230,
+          "atk": "pierce",
+          "dmg": 22.0,
+          "cd": 1.5,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 4
+        },
+        "lightbow": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 422,
+          "atk": "arcane",
+          "dmg": 41.9,
+          "cd": 1.4,
+          "range": 6.0,
+          "speed": 2.0,
+          "bounty": 6
+        },
+        "acolyte": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 276,
+          "atk": "arcane",
+          "dmg": 20.3,
+          "cd": 1.6,
+          "range": 5.0,
+          "speed": 2.0,
+          "bounty": 4,
+          "heal": 20.8,
+          "heal_cd": 2.5
+        },
+        "dawn_priest": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 503,
+          "atk": "arcane",
+          "dmg": 41.9,
+          "cd": 1.6,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 6,
+          "heal": 40.0,
+          "heal_cd": 2.5
+        },
+        "trebuchet": {
+          "armor": "fortified",
+          "ward": 10,
+          "hp": 378,
+          "atk": "siege",
+          "dmg": 67.3,
+          "cd": 3.5,
+          "range": 9.0,
+          "speed": 1.2,
+          "bounty": 8,
+          "kind": "siege"
+        },
+        "dawn_lancer": {
+          "armor": "heavy",
+          "ward": 35,
+          "hp": 680,
+          "atk": "blade",
+          "dmg": 28.9,
+          "cd": 1.3,
+          "range": 0.8,
+          "speed": 2.6,
+          "bounty": 8
+        },
+        "sun_seraph": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 519,
+          "atk": "arcane",
+          "dmg": 37.0,
+          "cd": 1.6,
+          "range": 6.5,
+          "speed": 2.0,
+          "bounty": 8,
+          "heal": 74.5,
+          "heal_cd": 3.0
+        }
+      },
+      "lines": [
+        {
+          "id": "squire_hall",
+          "cost": 150,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "squire",
+          "up": {
+            "cost": 190,
+            "unit": "sun_knight",
+            "count": 1,
+            "name": "Knight Hall"
+          }
+        },
+        {
+          "id": "archer_lodge",
+          "cost": 140,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "bowman",
+          "up": {
+            "cost": 170,
+            "unit": "lightbow",
+            "count": 1,
+            "name": "Lightbow Gallery"
+          }
+        },
+        {
+          "id": "chapel",
+          "cost": 170,
+          "spawn_s": 20,
+          "count": 1,
+          "unit": "acolyte",
+          "up": {
+            "cost": 200,
+            "unit": "dawn_priest",
+            "count": 1,
+            "name": "Dawn Chapel"
+          }
+        }
+      ],
+      "workshop": {
+        "id": "sunforge",
+        "cost": 230,
+        "spawn_s": 30,
+        "count": 1,
+        "unit": "trebuchet"
+      },
+      "tower": {
+        "id": "lantern_tower",
+        "cost": 140,
+        "hp": 1400,
+        "armor": "fortified",
+        "ward": 20,
+        "atk": "pierce",
+        "dmg": 30,
+        "cd": 1.0,
+        "range": 6.5
+      },
+      "sanctum": {
+        "id": "sun_altar",
+        "cost": 200,
+        "type": "mass_heal",
+        "every_s": 10,
+        "targets": 4,
+        "amount": 100
+      },
+      "shrine": {
+        "id": "dawn_cathedral",
+        "type": "duplicate_spawn",
+        "every_n": 4
+      },
+      "elites": [
+        {
+          "id": "lancer_stable",
+          "name": "Lancer Stable",
+          "cost": 260,
+          "spawn_s": 24,
+          "count": 1,
+          "unit": "dawn_lancer"
+        },
+        {
+          "id": "seraph_spire",
+          "name": "Seraph Spire",
+          "cost": 280,
+          "spawn_s": 26,
+          "count": 1,
+          "unit": "sun_seraph"
+        }
+      ]
+    },
+    "marrowkin": {
+      "name": "Marrowkin",
+      "heroes": [
+        "ironwall",
+        "nightfang"
+      ],
+      "passive": {
+        "type": "bone_harvest",
+        "threshold": 12,
+        "raise_unit": "boneling",
+        "raise_count": 3,
+        "name": "Boneyard"
+      },
+      "units": {
+        "boneling": {
+          "armor": "unarmored",
+          "ward": 0,
+          "hp": 99,
+          "atk": "blade",
+          "dmg": 7.0,
+          "cd": 1.0,
+          "range": 0.8,
+          "speed": 2.2,
+          "bounty": 2,
+          "supply": 0.5,
+          "rot": 1,
+          "rot_s": 4.0
+        },
+        "rotbelly": {
+          "armor": "heavy",
+          "ward": 20,
+          "hp": 614,
+          "atk": "blade",
+          "dmg": 16.6,
+          "cd": 1.3,
+          "range": 0.8,
+          "speed": 1.8,
+          "bounty": 6,
+          "death_aoe": 40,
+          "death_radius": 1.5,
+          "rot": 1,
+          "rot_s": 4.0
+        },
+        "bone_archer": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 222,
+          "atk": "pierce",
+          "dmg": 22.4,
+          "cd": 1.4,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 3
+        },
+        "ghost_archer": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 406,
+          "atk": "arcane",
+          "dmg": 44.1,
+          "cd": 1.3,
+          "range": 6.0,
+          "speed": 2.0,
+          "bounty": 6
+        },
+        "grave_witch": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 390,
+          "atk": "arcane",
+          "dmg": 39.0,
+          "cd": 1.8,
+          "range": 5.0,
+          "speed": 2.0,
+          "bounty": 4,
+          "rot": 1,
+          "rot_s": 4.0
+        },
+        "lich": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 785,
+          "atk": "arcane",
+          "dmg": 69.5,
+          "cd": 1.8,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 7,
+          "raise_on_kill": "boneling",
+          "raise_cd": 6.0,
+          "rot": 1,
+          "rot_s": 4.0
+        },
+        "stitch_giant": {
+          "armor": "fortified",
+          "ward": 15,
+          "hp": 906,
+          "atk": "siege",
+          "dmg": 48.8,
+          "cd": 2.5,
+          "range": 1.0,
+          "speed": 1.4,
+          "bounty": 8,
+          "kind": "siege"
+        },
+        "bone_colossus": {
+          "armor": "heavy",
+          "ward": 30,
+          "hp": 1619,
+          "atk": "blade",
+          "dmg": 37.0,
+          "cd": 1.5,
+          "range": 1.0,
+          "speed": 1.6,
+          "bounty": 10,
+          "splash_r": 1.5,
+          "splash_n": 3,
+          "supply": 2,
+          "death_aoe": 80,
+          "death_radius": 2.0
+        },
+        "banshee": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 526,
+          "atk": "arcane",
+          "dmg": 49.5,
+          "cd": 1.8,
+          "range": 5.0,
+          "speed": 2.2,
+          "bounty": 7,
+          "splash_r": 1.5,
+          "splash_n": 3
+        }
+      },
+      "lines": [
+        {
+          "id": "bone_pit",
+          "cost": 90,
+          "spawn_s": 18,
+          "count": 2,
+          "unit": "boneling",
+          "up": {
+            "cost": 170,
+            "unit": "rotbelly",
+            "count": 1,
+            "extra": {
+              "unit": "boneling",
+              "count": 1
+            },
+            "name": "Rot Pit"
+          }
+        },
+        {
+          "id": "archer_crypt",
+          "cost": 130,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "bone_archer",
+          "up": {
+            "cost": 160,
+            "unit": "ghost_archer",
+            "count": 1,
+            "name": "Ghost Crypt"
+          }
+        },
+        {
+          "id": "witch_crypt",
+          "cost": 180,
+          "spawn_s": 20,
+          "count": 1,
+          "unit": "grave_witch",
+          "up": {
+            "cost": 210,
+            "unit": "lich",
+            "count": 1,
+            "name": "Lich Tomb"
+          }
+        }
+      ],
+      "workshop": {
+        "id": "stitchery",
+        "cost": 250,
+        "spawn_s": 30,
+        "count": 1,
+        "unit": "stitch_giant"
+      },
+      "tower": {
+        "id": "skull_tower",
+        "cost": 160,
+        "hp": 1200,
+        "armor": "fortified",
+        "ward": 20,
+        "atk": "arcane",
+        "dmg": 34,
+        "cd": 1.2,
+        "range": 6.0
+      },
+      "sanctum": {
+        "id": "wither_stone",
+        "cost": 200,
+        "type": "withering_aura",
+        "dps": 5,
+        "reach_from_gate": 12
+      },
+      "shrine": {
+        "id": "necropolis",
+        "type": "better_harvest",
+        "threshold": 8,
+        "extra_unit": "rotbelly"
+      },
+      "elites": [
+        {
+          "id": "colossus_pit",
+          "name": "Colossus Pit",
+          "cost": 300,
+          "spawn_s": 30,
+          "count": 1,
+          "unit": "bone_colossus"
+        },
+        {
+          "id": "wailing_tomb",
+          "name": "Wailing Tomb",
+          "cost": 260,
+          "spawn_s": 24,
+          "count": 1,
+          "unit": "banshee"
+        }
+      ]
+    },
+    "goldbanner": {
+      "name": "Goldbanner Company",
+      "heroes": [
+        "ironwall",
+        "nightfang",
+        "lightmender"
+      ],
+      "passive": {
+        "type": "free_companies",
+        "respawn_cost_mult": 0.7,
+        "respawn_delay_mult": 0.6,
+        "banner_bonus": 0.1,
+        "banner_radius": 3.0,
+        "banner_min_troops": 3,
+        "name": "Hired Heroes"
+      },
+      "units": {
+        "sellsword": {
+          "armor": "medium",
+          "ward": 15,
+          "hp": 305,
+          "atk": "blade",
+          "dmg": 15.7,
+          "cd": 1.1,
+          "range": 0.8,
+          "speed": 2.0,
+          "bounty": 4
+        },
+        "pikeman": {
+          "armor": "heavy",
+          "ward": 30,
+          "hp": 598,
+          "atk": "blade",
+          "dmg": 17.2,
+          "cd": 1.4,
+          "range": 1.5,
+          "speed": 1.8,
+          "bounty": 4
+        },
+        "crossbow": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 251,
+          "atk": "pierce",
+          "dmg": 27.2,
+          "cd": 1.6,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 4
+        },
+        "hedge_mage": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 357,
+          "atk": "arcane",
+          "dmg": 37.4,
+          "cd": 2.0,
+          "range": 5.0,
+          "speed": 2.0,
+          "bounty": 4,
+          "splash_r": 1.5,
+          "splash_n": 3
+        },
+        "ram": {
+          "armor": "fortified",
+          "ward": 15,
+          "hp": 659,
+          "atk": "siege",
+          "dmg": 50.2,
+          "cd": 2.5,
+          "range": 1.0,
+          "speed": 1.5,
+          "bounty": 7,
+          "kind": "siege"
+        },
+        "knight_errant": {
+          "armor": "heavy",
+          "ward": 40,
+          "hp": 841,
+          "atk": "blade",
+          "dmg": 31.3,
+          "cd": 1.2,
+          "range": 0.9,
+          "speed": 2.0,
+          "bounty": 8
+        },
+        "longbow_captain": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 578,
+          "atk": "pierce",
+          "dmg": 60.7,
+          "cd": 1.6,
+          "range": 7.5,
+          "speed": 2.0,
+          "bounty": 7
+        }
+      },
+      "lines": [
+        {
+          "id": "sellsword_hall",
+          "cost": 120,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "sellsword",
+          "oath": {
+            "cost": 90,
+            "hp_mult": 1.4,
+            "dmg_mult": 1.3
+          }
+        },
+        {
+          "id": "pike_yard",
+          "cost": 150,
+          "spawn_s": 20,
+          "count": 1,
+          "unit": "pikeman",
+          "oath": {
+            "cost": 90,
+            "hp_mult": 1.4,
+            "dmg_mult": 1.3
+          }
+        },
+        {
+          "id": "crossbow_range",
+          "cost": 130,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "crossbow",
+          "oath": {
+            "cost": 90,
+            "hp_mult": 1.4,
+            "dmg_mult": 1.3
+          }
+        },
+        {
+          "id": "mage_tent",
+          "cost": 170,
+          "spawn_s": 22,
+          "count": 1,
+          "unit": "hedge_mage",
+          "oath": {
+            "cost": 90,
+            "hp_mult": 1.4,
+            "dmg_mult": 1.3
+          }
+        }
+      ],
+      "workshop": {
+        "id": "ram_shed",
+        "cost": 200,
+        "spawn_s": 30,
+        "count": 1,
+        "unit": "ram"
+      },
+      "tower": {
+        "id": "guard_post",
+        "cost": 130,
+        "hp": 1200,
+        "armor": "fortified",
+        "ward": 20,
+        "atk": "pierce",
+        "dmg": 26,
+        "cd": 1.0,
+        "range": 6.0
+      },
+      "sanctum": {
+        "id": "paymaster",
+        "cost": 180,
+        "type": "hero_pay",
+        "gold_per_hero_tick": 3,
+        "respawn_delay_mult": 0.7
+      },
+      "shrine": {
+        "id": "hall_of_gold",
+        "type": "hero_oath",
+        "hero_mult": 1.15,
+        "free_respawn": 1
+      },
+      "hero_requires": {
+        "2": "sanctum"
+      },
+      "elites": [
+        {
+          "id": "errant_hall",
+          "name": "Errant Hall",
+          "cost": 260,
+          "spawn_s": 24,
+          "count": 1,
+          "unit": "knight_errant"
+        },
+        {
+          "id": "longbow_range",
+          "name": "Longbow Range",
+          "cost": 260,
+          "spawn_s": 24,
+          "count": 1,
+          "unit": "longbow_captain"
+        }
+      ]
+    },
+    "brimhorn": {
+      "name": "Brimhorn Clans",
+      "heroes": [
+        "ironwall",
+        "nightfang"
+      ],
+      "passive": {
+        "type": "bloodrage",
+        "per_missing": 0.25,
+        "max_bonus": 0.2,
+        "name": "Ember Blood"
+      },
+      "units": {
+        "ironjaw": {
+          "armor": "medium",
+          "ward": 15,
+          "hp": 257,
+          "atk": "blade",
+          "dmg": 14.7,
+          "cd": 1.1,
+          "range": 0.8,
+          "speed": 2.1,
+          "bounty": 4,
+          "splash_r": 1.0,
+          "splash_n": 3
+        },
+        "skullsplitter": {
+          "armor": "heavy",
+          "ward": 25,
+          "hp": 478,
+          "atk": "blade",
+          "dmg": 26.3,
+          "cd": 1.1,
+          "range": 0.8,
+          "speed": 2.1,
+          "bounty": 7,
+          "splash_r": 1.2,
+          "splash_n": 4
+        },
+        "harpooner": {
+          "armor": "medium",
+          "ward": 10,
+          "hp": 277,
+          "atk": "pierce",
+          "dmg": 22.3,
+          "cd": 1.5,
+          "range": 5.0,
+          "speed": 2.0,
+          "bounty": 4
+        },
+        "storm_harpooner": {
+          "armor": "medium",
+          "ward": 15,
+          "hp": 478,
+          "atk": "pierce",
+          "dmg": 42.1,
+          "cd": 1.4,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 6
+        },
+        "ash_shaman": {
+          "armor": "light",
+          "ward": 5,
+          "hp": 336,
+          "atk": "arcane",
+          "dmg": 34.1,
+          "cd": 1.8,
+          "range": 5.0,
+          "speed": 2.0,
+          "bounty": 4,
+          "splash_r": 1.0,
+          "splash_n": 2
+        },
+        "flame_seer": {
+          "armor": "light",
+          "ward": 10,
+          "hp": 596,
+          "atk": "arcane",
+          "dmg": 59.1,
+          "cd": 1.8,
+          "range": 5.5,
+          "speed": 2.0,
+          "bounty": 7,
+          "splash_r": 1.5,
+          "splash_n": 3
+        },
+        "war_mammoth": {
+          "armor": "fortified",
+          "ward": 20,
+          "hp": 1170,
+          "atk": "siege",
+          "dmg": 49.8,
+          "cd": 2.5,
+          "range": 1.2,
+          "speed": 1.5,
+          "bounty": 9,
+          "kind": "siege"
+        },
+        "lava_golem": {
+          "armor": "heavy",
+          "ward": 30,
+          "hp": 1251,
+          "atk": "blade",
+          "dmg": 28.7,
+          "cd": 1.4,
+          "range": 1.0,
+          "speed": 1.6,
+          "bounty": 10,
+          "splash_r": 1.5,
+          "splash_n": 3,
+          "supply": 2,
+          "death_aoe": 70,
+          "death_radius": 1.5
+        },
+        "wyvern_rider": {
+          "armor": "medium",
+          "ward": 15,
+          "hp": 603,
+          "atk": "pierce",
+          "dmg": 44.5,
+          "cd": 1.4,
+          "range": 4.5,
+          "speed": 2.8,
+          "bounty": 8
+        }
+      },
+      "lines": [
+        {
+          "id": "ironjaw_den",
+          "cost": 140,
+          "spawn_s": 16,
+          "count": 1,
+          "unit": "ironjaw",
+          "up": {
+            "cost": 190,
+            "unit": "skullsplitter",
+            "count": 1,
+            "name": "Skullsplitter Pit"
+          }
+        },
+        {
+          "id": "harpoon_lodge",
+          "cost": 150,
+          "spawn_s": 18,
+          "count": 1,
+          "unit": "harpooner",
+          "up": {
+            "cost": 170,
+            "unit": "storm_harpooner",
+            "count": 1,
+            "name": "Storm Lodge"
+          }
+        },
+        {
+          "id": "ash_tent",
+          "cost": 170,
+          "spawn_s": 20,
+          "count": 1,
+          "unit": "ash_shaman",
+          "up": {
+            "cost": 200,
+            "unit": "flame_seer",
+            "count": 1,
+            "name": "Flame Circle"
+          }
+        }
+      ],
+      "workshop": {
+        "id": "mammoth_pen",
+        "cost": 260,
+        "spawn_s": 32,
+        "count": 1,
+        "unit": "war_mammoth"
+      },
+      "tower": {
+        "id": "spike_tower",
+        "cost": 150,
+        "hp": 1300,
+        "armor": "fortified",
+        "ward": 20,
+        "atk": "pierce",
+        "dmg": 30,
+        "cd": 1.0,
+        "range": 6.0
+      },
+      "sanctum": {
+        "id": "quake_totem",
+        "cost": 220,
+        "type": "stun_pulse",
+        "every_s": 30,
+        "targets": 10,
+        "stun_s": 2.0,
+        "dmg": 60
+      },
+      "shrine": {
+        "id": "war_forge",
+        "type": "war_frenzy",
+        "atk_speed_mult": 1.15,
+        "move_mult": 1.1
+      },
+      "elites": [
+        {
+          "id": "lava_forge",
+          "name": "Lava Forge",
+          "cost": 300,
+          "spawn_s": 28,
+          "count": 1,
+          "unit": "lava_golem"
+        },
+        {
+          "id": "wyvern_roost",
+          "name": "Wyvern Roost",
+          "cost": 270,
+          "spawn_s": 24,
+          "count": 1,
+          "unit": "wyvern_rider"
+        }
+      ]
+    }
+  },
+  "tuning": {
+    "sunmarch": 0.9125,
+    "marrowkin": 1.0655,
+    "goldbanner": 1.1548,
+    "brimhorn": 1.1302
+  }
+}

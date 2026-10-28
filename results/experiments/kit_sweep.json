@@ -1,0 +1,192 @@
+{
+  "gravecutter:p2.0": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.508,
+    "se": 0.032,
+    "median_s": 426.9
+  },
+  "gravecutter:hp1.5": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.416,
+    "se": 0.031,
+    "median_s": 430.1
+  },
+  "gravecutter:grim40": {
+    "n": 250,
+    "ends": {
+      "keep": 239,
+      "banner": 11
+    },
+    "win": 0.356,
+    "se": 0.03,
+    "median_s": 414.29999999999995
+  },
+  "gravecutter:cut6": {
+    "n": 250,
+    "ends": {
+      "keep": 240,
+      "banner": 10
+    },
+    "win": 0.38,
+    "se": 0.031,
+    "median_s": 413.8
+  },
+  "runebinder:p2.0": {
+    "n": 250,
+    "ends": {
+      "keep": 245,
+      "banner": 5
+    },
+    "win": 0.444,
+    "se": 0.031,
+    "median_s": 434.8
+  },
+  "runebinder:hp1.5": {
+    "n": 250,
+    "ends": {
+      "keep": 237,
+      "banner": 13
+    },
+    "win": 0.344,
+    "se": 0.03,
+    "median_s": 426.85
+  },
+  "runebinder:cd4": {
+    "n": 250,
+    "ends": {
+      "keep": 239,
+      "banner": 11
+    },
+    "win": 0.336,
+    "se": 0.03,
+    "median_s": 417.95000000000005
+  },
+  "runebinder:fire80": {
+    "n": 250,
+    "ends": {
+      "keep": 236,
+      "banner": 14
+    },
+    "win": 0.336,
+    "se": 0.03,
+    "median_s": 417.29999999999995
+  },
+  "nightfang:no_unseen": {
+    "n": 250,
+    "ends": {
+      "keep": 241,
+      "banner": 9
+    },
+    "win": 0.452,
+    "se": 0.031,
+    "median_s": 432.75
+  },
+  "gravecutter:p2.0@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.552,
+    "se": 0.031,
+    "median_s": 428.85
+  },
+  "runebinder:p2.0@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.468,
+    "se": 0.032,
+    "median_s": 430.6
+  },
+  "gravecutter:p1.75@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 241,
+      "banner": 9
+    },
+    "win": 0.508,
+    "se": 0.032,
+    "median_s": 428.75
+  },
+  "runebinder:p2.5@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 238,
+      "banner": 12
+    },
+    "win": 0.528,
+    "se": 0.032,
+    "median_s": 424.35
+  },
+  "runebinder:star_low@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 232,
+      "banner": 18
+    },
+    "win": 0.296,
+    "se": 0.029,
+    "median_s": 410.35
+  },
+  "runebinder:star_low_p1.5@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 245,
+      "banner": 5
+    },
+    "win": 0.38,
+    "se": 0.031,
+    "median_s": 429.2
+  },
+  "runebinder:star_low_p2.0@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.444,
+    "se": 0.031,
+    "median_s": 434.15
+  },
+  "runebinder:star_light@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 240,
+      "banner": 10
+    },
+    "win": 0.292,
+    "se": 0.029,
+    "median_s": 404.95
+  },
+  "runebinder:star_light_p1.5@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 240,
+      "banner": 10
+    },
+    "win": 0.364,
+    "se": 0.03,
+    "median_s": 425.9
+  },
+  "runebinder:star_light_p2.0@seed91000": {
+    "n": 250,
+    "ends": {
+      "keep": 239,
+      "banner": 11
+    },
+    "win": 0.448,
+    "se": 0.031,
+    "median_s": 432.4
+  }
+}

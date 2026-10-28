@@ -1,0 +1,127 @@
+{
+  "version": "0.1.0",
+  "notes": "Each season the Conclave applies 2 rules. Each rule patches balance.json values for that season only. Simulate a rule before you ship it.",
+  "rules_per_season": 2,
+  "rules": {
+    "tower_tithe": {
+      "name": "Tower Tithe",
+      "patches": [
+        {
+          "path": "economy.income_rate.tower",
+          "mult": 0.5
+        }
+      ],
+      "text": "Towers earn half income."
+    },
+    "lean_purses": {
+      "name": "Lean Purses",
+      "patches": [
+        {
+          "path": "economy.start_gold",
+          "mult": 0.75
+        }
+      ],
+      "text": "Starting gold −25%."
+    },
+    "rich_purses": {
+      "name": "Rich Purses",
+      "patches": [
+        {
+          "path": "economy.start_gold",
+          "mult": 1.5
+        }
+      ],
+      "text": "Starting gold +50%."
+    },
+    "short_mercy": {
+      "name": "Short Mercy",
+      "patches": [
+        {
+          "path": "match.home_ground.until_s",
+          "add": -60
+        }
+      ],
+      "text": "Home Ground ends at 6:00."
+    },
+    "heavy_gates": {
+      "name": "Heavy Gates",
+      "patches": [
+        {
+          "path": "match.gate.hp",
+          "mult": 1.25
+        }
+      ],
+      "text": "Gates +25% HP."
+    },
+    "brittle_keeps": {
+      "name": "Brittle Keeps",
+      "patches": [
+        {
+          "path": "match.keep.hp",
+          "mult": 0.85
+        }
+      ],
+      "text": "Keeps −15% HP."
+    },
+    "pricey_returns": {
+      "name": "Pricey Returns",
+      "patches": [
+        {
+          "path": "heroes.buyout_income_ticks",
+          "add": 1
+        }
+      ],
+      "text": "Hero buyouts cost 1 more tick of income."
+    },
+    "crowd_fever": {
+      "name": "Crowd Fever",
+      "patches": [
+        {
+          "path": "match.favor.control_per_tick",
+          "mult": 1.5
+        }
+      ],
+      "text": "Holding the Banner gives 50% more Favor."
+    },
+    "conclave_stipend": {
+      "name": "Conclave Stipend",
+      "patches": [
+        {
+          "path": "economy.base_income",
+          "mult": 1.2
+        }
+      ],
+      "text": "Base income +20%."
+    },
+    "short_banner": {
+      "name": "Short Banner",
+      "patches": [
+        {
+          "path": "match.banner.win_points",
+          "add": -20
+        }
+      ],
+      "text": "The Banner wins at 80 points."
+    },
+    "wide_lane": {
+      "name": "Wide Lane",
+      "patches": [
+        {
+          "path": "match.frontage",
+          "add": 2
+        }
+      ],
+      "text": "2 more melee units per side can strike at once."
+    },
+    "mint_ban": {
+      "name": "Mint Ban",
+      "patches": [
+        {
+          "path": "economy.mint.max",
+          "set": 0
+        }
+      ],
+      "text": "No Mints."
+    }
+  }
+}

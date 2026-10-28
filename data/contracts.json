@@ -1,0 +1,222 @@
+{
+  "version": "0.2.0",
+  "notes": "Sponsor contracts. A sponsor is one of the launch Houses. Conditions are checked against post-match stats (see data/README.md).",
+  "sponsors": [
+    "sunmarch",
+    "marrowkin",
+    "goldbanner",
+    "brimhorn"
+  ],
+  "reward": {
+    "gold_mult_of_division_win_prize": 0.5,
+    "renown": 15,
+    "reputation": 1
+  },
+  "failure": {
+    "reputation": -1
+  },
+  "contracts": {
+    "thin_walls": {
+      "name": "Thin Walls",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "towers_built",
+          "op": "<=",
+          "value": 2
+        }
+      ],
+      "text": "Win with 2 towers or fewer."
+    },
+    "guard_the_vanguard": {
+      "name": "Guard the Vanguard",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "vanguard_deaths",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "text": "Win without your Vanguard falling."
+    },
+    "swift_siege": {
+      "name": "Swift Siege",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "win_reason",
+          "op": "==",
+          "value": "keep"
+        },
+        {
+          "stat": "match_time_s",
+          "op": "<",
+          "value": 420
+        }
+      ],
+      "text": "Break the Keep before 7:00."
+    },
+    "banner_bearer": {
+      "name": "Banner Bearer",
+      "requires_win": false,
+      "conditions": [
+        {
+          "stat": "banner_points",
+          "op": ">=",
+          "value": 60
+        }
+      ],
+      "text": "Earn 60 or more Banner Points."
+    },
+    "no_wrath": {
+      "name": "Steady Hands",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "wrathfall_used",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "text": "Win without using Wrathfall."
+    },
+    "no_buyouts": {
+      "name": "Pay No Ransom",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "buyouts",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "text": "Win without paying any hero buyout."
+    },
+    "gate_holds": {
+      "name": "The Gate Holds",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "gate_lost",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "text": "Win with your Gate still standing."
+    },
+    "hero_hunter": {
+      "name": "Hero Hunter",
+      "requires_win": false,
+      "conditions": [
+        {
+          "stat": "hero_kills",
+          "op": ">=",
+          "value": 8
+        }
+      ],
+      "text": "Take down 8 or more enemy heroes."
+    },
+    "lean_armory": {
+      "name": "Lean Armory",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "armory_levels",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "text": "Win with 1 Armory level or fewer."
+    },
+    "comeback": {
+      "name": "Comeback",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "gate_lost",
+          "op": "==",
+          "value": 1
+        }
+      ],
+      "text": "Win after losing your Gate."
+    },
+    "elite_showcase": {
+      "name": "Elite Showcase",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "elite_hall_built",
+          "op": "==",
+          "value": 1
+        }
+      ],
+      "text": "Win with an Elite Hall built."
+    },
+    "flying_colors": {
+      "name": "Flying Colors",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "faction",
+          "op": "==",
+          "value": "sponsor"
+        }
+      ],
+      "text": "Win while flying the sponsor's colors."
+    },
+    "iron_keep": {
+      "name": "Iron Keep",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "gate_lost",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "stat": "towers_built",
+          "op": "<=",
+          "value": 1
+        }
+      ],
+      "text": "Win with your Gate standing and 1 tower or fewer."
+    },
+    "mint_master": {
+      "name": "Mint Master",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "mints_built",
+          "op": ">=",
+          "value": 2
+        }
+      ],
+      "text": "Win with 2 Mints built."
+    },
+    "short_work": {
+      "name": "Short Work",
+      "requires_win": true,
+      "conditions": [
+        {
+          "stat": "match_time_s",
+          "op": "<",
+          "value": 360
+        }
+      ],
+      "text": "Win in under 6:00."
+    },
+    "crowd_pleaser": {
+      "name": "Crowd Pleaser",
+      "requires_win": false,
+      "conditions": [
+        {
+          "stat": "boons_used",
+          "op": ">=",
+          "value": 3
+        }
+      ],
+      "text": "Use 3 or more Crowd Boons."
+    }
+  }
+}

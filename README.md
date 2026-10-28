@@ -1,0 +1,47 @@
+# Bannerhold
+
+A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You are the Architect of a mercenary guild: build barracks, place towers, send heroes, and break the enemy Keep in under 10 minutes. A PvE guild career wraps the matches.
+
+**Status:** design document v2.5, data files, and a deterministic match simulation (no graphics yet).
+
+## Start here
+
+| File | What it is |
+|---|---|
+| `GDD_Bannerhold.md` | The game design document. Section 0 lists every decision and change. |
+| `data/` | Every number and every skill, relic, Edict, contract and career rule. `data/README.md` explains the format. |
+| `core/` | The match simulation (GDScript). `core/README.md` explains the rules it follows. |
+| `results/TEST_REPORT.md` | Every balance and content test, with numbers. |
+
+## Requirements
+
+- Godot **4.7.2** (standard build, not .NET): <https://github.com/godotengine/godot/releases/tag/4.7.2-stable>
+- Python 3.10 or newer (only for the batch tools)
+- Put `godot` on your PATH, or set `GODOT=/path/to/godot` for the Python tools.
+
+## Open in Godot
+
+Open Godot, choose **Import**, and select `project.godot` in this folder. There is no main scene yet; the simulation runs headless.
+
+## Run
+
+```bash
+godot --headless --path . --script res://tests/run_tests.gd                         # 30 core tests
+godot --headless --path . --script res://tools/sim_batch.gd -- --one sunmarch marrowkin 3
+python3 tools/validate_data.py                                                      # check the data files
+python3 tools/batch.py table --runs 20 --tick 100 --mode full                       # a small balance table
+tools/run_all_tests.sh                                                              # every test (about 3.5 h on 4 cores)
+```
+
+On Windows, run the shell script from Git Bash, or run its lines one by one.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `core/` | Deterministic simulation: fixed tick, integer math, seeded random, logged commands, checksums |
+| `data/` | JSON data (source of truth for numbers) |
+| `tests/` | Godot tests |
+| `tools/` | Batch runner, tuning, experiments, report and data validator |
+| `results/` | Result summaries cited by the GDD (`results/v2.4/` holds the results before the v2.5 fixes) |
+| `sim/` | The first Python lane model (history; Godot ignores it) |

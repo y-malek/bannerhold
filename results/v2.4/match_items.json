@@ -1,0 +1,82 @@
+{
+  "skill:siege_breaker": {
+    "n": 250,
+    "ends": {
+      "keep": 243,
+      "banner": 7
+    },
+    "win": 0.5,
+    "se": 0.032,
+    "median_s": 420.1
+  },
+  "ascended:soul_toll": {
+    "n": 250,
+    "ends": {
+      "keep": 246,
+      "banner": 4
+    },
+    "win": 0.464,
+    "se": 0.032,
+    "median_s": 411.35
+  },
+  "relic:banner_sash": {
+    "n": 250,
+    "ends": {
+      "keep": 242,
+      "banner": 8
+    },
+    "win": 0.612,
+    "se": 0.031,
+    "median_s": 438.45
+  },
+  "relic:kings_purse": {
+    "n": 250,
+    "ends": {
+      "keep": 248,
+      "banner": 2
+    },
+    "win": 0.544,
+    "se": 0.032,
+    "median_s": 437.4
+  },
+  "relic:lucky_coin": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.556,
+    "se": 0.031,
+    "median_s": 436.54999999999995
+  },
+  "relic:wardstone": {
+    "n": 250,
+    "ends": {
+      "keep": 246,
+      "banner": 4
+    },
+    "win": 0.572,
+    "se": 0.031,
+    "median_s": 429.95000000000005
+  },
+  "skill:rebirth": {
+    "n": 250,
+    "ends": {
+      "keep": 244,
+      "banner": 6
+    },
+    "win": 0.544,
+    "se": 0.032,
+    "median_s": 430.1
+  },
+  "skill:taunting_roar": {
+    "n": 250,
+    "ends": {
+      "keep": 245,
+      "banner": 5
+    },
+    "win": 0.556,
+    "se": 0.031,
+    "median_s": 436.2
+  }
+}
