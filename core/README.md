@@ -71,3 +71,5 @@ python3 tools/class_buff.py                                                  # c
 ## Speed
 
 CPU time per match on this machine: about 3.3 s at 20 Hz and 1.6 s at 10 Hz in stand-in mode, 1.8 s at 10 Hz in full mode; an arena skirmish takes about 0.15 s. GDScript member access on another object costs about 75 ns, so the hot loops avoid per-unit dictionaries and temporary arrays.
+
+On Windows, power throttling (EcoQoS) can park windowless background processes on efficiency cores, where a Godot worker gets about a third of a core: a batch then runs 4–15× slower, with the same results. `tools/batch.py` opts every worker it starts out of throttling. The opt-out does not reach a child process, so when `GODOT` names the `_console.exe` wrapper (which runs the engine as a child), `batch.py` starts the engine exe next to it (`Godot_v4.7.2-stable_win64.exe`); its stderr still reaches the tools. If your engine exe is somewhere else, set `GODOT` to it directly.
