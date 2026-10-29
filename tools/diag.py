@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Damage dealt and units spawned per unit type for one matchup (Godot core).
 
-    python3 tools/diag.py marrowkin goldbanner --runs 40 --tick 50
+    python3 tools/diag.py marrowkin goldbanner --runs 40 --tick 50 [--mode standin] [--seed0 5000]
+
+Full hero mode (the reference, GDD 15) is the default: each side fields its default heroes.
 
 Hero damage breakdown for a class in the second hero slot (the mirror matches of
 `experiments.py classes`): target kind and armor, source, overkill, damage to units
@@ -25,18 +27,24 @@ def main():
     ap.add_argument("fb", nargs="?")
     ap.add_argument("--runs", type=int, default=40)
     ap.add_argument("--tick", type=int, default=50)
-    ap.add_argument("--mode", default="standin")
+    ap.add_argument("--mode", default="full", choices=["standin", "full"])
     ap.add_argument("--second", help="class in the second hero slot of the treated side (full mode, mirrors)")
     ap.add_argument("--spec", default="{}", help="JSON merged into the treated hero spec (hp_mult, patches, ...)")
-    ap.add_argument("--seed0", type=int, default=81000)
+    ap.add_argument("--seed0", type=int, help="first seed (default 5000; 81000 with --second, the class test's tuning seeds)")
     a = ap.parse_args()
     if a.second:
+        a.seed0 = 81000 if a.seed0 is None else a.seed0
         heroes(a)
         return
+    a.seed0 = 5000 if a.seed0 is None else a.seed0
     jobs = []
     for r in range(a.runs):
         f = [a.fa, a.fb] if r % 2 == 0 else [a.fb, a.fa]
-        jobs.append({"seed": 5000 + r, "factions": f, "tick_ms": a.tick, "diag": True, "hero_mode": a.mode})
+        job = {"seed": a.seed0 + r, "factions": f, "tick_ms": a.tick, "diag": True, "hero_mode": a.mode}
+        if a.mode == "full":
+            # Without specs the core falls back to stand-in heroes even in full mode.
+            job["heroes"] = [batch.default_heroes(f[0]), batch.default_heroes(f[1])]
+        jobs.append(job)
     res = batch.run(jobs, f"diag_{a.fa}_{a.fb}_{a.tick}")
     wins = {a.fa: 0, a.fb: 0}
     dmg, spawned, died = {}, {}, {}

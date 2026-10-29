@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
-  "notes": "Bannerhold balance data v0.4.0 (GDD v2.4). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction.",
+  "version": "0.4.1",
+  "notes": "Bannerhold balance data v0.4.1 (GDD v2.5). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction. v0.4.1: per-unit matchup fixes for the faction pairings (GDD 7.7), not included in 'tuning'.",
   "damage_matrix": {
     "armor_types": [
       "unarmored",
@@ -365,9 +365,9 @@
         "squire": {
           "armor": "heavy",
           "ward": 25,
-          "hp": 378,
+          "hp": 397,
           "atk": "blade",
-          "dmg": 12.9,
+          "dmg": 13.5,
           "cd": 1.2,
           "range": 0.8,
           "speed": 1.8,
@@ -400,7 +400,7 @@
           "ward": 10,
           "hp": 422,
           "atk": "arcane",
-          "dmg": 41.9,
+          "dmg": 39.8,
           "cd": 1.4,
           "range": 6.0,
           "speed": 2.0,
@@ -416,7 +416,7 @@
           "range": 5.0,
           "speed": 2.0,
           "bounty": 4,
-          "heal": 20.8,
+          "heal": 14.6,
           "heal_cd": 2.5
         },
         "dawn_priest": {
@@ -429,7 +429,7 @@
           "range": 5.5,
           "speed": 2.0,
           "bounty": 6,
-          "heal": 40.0,
+          "heal": 28.0,
           "heal_cd": 2.5
         },
         "trebuchet": {
@@ -520,11 +520,11 @@
       "tower": {
         "id": "lantern_tower",
         "cost": 140,
-        "hp": 1400,
+        "hp": 1960,
         "armor": "fortified",
         "ward": 20,
         "atk": "pierce",
-        "dmg": 30,
+        "dmg": 42,
         "cd": 1.0,
         "range": 6.5
       },
@@ -534,7 +534,7 @@
         "type": "mass_heal",
         "every_s": 10,
         "targets": 4,
-        "amount": 100
+        "amount": 70
       },
       "shrine": {
         "id": "dawn_cathedral",
@@ -623,7 +623,9 @@
           "cd": 1.3,
           "range": 6.0,
           "speed": 2.0,
-          "bounty": 6
+          "bounty": 6,
+          "rot": 1,
+          "rot_s": 4.0
         },
         "grave_witch": {
           "armor": "light",
@@ -851,7 +853,7 @@
           "speed": 2.0,
           "bounty": 4,
           "splash_r": 1.5,
-          "splash_n": 3
+          "splash_n": 5
         },
         "ram": {
           "armor": "fortified",
@@ -1034,7 +1036,7 @@
           "armor": "medium",
           "ward": 10,
           "hp": 277,
-          "atk": "pierce",
+          "atk": "arcane",
           "dmg": 22.3,
           "cd": 1.5,
           "range": 5.0,
@@ -1045,8 +1047,8 @@
           "armor": "medium",
           "ward": 15,
           "hp": 478,
-          "atk": "pierce",
-          "dmg": 42.1,
+          "atk": "arcane",
+          "dmg": 37.0,
           "cd": 1.4,
           "range": 5.5,
           "speed": 2.0,
@@ -1169,11 +1171,11 @@
       "tower": {
         "id": "spike_tower",
         "cost": 150,
-        "hp": 1300,
+        "hp": 1820,
         "armor": "fortified",
         "ward": 20,
         "atk": "pierce",
-        "dmg": 30,
+        "dmg": 42,
         "cd": 1.0,
         "range": 6.0
       },
