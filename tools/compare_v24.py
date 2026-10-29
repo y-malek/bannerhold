@@ -15,7 +15,7 @@ BUDGET_RULE = "too strong: low end of the 95% range above 2 × budget; too weak:
 
 def load(d, name):
     p = os.path.join(d, name + ".json")
-    return json.load(open(p)) if os.path.exists(p) else {}
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
 def verdict(v):

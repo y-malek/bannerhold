@@ -44,7 +44,7 @@ def main():
         print(f"round {rnd}: overall {out['overall']} median {out['duration_median_s']:.0f}s "
               f"p90 {out['duration_p90_s']:.0f}s ends {out['end_reasons']} widest {widest[0]} {widest[1]['winrate_first']}",
               flush=True)
-        with open(PATH) as fh:
+        with open(PATH, encoding="utf-8") as fh:
             D = json.load(fh)
         tun = D.setdefault("tuning", {})
         for fk, wr in out["overall"].items():
@@ -52,7 +52,7 @@ def main():
             k = min(max((0.5 / wr) ** a.alpha, 1 - a.max_step), 1 + a.max_step)
             tun[fk] = round(tun.get(fk, 1.0) * k, 4)
             scale_faction(D, fk, k)
-        with open(PATH, "w") as fh:
+        with open(PATH, "w", encoding="utf-8") as fh:
             json.dump(D, fh, indent=2)
             fh.write("\n")
     print("tuning factors:", D["tuning"])

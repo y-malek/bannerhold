@@ -42,8 +42,8 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated classes")
     ap.add_argument("--set", default="", help="class=p pairs that override the fit (from kit_sweep), e.g. gravecutter=1.75")
     a = ap.parse_args()
-    res = json.load(open(RES))
-    heroes = json.load(open(HEROES))
+    res = json.load(open(RES, encoding="utf-8"))
+    heroes = json.load(open(HEROES, encoding="utf-8"))
     by_class = {}
     for k, v in res.items():
         c, p = k.split(":p")
@@ -73,7 +73,7 @@ def main():
                 cls["stats_l1"][st] = l1
                 cls["growth_per_level"][st] = g
     if a.apply:
-        with open(HEROES, "w") as f:
+        with open(HEROES, "w", encoding="utf-8") as f:
             json.dump(heroes, f, indent=2, ensure_ascii=False)
             f.write("\n")
         print("written", HEROES)
