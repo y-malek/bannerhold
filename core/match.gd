@@ -70,6 +70,8 @@ var diag := false             # record damage and spawns per unit type
 var dmg_by := {}
 var spawned := {}
 var died := {}
+var hero_dmg := {}            # diag: "side:hero" -> damage breakdown (_diag_hero)
+var _hit_by := {}             # diag: unit id -> {"side:hero": damage not yet credited to "killed"}
 var arena = null              # skirmish test mode (see _arena_setup)
 var events := [{}, {}]        # first time (ms) of key events per side
 var _arena_total := [0, 0]
@@ -748,6 +750,8 @@ func deal(att: Unit, tgt: Unit, amount := -1, atk := -1, true_dmg := false, sour
 	if diag:
 		var dk := "%d:%s" % [att.side, att.name]
 		dmg_by[dk] = dmg_by.get(dk, 0) + dmg / 1000
+		if akind == HERO or tkind == HERO:
+			_diag_hero(att, tgt, dmg, a, source)
 	if att.rot and tkind <= HERO:
 		tgt.rot_until = t + att.rot_s
 	if att.hero != null:
@@ -767,6 +771,12 @@ func kill(ent: Unit, att: Unit = null, bounty := true) -> void:
 	if diag:
 		var kk := "%d:%s" % [ent.side, ent.name]
 		died[kk] = died.get(kk, 0) + 1
+		_diag_credit(ent.id, "killed")
+		if att != null and att.kind == HERO:
+			var h: Dictionary = hero_dmg.get_or_add("%d:%s" % [att.side, att.name], {})
+			var ck: String = "kills:%s/%s" % [Heroes.KIND_NAMES[ent.kind], d.armor_names[ent.arm]]
+			h[ck] = h.get(ck, 0) + 1
+			h["kill_dps"] = h.get("kill_dps", 0) + _diag_dps(ent)
 	var owner: SideState = sides[ent.side]
 	var enemy: SideState = sides[1 - ent.side]
 	if ent.kind == TROOP or ent.kind == SIEGE:
@@ -823,6 +833,45 @@ func kill(ent: Unit, att: Unit = null, bounty := true) -> void:
 		finish(1 - ent.side, "keep")
 	if att != null and att.hero != null:
 		heroes.on_kill(att, ent)
+
+
+## Diag: a hero's damage by target ("to:kind/armor") and by source ("src:skill/attack"),
+## without overkill; overkill apart; damage taken by a hero per attacker kind.
+## Damage to a unit is credited to "killed" when it dies (by any hand), else to "survived".
+## "threat" weights damage by the target's weapon damage per second (average = threat / damage).
+func _diag_hero(att: Unit, tgt: Unit, dmg: int, a: int, source: String) -> void:
+	if tgt.kind == HERO:
+		var th: Dictionary = hero_dmg.get_or_add("%d:%s" % [tgt.side, tgt.name], {})
+		var tk: String = "taken:" + Heroes.KIND_NAMES[att.kind]
+		th[tk] = th.get(tk, 0) + dmg
+	if att.kind != HERO:
+		return
+	var hk := "%d:%s" % [att.side, att.name]
+	var h: Dictionary = hero_dmg.get_or_add(hk, {})
+	var over := maxi(0, -tgt.hp)
+	var eff := dmg - over
+	var to: String = "to:%s/%s" % [Heroes.KIND_NAMES[tgt.kind], d.armor_names[tgt.arm]]
+	h[to] = h.get(to, 0) + eff
+	var src: String = "src:%s/%s" % ["weapon" if source == "" else source, d.atk_names[a]]
+	h[src] = h.get(src, 0) + eff
+	h["overkill"] = h.get("overkill", 0) + over
+	h["threat"] = h.get("threat", 0) + eff * _diag_dps(tgt) / 1000
+	var pend: Dictionary = _hit_by.get_or_add(tgt.id, {})
+	pend[hk] = pend.get(hk, 0) + eff
+
+
+## Weapon damage per second of a unit (milli), before armor.
+func _diag_dps(u: Unit) -> int:
+	return u.dmg * u.dmg_mult / maxi(1, u.cd)
+
+
+func _diag_credit(uid: int, bucket: String) -> void:
+	var pend = _hit_by.get(uid)
+	if pend == null:
+		return
+	for hk in pend:
+		hero_dmg[hk][bucket] = hero_dmg[hk].get(bucket, 0) + pend[hk]
+	_hit_by.erase(uid)
 
 
 func heal_amount(tgt: Unit, amount: int) -> int:
@@ -1217,6 +1266,15 @@ func finish(winner: int, reason: String) -> void:
 		result["dmg_by"] = dmg_by
 		result["spawned"] = spawned
 		result["died"] = died
+		for uid in _hit_by.keys():
+			_diag_credit(uid, "survived")
+		var hd := {}
+		for hk in hero_dmg:
+			var o := {}
+			for k in hero_dmg[hk]:
+				o[k] = hero_dmg[hk][k] if String(k).begins_with("kills:") else hero_dmg[hk][k] / 1000
+			hd[hk] = o
+		result["hero_dmg"] = hd
 
 
 # ------------------------------------------------------------------ checksum

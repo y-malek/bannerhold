@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 3 other classes from Godot core tests (GDD 15.6).",
+  "version": "0.2.1",
+  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 4 other classes from Godot core tests (GDD 15.6); Runebinder's v2.5 raise was replaced by a kit change (GDD 15.4 #3).",
   "stat_formulas": {
     "max_hp": "10 * VIT",
     "damage_mult": "MGT / 100",
@@ -394,20 +394,20 @@
       },
       "speed": 2.0,
       "level10_target": {
-        "vit": 121,
-        "mgt": 167,
+        "vit": 80,
+        "mgt": 110,
         "wrd": 18,
         "hst": 100
       },
       "stats_l1": {
-        "vit": 98.6,
-        "mgt": 136.1,
+        "vit": 65.2,
+        "mgt": 89.6,
         "wrd": 15.3,
         "hst": 92
       },
       "growth_per_level": {
-        "vit": 2.48,
-        "mgt": 3.43,
+        "vit": 1.64,
+        "mgt": 2.26,
         "wrd": 0.3,
         "hst": 0.89
       },

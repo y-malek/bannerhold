@@ -7,17 +7,17 @@
     },
     "win": 0.64,
     "se": 0.03,
-    "median_s": 386.6
+    "median_s": 385.79999999999995
   },
   "legend:sable_pale_queen": {
     "n": 250,
     "ends": {
-      "keep": 240,
-      "banner": 10
+      "keep": 239,
+      "banner": 11
     },
-    "win": 0.604,
+    "win": 0.588,
     "se": 0.031,
-    "median_s": 470.75
+    "median_s": 481.4
   },
   "legend:captain_rook": {
     "n": 250,
@@ -35,7 +35,7 @@
       "keep": 249,
       "banner": 1
     },
-    "win": 0.612,
+    "win": 0.608,
     "se": 0.031,
     "median_s": 416.55
   }

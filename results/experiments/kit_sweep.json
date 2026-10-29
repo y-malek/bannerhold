@@ -188,5 +188,55 @@
     "win": 0.448,
     "se": 0.031,
     "median_s": 432.4
+  },
+  "runebinder:kit@seed120000": {
+    "n": 400,
+    "ends": {
+      "keep": 391,
+      "banner": 9
+    },
+    "win": 0.477,
+    "se": 0.025,
+    "median_s": 434.65
+  },
+  "runebinder:kit_old_focus@seed120000": {
+    "n": 400,
+    "ends": {
+      "keep": 381,
+      "banner": 19
+    },
+    "win": 0.34,
+    "se": 0.024,
+    "median_s": 419.7
+  },
+  "runebinder:kit_cd6@seed120000": {
+    "n": 400,
+    "ends": {
+      "keep": 379,
+      "banner": 21
+    },
+    "win": 0.365,
+    "se": 0.024,
+    "median_s": 431.79999999999995
+  },
+  "runebinder:kit_old_focus_cd6@seed120000": {
+    "n": 400,
+    "ends": {
+      "keep": 381,
+      "banner": 19
+    },
+    "win": 0.273,
+    "se": 0.022,
+    "median_s": 410.0
+  },
+  "runebinder:kit_p1.25@seed120000": {
+    "n": 400,
+    "ends": {
+      "keep": 394,
+      "banner": 6
+    },
+    "win": 0.542,
+    "se": 0.025,
+    "median_s": 434.15
   }
 }

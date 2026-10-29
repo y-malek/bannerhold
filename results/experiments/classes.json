@@ -52,12 +52,12 @@
   "second:runebinder": {
     "n": 300,
     "ends": {
-      "keep": 289,
-      "banner": 11
+      "keep": 294,
+      "banner": 6
     },
-    "win": 0.433,
+    "win": 0.48,
     "se": 0.029,
-    "median_s": 430.7
+    "median_s": 432.15
   },
   "second:gravecutter": {
     "n": 300,

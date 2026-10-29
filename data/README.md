@@ -104,7 +104,7 @@ The validator rejects any type or key that is not in these tables.
 | `stun` / `slow` / `taunt` | `duration_s` (+ `move`, `attack` for slow) | Crowd control |
 | `interrupt` | – | Stops a channel |
 | `leap` | – | Moves to the skill target |
-| `mark` | `damage_taken_add`, `from` (`self`/`all`), `duration_s` | Target takes more damage |
+| `mark` | `damage_taken_add`, `from` (`self`/`all`), `duration_s` | Target takes more damage. The hero's basic attacks go to its newest mark while it lives and is in attack range |
 | `execute` | `below_hp` | Kills a target below the HP fraction |
 | `reset_cooldown` | `skill`, `when`? | Readies the skill |
 | `repeat` | `times`, `effects` | Runs the inner effects `times` times |
@@ -178,6 +178,7 @@ These rules come from building the skill runtime (`core/heroes.gd`). They are [D
 - **No trigger chains:** an effect started by an event trigger (`on_hit`, `on_kill`, `on_heal`, `every_n_heals`, …) does not start other event triggers. Without this rule, Dawn Pulse (every 4th heal) heals, and its own heals count as heals, so it fires again without end. `on_lethal_damage` (Unbroken) is the one exception.
 - **`on_skill` comes only from cooldown skills.** A relic that reacts to "any skill" (Swift Hourglass) does not react to itself or to other triggered effects.
 - **Damage over time refreshes:** a `dot` from the same source and of the same `kind` replaces the running one instead of stacking.
+- **Marks refresh:** a `mark` from the same hero and skill on the same target replaces the running one instead of stacking (Runic Focus marks on every hit).
 - **Signature Rank 2** (level 10) multiplies these numbers of the signature by `effect_mult`: damage `amount` and `mult`, heal `amount` and `pct_max_hp`, mark `damage_taken_add`, taunt `duration_s`.
 - **Self conditions fixed at birth** (`self_ranged`) are decided when the hero is built. Owl Feather does nothing on a melee hero.
 - **Hero retreat:** below 25% HP a hero falls back behind its front line for up to 10 s. After 2 s without damage it regains 3% max HP per second. It returns at 50% HP. The Frenzied blunder (`no_retreat`) cancels a retreat for 5 s.
