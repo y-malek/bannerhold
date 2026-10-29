@@ -1311,8 +1311,9 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero |
-| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6) | Accept, or remove the +3% home bonus (about −5 points) |
+| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | Accept, or remove the +3% home bonus (about −5 points). Borr's jump comes with the Brimhorn changes (Arcane harpoons); check it first |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | Watch; raise Reaping Arc if a second test agrees |
+| 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | Open. Fix the arena to its own unit stats so faction tuning stops moving it, or re-price the 5 items |
 
 **#3 in detail: why Runebinder's damage did not win matches.** `tools/diag.py --second <class>` runs the class test's mirror matches and splits each hero's damage by target kind and armor, by source, by overkill, and by whether the target died later. v2.5 Runebinder (×2.3 power) against Nightfang, the other side's second hero; 400 matches (10 Hz, seeds 81000):
 
@@ -1346,6 +1347,7 @@ Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39
 
 **Confirmation on new seeds:**
 - Class test (`experiments.py classes`, seeds 95000, 300 matches): **Runebinder 48.0%** (±2.9; v2.5 with ×2.3 power: 43.3%). Every other class is unchanged to the match.
+- On the merged data with the faction levers (`balance.json` v0.4.1, 7.7): class test (seeds 95000) **48.0%** (±2.9). Kit on seeds 120000: 46.5% (±2.5); old Runic Focus 34.5%, 6 s cooldown 38.3%, both 26.0%, kit + ×1.25 power 55.5%. Arena: all 12 Runebinder skills in budget; Rune Storm / True Name +23% / +25%. Sable +10. No retune needed.
 - Each part taken back (`kit_sweep`, seeds 120000, 400 matches, ±2.5): kit 47.7%, old Runic Focus 34.0%, 6 s cooldown 36.5%, both (the v2.4 Runebinder) 27.3%, kit + ×1.25 power 54.2%. The two parts are worth more together (+20 points) than apart (+9 and +7).
 - `diag.py` on seeds 120000: Light gets 45% of Runebinder's damage (v2.5: 25%) and Heavy 21% (34%). Light kills 12.3 (Nightfang 13.2). The side's troop damage gap is −4,500 (v2.5: −16,700). Overkill is 4.7%. Damage to units that live to the end rises to 11% (v2.5: 7%).
 - Arena (v2.4 stats): all 12 Runebinder pool and Ascended skills stay in budget by the report's rule. Echo Rune +10% → +17%, Grand Glyph +16% → +24%, Quick Script +8% → +10.5%, Frost Lock +9% → +2.5%. Quick Script and Sharp Glyphs (+13.5%) sit at 2–3× the Common budget; their lower bounds stay under 2×. Rune Storm / True Name is now an even pair (+27% / +26%; v2.5: +22% / +9%).
@@ -1443,6 +1445,8 @@ Sun Duel stays below Wide Call in the arena (the cause is not checked); in full 
 | Stormwright | 42.7% | ×1.39 (×1.18 each) | 49.0% |
 | Gravecutter as Vanguard | 28.7% | – | 46.3% |
 | Brightshield / Galeblade as Vanguard | 40.0% / 39.3% | – | 51.3% / 51.7% |
+
+With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%, Brightshield 47.3%, Nightfang 53.3%, Galeblade 52.0%, Lightmender 49.3%, Runebinder 48.0%, Gravecutter 48.0%, Stormwright 52.3%; as Vanguard: Brightshield 54.7%, Gravecutter 47.0%, Galeblade 54.7% (±2.9). Every class is within 2 standard errors of 50%.
 
 **Method:** each class was run at ×1.0, ×1.25 and ×1.5 power (HP and damage × √p); the raise is where the curve crosses 50%. Gravecutter and Runebinder did not reach 50% at ×1.5, so they were also run at ×1.75 to ×2.5 on a second seed set. Kit changes for those two (damage, cooldown, a stronger Grim Focus, a faster Final Cut, Star aimed at the weakest or a Light enemy) moved nothing. For Runebinder they did once its attacks were aimed at Light enemies (15.4 #3).
 

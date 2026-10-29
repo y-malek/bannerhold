@@ -192,51 +192,51 @@
   "runebinder:kit@seed120000": {
     "n": 400,
     "ends": {
-      "keep": 391,
-      "banner": 9
+      "keep": 384,
+      "banner": 16
     },
-    "win": 0.477,
+    "win": 0.465,
     "se": 0.025,
-    "median_s": 434.65
+    "median_s": 435.9
   },
   "runebinder:kit_old_focus@seed120000": {
     "n": 400,
     "ends": {
-      "keep": 381,
-      "banner": 19
+      "keep": 363,
+      "banner": 37
     },
-    "win": 0.34,
+    "win": 0.345,
     "se": 0.024,
-    "median_s": 419.7
+    "median_s": 427.15
   },
   "runebinder:kit_cd6@seed120000": {
     "n": 400,
     "ends": {
-      "keep": 379,
-      "banner": 21
+      "keep": 374,
+      "banner": 26
     },
-    "win": 0.365,
+    "win": 0.383,
     "se": 0.024,
-    "median_s": 431.79999999999995
+    "median_s": 430.0
   },
   "runebinder:kit_old_focus_cd6@seed120000": {
     "n": 400,
     "ends": {
-      "keep": 381,
-      "banner": 19
+      "keep": 368,
+      "banner": 32
     },
-    "win": 0.273,
+    "win": 0.26,
     "se": 0.022,
-    "median_s": 410.0
+    "median_s": 419.75
   },
   "runebinder:kit_p1.25@seed120000": {
     "n": 400,
     "ends": {
-      "keep": 394,
-      "banner": 6
+      "keep": 383,
+      "banner": 17
     },
-    "win": 0.542,
+    "win": 0.555,
     "se": 0.025,
-    "median_s": 434.15
+    "median_s": 435.6
   }
 }
