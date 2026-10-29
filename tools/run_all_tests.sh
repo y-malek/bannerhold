@@ -10,7 +10,7 @@ export GODOT
 step() { echo "=== $(date +%H:%M:%S) $*"; "$@"; }
 step "$PY" tools/validate_data.py --quiet
 step "$GODOT" --headless --path . --script res://tests/run_tests.gd
-step "$PY"tools/experiments.py baseline --tick 50 --runs 100
+step "$PY"tools/experiments.py baseline --tick 50 --runs 300
 step "$PY"tools/experiments.py contracts --tick 50
 step "$PY"tools/batch.py table --runs 100 --tick 100 --mode full --elites --json results/godot_full_elites_10hz.json
 step "$PY"tools/timeline.py --runs 60 --tick 100 --json results/timeline.json

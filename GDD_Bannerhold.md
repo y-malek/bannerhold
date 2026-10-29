@@ -6,7 +6,7 @@
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
 **Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested
 
-**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.0 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
+**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.1 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
 **Simulation:** the Godot core (`core/`, see `core/README.md`) is the reference. `sim/` is the first Python model; it is kept for history (section 15.0).
 
@@ -89,6 +89,7 @@ Decisions (Youssef): apply the fix batch, keep the hero retreat rule, keep the B
 | 8 | Temperament prices follow measured value (8.7) | – |
 | 9 | Rival hero levels 6 / 15 / 20 / 25 / 29 (9.1) | Win rate from levels alone: 46–54% per division (v2.4: 58–77%) |
 | 10 | Faction balance re-checked at 20 Hz (15.2) | Within 2 points of v2.4; the 4 pairings outside 40–60 are unchanged (15.4 #1) |
+| 11 | Faction matchups fixed with per-unit levers (`balance.json` v0.4.1; 7.7): Arcane harpoons, Hedge Mage splash, stronger Lantern and Spike Towers, Sunmarch heals −30% and Squire +5%, Ghost Archer Rot, Lightbow −5% | Every pairing 43–57%, every faction 47–53% on seeds not used for tuning (v2.5: 4 pairings outside 40–60). Class results unchanged within noise (15.2) |
 
 ---
 
@@ -377,7 +378,7 @@ Unlocks at 3:00. Each track has 3 levels, which cost 250, 450, and 700 gold.
 
 **Favor → Renown:** after the match, every 12 Favor **earned** gives 1 **Renown** (rounded down). Favor counts whether you spent it or not, so a Crowd Boon costs no Renown.
 
-- **Sim data:** a side earns 268 Favor per match on average (winners 358, losers 178; 1,000 matches, Godot core) [SIM]. That is about 22 Renown per match from Favor. The Python model gave 305.
+- **Sim data:** a side earns 272 Favor per match on average (winners 364, losers 181; 3,000 matches, Godot core, `balance.json` v0.4.1) [SIM]. That is about 22 Renown per match from Favor. The Python model gave 305.
 - **Why not 1:1 for unspent Favor (v2.2):** it paid players to skip Boons, and it reached 200 Renown in 2–3 matches.
 
 ---
@@ -480,20 +481,20 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | Archer Lodge | 140 | 18 s | 1 Bowman | Lightbow Gallery +170 → Lightbow |
 | Chapel | 170 | 20 s | 1 Acolyte | Dawn Chapel +200 → Dawn Priest |
 | Sunforge (siege) | 230 | 30 s | 1 Trebuchet | – |
-| Lantern Tower | 140 | – | 1,400 HP; Pierce 30 per 1.0 s; range 6.5 | – |
-| Sun Altar (Sanctum) | 200 | – | Every 10 s: heals the 4 most injured allies for 100 | – |
+| Lantern Tower | 140 | – | 1,960 HP; Pierce 42 per 1.0 s; range 6.5 | – |
+| Sun Altar (Sanctum) | 200 | – | Every 10 s: heals the 4 most injured allies for 70 | – |
 | **Shrine: Dawn Cathedral** | 100 Favor | – | Every 4th spawn of each barracks adds 1 extra unit | – |
 | Elite: Lancer Stable | 260 | 24 s | 1 Dawn Lancer | – |
 | Elite: Seraph Spire | 280 | 26 s | 1 Sun Seraph | – |
 
 | Unit | Tier | Armor | Ward | HP | Attack | Dmg | Interval | Range | Speed | Bounty | Special |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Squire | T1 | Heavy | 25 | 378 | Blade | 12.9 | 1.2 | 0.8 | 1.8 | 4 | Dawn Wall |
+| Squire | T1 | Heavy | 25 | 397 | Blade | 13.5 | 1.2 | 0.8 | 1.8 | 4 | Dawn Wall |
 | Sun Knight | T2 | Heavy | 45 | 742 | Blade | 24.6 | 1.2 | 0.8 | 1.8 | 7 | Dawn Wall |
 | Bowman | T1 | Light | 5 | 230 | Pierce | 22 | 1.5 | 5.5 | 2.0 | 4 | – |
-| Lightbow | T2 | Light | 10 | 422 | Arcane | 41.9 | 1.4 | 6.0 | 2.0 | 6 | Arrows of light |
-| Acolyte | T1 | Light | 5 | 276 | Arcane | 20.3 | 1.6 | 5.0 | 2.0 | 4 | Heals 20.8 every 2.5 s |
-| Dawn Priest | T2 | Light | 10 | 503 | Arcane | 41.9 | 1.6 | 5.5 | 2.0 | 6 | Heals 40 every 2.5 s |
+| Lightbow | T2 | Light | 10 | 422 | Arcane | 39.8 | 1.4 | 6.0 | 2.0 | 6 | Arrows of light |
+| Acolyte | T1 | Light | 5 | 276 | Arcane | 20.3 | 1.6 | 5.0 | 2.0 | 4 | Heals 14.6 every 2.5 s |
+| Dawn Priest | T2 | Light | 10 | 503 | Arcane | 41.9 | 1.6 | 5.5 | 2.0 | 6 | Heals 28 every 2.5 s |
 | Trebuchet | Siege | Fortified | 10 | 378 | Siege | 67.3 | 3.5 | 9.0 | 1.2 | 8 | Targets structures first |
 | Dawn Lancer | Elite | Heavy | 35 | 680 | Blade | 28.9 | 1.3 | 0.8 | 2.6 | 8 | Fast heavy cavalry |
 | Sun Seraph | Elite | Light | 10 | 519 | Arcane | 37 | 1.6 | 6.5 | 2.0 | 8 | Heals 74.5 every 3 s |
@@ -505,7 +506,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 - **Passive: Boneyard.**
   - Every troop that dies in Marrowkin's half gives 1 Bone. This counts both sides, but never raised units.
   - At 12 Bones, 3 Bonelings rise at the Gate. Raised units count toward the cap.
-- **Passive: Rot.** Bonelings, Rotbellies, Grave Witches, and Liches apply Rot. Their target receives 50% less healing for 4 s.
+- **Passive: Rot.** Bonelings, Rotbellies, Ghost Archers, Grave Witches, and Liches apply Rot. Their target receives 50% less healing for 4 s.
 - **Strong at:** grinding fights near its own half; wearing down Heavy lines with Arcane.
 - **Weak against:** steady Heavy lines with Pierce support (Sunmarch) and cleave (Brimhorn).
 
@@ -526,7 +527,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | Boneling | T1 | Unarmored | 0 | 99 | Blade | 7 | 1.0 | 0.8 | 2.2 | 2 | Supply 0.5; Rot |
 | Rotbelly | T2 | Heavy | 20 | 614 | Blade | 16.6 | 1.3 | 0.8 | 1.8 | 6 | Rot; death burst 40 to max 3 within 1.5 |
 | Bone Archer | T1 | Light | 5 | 222 | Pierce | 22.4 | 1.4 | 5.5 | 2.0 | 3 | – |
-| Ghost Archer | T2 | Light | 10 | 406 | Arcane | 44.1 | 1.3 | 6.0 | 2.0 | 6 | Spectral arrows |
+| Ghost Archer | T2 | Light | 10 | 406 | Arcane | 44.1 | 1.3 | 6.0 | 2.0 | 6 | Spectral arrows; Rot |
 | Grave Witch | T1 | Light | 5 | 390 | Arcane | 39 | 1.8 | 5.0 | 2.0 | 4 | Rot |
 | Lich | T2 | Light | 10 | 785 | Arcane | 69.5 | 1.8 | 5.5 | 2.0 | 7 | Rot; raises 1 Boneling per kill (6 s cooldown) |
 | Stitch Giant | Siege | Fortified | 15 | 906 | Siege | 48.8 | 2.5 | 1.0 | 1.4 | 8 | Melee siege |
@@ -563,7 +564,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | Sellsword | T1 | Medium | 15 | 305 | Blade | 15.7 | 1.1 | 0.8 | 2.0 | 4 | – |
 | Pikeman | T1 | Heavy | 30 | 598 | Blade | 17.2 | 1.4 | 1.5 | 1.8 | 4 | Reach |
 | Crossbow | T1 | Light | 5 | 251 | Pierce | 27.2 | 1.6 | 5.5 | 2.0 | 4 | – |
-| Hedge Mage | T1 | Light | 5 | 357 | Arcane | 37.4 | 2.0 | 5.0 | 2.0 | 4 | Splash 3 within 1.5 |
+| Hedge Mage | T1 | Light | 5 | 357 | Arcane | 37.4 | 2.0 | 5.0 | 2.0 | 4 | Splash 5 within 1.5 |
 | Ram | Siege | Fortified | 15 | 659 | Siege | 50.2 | 2.5 | 1.0 | 1.5 | 7 | Melee siege |
 | Knight Errant | Elite | Heavy | 40 | 841 | Blade | 31.3 | 1.2 | 0.9 | 2.0 | 8 | Wandering champion |
 | Longbow Captain | Elite | Light | 10 | 578 | Pierce | 60.7 | 1.6 | 7.5 | 2.0 | 7 | Longest troop range |
@@ -582,7 +583,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | Harpoon Lodge | 150 | 18 s | 1 Harpooner | Storm Lodge +170 → Storm Harpooner |
 | Ash Tent | 170 | 20 s | 1 Ash Shaman | Flame Circle +200 → Flame Seer |
 | Mammoth Pen (siege) | 260 | 32 s | 1 War Mammoth | – |
-| Spike Tower | 150 | – | 1,300 HP; Pierce 30 per 1.0 s; range 6 | – |
+| Spike Tower | 150 | – | 1,820 HP; Pierce 42 per 1.0 s; range 6 | – |
 | Quake Totem (Sanctum) | 220 | – | Every 30 s: the 10 most advanced enemy troops take 60 damage and are stunned for 2 s | – |
 | **Shrine: War Forge** | 100 Favor | – | Troops +15% attack speed, +10% move speed | – |
 | Elite: Lava Forge | 300 | 28 s | 1 Lava Golem | – |
@@ -592,8 +593,8 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Ironjaw | T1 | Medium | 15 | 257 | Blade | 14.7 | 1.1 | 0.8 | 2.1 | 4 | Cleave 3 within 1.0 |
 | Skullsplitter | T2 | Heavy | 25 | 478 | Blade | 26.3 | 1.1 | 0.8 | 2.1 | 7 | Cleave 4 within 1.2 |
-| Harpooner | T1 | Medium | 10 | 277 | Pierce | 22.3 | 1.5 | 5.0 | 2.0 | 4 | – |
-| Storm Harpooner | T2 | Medium | 15 | 478 | Pierce | 42.1 | 1.4 | 5.5 | 2.0 | 6 | – |
+| Harpooner | T1 | Medium | 10 | 277 | Arcane | 22.3 | 1.5 | 5.0 | 2.0 | 4 | Ember harpoons |
+| Storm Harpooner | T2 | Medium | 15 | 478 | Arcane | 37 | 1.4 | 5.5 | 2.0 | 6 | Storm harpoons |
 | Ash Shaman | T1 | Light | 5 | 336 | Arcane | 34.1 | 1.8 | 5.0 | 2.0 | 4 | Splash 2 within 1.0 |
 | Flame Seer | T2 | Light | 10 | 596 | Arcane | 59.1 | 1.8 | 5.5 | 2.0 | 7 | Splash 3 within 1.5 |
 | War Mammoth | Siege | Fortified | 20 | 1,170 | Siege | 49.8 | 2.5 | 1.2 | 1.5 | 9 | Melee siege |
@@ -618,7 +619,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
    | Goldbanner | 1.18 | 1.15 |
    | Brimhorn | 1.10 | 1.13 |
 
-   The unit tables in 7.2–7.5 show the v2.4 numbers.
+   The unit tables in 7.2–7.5 show the v2.4 numbers plus the matchup fixes in item 4.
 
 3. **Measured fixes in v2.1:**
    - **Rotbelly death burst cut from 60 to 40.** Experiments showed it alone swung Marrowkin vs Brimhorn from 10% to 76%.
@@ -626,6 +627,18 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
    - **Sunmarch unit heals −30%, other stats +4%.** This moved power from healing into stats.
    - **Brimhorn cleave raised** (Ironjaw 3 targets, Skullsplitter 4) and the **Quake Totem** now damages as well as stuns. Both give Brimhorn anti-swarm tools.
    - **Ghost Archer deals Arcane damage.** It mirrors Sunmarch's Lightbow.
+
+4. **Matchup fixes after v2.5** (`balance.json` v0.4.1; 15.4 #1). The pairings formed a cycle, Sunmarch > Brimhorn > Marrowkin > Goldbanner > Sunmarch, which no faction-wide factor can fix. `tools/diag.py` (damage, spawns and deaths per unit) showed which units decide each pairing. Each change below was then measured alone on the three pairings it touches (400 matches per pairing, same seeds as the base), then in combination; final results on new seeds in 15.2.
+
+   | Change | Why (measured alone, points for the first faction) |
+   |---|---|
+   | **Harpooner and Storm Harpooner deal Arcane** (ember and storm harpoons); Storm Harpooner damage 42.1 → 37 | Brimhorn's Pierce did ×0.65 to Sunmarch's Heavy front, and its Pierce harpoons were its swarm-killer vs Marrowkin's Bonelings (Arcane ×0.85 vs Unarmored). Both lines Arcane at full damage: Sunmarch vs Brimhorn −23, Goldbanner vs Brimhorn −20, Marrowkin vs Brimhorn +4. Storm Harpooner damage is the dial for all three Brimhorn pairings (×0.85 to ×1.0 moved Sunmarch vs Brimhorn by 12 points). The T2 line now mirrors the Lightbow and the Ghost Archer |
+   | **Hedge Mage splash 3 → 5 targets** | Goldbanner had no answer to the Boneling swarm (45% of its damage went into Bonelings). Marrowkin vs Goldbanner −12; side effects Sunmarch vs Goldbanner −7, Goldbanner vs Brimhorn +7, which the tower changes offset |
+   | **Lantern Tower and Spike Tower: HP and damage ×1.4** (Pierce 30 → 42) | Towers hold off Goldbanner's hero dives in the short Sunmarch and Brimhorn matches. Lantern Tower ×1.25: Sunmarch vs Goldbanner +11 (vs Marrowkin +4, vs Brimhorn +4). Spike Tower ×1.4: Goldbanner vs Brimhorn −4, other pairings within 1.5 |
+   | **All Sunmarch heals −30%** (Acolyte 20.8 → 14.6, Dawn Priest 40 → 28, Sun Altar 100 → 70), **Squire HP and damage +5%** | Moves Sunmarch power from late sustain, which decides the Marrowkin match, to its Tier 1 front, which decides the Brimhorn match (unit heals −30%: vs Marrowkin −8, vs Goldbanner −5, vs Brimhorn −3; Sun Altar −30%: vs Marrowkin −2, others within 1; Squire +15%: vs Brimhorn +19, vs Goldbanner +9, vs Marrowkin +9) |
+   | **Ghost Archer applies Rot**; **Lightbow damage 41.9 → 39.8** (−5%) | Sunmarch vs Marrowkin stayed at 57–60% on new seeds after the changes above. Ghost Archer Rot: vs Marrowkin −2, the other Marrowkin pairings unchanged. Lightbow −5%: vs Marrowkin −2, vs Goldbanner −3, vs Brimhorn −3; it gives back part of what the Lantern Tower added |
+
+   Levers that were tested and dropped: Rot on the Flame Seer, Flame Seer splash, Storm Harpooner range, Pikeman or Sellsword cleave, Rotbelly death burst, Lich damage (all within noise or the wrong way). Rotbelly Medium armor (Sunmarch vs Marrowkin −34, Marrowkin vs Brimhorn +20) and Rotbelly HP +15% (vs Sunmarch −6 but Marrowkin vs Goldbanner +4, vs Brimhorn +6) moved too much at once. A −5% Ghost Archer damage trim was in the first candidate set; on new seeds it left Sunmarch vs Marrowkin at 57%, so it was taken back out. Pikeman Medium armor helped against Pierce-heavy Brimhorn only while its harpoons dealt Pierce; with Arcane harpoons it raised Goldbanner vs Brimhorn to 64%. Not changed: heroes, skills, relics, Edicts, faction passives, Shrines and the Elite units (the Sun Seraph keeps its heal).
 
 ### 7.8 Faction roadmap (after launch)
 
@@ -1191,7 +1204,7 @@ bannerhold/
 - **Not modeled yet:** lane width and flanking paths, Captain's Horns, Repair, Sync, selling, priority rules.
 - **Result files:** `results/` (summaries) and `results/TEST_REPORT.md` (every content test). `sim/results*.json` are the old Python results.
 
-**Sampling error:** ±1.6 points for an overall faction rate (1,000 matches), ±5 points for one pairing (100 matches), ±2.9 points for one content test (300 matches).
+**Sampling error:** ±1.6 points for an overall faction rate (1,000 matches), ±5 points for one pairing (100 matches), ±2.9 points for one pairing or one content test (300 matches), ±2.2 points for one pairing at 500 matches. From v0.4.1 the reference baseline runs 300 matches per pairing (`tools/experiments.py baseline --tick 50 --runs 300`): at 100, a perfectly even pairing still lands outside 40–60 one time in 20.
 
 ### 15.0 From the Python model to the Godot core
 
@@ -1227,42 +1240,48 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 
 ### 15.1 Match length and endings
 
-| Measure | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
-|---|---|---|
-| Median length | 7:10 | 7:18 |
-| 10th / 90th percentile | 5:28 / 8:09 | 5:35 / 8:13 |
-| **Keep destroyed** | 95.2% | 95.0% |
-| Banner (100 points) | 4.8% | 5.0% |
-| Verdict | 0.0% | 0.0% |
-| Draw | 0.0% | 0.0% |
+| Measure | Base (20 Hz, v0.4.1) | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
+|---|---|---|---|
+| Median length | 7:13 | 7:10 | 7:18 |
+| 10th / 90th percentile | 5:35 / 8:12 | 5:28 / 8:09 | 5:35 / 8:13 |
+| **Keep destroyed** | 93.1% | 95.2% | 95.0% |
+| Banner (100 points) | 6.9% | 4.8% | 5.0% |
+| Verdict | 0.0% | 0.0% | 0.0% |
+| Draw | 0.0% | 0.0% | 0.0% |
 
 ### 15.2 Faction win rates
 
-The v2.5 hero changes did not move faction balance: every faction and pairing is within 2 points of v2.4 (Lightmender, the only changed class in a default line-up, is Goldbanner's third hero).
+**Matchup fixes (`balance.json` v0.4.1, 7.7).** In v2.5, 4 of 6 pairings were outside 40–60. After the unit changes in 7.7, all 6 pairings are between 43% and 57% and every faction is between 47% and 53%. Both result columns use seeds that were not used to choose any change: the reference baseline (300 matches per pairing) and a separate check (500 per pairing, seeds from 900001). "Same seeds" re-runs the 100 seeds per pairing that gave the v2.5 numbers.
 
-| Faction | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
-|---|---|---|
-| Sunmarch | 47.7% | 53.0% |
-| Marrowkin | 57.0% | 54.7% |
-| Goldbanner Company | 49.3% | 49.7% |
-| Brimhorn Clans | 46.0% | 42.7% |
+| Faction | v2.5 (20 Hz) | v0.4.1 baseline (20 Hz) | v0.4.1 new seeds (20 Hz) | With Elites (10 Hz, v2.4) |
+|---|---|---|---|---|
+| Sunmarch | 47.7% | 47.0% | 49.7% | 53.0% |
+| Marrowkin | 57.0% | 48.6% | 47.8% | 54.7% |
+| Goldbanner Company | 49.3% | 52.8% | 50.5% | 49.7% |
+| Brimhorn Clans | 46.0% | 51.7% | 51.9% | 42.7% |
 
-| Pairing (first faction wins) | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
-|---|---|---|
-| Sunmarch vs Marrowkin | 38.0% | 51.0% |
-| Sunmarch vs Goldbanner | 39.0% | 41.0% |
-| Sunmarch vs Brimhorn | 66.0% | 67.0% |
-| Marrowkin vs Goldbanner | 69.0% | 72.0% |
-| Marrowkin vs Brimhorn | 40.0% | 43.0% |
-| Goldbanner vs Brimhorn | 56.0% | 62.0% |
+| Pairing (first faction wins) | v2.5 (100) | v0.4.1, same seeds (100) | v0.4.1 baseline (300) | v0.4.1 new seeds (500) | With Elites (10 Hz, v2.4) |
+|---|---|---|---|---|---|
+| Sunmarch vs Marrowkin | 38.0% | 44.0% | 52.7% | 56.6% | 51.0% |
+| Sunmarch vs Goldbanner | 39.0% | 42.0% | 45.0% | 47.8% | 41.0% |
+| Sunmarch vs Brimhorn | 66.0% | 44.0% | 43.3% | 44.8% | 67.0% |
+| Marrowkin vs Goldbanner | 69.0% | 51.0% | 49.7% | 51.4% | 72.0% |
+| Marrowkin vs Brimhorn | 40.0% | 46.0% | 48.7% | 48.6% | 43.0% |
+| Goldbanner vs Brimhorn | 56.0% | 52.0% | 53.0% | 50.8% | 62.0% |
 
-**Side bias:** mirror matches give side 0 48.7% (400 matches).
+- **Least even:** Sunmarch vs Marrowkin, 55% over both seed sets (±1.8). Sunmarch vs Brimhorn now leans Brimhorn (44%), the direction of the roster intent (7.1).
+- **On the same 100 seeds**, Sunmarch's total reads 43.3% (±2.9): the 100-match baseline is too small to judge a faction against a 45% line, hence the 300-match reference (15, sampling error).
+- **The With Elites column is v2.4 data**, before these fixes; the Elites table was not re-run.
+- **v2.5 note:** the v2.5 hero changes did not move faction balance; every faction and pairing was within 2 points of v2.4.
+- **Checks on other results:** contracts and the Renown pace, re-derived from the new baseline, moved by 2 points or less (Iron Keep 41% of wins, Hero Hunter 31% of matches, Banner Bearer 39%; Favor 272 per match). The class test (15.6), re-run on its own seeds (300 matches per class): every class within 1.5 standard errors of v2.5; the largest move is Galeblade as second hero, +5.7 (±4.1); mean shift +1.9 (±1.2).
+
+**Side bias:** mirror matches give side 0 50.2% (1,200 matches).
 
 | AI style | Win rate |
 |---|---|
-| balanced | 50.6% |
-| greed | 37.1% |
-| rush | 62.1% |
+| balanced | 52.2% |
+| greed | 38.4% |
+| rush | 59.4% |
 
 ### 15.3 Typical match rhythm (medians, first time either side does it, 10 Hz)
 
@@ -1282,11 +1301,11 @@ The v2.5 hero changes did not move faction balance: every faction and pairing is
 
 | # | Issue | Evidence | Status or next step |
 |---|---|---|---|
-| 1 | **4 of 6 pairings are outside 40–60** | Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz, v2.5) | Open. Matchup levers per unit, as in v2.1 (7.7), measured with `tools/diag.py` |
+| 1 | **4 of 6 pairings were outside 40–60** | v2.5: Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz). Factions 46.0–57.0% | Fixed in `balance.json` v0.4.1 with per-unit matchup levers (7.7). On seeds not used for tuning (3,000 + 3,000 matches): every pairing 43–57%, every faction 47–53% (15.2). Least even: Sunmarch vs Marrowkin, 55% (±1.8). Brimhorn's harpoons now deal Arcane (open decision 17 #3) |
 | 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
 | 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ends at 43% (±2.9) | Raised with stats in v2.5 (stopgap). Next: find why Runebinder's damage does not win matches (`tools/diag.py` per hero), then redesign its kit and take back the extra stats |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54%. Check with real XP when the career is built |
-| 5 | **Economy-first play is weak** | AI style win rates: rush 62%, balanced 51%, economy-first 37% | Open. As in v2.1: test a Mint without a build tile |
+| 5 | **Economy-first play is weak** | AI style win rates: rush 59%, balanced 52%, economy-first 38% (v0.4.1; v2.5: 62 / 51 / 37) | Open. As in v2.1: test a Mint without a build tile |
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | Open. Accept, or make the Breach weaker so the Keep's HP counts |
 | 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | Open decision (17 #2) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
@@ -1450,6 +1469,7 @@ Sun Duel stays below Wide Call in the arena (the cause is not checked); in full 
 |---|---|---|
 | 1 | Price and business model | Premium, no microtransactions |
 | 2 | Budget for flat +10% stat Commons (Blessed Plate, Sunstone Ring and others: +7% to +14% power, twice the Common budget) | Treat them as +10% items; move them to Rare or cut them to +5%. Not changed in v2.5. |
+| 3 | Brimhorn's Harpooner and Storm Harpooner deal Arcane (ember and storm harpoons; 7.7). Brimhorn now has no Pierce troops, and its ranged lines share the Arcane type with its casters | Keep: it fixed 3 pairings at once, and the Tier 2 line now mirrors the Lightbow and the Ghost Archer. Alternative: keep Pierce on one line and find another lever; tested alone, Storm Harpooner Arcane made Marrowkin vs Brimhorn 31% |
 
 **Closed in v2.5 (Youssef):** keep the Banner win at 100 points; apply the content fix batch (done, 15.6); keep the hero retreat rule. See 0.5.
 
@@ -1541,6 +1561,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | New [DESIGN] runtime rule: healers keep heal reach (8.3) | Owl Feather pushed Lightmender out of heal range |
 | Retreat rule and the Banner win at 100 points kept; open decisions renumbered (17) | Decisions (Youssef) |
 | Section 15 updated: v2.5 baseline (15.1, 15.2), known issues (15.4), before and after (15.6). v2.4 results kept in `results/v2.4/` | Re-test of the fix batch |
+| Faction matchup fixes (`balance.json` v0.4.1; 7.2–7.5, 7.7); reference baseline at 300 matches per pairing (15.1, 15.2); 15.4 #1 fixed; new open decision 17 #3. `tools/diag.py` runs full hero mode by default and gives each side its default heroes | 15.4 #1: 4 of 6 pairings outside 40–60. Without hero specs, `diag.py --mode full` fell back to the stand-in heroes |
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 
 ### 19.1 v2.3 → v2.4
