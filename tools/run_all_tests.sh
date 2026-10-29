@@ -10,20 +10,20 @@ export GODOT
 step() { echo "=== $(date +%H:%M:%S) $*"; "$@"; }
 step "$PY" tools/validate_data.py --quiet
 step "$GODOT" --headless --path . --script res://tests/run_tests.gd
-step "$PY"tools/experiments.py baseline --tick 50 --runs 300
-step "$PY"tools/experiments.py contracts --tick 50
-step "$PY"tools/batch.py table --runs 100 --tick 100 --mode full --elites --json results/godot_full_elites_10hz.json
-step "$PY"tools/timeline.py --runs 60 --tick 100 --json results/timeline.json
-step "$PY"tools/experiments.py arena --n 120
-step "$PY"tools/experiments.py retreat --n 300
-step "$PY"tools/experiments.py boons --n 300
-step "$PY"tools/experiments.py classes --n 300 --seed0 95000
-step "$PY"tools/experiments.py levels --n 250
-step "$PY"tools/experiments.py career
-step "$PY"tools/experiments.py edicts --n 300
-step "$PY"tools/experiments.py legends --n 250
-step "$PY"tools/experiments.py match_items --n 250
-step "$PY"tools/experiments.py match_items2 --n 250
-step "$PY"tools/experiments.py conclave --runs 20
-step "$PY"tools/report.py
+step "$PY" tools/experiments.py baseline --tick 50 --runs 300
+step "$PY" tools/experiments.py contracts --tick 50
+step "$PY" tools/batch.py table --runs 100 --tick 100 --mode full --elites --json results/godot_full_elites_10hz.json
+step "$PY" tools/timeline.py --runs 60 --tick 100 --json results/timeline.json
+step "$PY" tools/experiments.py arena --n 120
+step "$PY" tools/experiments.py retreat --n 300
+step "$PY" tools/experiments.py boons --n 300
+step "$PY" tools/experiments.py classes --n 300 --seed0 95000
+step "$PY" tools/experiments.py levels --n 250
+step "$PY" tools/experiments.py career
+step "$PY" tools/experiments.py edicts --n 300
+step "$PY" tools/experiments.py legends --n 250
+step "$PY" tools/experiments.py match_items --n 250
+step "$PY" tools/experiments.py match_items2 --n 250
+step "$PY" tools/experiments.py conclave --runs 20
+step "$PY" tools/report.py
 echo "=== $(date +%H:%M:%S) done"
