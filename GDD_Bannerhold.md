@@ -1291,7 +1291,7 @@ The v2.5 hero changes did not move faction balance: every faction and pairing is
 | 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | Open decision (17 #2) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
-| 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Check whether Galeblade attacks Gates and towers at all |
+| 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero |
 | 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6) | Accept, or remove the +3% home bonus (about −5 points) |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | Watch; raise Reaping Arc if a second test agrees |
 ### 15.5 Content tests (v2.4)
@@ -1403,7 +1403,7 @@ Sun Duel stays below Wide Call in the arena (the cause is not checked); in full 
 
 **Other full-match items** (points, ±3.2): Banner Sash +11, Wardstone +7, Lucky Coin +6, Taunting Roar +6, King's Purse +4, Riposte with Light Feet +4 over Light Feet alone, Unbroken +3, Lightning Rod +3 (v2.4 −3), Dawnstar Locket +3, Rebirth +2, Stand Firm +1, Siege Breaker 0, Owl Feather on Lightmender −3 (v2.4 −13).
 
-**Scale:** one item moves a full match much less than the arena suggests. A ×1.25 power boost on a second hero is worth +0.4 to +6 points, +2.4 on average (class sweep), so a Mythic at its 18% budget should give about +2 points. By that scale Unbroken (+3) and Rebirth (+2) are in budget. Siege Breaker (0) still does nothing in either test; the cause is not checked.
+**Scale:** one item moves a full match much less than the arena suggests. A ×1.25 power boost on a second hero is worth +0.4 to +6 points, +2.4 on average (class sweep), so a Mythic at its 18% budget should give about +2 points. By that scale Unbroken (+3) and Rebirth (+2) are in budget. Siege Breaker (0) still does nothing in either test; a code check found no bug (likely cause in 15.4 #10).
 
 **Career levels:** with rival levels 6 / 15 / 20 / 25 / 29, the expected level gap gives the player 46–54% per division from levels alone (v2.4: 58–77%).
 

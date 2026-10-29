@@ -118,6 +118,7 @@ The validator rejects any type or key that is not in these tables.
 | `gain` | `resource` (`favor`/`gold`), `amount` | Gives a resource |
 | `cleanse` | `removes` | Removes the listed effects |
 | `reflect` | `ratio`, `when`? | Returns part of the damage taken |
+| `attack_type` | `atk`, `when`? | Weapon hits use this attack type while the condition is true (passive) |
 | `overheal_shield` | `ratio`, `duration_s` | Overhealing becomes a shield |
 | `free_return` | `delay_s` | Early free return |
 | `supply_override` | `context` (`banner`/`breach`), `supply` | Hero counts as this much Supply |

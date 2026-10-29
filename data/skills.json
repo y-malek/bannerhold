@@ -1229,9 +1229,20 @@
       },
       "effects": [
         {
+          "type": "attack_type",
+          "atk": "siege",
+          "when": {
+            "target_kind": [
+              "gate",
+              "tower",
+              "keep"
+            ]
+          }
+        },
+        {
           "type": "modifier",
           "stat": "damage",
-          "add": 0.6,
+          "add": -0.55,
           "when": {
             "target_kind": [
               "gate",
@@ -1241,7 +1252,7 @@
           }
         }
       ],
-      "text": "+60% damage to the Gate, towers and the Keep."
+      "text": "Weapon hits on the Gate, towers and the Keep deal Siege damage. Galeblade deals 55% less damage to them."
     },
     {
       "id": "tempest_dance",

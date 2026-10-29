@@ -672,6 +672,8 @@ func deal(att: Unit, tgt: Unit, amount := -1, atk := -1, true_dmg := false, sour
 	if not tgt.alive:
 		return
 	var a := att.atk if atk < 0 else atk
+	if atk < 0 and att.hero != null:
+		a = heroes.weapon_atk(att, tgt, a)
 	var dmg := (att.dmg if amount < 0 else amount) * att.dmg_mult / 1000
 	var s: SideState = sides[att.side]
 	var akind := att.kind

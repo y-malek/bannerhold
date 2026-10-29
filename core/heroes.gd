@@ -342,6 +342,14 @@ func outgoing(att, tgt, dmg: int, source: String) -> int:
 	return dmg
 
 
+## Attack type of a weapon hit (Siege Breaker: Siege against structures).
+func weapon_atk(att, tgt, a: int) -> int:
+	var at = att.hero.hs.flags.get("attack_type")
+	if at != null and cond_ok(at["when"], att, tgt):
+		return d.atk_index[at["atk"]]
+	return a
+
+
 func incoming(att, tgt, dmg: int) -> int:
 	var live = tgt.hero
 	var hs = live.hs
@@ -1191,7 +1199,7 @@ func _effect(u, live, rec: Dictionary, e: Dictionary, targets: Array, ctx: Dicti
 				if same.size() >= stacks:
 					v.buffs.erase(same[0])
 				v.buffs.append([e["stat"], add, t + dur, key])
-		"free_return", "modifier", "aura", "threat", "heal_scaling", "bounty_mult", "supply_override", "overheal_shield", "reflect", "repeat_skill":
+		"free_return", "modifier", "aura", "threat", "heal_scaling", "bounty_mult", "supply_override", "overheal_shield", "reflect", "repeat_skill", "attack_type":
 			pass
 		_:
 			push_error("effect %s is not supported" % e["type"])
