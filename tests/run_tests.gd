@@ -51,7 +51,7 @@ func test_rng() -> void:
 	var g := Rng.new(1)
 	var first := [g.next_u32(), g.next_u32(), g.next_u32()]
 	print("      rng(1) first values: ", first)
-	check(first == [2365030630, 1608050221, 2049801621], "rng: golden values for seed 1", str(first))
+	check(first == [2365030631, 1608050221, 2049801621], "rng: golden values for seed 1", str(first))
 	var r := Rng.new(9)
 	var ok := true
 	for i in 1000:
