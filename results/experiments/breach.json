@@ -1,0 +1,102 @@
+{
+  "x2.5": {
+    "flips": 0.0,
+    "comeback": 0.002,
+    "breach_share": 0.966,
+    "first_breach_to_end_s": 9.8,
+    "median_s": 439.8,
+    "p90_s": 500.35999999999996,
+    "ends": {
+      "banner": 0.082,
+      "keep": 0.918
+    },
+    "faction_spread": 0.093,
+    "overall": {
+      "sunmarch": 0.48,
+      "marrowkin": 0.553,
+      "goldbanner": 0.507,
+      "brimhorn": 0.46
+    },
+    "n": 500
+  },
+  "x2.0": {
+    "flips": 0.0,
+    "comeback": 0.002,
+    "breach_share": 0.966,
+    "first_breach_to_end_s": 11.1,
+    "median_s": 440.9,
+    "p90_s": 501.0400000000001,
+    "ends": {
+      "banner": 0.092,
+      "keep": 0.908
+    },
+    "faction_spread": 0.093,
+    "overall": {
+      "sunmarch": 0.48,
+      "marrowkin": 0.553,
+      "goldbanner": 0.507,
+      "brimhorn": 0.46
+    },
+    "n": 500
+  },
+  "x1.6": {
+    "flips": 0.0,
+    "comeback": 0.002,
+    "breach_share": 0.966,
+    "first_breach_to_end_s": 12.2,
+    "median_s": 442.35,
+    "p90_s": 501.56000000000006,
+    "ends": {
+      "banner": 0.094,
+      "keep": 0.906
+    },
+    "faction_spread": 0.093,
+    "overall": {
+      "sunmarch": 0.48,
+      "marrowkin": 0.553,
+      "goldbanner": 0.507,
+      "brimhorn": 0.46
+    },
+    "n": 500
+  },
+  "supply9": {
+    "flips": 0.0,
+    "comeback": 0.002,
+    "breach_share": 0.978,
+    "first_breach_to_end_s": 15.4,
+    "median_s": 439.8,
+    "p90_s": 500.35999999999996,
+    "ends": {
+      "banner": 0.082,
+      "keep": 0.918
+    },
+    "faction_spread": 0.093,
+    "overall": {
+      "sunmarch": 0.48,
+      "marrowkin": 0.553,
+      "goldbanner": 0.507,
+      "brimhorn": 0.46
+    },
+    "n": 500
+  },
+  "gate80": {
+    "flips": 0.0,
+    "comeback": 0.006,
+    "breach_share": 0.976,
+    "first_breach_to_end_s": 11.4,
+    "median_s": 428.25,
+    "p90_s": 489.7499999999999,
+    "ends": {
+      "banner": 0.07,
+      "keep": 0.93
+    },
+    "faction_spread": 0.173,
+    "overall": {
+      "sunmarch": 0.487,
+      "marrowkin": 0.58,
+      "goldbanner": 0.527,
+      "brimhorn": 0.407
+    },
+    "n": 500
+  }
+}

@@ -108,5 +108,15 @@
     "win": 0.472,
     "se": 0.032,
     "median_s": 428.4
+  },
+  "ascended:reaping_arc@seed121000": {
+    "n": 500,
+    "ends": {
+      "keep": 477,
+      "banner": 23
+    },
+    "win": 0.562,
+    "se": 0.022,
+    "median_s": 406.8
   }
 }

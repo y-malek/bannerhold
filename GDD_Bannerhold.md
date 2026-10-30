@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.5
-**Date:** 2026-10-28
+**Version:** 2.6
+**Date:** 2026-10-30
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.1 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -90,6 +90,23 @@ Decisions (Youssef): apply the fix batch, keep the hero retreat rule, keep the B
 | 9 | Rival hero levels 6 / 15 / 20 / 25 / 29 (9.1) | Win rate from levels alone: 46–54% per division (v2.4: 58–77%) |
 | 10 | Faction balance re-checked at 20 Hz (15.2) | Within 2 points of v2.4; the 4 pairings outside 40–60 are unchanged (15.4 #1) |
 | 11 | Faction matchups fixed with per-unit levers (`balance.json` v0.4.1; 7.7): Arcane harpoons, Hedge Mage splash, stronger Lantern and Spike Towers, Sunmarch heals −30% and Squire +5%, Ghost Archer Rot, Lightbow −5% | Every pairing 43–57%, every faction 47–53% on seeds not used for tuning (v2.5: 4 pairings outside 40–60). Class results unchanged within noise (15.2) |
+
+### 0.6 Changes in v2.6 (open balance issues worked through)
+
+Decisions (Youssef): move the flat +10% stat Commons to Rare; keep Brimhorn's Arcane harpoons; remove the Legends' +3% home bonus if it balances them (it did). Request: solve the open balance issues (15.4) before the art work.
+
+| # | Change | Result |
+|---|---|---|
+| 1 | 5 skills and 2 relics move from Common to Rare (8.2, 8.8). Class pools: 10 skills, 1 Mythic, 5–6 Common (`heroes.json`, validator) | They test +7.6% to +15.4% against the 10% Rare budget; only Stag Heart on Lightmender is under it (+3.2%) (15.4 #7) |
+| 2 | The arena's troops are frozen at their v2.5 stats (`tools/arena_units.json`) | Faction tuning no longer moves the item benchmark: 0 skills and 0 relics too strong (v0.4.1 troops: 4 and 2) (15.4 #13) |
+| 3 | Legends: no home House bonus; Mountain's Wrath 75 → 60 (8.10) | All four Legends at +8 to +12 points: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (with the bonus: +9 to +18) (15.4 #11) |
+| 4 | Conclave rule Brittle Keeps → Brittle Gates (Gates −20% HP) | Median match 410 s vs 430 s with no rule; Brittle Keeps changed nothing (15.4 #6) |
+| 5 | Keep HP: the Breach stays as it is | A weaker Breach changes no winner; the first side to breach wins 99.8% (15.4 #6) |
+| 6 | Gravecutter: a leaping Final Cut tested, the ×1.75 raise kept | The leap is worth 0 to +6 points (15.4 #3). Its Ascended pair is even on a second test: Soul Toll +6.0, Reaping Arc +6.2 (15.4 #12) |
+| 7 | Economy-first play tested, not changed | Mints are not the cause: an AI with balanced timings that builds Mints is even with balanced, and rush beats every style. A Mint without a build tile or tax helped economy-first play but moved faction balance, so it was not kept (15.4 #5, still open) |
+| 8 | Tools: per-match `balance_patches`, arena template rows, Mint flags `uses_build_tile` and `taxed` (default: the current rules), a test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for `match_items` and `match_items2` (`core/README.md`) | Default matches are unchanged: 30 of 30 checksums identical to v2.5 |
+
+Faction balance, classes, contracts, the Favor pace and the match rhythm keep their v0.4.1 results (15.1–15.3): no v2.6 change touches a match without Legends or Conclave rules.
 
 ---
 
@@ -677,7 +694,7 @@ Heroes have no faction. They fight for whichever House the guild flies.
 Each class has:
 - a **signature skill** with 2 **Ascended** evolutions (choose 1 at rank 3),
 - a **passive**,
-- a pool of 10 skills (6 Common, 3 Rare, 1 Mythic).
+- a pool of 10 skills: 1 Mythic, 5 or 6 Common, the rest Rare. Flat +10% stat skills are Rare (v2.6, decision 17 #2), so Ironwall, Brightshield, Nightfang, Lightmender and Gravecutter have 5 Common and 4 Rare.
 
 Three pool examples per class are shown. All 116 skills, with exact numbers, are in `data/skills.json`.
 
@@ -775,20 +792,20 @@ The Lightmender class differs from its stand-in since v2.5: 1,090 HP and damage 
 
 ### 8.8 Relics (launch: 12) [DESIGN]
 
-| Relic | Effect |
-|---|---|
-| **Dawnstar Locket** | All overhealing becomes a shield for 8 s; +8% max HP |
-| **Hollow Brand** | Every 3rd hit on the same target deals +20 Astral |
-| **Swift Hourglass** | After a skill: +10% attack speed for 4 s (stacks 3) |
-| **Sunstone Ring** | +10% damage |
-| **Banner Sash** | This hero counts as 4 Supply for the Banner |
-| **Lucky Coin** | First death each match: free return in 15 s |
-| **Wardstone** | +15 Ward |
-| **Stag Heart** | +12% max HP |
-| **Ember Fang** | Attacks burn for 2 damage per second for 3 s |
-| **Owl Feather** | Ranged heroes: +1 tile range and +1 tile heal range |
-| **Thorn Mail** | Reflects 25% of melee damage taken; +5 Ward |
-| **King's Purse** | Hero takedowns give +25 gold |
+| Relic | Rarity | Effect |
+|---|---|---|
+| **Dawnstar Locket** | Rare | All overhealing becomes a shield for 8 s; +8% max HP |
+| **Hollow Brand** | Rare | Every 3rd hit on the same target deals +20 Astral |
+| **Swift Hourglass** | Common | After a skill: +7% attack speed for 4 s (stacks 3) |
+| **Sunstone Ring** | Rare (v2.6) | +10% damage |
+| **Banner Sash** | Rare | This hero counts as 4 Supply for the Banner |
+| **Lucky Coin** | Rare | First death each match: free return in 15 s |
+| **Wardstone** | Common | +15 Ward |
+| **Stag Heart** | Rare (v2.6) | +12% max HP |
+| **Ember Fang** | Common | Attacks burn for 2 damage per second for 3 s |
+| **Owl Feather** | Common | Ranged heroes: +1 tile range and +1 tile heal range |
+| **Thorn Mail** | Rare | Reflects 25% of melee damage taken; +5 Ward |
+| **King's Purse** | Rare | Hero takedowns give +25 gold |
 
 ### 8.9 Edicts (launch: 12) [DESIGN]
 
@@ -811,14 +828,14 @@ Before a match, each side drafts 1 of 3 random Edicts. Each aims for a net value
 
 ### 8.10 Legends (named heroes) [DESIGN]
 
-Each Legend is a rival boss in the career first. Beat them in their Boss Citadel and they offer to join. A Legend gets +3% stats when the guild flies their home House (v2.4: +10% at birth and +10% at home; cut in v2.5, 15.6). Legends have Strong affinities at most: Valen VIT and WRD, Rook HST and MGT; Sable and Borr none.
+Each Legend is a rival boss in the career first. Beat them in their Boss Citadel and they offer to join. Legends get no stat bonus at birth or for their home House (v2.6, Youssef; v2.4: +10% at birth and +10% at home; v2.5: +3% at home; 15.6). Legends have Strong affinities at most: Valen VIT and WRD, Rook HST and MGT; Sable and Borr none.
 
 | Legend | Home | Role | Signature |
 |---|---|---|---|
 | **Valen the Bright** | Sunmarch | Vanguard | **Sunrise:** once per match, brings back all fallen allied heroes at 30% HP |
 | **Sable, the Pale Queen** | Marrowkin | Weaver | **Grave Call:** every 45 s, raises 1 Boneling beside her |
 | **Captain Rook** | Goldbanner | Skirmisher | **Pay Day:** your side earns 50% more gold from enemy hero takedowns |
-| **Borr Ashfist** | Brimhorn | Vanguard | **Mountain's Wrath:** below 30% HP, a fire nova deals 75 in 3 tiles (once per life) |
+| **Borr Ashfist** | Brimhorn | Vanguard | **Mountain's Wrath:** below 30% HP, a fire nova deals 60 in 3 tiles (once per life) |
 
 ---
 
@@ -1303,17 +1320,17 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 |---|---|---|---|
 | 1 | **4 of 6 pairings were outside 40–60** | v2.5: Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz). Factions 46.0–57.0% | Fixed in `balance.json` v0.4.1 with per-unit matchup levers (7.7). On seeds not used for tuning (3,000 + 3,000 matches): every pairing 43–57%, every faction 47–53% (15.2). Least even: Sunmarch vs Marrowkin, 55% (±1.8). Brimhorn's harpoons now deal Arcane (open decision 17 #3) |
 | 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
-| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below) |
+| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below): in v2.6 a Final Cut that leaps to its target (range +3 or +5) was worth 0 to +6 points over two seed sets, not enough to replace the raise. Gravecutter needs a redesign, not a kit tweak (open) |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54%. Check with real XP when the career is built |
-| 5 | **Economy-first play is weak** | AI style win rates: rush 59%, balanced 52%, economy-first 38% (v0.4.1; v2.5: 62 / 51 / 37) | Open. As in v2.1: test a Mint without a build tile |
-| 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | Open. Accept, or make the Breach weaker so the Keep's HP counts |
-| 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | Open decision (17 #2) |
+| 5 | **Economy-first play is weak** | AI style win rates: rush 59%, balanced 52%, economy-first 38% (v0.4.1; v2.5: 62 / 51 / 37) | **Open: the cause is tempo, not the Mint.** v2.6 tests (`tools/experiments.py economy`: fixed AI styles in mirror matches, 1,200 per variant, ±2.4 per pairing): greed 31%, balanced 53%, rush 66%. Mint changes help greed little: no build tile 35.5%, untaxed 34%, unlock at 1:30 33% (rush 69%), max 3 31%. No build tile and untaxed together: greed 38%, rush 61%, but it moved the faction table on its own seeds (Goldbanner 52.8 → 57.0%, Marrowkin vs Goldbanner 49.7 → 40.7%), so it was not kept. An "eco" AI style (balanced's timings, greed's Mint weight) is even with balanced (48.7%) and beats greed (63%): building Mints is neutral, the greed AI loses on its slow timings, and rush beats every style (eco 35%, balanced 43%). Next: find why rush wins (early upgrades at 1:40, siege at 2:20), then re-tune factions |
+| 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | **Closed in v2.6: accepted; Brittle Keeps replaced.** `tools/experiments.py breach`, 500 matches per cell: with Breach Keep damage ×2.5, ×2.0 or ×1.6, a −15% Keep changes 0% of winners; the side that breaches first wins 99.8%; the Keep falls 10–12 s after the first Breach. A Breach at 9 Supply changes nothing either (median 440 s). The lane fight decides the match before the Breach, so a weaker Breach cannot make Keep HP count. The Conclave rule Brittle Keeps did nothing and is now **Brittle Gates: Gates −20% HP**, the mirror of Heavy Gates (+25%): median 428 s vs 440 s; Brimhorn −5 points on the same seeds (within the ±9 Conclave tolerance, 15.5) |
+| 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | **Closed in v2.6 (Youssef): moved to Rare.** Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart. Pools are now 10 skills with 1 Mythic and 5–6 Common (8.2). Arena (frozen troops, #13): the 5 skills test +7.6% to +15.4%, the 2 relics +8.7% to +13.3% (Rare budget 10%); only Stag Heart on Lightmender is under budget (+3.2%) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero |
-| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | Accept, or remove the +3% home bonus (about −5 points). Borr's jump comes with the Brimhorn changes (Arcane harpoons); check it first |
-| 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | Watch; raise Reaping Arc if a second test agrees |
-| 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | Open. Fix the arena to its own unit stats so faction tuning stops moving it, or re-price the 5 items |
+| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target |
+| 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change |
+| 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | **Fixed in v2.6:** the arena's 5 troop types are frozen copies of their v2.5 stats (`tools/arena_units.json`; only the Squire differed), so faction tuning no longer moves the benchmark. Re-run (120 seeds): skills 76 in budget, 0 too strong, 3 too weak, 1 harmful (as in v2.5); relics 0 too strong (v0.4.1 data: 2). Warm Glow +9.5%, Quick Challenge +12.9%, Heavy Swing +12.5%, Swift Hourglass on Lightmender +9.8%: all in budget by the report's rule |
 
 **#3 in detail: why Runebinder's damage did not win matches.** `tools/diag.py --second <class>` runs the class test's mirror matches and splits each hero's damage by target kind and armor, by source, by overkill, and by whether the target died later. v2.5 Runebinder (×2.3 power) against Nightfang, the other side's second hero; 400 matches (10 Hz, seeds 81000):
 
@@ -1354,6 +1371,17 @@ Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39
 - Sable (a Runebinder Legend): +10 → +9 points, inside the +8 to +12 target.
 
 **Gravecutter (×1.75 raise kept).** Same diag, current stats, seeds 81000: Light gets 11% of its damage (Nightfang 55%). Medium, Heavy and enemy heroes get 64%; it has 1.2 hero kills per match. It deals 4,800 damage (Nightfang 7,100) and retreats 10 times per match (Nightfang 5). Its side's Light ranged troops dealt 7% less than the enemy's. The cause looks the same: wrong targets, plus less damage and less time fighting. But Gravecutter is melee (range 0.9), so an aim-at-Light rule cannot reach the back line without a leap or more reach. Open: redesign with mobility (15.4 #3).
+
+**v2.6 leap test** (`tools/experiments.py kit_sweep`, second slot vs Nightfang; HP and damage scaled to undo or shrink the raise). Final Cut searches range +3 or +5 tiles and leaps to its execute target first. Seeds 81000:
+
+| Variant | Win | Matches |
+|---|---|---|
+| ×1.75 (current) / with leap +3 | 45.7% / 51.7% | 300 |
+| No raise / leap +3 / leap +5 / leap +3, cooldown 8 s | 34.7% / 38.7% / 38.3% / 38.7% | 300 |
+| ×1.5 / with leap +3 / leap and a +20% mark / leap, mark, searching below 25% HP | 45.0% / 45.3% / 45.3% / 46.5% | 400 |
+| No raise, leap, mark, searching below 25% HP | 41.0% | 400 |
+
+The leap is worth 0 to +6 points (±2.5 to ±2.9 each), and the mark changes nothing (the target is executed at once). The raise stays.
 ### 15.5 Content tests (v2.4)
 
 Every system that the Python model did not cover, tested on the Godot core. These are the v2.4 results, before the fix batch; v2.5 results are in 15.6. Full tables: `results/TEST_REPORT.md`. Reproduce: `tools/run_all_tests.sh`.
@@ -1461,6 +1489,8 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 
 250 matches each (±3), on seeds that were not used to choose the changes. On the seed set used to choose them, Sable and Borr measured +12 and +16 (400 matches each); the differences are within noise. Without the +3% home bonus, Valen and Rook measured +8.5 each, so removing it would land every Legend in the +8 to +12 target, at the cost of the home-House feature.
 
+**v2.6 (home bonus removed, Youssef).** On v0.4.1 data with the Runebinder kit, 500 matches each (±2.2), seeds 86000: with the +3% bonus Valen +16.0, Sable +9.0, Rook +14.8, Borr +17.8; without it +10.6, +10.8, +14.2, +14.2. The bonus mattered for Valen (−5.4) and Borr (−3.6), not for Rook or Sable. Rook on a second seed set (87000, 400 matches) measured +7.3, so +11.1 over 900 matches: no change. Borr stayed high on both sets (+13.7 at 87000); Mountain's Wrath 75 → 50 gives +10.5 there (nova removed: +7.5; Steady temperament: +6.5). With 50, two new seed sets read +4.2 and +5.7 (125000 and 128000, 400 each), +7.4 over all four sets; 60 reads +9.5 and +6.5 on the same new seeds, about 3 points more, so Mountain's Wrath is 60 (about +10 overall). Confirmation in 15.4 #11.
+
 **Edicts** (target 0 to +10 points; ±2.9): Eagle Eye +9, Blood Haste +6, Stone Gate +6, Open Field +5 (v2.4 +17), Gate Crusher +1, Wellspring +1, Crowd Darling +1, Master Smiths 0 (v2.4 −7), Iron Phalanx −1, High Banner −1, Wind Pact −2, Moon Shield −3 (v2.4 −9). The last four are within noise of 0. High Banner still gives the most Banner wins (12%).
 
 **Other full-match items** (points, ±3.2): Banner Sash +11, Wardstone +7, Lucky Coin +6, Taunting Roar +6, King's Purse +4, Riposte with Light Feet +4 over Light Feet alone, Unbroken +3, Lightning Rod +3 (v2.4 −3), Dawnstar Locket +3, Rebirth +2, Stand Firm +1, Siege Breaker 0, Owl Feather on Lightmender −3 (v2.4 −13).
@@ -1511,8 +1541,7 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 | # | Question | Default |
 |---|---|---|
 | 1 | Price and business model | Premium, no microtransactions |
-| 2 | Budget for flat +10% stat Commons (Blessed Plate, Sunstone Ring and others: +7% to +14% power, twice the Common budget) | Treat them as +10% items; move them to Rare or cut them to +5%. Not changed in v2.5. |
-| 3 | Brimhorn's Harpooner and Storm Harpooner deal Arcane (ember and storm harpoons; 7.7). Brimhorn now has no Pierce troops, and its ranged lines share the Arcane type with its casters | Keep: it fixed 3 pairings at once, and the Tier 2 line now mirrors the Lightbow and the Ghost Archer. Alternative: keep Pierce on one line and find another lever; tested alone, Storm Harpooner Arcane made Marrowkin vs Brimhorn 31% |
+**Closed in v2.6 (Youssef):** flat +10% stat Commons move to Rare: Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart (8.2, 8.8; was 17 #2). Brimhorn's harpoons keep Arcane (7.7; was 17 #3). The Legends' +3% home House bonus is removed, since it brought the Legends closer to their target (8.10, 15.4 #11); Borr's Mountain's Wrath goes 75 → 60.
 
 **Closed in v2.5 (Youssef):** keep the Banner win at 100 points; apply the content fix batch (done, 15.6); keep the hero retreat rule. See 0.5.
 
@@ -1594,7 +1623,20 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.4 → v2.5
+### 19.0 v2.5 → v2.6
+
+| Change | Why |
+|---|---|
+| Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart move to Rare; pools allow 5–6 Common and 3–4 Rare (`skills.json` v0.2.2, `heroes.json` v0.2.2, `relics.json` v0.2.1; 8.2, 8.8; validator) | Decision (Youssef): 17 #2 |
+| Brimhorn's Arcane harpoons kept (7.7) | Decision (Youssef): 17 #3 |
+| Legends: home House bonus removed; Mountain's Wrath 75 → 60 (8.10) | Decision (Youssef), after the test in 15.6 showed it brings the Legends into their target |
+| Arena troops frozen at v2.5 stats (`tools/arena_units.json`); core arena rows can carry a unit template | 15.4 #13: faction tuning moved the item benchmark |
+| Brittle Keeps replaced by Brittle Gates (`conclave_rules.json` v0.1.1) | 15.4 #6: Keep HP cannot change a winner |
+| Gravecutter leap, economy-first play and Breach variants tested; no data change (15.4 #3, #5, #6, #12) | Open balance issues |
+| Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
+| Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
+
+### 19.1 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1608,7 +1650,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.1 v2.3 → v2.4
+### 19.2 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1619,7 +1661,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.2 v2.2 → v2.3
+### 19.3 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1636,7 +1678,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.3 v2.1 → v2.2
+### 19.4 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1645,7 +1687,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.4 v2.0 → v2.1
+### 19.5 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1659,7 +1701,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.5 v1 → v2.0 (summary)
+### 19.6 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|

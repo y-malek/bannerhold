@@ -238,5 +238,116 @@
     "win": 0.555,
     "se": 0.025,
     "median_s": 435.6
+  },
+  "gravecutter:raised": {
+    "n": 300,
+    "ends": {
+      "keep": 288,
+      "banner": 12
+    },
+    "win": 0.457,
+    "se": 0.029,
+    "median_s": 429.9
+  },
+  "gravecutter:noraise": {
+    "n": 300,
+    "ends": {
+      "keep": 284,
+      "banner": 16
+    },
+    "win": 0.347,
+    "se": 0.027,
+    "median_s": 420.20000000000005
+  },
+  "gravecutter:noraise_leap3": {
+    "n": 300,
+    "ends": {
+      "keep": 284,
+      "banner": 15,
+      "verdict": 1
+    },
+    "win": 0.387,
+    "se": 0.028,
+    "median_s": 423.25
+  },
+  "gravecutter:noraise_leap5": {
+    "n": 300,
+    "ends": {
+      "keep": 278,
+      "banner": 22
+    },
+    "win": 0.383,
+    "se": 0.028,
+    "median_s": 426.8
+  },
+  "gravecutter:noraise_leap3_cd8": {
+    "n": 300,
+    "ends": {
+      "keep": 278,
+      "banner": 22
+    },
+    "win": 0.387,
+    "se": 0.028,
+    "median_s": 425.0
+  },
+  "gravecutter:raised_leap3": {
+    "n": 300,
+    "ends": {
+      "keep": 284,
+      "banner": 16
+    },
+    "win": 0.517,
+    "se": 0.029,
+    "median_s": 422.75
+  },
+  "gravecutter:p1.5": {
+    "n": 400,
+    "ends": {
+      "keep": 379,
+      "banner": 21
+    },
+    "win": 0.45,
+    "se": 0.025,
+    "median_s": 420.4
+  },
+  "gravecutter:p1.5_leap3": {
+    "n": 400,
+    "ends": {
+      "keep": 381,
+      "banner": 19
+    },
+    "win": 0.453,
+    "se": 0.025,
+    "median_s": 426.15
+  },
+  "gravecutter:p1.5_leap3_mark": {
+    "n": 400,
+    "ends": {
+      "keep": 381,
+      "banner": 19
+    },
+    "win": 0.453,
+    "se": 0.025,
+    "median_s": 426.15
+  },
+  "gravecutter:p1.5_leap3_seek25_mark": {
+    "n": 400,
+    "ends": {
+      "keep": 382,
+      "banner": 18
+    },
+    "win": 0.465,
+    "se": 0.025,
+    "median_s": 427.85
+  },
+  "gravecutter:noraise_leap3_seek25_mark": {
+    "n": 400,
+    "ends": {
+      "keep": 377,
+      "banner": 23
+    },
+    "win": 0.41,
+    "se": 0.025,
+    "median_s": 414.95
   }
 }
