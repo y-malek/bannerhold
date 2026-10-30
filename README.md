@@ -35,6 +35,8 @@ tools/run_all_tests.sh                                                          
 
 On Windows, run the shell script from Git Bash, or run its lines one by one.
 
+GitHub Actions (`.github/workflows/checks.yml`) runs the quick checks on every pull request and every push to `main`: the data validator, the script check and the 30 core tests, on Linux with Godot 4.7.2 (about a minute). It does not run the balance experiments.
+
 ## Folders
 
 | Folder | Contents |
