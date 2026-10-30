@@ -82,7 +82,7 @@ Decisions (Youssef): apply the fix batch, keep the hero retreat rule, keep the B
 | 1 | Fan of Fangs data bug fixed. 28 pool skills, Galeblade's passive and 6 relics re-priced, in 5 test rounds (8.2, 8.8) | Arena: 76 of 80 pool skills in budget (v2.4: 55); none too strong (v2.4: 13). The other 4 are arena-limited (15.6) |
 | 2 | 11 of 16 Ascended skills re-balanced (8.2) | Every Ascended skill except Sun Duel tests at +3% to +27% in the arena (v2.4: 7 of 16 at +1.4% or less). Sun Duel −14% vs Wide Call +3%; in full matches +1 vs +5 points, within noise |
 | 3 | New [DESIGN] rule: **healers keep heal reach** (8.3, `data/README.md`) | Owl Feather on Lightmender: −40% → −9% in the arena, −13 → −3 points in full matches |
-| 4 | 6 classes raised (VIT and MGT; 8.1) | As a second hero: 43–49% (v2.4: 27–43%). Runebinder needed ×2.3 power; a kit redesign is still open (15.4 #3) |
+| 4 | 6 classes raised (VIT and MGT; 8.1) | As a second hero: 43–49% (v2.4: 27–43%). Runebinder needed ×2.3 power; after v2.5 a kit change replaced its raise (48%, 15.4 #3) |
 | 5 | Legends cut: no birth bonus, home House bonus +10% → +3%, no Peerless affinities, Grave Call and Mountain's Wrath cut (8.10) | +10 to +14 points at home (v2.4: +26 to +38); target +8 to +12 |
 | 6 | 7 Edicts re-priced (8.9) | All 12 between −3 and +9 points (v2.4: −9 to +17) |
 | 7 | 3 contract thresholds raised (`contracts.json`) | Iron Keep 41% of wins (v2.4: 100%), Hero Hunter 28% of matches (77%), Banner Bearer 39% (62%) |
@@ -688,7 +688,7 @@ Three pool examples per class are shown. All 116 skills, with exact numbers, are
 | **Nightfang** | **Shadow Leap:** jump to the lowest-HP Light or Unarmored enemy within range +2, +20% damage on it (*Twin Fangs:* after Shadow Leap, +25% attack speed for 4 s / *Deep Leap:* range +4) | **Unseen:** enemy towers and the Keep attack Nightfang last | **Venom Edge:** hits slow attack speed 15% for 3 s | **Second Leap:** a kill resets Shadow Leap | **Night Hunt:** +30% damage to targets not attacking Nightfang |
 | **Galeblade** | **Gale Flurry:** 3 fast strikes at +15% damage, every 8 s (*Whirlwind:* hits up to 2 within 1 / *Cutting Wind:* +60% damage, +40% more vs siege) | **Siegebane:** +15% damage vs siege units, +10% dodge | **Wind Step:** +20% dodge for 2 s after Gale Flurry | **Crosswind:** Gale Flurry strikes 4 times | **Tempest Dance:** Gale Flurry repeats once if the target dies |
 | **Lightmender** | **Mending Light:** heal 70 every 2.5 s (*Bright Ring:* heals 2 targets / *Deep Mend:* +60% on targets below 30% HP) | **Steady Hands:** heals scale with VIT, not MGT: healing × (0.5 + VIT / 170) | **Warm Glow:** healed allies take 5% less damage for 2 s | **Dawn Pulse:** every 4th heal also heals all within 2 tiles for 15 | **Rebirth:** once per life, bring a fallen allied hero back at 70% HP, free |
-| **Runebinder** | **Rune Chain:** cycles Fire (AoE 40), Frost (slow 30% for 3 s), Star (Astral bolt 80) (*Rune Storm:* cooldown −1 s / *True Name:* Star hits 2) | **Runic Focus:** +10% damage vs Heavy | **Quick Script:** runes cast 8% faster | **Rune of Ruin:** Fire burns 6 per second for 3 s | **Grand Glyph:** every 3rd cycle casts all three runes at once |
+| **Runebinder** | **Rune Chain:** every 4 s, cycles Fire (AoE 40), Frost (slow 30% for 3 s), Star (Astral bolt 80) (*Rune Storm:* cooldown −0.7 s / *True Name:* Star hits 2) | **Runic Focus:** after each hit, its attacks and runes fix on the lowest-HP Light enemy in range (+10% damage to it for 3 s) | **Quick Script:** runes cast 8% faster | **Rune of Ruin:** Fire burns 6 per second for 3 s | **Grand Glyph:** every 3rd cycle casts all three runes at once |
 | **Gravecutter** | **Final Cut:** execute a target below 15% HP; a kill resets it (*Reaping Arc:* 2 targets below 20% / *Soul Toll:* +1 Favor and heal 5% per Final Cut kill) | **Grim Focus:** +20% damage vs targets below 35% HP | **Bloodletting:** hits bleed 2 per second for 3 s | **Harvest:** each kill heals 4% max HP | **Death's Door:** execute threshold 25% HP |
 | **Stormwright** | **Chain Storm:** 3 s channel; lightning chains to 5 targets (*Thunderhead:* 7 targets / *Static Field:* slows move and attack 30% for 3 s) | **Charged Air:** +15% attack speed for 4 s after Chain Storm ends | **Static:** every 5th hit stuns for 1 s | **Overcharge:** +25% damage on the first chain | **Eye of the Storm:** takes 40% less damage while channeling; Chain Storm +8% damage |
 
@@ -1303,7 +1303,7 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 |---|---|---|---|
 | 1 | **4 of 6 pairings were outside 40–60** | v2.5: Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz). Factions 46.0–57.0% | Fixed in `balance.json` v0.4.1 with per-unit matchup levers (7.7). On seeds not used for tuning (3,000 + 3,000 matches): every pairing 43–57%, every faction 47–53% (15.2). Least even: Sunmarch vs Marrowkin, 55% (±1.8). Brimhorn's harpoons now deal Arcane (open decision 17 #3) |
 | 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
-| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ends at 43% (±2.9) | Raised with stats in v2.5 (stopgap). Next: find why Runebinder's damage does not win matches (`tools/diag.py` per hero), then redesign its kit and take back the extra stats |
+| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below) |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54%. Check with real XP when the career is built |
 | 5 | **Economy-first play is weak** | AI style win rates: rush 59%, balanced 52%, economy-first 38% (v0.4.1; v2.5: 62 / 51 / 37) | Open. As in v2.1: test a Mint without a build tile |
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | Open. Accept, or make the Breach weaker so the Keep's HP counts |
@@ -1311,8 +1311,49 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero |
-| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6) | Accept, or remove the +3% home bonus (about −5 points) |
+| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | Accept, or remove the +3% home bonus (about −5 points). Borr's jump comes with the Brimhorn changes (Arcane harpoons); check it first |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | Watch; raise Reaping Arc if a second test agrees |
+| 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | Open. Fix the arena to its own unit stats so faction tuning stops moving it, or re-price the 5 items |
+
+**#3 in detail: why Runebinder's damage did not win matches.** `tools/diag.py --second <class>` runs the class test's mirror matches and splits each hero's damage by target kind and armor, by source, by overkill, and by whether the target died later. v2.5 Runebinder (×2.3 power) against Nightfang, the other side's second hero; 400 matches (10 Hz, seeds 81000):
+
+| Per match | Runebinder | Nightfang |
+|---|---|---|
+| Damage dealt (without overkill) | 15,600 | 7,600 |
+| Overkill (share of all damage) | 7% | 14% |
+| Damage to units that died later / that lived to the end | 93% / 7% | 98% / 2% |
+| Kills (of them Light) | 30.1 (5.6) | 30.2 (12.6) |
+| Damage to Heavy / Light / Unarmored | 34% / 25% / 8% | 8% / 54% / 16% |
+| Deaths | 2.4 | 2.8 |
+
+- **Not the cause:** overkill, damage to units that survive, damage spread over front-liners that never die, and dying. Runebinder does as well or better than Nightfang on each.
+- **The cause is the target.** Every unit and hero attacks the nearest enemy, and that is the front line. Arcane (×1.5 vs Heavy) and the old Runic Focus (+10% vs Heavy) pulled Runebinder further onto Heavy melee troops. Nightfang's Shadow Leap marks a Light or Unarmored enemy, and a hero's attacks follow its own mark while the target is in range.
+- **Light ranged troops deal most of the damage:** 71–77% of a side's troop damage. Facing Runebinder, the enemy's Light ranged troops dealt 86,800 per match; facing Nightfang, 68,500. So Runebinder's side lost 16,700 troop damage and 42 more troops per match, twice its own +8,000 hero damage.
+- **Why the v2.5 kit tests failed:** +43% damage went to the same targets. Star aimed at Light enemies moved one rune in three (10% of Runebinder's damage) and not its attacks: 29% (at v2.4 stats).
+
+**Fix (after v2.5).** Runic Focus: after each hit, Runebinder marks the lowest-HP Light enemy in range (+10% damage from Runebinder for 3 s); its attacks and runes follow the mark. Rune Chain casts every 4 s (was 6 s). Stats return to the v2.4 level 10 targets (VIT 80, MGT 110; the ×1.52 raise is gone). Rune Storm −1 s → −0.7 s and Rune Ward 5 s → 3.5 s keep their v2.5 share of a faster cycle. New runtime rule: a mark from the same hero and skill refreshes instead of stacking (`data/README.md`). The rule changes nothing in the class test and moves Nightfang at level 20 by less than 0.1% in the arena.
+
+Screens at v2.4 stats (second slot, 800 matches each on seeds 81000 and 85000, ±1.7; these seeds chose the change):
+
+| Variant | Win |
+|---|---|
+| No change | 29.9% |
+| Runic Focus aims at Light enemies | 38.3% |
+| … and Rune Chain every 5 / 4.5 / **4** s | 43.9% / 42.2% / **49.5%** |
+| … and ×1.2 / ×1.44 power instead | 43.2% / 47.7% |
+| +10% damage to Light without aiming (400 matches) | 28.0% |
+
+Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39.5% / 39.3%, 400 matches, earlier cooldown version). The Light filter keeps Runebinder apart from Nightfang, which hunts Light and Unarmored enemies and leaps.
+
+**Confirmation on new seeds:**
+- Class test (`experiments.py classes`, seeds 95000, 300 matches): **Runebinder 48.0%** (±2.9; v2.5 with ×2.3 power: 43.3%). Every other class is unchanged to the match.
+- On the merged data with the faction levers (`balance.json` v0.4.1, 7.7): class test (seeds 95000) **48.0%** (±2.9). Kit on seeds 120000: 46.5% (±2.5); old Runic Focus 34.5%, 6 s cooldown 38.3%, both 26.0%, kit + ×1.25 power 55.5%. Arena: all 12 Runebinder skills in budget; Rune Storm / True Name +23% / +25%. Sable +10. No retune needed.
+- Each part taken back (`kit_sweep`, seeds 120000, 400 matches, ±2.5): kit 47.7%, old Runic Focus 34.0%, 6 s cooldown 36.5%, both (the v2.4 Runebinder) 27.3%, kit + ×1.25 power 54.2%. The two parts are worth more together (+20 points) than apart (+9 and +7).
+- `diag.py` on seeds 120000: Light gets 45% of Runebinder's damage (v2.5: 25%) and Heavy 21% (34%). Light kills 12.3 (Nightfang 13.2). The side's troop damage gap is −4,500 (v2.5: −16,700). Overkill is 4.7%. Damage to units that live to the end rises to 11% (v2.5: 7%).
+- Arena (v2.4 stats): all 12 Runebinder pool and Ascended skills stay in budget by the report's rule. Echo Rune +10% → +17%, Grand Glyph +16% → +24%, Quick Script +8% → +10.5%, Frost Lock +9% → +2.5%. Quick Script and Sharp Glyphs (+13.5%) sit at 2–3× the Common budget; their lower bounds stay under 2×. Rune Storm / True Name is now an even pair (+27% / +26%; v2.5: +22% / +9%).
+- Sable (a Runebinder Legend): +10 → +9 points, inside the +8 to +12 target.
+
+**Gravecutter (×1.75 raise kept).** Same diag, current stats, seeds 81000: Light gets 11% of its damage (Nightfang 55%). Medium, Heavy and enemy heroes get 64%; it has 1.2 hero kills per match. It deals 4,800 damage (Nightfang 7,100) and retreats 10 times per match (Nightfang 5). Its side's Light ranged troops dealt 7% less than the enemy's. The cause looks the same: wrong targets, plus less damage and less time fighting. But Gravecutter is melee (range 0.9), so an aim-at-Light rule cannot reach the back line without a leap or more reach. Open: redesign with mobility (15.4 #3).
 ### 15.5 Content tests (v2.4)
 
 Every system that the Python model did not cover, tested on the Godot core. These are the v2.4 results, before the fix batch; v2.5 results are in 15.6. Full tables: `results/TEST_REPORT.md`. Reproduce: `tools/run_all_tests.sh`.
@@ -1385,7 +1426,7 @@ The 3 "too weak" skills (Unbroken, Rebirth, Siege Breaker) and 10 of the 11 "too
 | Sun Duel / Wide Call | −39% / +12% | −14% / +3% | +2 / −3 | +1 / +5 |
 | Twin Fangs / Deep Leap | 0% / +12% | +12% / +12% | – | – |
 | Whirlwind / Cutting Wind | +66% / 0% | +27% / +23% | +13 / +3 | +3 / +11 |
-| Rune Storm / True Name | −1% / +13% | +22% / +9% | – | – |
+| Rune Storm / True Name | −1% / +13% | +22% / +9% (after the 15.4 #3 kit change: +27% / +26%) | – | – |
 | Static Field / Thunderhead | +1% / +8% | +6% / +5% | – | – |
 | Bright Ring / Deep Mend | +25% / +30% | +21% / +24% | – | – |
 | Reaping Arc / Soul Toll | 0% / 0% | +10% / +12% | +2 / −4 | −1 / +7 |
@@ -1399,13 +1440,15 @@ Sun Duel stays below Wide Call in the arena (the cause is not checked); in full 
 | Brightshield | 41.7% | ×1.67 (×1.29 each) | 47.3% |
 | Galeblade | 43.3% | ×1.34 (×1.16 each) | 46.3% |
 | Lightmender | 40.3% | ×1.64 (×1.28 each) | 46.7% |
-| Runebinder | 27.3% | ×2.30 (×1.52 each) | 43.3% |
+| Runebinder | 27.3% | ×2.30 (×1.52 each), later removed for a kit change (15.4 #3) | 43.3% (with the kit change and no raise: 48.0%) |
 | Gravecutter | 36.7% | ×1.75 (×1.32 each) | 48.3% |
 | Stormwright | 42.7% | ×1.39 (×1.18 each) | 49.0% |
 | Gravecutter as Vanguard | 28.7% | – | 46.3% |
 | Brightshield / Galeblade as Vanguard | 40.0% / 39.3% | – | 51.3% / 51.7% |
 
-**Method:** each class was run at ×1.0, ×1.25 and ×1.5 power (HP and damage × √p); the raise is where the curve crosses 50%. Gravecutter and Runebinder did not reach 50% at ×1.5, so they were also run at ×1.75 to ×2.5 on a second seed set. Kit changes for those two (damage, cooldown, a stronger Grim Focus, a faster Final Cut, Star aimed at the weakest or a Light enemy) moved nothing (15.4 #3).
+With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%, Brightshield 47.3%, Nightfang 53.3%, Galeblade 52.0%, Lightmender 49.3%, Runebinder 48.0%, Gravecutter 48.0%, Stormwright 52.3%; as Vanguard: Brightshield 54.7%, Gravecutter 47.0%, Galeblade 54.7% (±2.9). Every class is within 2 standard errors of 50%.
+
+**Method:** each class was run at ×1.0, ×1.25 and ×1.5 power (HP and damage × √p); the raise is where the curve crosses 50%. Gravecutter and Runebinder did not reach 50% at ×1.5, so they were also run at ×1.75 to ×2.5 on a second seed set. Kit changes for those two (damage, cooldown, a stronger Grim Focus, a faster Final Cut, Star aimed at the weakest or a Light enemy) moved nothing. For Runebinder they did once its attacks were aimed at Light enemies (15.4 #3).
 
 **Legends** (level 20, home House, vs the same class at level 20)
 
@@ -1413,7 +1456,7 @@ Sun Duel stays below Wide Call in the arena (the cause is not checked); in full 
 |---|---|---|---|
 | Valen the Bright | +32 | No birth bonus; home +3% | +14 |
 | Captain Rook | +26 | No birth bonus; home +3% | +12 |
-| Sable, the Pale Queen | +27 | Also: MGT Peerless → Normal; Grave Call 1 Boneling every 45 s (was 2 every 20 s) | +10 |
+| Sable, the Pale Queen | +27 | Also: MGT Peerless → Normal; Grave Call 1 Boneling every 45 s (was 2 every 20 s) | +10 (+9 after the Runebinder kit change, 15.4 #3) |
 | Borr Ashfist | +38 | Also: VIT Peerless → Normal; Mountain's Wrath 150 → 75 | +11 |
 
 250 matches each (±3), on seeds that were not used to choose the changes. On the seed set used to choose them, Sable and Borr measured +12 and +16 (400 matches each); the differences are within noise. Without the +3% home bonus, Valen and Rook measured +8.5 each, so removing it would land every Legend in the +8 to +12 target, at the cost of the home-House feature.
@@ -1563,6 +1606,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Section 15 updated: v2.5 baseline (15.1, 15.2), known issues (15.4), before and after (15.6). v2.4 results kept in `results/v2.4/` | Re-test of the fix batch |
 | Faction matchup fixes (`balance.json` v0.4.1; 7.2–7.5, 7.7); reference baseline at 300 matches per pairing (15.1, 15.2); 15.4 #1 fixed; new open decision 17 #3. `tools/diag.py` runs full hero mode by default and gives each side its default heroes | 15.4 #1: 4 of 6 pairings outside 40–60. Without hero specs, `diag.py --mode full` fell back to the stand-in heroes |
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
+| After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
 ### 19.1 v2.3 → v2.4
 

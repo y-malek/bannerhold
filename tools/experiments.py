@@ -300,6 +300,10 @@ def cmd_class_sweep(a):
 STAR_LOW = {"skill": "rune_chain", "path": "effects.0.steps.2.target", "set": {"type": "lowest_hp_enemy", "count": 1}}
 STAR_LIGHT = {"skill": "rune_chain", "path": "effects.0.steps.2.target",
               "set": {"type": "lowest_hp_enemy", "count": 1, "range_bonus": 2, "filter": {"armor": ["light", "unarmored"]}}}
+# The v2.5 Runic Focus (+10% damage to Heavy), for ablations of the 15.4 #3 kit
+OLD_FOCUS = [{"skill": "runic_focus", "path": "trigger", "set": {"type": "passive"}},
+             {"skill": "runic_focus", "path": "effects", "set": [{"type": "modifier", "stat": "damage", "add": 0.1,
+                                                                  "when": {"target_armor": ["heavy"]}}]}]
 # v2.5 candidates for classes that stat boosts do not fix (second slot, like class_sweep).
 KIT_VARIANTS = {
     "gravecutter:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
@@ -323,6 +327,12 @@ KIT_VARIANTS = {
     "runebinder:star_light": {"patches": [STAR_LIGHT]},
     "runebinder:star_light_p1.5": {"patches": [STAR_LIGHT], "hp_mult": 1.5 ** 0.5, "dmg_mult": 1.5 ** 0.5},
     "runebinder:star_light_p2.0": {"patches": [STAR_LIGHT], "hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
+    # 15.4 #3 kit (Runic Focus targets Light enemies, Rune Chain every 4 s, v2.4 stats): each part taken back
+    "runebinder:kit": {},
+    "runebinder:kit_old_focus": {"patches": OLD_FOCUS},
+    "runebinder:kit_cd6": {"patches": [{"skill": "rune_chain", "path": "trigger.cd_s", "set": 6}]},
+    "runebinder:kit_old_focus_cd6": {"patches": OLD_FOCUS + [{"skill": "rune_chain", "path": "trigger.cd_s", "set": 6}]},
+    "runebinder:kit_p1.25": {"hp_mult": 1.25 ** 0.5, "dmg_mult": 1.25 ** 0.5},
 }
 
 

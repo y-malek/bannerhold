@@ -34,7 +34,7 @@ Rules that exist only in full mode [DESIGN]:
 - **Hero retreat:** below 25% HP a hero falls back behind its front line for up to 10 s, regains 3% max HP per second after 2 s without being hit, and returns at 50% HP.
 - **Stun repeat:** a unit stunned again within 10 s is stunned for half as long.
 - **No trigger chains:** an effect started by an event trigger (on hit, on kill, on heal, …) does not start other event triggers. "Survive a killing blow" is the exception.
-- **Damage over time** from the same source and kind refreshes instead of stacking.
+- **Damage over time** from the same source and kind refreshes instead of stacking. So does a **mark** from the same hero and skill.
 - **Healers keep heal reach:** a healing hero engages only within its heal range, so the front line stays in reach.
 
 ## Commands
@@ -61,6 +61,7 @@ godot --headless --path . --script res://tools/sim_batch.gd -- --one sunmarch ma
 python3 tools/batch.py table --runs 100 --tick 100 --mode full --json results/x.json
 python3 tools/batch.py compare results/x.json results/y.json
 python3 tools/diag.py marrowkin goldbanner --runs 40 --tick 100             # damage per unit type
+python3 tools/diag.py --second runebinder --runs 400 --tick 100          # one class's damage by target, overkill, kills
 python3 tools/autotune.py --rounds 6 --runs 60 --tick 100 --mode full       # faction power tuning
 python3 tools/experiments.py <arena|classes|class_sweep|kit_sweep|levels|retreat|edicts|boons|legends|legend_sweep|match_items|match_items2|conclave|baseline|contracts|career>
 python3 tools/class_buff.py                                                  # class stat changes from class_sweep
@@ -71,3 +72,5 @@ python3 tools/class_buff.py                                                  # c
 ## Speed
 
 CPU time per match on this machine: about 3.3 s at 20 Hz and 1.6 s at 10 Hz in stand-in mode, 1.8 s at 10 Hz in full mode; an arena skirmish takes about 0.15 s. GDScript member access on another object costs about 75 ns, so the hot loops avoid per-unit dictionaries and temporary arrays.
+
+On Windows, power throttling (EcoQoS) can park windowless background processes on efficiency cores, where a Godot worker gets about a third of a core: a batch then runs 4–15× slower, with the same results. `tools/batch.py` opts every worker it starts out of throttling. The opt-out does not reach a child process, so when `GODOT` names the `_console.exe` wrapper (which runs the engine as a child), `batch.py` starts the engine exe next to it (`Godot_v4.7.2-stable_win64.exe`); its stderr still reaches the tools. If your engine exe is somewhere else, set `GODOT` to it directly.

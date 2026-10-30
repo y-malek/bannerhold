@@ -1131,10 +1131,19 @@ func _effect(u, live, rec: Dictionary, e: Dictionary, targets: Array, ctx: Dicti
 					var dirn := 1 if v.x > u.x else -1
 					u.x = v.x - dirn * want
 		"mark":
+			# A mark from the same hero and skill refreshes instead of stacking.
 			for v in tg:
 				if v.alive:
 					var who = u if e["from"] == "self" else null
-					v.marks.append([who, Defs.fx(e["damage_taken_add"]), t + Defs.fx(e["duration_s"])])
+					var row := [who, Defs.fx(e["damage_taken_add"]), t + Defs.fx(e["duration_s"]), u, src]
+					var found := false
+					for k in v.marks.size():
+						if v.marks[k][3] == u and v.marks[k][4] == src:
+							v.marks[k] = row
+							found = true
+							break
+					if not found:
+						v.marks.append(row)
 					if who != null:
 						live.mark_target = v
 		"execute":

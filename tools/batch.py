@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import random
+import re
 import statistics
 import subprocess
 import sys
@@ -20,12 +21,37 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out")
 GODOT = os.environ.get("GODOT", "godot")
+_engine = re.sub(r"[._]console\.exe$", ".exe", GODOT, flags=re.I)
+if os.name == "nt" and os.path.isfile(_engine):
+    # The _console.exe wrapper runs the engine as a child process, which full_speed() cannot reach.
+    GODOT = _engine
 FACTIONS = ["sunmarch", "marrowkin", "goldbanner", "brimhorn"]
 
 
 def load(name):
     with open(os.path.join(ROOT, "data", name + ".json"), encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def full_speed(proc):
+    """Opt a Godot worker out of Windows power throttling (EcoQoS). Returns False if that failed.
+
+    Windows throttles windowless background processes and parks them on efficiency cores, where a
+    worker gets about a third of a core. This changes wall time only, never results."""
+    if os.name != "nt":
+        return True
+    import ctypes
+    from ctypes import wintypes
+
+    class State(ctypes.Structure):  # PROCESS_POWER_THROTTLING_STATE
+        _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.SetProcessInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    k32.SetProcessInformation.restype = wintypes.BOOL
+    # ProcessPowerThrottling (4), version 1: take control of EXECUTION_SPEED (0x1) and switch it off.
+    s = State(1, 0x1, 0)
+    return bool(k32.SetProcessInformation(int(proc._handle), 4, ctypes.byref(s), ctypes.sizeof(s)))
 
 
 def run(jobs, tag, workers=None):
@@ -42,13 +68,18 @@ def run(jobs, tag, workers=None):
     with open(jpath, "w", encoding="utf-8") as fh:
         json.dump(order, fh)
     procs = []
+    slow = 0
     t0 = time.time()
     for k in range(workers):
         outp = os.path.join(d, f"shard_{k}.jsonl")
         cmd = [GODOT, "--headless", "--path", ROOT, "--script", "res://tools/sim_batch.gd", "--",
                "--jobs", jpath, "--out", outp, "--shard", f"{k}/{workers}"]
-        procs.append((subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
-                                        encoding="utf-8", errors="replace"), outp))
+        p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                             encoding="utf-8", errors="replace")
+        slow += not full_speed(p)
+        procs.append((p, outp))
+    if slow:
+        sys.stderr.write(f"{tag}: could not opt {slow} Godot workers out of Windows power throttling; they may run slow\n")
     rows = []
     for p, outp in procs:
         _, err = p.communicate()

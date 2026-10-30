@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them.",
   "rarity_budget": {
     "common": "about +5% hero power",
@@ -1581,7 +1581,7 @@
       "rarity": "core",
       "trigger": {
         "type": "cooldown",
-        "cd_s": 6
+        "cd_s": 4
       },
       "target": {
         "type": "current_target"
@@ -1645,7 +1645,7 @@
           ]
         }
       ],
-      "text": "Every 6 s, cast the next rune: Fire deals 40 Arcane within 1.5 tiles; Frost slows by 30% within 1 tile for 3 s; Star deals 80 Astral to one target."
+      "text": "Every 4 s, cast the next rune: Fire deals 40 Arcane within 1.5 tiles; Frost slows by 30% within 1 tile for 3 s; Star deals 80 Astral to one target."
     },
     {
       "id": "rune_storm",
@@ -1661,11 +1661,11 @@
           "type": "modify_skill",
           "skill": "rune_chain",
           "path": "trigger.cd_s",
-          "add": -1
+          "add": -0.7
         }
       ],
       "evolves": "rune_chain",
-      "text": "Rune Chain cooldown is 1 s shorter."
+      "text": "Rune Chain cooldown is 0.7 s shorter."
     },
     {
       "id": "true_name",
@@ -1699,21 +1699,26 @@
       "slot": "passive",
       "rarity": "core",
       "trigger": {
-        "type": "passive"
+        "type": "on_hit"
+      },
+      "target": {
+        "type": "lowest_hp_enemy",
+        "count": 1,
+        "filter": {
+          "armor": [
+            "light"
+          ]
+        }
       },
       "effects": [
         {
-          "type": "modifier",
-          "stat": "damage",
-          "add": 0.1,
-          "when": {
-            "target_armor": [
-              "heavy"
-            ]
-          }
+          "type": "mark",
+          "damage_taken_add": 0.1,
+          "from": "self",
+          "duration_s": 3
         }
       ],
-      "text": "+10% damage to Heavy targets."
+      "text": "After each hit, Runebinder fixes on the lowest-HP Light enemy in range: its attacks and runes go to that enemy, which takes +10% damage from Runebinder for 3 s."
     },
     {
       "id": "quick_script",
@@ -1824,11 +1829,11 @@
           "type": "buff",
           "stat": "ward",
           "add": 20,
-          "duration_s": 5,
+          "duration_s": 3.5,
           "target": "self"
         }
       ],
-      "text": "After each rune, +20 Ward for 5 s."
+      "text": "After each rune, +20 Ward for 3.5 s."
     },
     {
       "id": "rune_of_ruin",

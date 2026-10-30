@@ -2,41 +2,40 @@
   "legend:valen_the_bright": {
     "n": 250,
     "ends": {
-      "keep": 246,
-      "banner": 4
+      "keep": 226,
+      "banner": 24
     },
-    "win": 0.64,
+    "win": 0.636,
     "se": 0.03,
-    "median_s": 386.6
+    "median_s": 438.6
   },
   "legend:sable_pale_queen": {
     "n": 250,
     "ends": {
-      "keep": 240,
-      "banner": 10
+      "keep": 239,
+      "banner": 11
     },
-    "win": 0.604,
+    "win": 0.596,
     "se": 0.031,
-    "median_s": 470.75
+    "median_s": 482.45000000000005
   },
   "legend:captain_rook": {
     "n": 250,
     "ends": {
-      "keep": 241,
-      "banner": 9
+      "keep": 242,
+      "banner": 8
     },
-    "win": 0.62,
-    "se": 0.031,
-    "median_s": 432.6
+    "win": 0.644,
+    "se": 0.03,
+    "median_s": 405.5
   },
   "legend:borr_ashfist": {
     "n": 250,
     "ends": {
-      "keep": 249,
-      "banner": 1
+      "keep": 250
     },
-    "win": 0.612,
-    "se": 0.031,
-    "median_s": 416.55
+    "win": 0.688,
+    "se": 0.029,
+    "median_s": 414.45
   }
 }

@@ -17,7 +17,7 @@ A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You 
 
 - Godot **4.7.2** (standard build, not .NET): <https://github.com/godotengine/godot/releases/tag/4.7.2-stable>
 - Python 3.10 or newer (only for the batch tools)
-- Put `godot` on your PATH, or set `GODOT=/path/to/godot` for the Python tools and `tools/run_all_tests.sh`. On Windows, point it at the `_console.exe` build so output and exit codes reach the terminal. `PYTHON` overrides the Python command in `run_all_tests.sh` (default `python3`, else `python`).
+- Put `godot` on your PATH, or set `GODOT=/path/to/godot` for the Python tools and `tools/run_all_tests.sh`. On Windows, point it at the `_console.exe` build so output and exit codes reach the terminal; `tools/batch.py` starts the engine exe next to it instead (`Godot_v4.7.2-stable_win64.exe`), because only that process can be opted out of power throttling (see `core/README.md`, Speed). `PYTHON` overrides the Python command in `run_all_tests.sh` (default `python3`, else `python`).
 
 ## Open in Godot
 
