@@ -1,18 +1,18 @@
 {
   "thin_walls": {
-    "rate_all": 0.27,
-    "rate_given_win": 0.539
+    "rate_all": 0.266,
+    "rate_given_win": 0.532
   },
   "guard_the_vanguard": {
-    "rate_all": 0.091,
-    "rate_given_win": 0.183
+    "rate_all": 0.089,
+    "rate_given_win": 0.178
   },
   "swift_siege": {
-    "rate_all": 0.205,
-    "rate_given_win": 0.41
+    "rate_all": 0.196,
+    "rate_given_win": 0.391
   },
   "banner_bearer": {
-    "rate_all": 0.385,
+    "rate_all": 0.39,
     "rate_given_win": null
   },
   "no_wrath": {
@@ -20,24 +20,24 @@
     "rate_given_win": 0.0
   },
   "no_buyouts": {
-    "rate_all": 0.261,
-    "rate_given_win": 0.521
+    "rate_all": 0.244,
+    "rate_given_win": 0.488
   },
   "gate_holds": {
-    "rate_all": 0.322,
-    "rate_given_win": 0.644
+    "rate_all": 0.327,
+    "rate_given_win": 0.654
   },
   "hero_hunter": {
-    "rate_all": 0.28,
+    "rate_all": 0.308,
     "rate_given_win": null
   },
   "lean_armory": {
-    "rate_all": 0.013,
-    "rate_given_win": 0.026
+    "rate_all": 0.008,
+    "rate_given_win": 0.016
   },
   "comeback": {
-    "rate_all": 0.178,
-    "rate_given_win": 0.356
+    "rate_all": 0.173,
+    "rate_given_win": 0.346
   },
   "elite_showcase": {
     "rate_all": 0.0,
@@ -48,19 +48,19 @@
     "rate_given_win": 0.0
   },
   "iron_keep": {
-    "rate_all": 0.203,
-    "rate_given_win": 0.407
+    "rate_all": 0.204,
+    "rate_given_win": 0.409
   },
   "mint_master": {
-    "rate_all": 0.085,
-    "rate_given_win": 0.17
+    "rate_all": 0.091,
+    "rate_given_win": 0.182
   },
   "short_work": {
-    "rate_all": 0.106,
-    "rate_given_win": 0.212
+    "rate_all": 0.091,
+    "rate_given_win": 0.183
   },
   "crowd_pleaser": {
-    "rate_all": 0.368,
+    "rate_all": 0.366,
     "rate_given_win": null
   }
 }
