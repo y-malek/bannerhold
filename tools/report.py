@@ -19,6 +19,7 @@ EDICTS = batch.load("edicts")["edicts"]
 RULES = batch.load("conclave_rules")["rules"]
 CONTRACTS = batch.load("contracts")["contracts"]
 H = batch.load("heroes")
+FACS_SHORT = ["Sunmarch", "Marrowkin", "Goldbanner", "Brimhorn"]
 
 
 def get(name):
@@ -71,6 +72,24 @@ def main():
         L += [f"| {k} | {pct(v['winrate_first'])} | {v['median_s']:.0f} |" for k, v in s["pairs"].items()]
         L += ["", "| AI style | Win rate |", "|---|---|"]
         L += [f"| {k} | {pct(v)} |" for k, v in s["style_winrate"].items()]
+        L.append("")
+
+    elites = get("elites")
+    if elites:
+        L += ["## Elites (paired with the same seeds without Elites)", "",
+              "Win with Elites minus win without, per match, mirrors excluded (points). Each side fields an Elite, "
+              "so a faction's effect is its Elites against its opponents' Elites.", "",
+              "| Run | " + " | ".join(FACS_SHORT) + " | Winner changed |", "|---|" + "---|" * (len(FACS_SHORT) + 1)]
+        for k, v in elites.items():
+            L.append(f"| {k} ({v['tick_ms']} ms, {v['runs_per_pairing']}) | "
+                     + " | ".join(f"{pp(v['paired'][f]['d'])} ±{v['paired'][f]['se'] * 100:.1f}" for f in batch.FACTIONS)
+                     + f" | {pct(v['winner_changed'])} |")
+        L += ["", "Per Elite, for the side that fielded it: paired effect; cost, Hall built, median build time.", "",
+              "| Elite | " + " | ".join(elites) + " |", "|---|" + "---|" * len(elites)]
+        for eid in next(iter(elites.values()))["elites"]:
+            L.append(f"| {eid} | " + " | ".join(
+                f"{pp(e['d'])} ±{e['se'] * 100:.1f}; {e['cost']} g, {pct(e['hall_built'])} at {e['hall_median_s']:.0f} s"
+                for e in (v["elites"][eid] for v in elites.values())) + " |")
         L.append("")
 
     arena = get("arena_items")

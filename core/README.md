@@ -68,7 +68,8 @@ python3 tools/batch.py compare results/x.json results/y.json
 python3 tools/diag.py marrowkin goldbanner --runs 40 --tick 100             # damage per unit type
 python3 tools/diag.py --second runebinder --runs 400 --tick 100          # one class's damage by target, overkill, kills
 python3 tools/autotune.py --rounds 6 --runs 60 --tick 100 --mode full       # faction power tuning
-python3 tools/experiments.py <arena|classes|class_sweep|kit_sweep|levels|retreat|edicts|boons|legends|legend_sweep|match_items|match_items2|conclave|baseline|contracts|career|economy|econ_ablate|breach>
+python3 tools/experiments.py <arena|classes|class_sweep|kit_sweep|levels|retreat|edicts|boons|legends|legend_sweep|match_items|match_items2|conclave|baseline|elites|contracts|career|economy|econ_ablate|breach>
+python3 tools/experiments.py elites --tick 50 --runs 300 --seed0 600000   # Elites table vs the same seeds without Elites, paired
 python3 tools/econ_diag.py --pair rush,greed --n 100                         # two AI styles: build times, gold, troops
 python3 tools/class_buff.py                                                  # class stat changes from class_sweep
 ```
