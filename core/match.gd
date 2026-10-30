@@ -80,11 +80,11 @@ var _arena_waves := 0
 
 ## setup keys: seed, factions [a, b], elites [id or ""], ai [bool, bool], ai_seed, ai_styles,
 ## hero_mode ("standin" | "full"), heroes [specs or null], edicts ["" | id],
-## conclave [rule ids], tick_ms, replay [log rows], defs (optional shared Defs)
+## conclave [rule ids], balance_patches [tuning only], tick_ms, replay [log rows], defs (optional shared Defs)
 func _init(p_setup: Dictionary) -> void:
 	setup = p_setup
 	var rules: Array = p_setup.get("conclave", [])
-	d = p_setup["defs"] if p_setup.has("defs") else Defs.new(rules)
+	d = p_setup["defs"] if p_setup.has("defs") else Defs.new(rules, p_setup.get("balance_patches", []))
 	tick_ms = int(p_setup.get("tick_ms", 50))
 	rng = Rng.new(int(p_setup["seed"]))
 	hero_mode = String(p_setup.get("hero_mode", "standin"))
@@ -101,6 +101,7 @@ func _init(p_setup: Dictionary) -> void:
 		var s := SideState.new(i, facs[i], d.factions[facs[i]], d.lane)
 		s.gold = d.start_gold
 		s.last_net = d.base_income
+		s.mints_use_tiles = d.mint_uses_tile
 		for k in d.armory_tracks:
 			s.armory[k] = 0
 		for b in ["roaring_cheer", "healing_hymn", "iron_chant"]:
@@ -207,6 +208,7 @@ func step() -> void:
 ## same units and their heroes at t = 0, plus optional waves; the fight ends when
 ## one side has no units left or at the time limit.
 ## spec: {units: [[faction, unit, count, local_x], ...], hero_x, waves, wave_ms, time_ms}
+## A row may give a raw unit template instead of a faction: [template, name, count, local_x].
 func _arena_setup(spec: Dictionary) -> void:
 	arena = spec
 	for s in sides:
@@ -223,7 +225,11 @@ func _arena_setup(spec: Dictionary) -> void:
 func _arena_wave() -> void:
 	for s in sides:
 		for row in arena["units"]:
-			var tpl: Dictionary = d.factions[row[0]]["units"][row[1]]
+			var tpl: Dictionary
+			if row[0] is Dictionary:
+				tpl = d.unit_template(row[0], String(row[1]))
+			else:
+				tpl = d.factions[row[0]]["units"][row[1]]
 			var before := s.units.size()
 			spawn_tpl(s, tpl, int(row[2]), d.fx(row[3]))
 			for k in range(before, s.units.size()):
@@ -278,7 +284,8 @@ func command(side_i: int, type: String, arg = null) -> bool:
 	if ok:
 		_event(side_i, type)
 		var s: SideState = sides[side_i]
-		if type in ["barracks", "workshop", "sanctum", "mint"] and s.tiles_used() >= heroes.side_int(s, "build_tiles", d.build_tiles):
+		var takes_tile: bool = type in ["barracks", "workshop", "sanctum"] or (type == "mint" and d.mint_uses_tile)
+		if takes_tile and s.tiles_used() >= heroes.side_int(s, "build_tiles", d.build_tiles):
 			_event(side_i, "grid_full")
 	return ok
 
@@ -317,7 +324,7 @@ func _command(side_i: int, type: String, arg) -> bool:
 				return false
 			s.sanctum = {"timer": f["sanctum"].get("every_s", 1000)}
 		"mint":
-			if not tiles_free or t < d.mint_unlock or s.mints >= heroes.side_int(s, "mint_max", d.mint_max) or not _pay(s, d.mint_cost):
+			if (d.mint_uses_tile and not tiles_free) or t < d.mint_unlock or s.mints >= heroes.side_int(s, "mint_max", d.mint_max) or not _pay(s, d.mint_cost):
 				return false
 			s.mints += 1
 			s.stats["mints_built"] += 1
@@ -622,8 +629,12 @@ func _econ_tick() -> void:
 			untaxed += s.f["sanctum"]["cost"] * rates["sanctum"] / 1000
 		for tw in s.towers:
 			untaxed += s.f["tower"]["cost"] * rates["tower"] / 1000
-		untaxed += s.mints * d.mint_cost * rates["mint"] / 1000
+		var mint_income: int = s.mints * d.mint_cost * rates["mint"] / 1000
 		var net := 0
+		if d.mint_taxed:
+			untaxed += mint_income
+		else:
+			net += mint_income
 		var lo := 0
 		for br in d.tax_brackets:
 			var hi: int = br[0]

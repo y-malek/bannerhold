@@ -20,6 +20,7 @@ var barracks: Array = []     # {line, up, timer, invested, spawns}
 var workshops: Array = []    # {timer, invested}
 var sanctum = null           # {timer}
 var mints := 0
+var mints_use_tiles := true  # economy.mint.uses_build_tile
 var towers: Array[Unit] = []
 var shrine := false
 var units: Array[Unit] = []
@@ -77,4 +78,4 @@ func local(x: int) -> int:
 
 
 func tiles_used() -> int:
-	return barracks.size() + workshops.size() + (1 if sanctum != null else 0) + mints
+	return barracks.size() + workshops.size() + (1 if sanctum != null else 0) + (mints if mints_use_tiles else 0)

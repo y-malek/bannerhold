@@ -40,9 +40,12 @@ CAREER = batch.load("career")
 
 # One small skirmish per side: hero + Heavy, Medium, Unarmored and Light troops and a siege unit,
 # twice (at 0 s and 25 s). Small enough that the hero decides a large part of the result.
+# The troops are frozen copies (tools/arena_units.json), so faction tuning does not move the benchmark.
+with open(os.path.join(batch.ROOT, "tools", "arena_units.json"), encoding="utf-8") as _fh:
+    ARENA_UNITS = json.load(_fh)["units"]
 ARENA = {
-    "units": [["sunmarch", "squire", 2, 27.0], ["goldbanner", "sellsword", 2, 27.0], ["marrowkin", "boneling", 2, 27.5],
-              ["sunmarch", "bowman", 2, 24.0], ["sunmarch", "trebuchet", 1, 21.0]],
+    "units": [[ARENA_UNITS[u], u, n, x] for u, n, x in
+              (("squire", 2, 27.0), ("sellsword", 2, 27.0), ("boneling", 2, 27.5), ("bowman", 2, 24.0), ("trebuchet", 1, 21.0))],
     "hero_x": 25.0, "waves": 2, "wave_ms": 25000, "time_ms": 80000,
 }
 ARENA_FACTION = "brimhorn"     # its passive affects troops only, the same on both sides
@@ -305,7 +308,43 @@ OLD_FOCUS = [{"skill": "runic_focus", "path": "trigger", "set": {"type": "passiv
              {"skill": "runic_focus", "path": "effects", "set": [{"type": "modifier", "stat": "damage", "add": 0.1,
                                                                   "when": {"target_armor": ["heavy"]}}]}]
 # v2.5 candidates for classes that stat boosts do not fix (second slot, like class_sweep).
+_NORAISE = {"hp_mult": 1.75 ** -0.5, "dmg_mult": 1.75 ** -0.5}   # undoes Gravecutter's v2.5 x1.75 raise
+
+
+def _cut_leap(reach, cd=None, mark=None, seek=None):
+    """Final Cut leaps to its execute target within range + reach tiles (v2.6 candidates).
+    mark: the target takes +mark damage from Gravecutter for 4 s (its attacks follow the mark).
+    seek: search for targets below this HP fraction; the execute still needs 15%."""
+    effects = [{"type": "leap"}, {"type": "execute", "below_hp": 0.15},
+               {"type": "reset_cooldown", "skill": "final_cut", "when": {"target_died": True}}]
+    if mark:
+        effects.insert(1, {"type": "mark", "damage_taken_add": mark, "from": "self", "duration_s": 4})
+    p = [{"skill": "final_cut", "path": "target.range_bonus", "set": reach},
+         {"skill": "final_cut", "path": "effects", "set": effects}]
+    if cd:
+        p.append({"skill": "final_cut", "path": "trigger.cd_s", "set": cd})
+    if seek:
+        p.append({"skill": "final_cut", "path": "target.filter.hp_below", "set": seek})
+    return p
+
+
+_P15 = {"hp_mult": (1.5 / 1.75) ** 0.5, "dmg_mult": (1.5 / 1.75) ** 0.5}  # x1.5 instead of x1.75
+
+
 KIT_VARIANTS = {
+    # v2.6: replace Gravecutter's raise with mobility (15.4 #3)
+    "gravecutter:raised": {},
+    "gravecutter:noraise": dict(_NORAISE),
+    "gravecutter:noraise_leap3": dict(_NORAISE, patches=_cut_leap(3)),
+    "gravecutter:noraise_leap5": dict(_NORAISE, patches=_cut_leap(5)),
+    "gravecutter:noraise_leap3_cd8": dict(_NORAISE, patches=_cut_leap(3, cd=8)),
+    "gravecutter:raised_leap3": {"patches": _cut_leap(3)},
+    # round 2: a smaller raise (x1.5) with the leap, a mark, and a wider search
+    "gravecutter:p1.5": dict(_P15),
+    "gravecutter:p1.5_leap3": dict(_P15, patches=_cut_leap(3)),
+    "gravecutter:p1.5_leap3_mark": dict(_P15, patches=_cut_leap(3, mark=0.2)),
+    "gravecutter:p1.5_leap3_seek25_mark": dict(_P15, patches=_cut_leap(3, mark=0.2, seek=0.25)),
+    "gravecutter:noraise_leap3_seek25_mark": dict(_NORAISE, patches=_cut_leap(3, mark=0.2, seek=0.25)),
     "gravecutter:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
     "gravecutter:hp1.5": {"hp_mult": 1.5},
     "gravecutter:grim40": {"patches": [{"skill": "grim_focus", "path": "effects.0.add", "set": 0.4},
@@ -461,6 +500,17 @@ LEGEND_VARIANTS = {
     "borr_ashfist:vit_normal_nova75": {"legend_affinities": {}},
     "borr_ashfist:vit_normal_nova100": {"legend_affinities": {},
                                         "patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 100}]},
+    # round 5 (v2.6, run at --bonus 0:0): trim Rook and Borr about 3 points
+    "captain_rook:base": {},
+    "captain_rook:hst_normal": {"legend_affinities": {"mgt": "strong"}},
+    "captain_rook:mgt_normal": {"legend_affinities": {"hst": "strong"}},
+    "captain_rook:payday125": {"patches": [{"skill": "pay_day", "path": "effects.0.mult", "set": 1.25}]},
+    "borr_ashfist:base": {},
+    "borr_ashfist:nova50": {"patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 50}]},
+    "borr_ashfist:nova0": {"patches": [{"skill": "mountains_wrath", "path": "effects", "set": []}]},
+    "borr_ashfist:steady": {"legend_temperament": "steady"},
+    "sable_pale_queen:base": {},
+    "borr_ashfist:nova60": {"patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 60}]},
 }
 
 
@@ -534,7 +584,9 @@ def cmd_match_items(a):
     }
     if a.only:
         spec = {k: v for k, v in spec.items() if k.split(":", 1)[1].split("@")[0] in a.only.split(",")}
-    out, _, _ = run_mirror(spec, a.n, "match_items", 87000)
+    out, _, _ = run_mirror(spec, a.n, "match_items", a.seed0 or 87000)
+    if a.seed0:
+        out = {f"{k}@seed{a.seed0}": v for k, v in out.items()}
     if a.only:
         old = load_res("match_items")
         old.update(out)
@@ -567,7 +619,9 @@ def cmd_match_items2(a):
     }
     if a.only:
         spec = {k: v for k, v in spec.items() if k.split(":", 1)[1].split("@")[0].split("+")[0] in a.only.split(",")}
-    out, _, _ = run_mirror(spec, a.n, "match_items2", 89000)
+    out, _, _ = run_mirror(spec, a.n, "match_items2", a.seed0 or 89000)
+    if a.seed0:
+        out = {f"{k}@seed{a.seed0}": v for k, v in out.items()}
     if a.only:
         old = load_res("match_items2")
         old.update(out)
@@ -693,6 +747,108 @@ def cmd_career(a):
     save("career_levels", out)
 
 
+# ------------------------------------------------------------------ economy and Breach (GDD 15.4 #5, #6)
+STYLE_PAIRS = [("greed", "balanced"), ("greed", "rush"), ("rush", "balanced")]
+# balance_patches for each variant (same format as Conclave rule patches)
+ECON_VARIANTS = {
+    "base": [],
+    "mint_no_tile": [{"path": "economy.mint.uses_build_tile", "set": False}],
+    "mint_untaxed": [{"path": "economy.mint.taxed", "set": False}],
+    "mint_90s": [{"path": "economy.mint.unlock_s", "set": 90}],
+    "mint_max3": [{"path": "economy.mint.max", "set": 3}],
+    "mint_all": [{"path": "economy.mint.uses_build_tile", "set": False}, {"path": "economy.mint.taxed", "set": False},
+                 {"path": "economy.mint.unlock_s", "set": 90}],
+    "home35": [{"path": "match.home_ground.reduction", "set": 0.35}],
+    "mint_free": [{"path": "economy.mint.uses_build_tile", "set": False}, {"path": "economy.mint.taxed", "set": False}],
+}
+# --pairs eco: the "eco" AI style (balanced timings, greed's Mint weight) against the others
+PAIR_SETS = {"styles": STYLE_PAIRS, "eco": [("eco", "balanced"), ("eco", "rush"), ("eco", "greed")]}
+BREACH_VARIANTS = {f"x{m}": [{"path": "match.breach.keep_damage_mult", "set": m}] for m in (2.5, 2.0, 1.6)}
+BREACH_VARIANTS["supply9"] = [{"path": "match.breach.supply", "set": 9}, {"path": "match.breach.late", "set": [[480, 7]]}]
+BREACH_VARIANTS["gate80"] = [{"path": "match.gate.hp", "mult": 0.8}]   # Brittle Gates candidate
+
+
+def style_jobs(n, seed0, patches, pairs=STYLE_PAIRS):
+    """Mirror matches (same faction, default heroes) with fixed AI styles, sides alternating."""
+    jobs, seed = [], seed0
+    for f in batch.FACTIONS:
+        for pa, pb in pairs:
+            for r in range(n):
+                seed += 1
+                first = r % 2
+                jobs.append({"seed": seed, "factions": [f, f], "tick_ms": TICK, "hero_mode": "full",
+                             "heroes": [batch.default_heroes(f), batch.default_heroes(f)],
+                             "ai_styles": [pa, pb] if first == 0 else [pb, pa], "balance_patches": patches,
+                             "_pair": f"{pa} vs {pb}", "_first": first})
+    return jobs
+
+
+def cmd_economy(a):
+    """AI style win rates with fixed styles, for each Mint variant (--only base,mint_no_tile)."""
+    names = a.only.split(",") if a.only else list(ECON_VARIANTS)
+    old = load_res("economy") if os.path.exists(os.path.join(RES, "economy.json")) else {}
+    pairs_used = PAIR_SETS[a.pairs]
+    for name in names:
+        jobs = style_jobs(a.n, a.seed0 or 92000, ECON_VARIANTS[name], pairs_used)
+        if a.pairs != "styles":
+            name = f"{name}/{a.pairs}"
+        res = batch.run(jobs, f"economy_{name.replace('/', '_')}")
+        pairs, styles = {}, {}
+        for j, r in zip(jobs, res):
+            w = 0.5 if r["winner"] == -1 else float(r["winner"] == j["_first"])
+            pairs.setdefault(j["_pair"], []).append(w)
+            pa, pb = j["_pair"].split(" vs ")
+            styles.setdefault(pa, []).append(w)
+            styles.setdefault(pb, []).append(1 - w)
+        mints = [r["stats_a" if sd == 0 else "stats_b"]["mints_built"] for j, r in zip(jobs, res)
+                 for sd in (0, 1) if j["ai_styles"][sd] == pairs_used[0][0]]
+        old[name] = {"pairs": {k: {"win": round(statistics.mean(v), 3), "se": round(se(statistics.mean(v), len(v)), 3)}
+                               for k, v in pairs.items()},
+                     "styles": {k: round(statistics.mean(v), 3) for k, v in styles.items()},
+                     "mints": round(statistics.mean(mints), 2),
+                     "median_s": statistics.median(r["t"] / 1000 for r in res), "n": len(res)}
+        print(f"{name:14} styles {old[name]['styles']}  mints {old[name]['mints']}  median {old[name]['median_s']:.0f}s")
+        for k, v in old[name]["pairs"].items():
+            print(f"    {k:22} {v['win']:.3f} ±{v['se']:.3f}")
+    save("economy", old)
+
+
+def cmd_breach(a):
+    """Breach Keep-damage variants, each with normal and brittle Keeps (-15% HP, the v2.5 Brittle Keeps rule) on the same seeds.
+    flips: share of matches whose winner changes with the weaker Keep; comeback: the side that
+    breached first loses."""
+    names = a.only.split(",") if a.only else list(BREACH_VARIANTS)
+    old = load_res("breach") if os.path.exists(os.path.join(RES, "breach.json")) else {}
+    for name in names:
+        rows = {}
+        for keep in ("normal", "brittle"):
+            extra = {"balance_patches": BREACH_VARIANTS[name] + ([{"path": "match.keep.hp", "mult": 0.85}] if keep == "brittle" else [])}
+            rows[keep] = batch.run(batch.table_jobs(a.runs, tick_ms=TICK, seed0=a.seed0 or 93000, mode="full", extra=extra),
+                                   f"breach_{name}_{keep}")
+        flips = sum(1 for x, y in zip(rows["normal"], rows["brittle"]) if x["winner"] != y["winner"]) / len(rows["normal"])
+        first, comeback, after = 0, 0, []
+        for r in rows["normal"]:
+            tb = [r["events_a"].get("breach"), r["events_b"].get("breach")]
+            if tb[0] is None and tb[1] is None:
+                continue
+            fb = 0 if tb[1] is None or (tb[0] is not None and tb[0] <= tb[1]) else 1
+            first += 1
+            comeback += r["winner"] == 1 - fb
+            after.append((r["t"] - tb[fb]) / 1000)
+        s = batch.summarize(rows["normal"])
+        ov = s["overall"]
+        old[name] = {"flips": round(flips, 3), "comeback": round(comeback / max(1, first), 3),
+                     "breach_share": round(first / len(rows["normal"]), 3),
+                     "first_breach_to_end_s": statistics.median(after) if after else None,
+                     "median_s": s["duration_median_s"], "p90_s": s["duration_p90_s"], "ends": s["end_reasons"],
+                     "faction_spread": round(max(ov.values()) - min(ov.values()), 3), "overall": ov,
+                     "n": len(rows["normal"])}
+        o = old[name]
+        print(f"{name:6} flips {o['flips']:.3f} comeback {o['comeback']:.3f} breach-to-end {o['first_breach_to_end_s']}s "
+              f"median {o['median_s']:.0f}s p90 {o['p90_s']:.0f}s ends {o['ends']} spread {o['faction_spread']:.3f}")
+    save("breach", old)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
@@ -703,6 +859,7 @@ def main():
     ap.add_argument("--points", default="1.25,1.5")
     ap.add_argument("--bonus", default="0:0,0.05:0.05")
     ap.add_argument("--seed0", type=int, default=0, help="first seed (classes, kit_sweep); 0 = the command's default")
+    ap.add_argument("--pairs", default="styles", choices=list(PAIR_SETS), help="economy: AI style pairs")
     a = ap.parse_args()
     globals()["cmd_" + a.cmd](a)
 

@@ -1,0 +1,71 @@
+{
+  "notes": "Arena troops, frozen at data/balance.json v0.4.0 (GDD v2.5) so faction tuning does not move the item benchmark (GDD 15.4 #13). tools/experiments.py sends these templates in each arena job; the core compiles them with Defs.unit_template.",
+  "source": {
+    "squire": "sunmarch",
+    "sellsword": "goldbanner",
+    "boneling": "marrowkin",
+    "bowman": "sunmarch",
+    "trebuchet": "sunmarch"
+  },
+  "units": {
+    "squire": {
+      "armor": "heavy",
+      "ward": 25,
+      "hp": 378,
+      "atk": "blade",
+      "dmg": 12.9,
+      "cd": 1.2,
+      "range": 0.8,
+      "speed": 1.8,
+      "bounty": 4
+    },
+    "sellsword": {
+      "armor": "medium",
+      "ward": 15,
+      "hp": 305,
+      "atk": "blade",
+      "dmg": 15.7,
+      "cd": 1.1,
+      "range": 0.8,
+      "speed": 2.0,
+      "bounty": 4
+    },
+    "boneling": {
+      "armor": "unarmored",
+      "ward": 0,
+      "hp": 99,
+      "atk": "blade",
+      "dmg": 7.0,
+      "cd": 1.0,
+      "range": 0.8,
+      "speed": 2.2,
+      "bounty": 2,
+      "supply": 0.5,
+      "rot": 1,
+      "rot_s": 4.0
+    },
+    "bowman": {
+      "armor": "light",
+      "ward": 5,
+      "hp": 230,
+      "atk": "pierce",
+      "dmg": 22.0,
+      "cd": 1.5,
+      "range": 5.5,
+      "speed": 2.0,
+      "bounty": 4
+    },
+    "trebuchet": {
+      "armor": "fortified",
+      "ward": 10,
+      "hp": 378,
+      "atk": "siege",
+      "dmg": 67.3,
+      "cd": 3.5,
+      "range": 9.0,
+      "speed": 1.2,
+      "bounty": 8,
+      "kind": "siege"
+    }
+  }
+}

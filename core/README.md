@@ -29,6 +29,8 @@ The match simulation. It is plain GDScript (RefCounted objects, no nodes), so it
 - `standin`: the 3 simulation heroes in `balance.json` (`heroes.types`), as in `sim/lane_sim.py`.
 - `full`: heroes built from the content files. A spec is `{class | legend, level, skills, ascended, temperament, relics, affinities}`. This is the game mode.
 - Tuning keys in a spec (used only by `tools/experiments.py`): `hp_mult`, `dmg_mult` (scale VIT and MGT), `legend_birth`, `legend_home`, `legend_affinities`, `legend_temperament` (override a Legend's bonuses and traits), `patches` (a list of `modify_skill`-style edits to the hero's own skills).
+- Tuning key in a match setup (used only by `tools/experiments.py`): `balance_patches`, a list of patches to `balance.json` in the Conclave rule format (`{"path", "set" | "add" | "mult"}`), applied after the rules.
+- Arena mode (`arena` in the setup): each unit row is `[faction, unit, count, x]`, or `[template, name, count, x]` with a raw unit template. The item benchmark uses frozen templates from `tools/arena_units.json`, so faction tuning does not move it.
 
 Rules that exist only in full mode [DESIGN]:
 - **Hero retreat:** below 25% HP a hero falls back behind its front line for up to 10 s, regains 3% max HP per second after 2 s without being hit, and returns at 50% HP.
@@ -63,7 +65,7 @@ python3 tools/batch.py compare results/x.json results/y.json
 python3 tools/diag.py marrowkin goldbanner --runs 40 --tick 100             # damage per unit type
 python3 tools/diag.py --second runebinder --runs 400 --tick 100          # one class's damage by target, overkill, kills
 python3 tools/autotune.py --rounds 6 --runs 60 --tick 100 --mode full       # faction power tuning
-python3 tools/experiments.py <arena|classes|class_sweep|kit_sweep|levels|retreat|edicts|boons|legends|legend_sweep|match_items|match_items2|conclave|baseline|contracts|career>
+python3 tools/experiments.py <arena|classes|class_sweep|kit_sweep|levels|retreat|edicts|boons|legends|legend_sweep|match_items|match_items2|conclave|baseline|contracts|career|economy|breach>
 python3 tools/class_buff.py                                                  # class stat changes from class_sweep
 ```
 
