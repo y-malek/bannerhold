@@ -2,13 +2,13 @@
   "all_boons": {
     "n": 300,
     "ends": {
-      "keep": 288,
-      "banner": 12
+      "keep": 284,
+      "banner": 16
     },
-    "win": 0.51,
+    "win": 0.5,
     "se": 0.029,
-    "median_s": 433.2,
-    "boons_used_treated": 3.276666666666667,
-    "boons_used_control": 2.18
+    "median_s": 441.05,
+    "boons_used_treated": 3.263333333333333,
+    "boons_used_control": 2.216666666666667
   }
 }

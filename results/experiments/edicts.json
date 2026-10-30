@@ -5,51 +5,71 @@
       "keep": 284,
       "banner": 16
     },
-    "win": 0.593,
+    "win": 0.607,
     "se": 0.028,
-    "median_s": 434.70000000000005
+    "median_s": 438.4
   },
   "edict:master_smiths": {
     "n": 300,
     "ends": {
-      "keep": 292,
-      "banner": 8
+      "keep": 288,
+      "banner": 12
     },
-    "win": 0.5,
+    "win": 0.53,
     "se": 0.029,
-    "median_s": 426.65
+    "median_s": 435.29999999999995
   },
   "edict:blood_haste": {
     "n": 300,
     "ends": {
-      "keep": 295,
-      "banner": 5
+      "keep": 293,
+      "banner": 7
     },
-    "win": 0.563,
-    "se": 0.029,
-    "median_s": 417.75
+    "win": 0.58,
+    "se": 0.028,
+    "median_s": 423.45000000000005
   },
   "edict:gate_crusher": {
     "n": 300,
     "ends": {
-      "keep": 290,
-      "banner": 10
+      "keep": 289,
+      "banner": 11
     },
-    "win": 0.513,
+    "win": 0.447,
     "se": 0.029,
-    "median_s": 436.3
+    "median_s": 439.9
   },
   "edict:iron_phalanx": {
     "n": 300,
     "ends": {
-      "keep": 290,
-      "banner": 10
+      "keep": 287,
+      "banner": 13
+    },
+    "win": 0.47,
+    "se": 0.029,
+    "median_s": 440.9
+  },
+  "edict:wind_pact": {
+    "n": 300,
+    "ends": {
+      "keep": 284,
+      "banner": 16
+    },
+    "win": 0.5,
+    "se": 0.029,
+    "median_s": 441.8
+  },
+  "edict:wellspring": {
+    "n": 300,
+    "ends": {
+      "keep": 283,
+      "banner": 17
     },
     "win": 0.487,
     "se": 0.029,
-    "median_s": 437.65
+    "median_s": 438.15
   },
-  "edict:wind_pact": {
+  "edict:moon_shield": {
     "n": 300,
     "ends": {
       "keep": 289,
@@ -57,76 +77,56 @@
     },
     "win": 0.483,
     "se": 0.029,
-    "median_s": 436.4
-  },
-  "edict:wellspring": {
-    "n": 300,
-    "ends": {
-      "keep": 291,
-      "banner": 9
-    },
-    "win": 0.513,
-    "se": 0.029,
-    "median_s": 434.65
-  },
-  "edict:moon_shield": {
-    "n": 300,
-    "ends": {
-      "keep": 292,
-      "banner": 8
-    },
-    "win": 0.473,
-    "se": 0.029,
-    "median_s": 441.4
+    "median_s": 438.9
   },
   "edict:stone_gate": {
     "n": 300,
     "ends": {
-      "keep": 296,
-      "banner": 4
+      "keep": 284,
+      "banner": 16
     },
-    "win": 0.56,
+    "win": 0.517,
     "se": 0.029,
-    "median_s": 441.3
+    "median_s": 442.55
   },
   "edict:open_field": {
     "n": 300,
     "ends": {
-      "keep": 291,
-      "banner": 9
+      "keep": 293,
+      "banner": 7
     },
-    "win": 0.547,
+    "win": 0.51,
     "se": 0.029,
-    "median_s": 421.9
+    "median_s": 425.45
   },
   "edict:high_banner": {
     "n": 300,
     "ends": {
-      "keep": 265,
-      "banner": 35
+      "keep": 249,
+      "banner": 51
     },
-    "win": 0.49,
+    "win": 0.483,
     "se": 0.029,
-    "median_s": 436.8
+    "median_s": 436.7
   },
   "edict:crowd_darling": {
     "n": 300,
     "ends": {
-      "keep": 298,
-      "banner": 2
+      "keep": 285,
+      "banner": 15
     },
-    "win": 0.507,
+    "win": 0.51,
     "se": 0.029,
-    "median_s": 430.15
+    "median_s": 437.3
   },
   "edict:none": {
     "n": 300,
     "ends": {
-      "keep": 294,
-      "banner": 6
+      "keep": 284,
+      "banner": 16
     },
-    "win": 0.487,
+    "win": 0.483,
     "se": 0.029,
-    "median_s": 437.45
+    "median_s": 438.85
   }
 }

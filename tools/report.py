@@ -107,7 +107,7 @@ def main():
                         ("boons", "Crowd Boons (treated side's AI uses Healing Hymn and Iron Chant too)"),
                         ("edicts", "Edicts (treated side drafts the Edict; target 0 to +10 points)"),
                         ("class_sweep", "Class sweep before the v2.5 class buffs (second hero slot; HP and damage × √p)"),
-                        ("legends", "Legends (level 20, home House, vs the same class at level 20)"),
+                        ("legends", "Legends (level 20, home House, vs the same class at level 20; seeds 86000, @seed = another seed set)"),
                         ("kit_sweep", "Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; the rest were run before the v2.5 buffs"),
                         ("legend_sweep", "Legend stat bonus sweep before the v2.5 Legend cuts (legend@birth:home bonus)"),
                         ("legend_kit", "Legend kit variants (variant@birth:home bonus; normal_1per45 and vit_normal_nova75 on a second seed set)"),

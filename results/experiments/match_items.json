@@ -2,12 +2,13 @@
   "skill:siege_breaker": {
     "n": 4000,
     "ends": {
-      "keep": 3876,
-      "banner": 124
+      "keep": 3814,
+      "banner": 185,
+      "verdict": 1
     },
-    "win": 0.517,
+    "win": 0.51,
     "se": 0.008,
-    "median_s": 409.1
+    "median_s": 423.15
   },
   "ascended:soul_toll": {
     "n": 250,
@@ -15,78 +16,78 @@
       "keep": 243,
       "banner": 7
     },
-    "win": 0.572,
+    "win": 0.58,
     "se": 0.031,
-    "median_s": 405.25
+    "median_s": 408.05
   },
   "relic:banner_sash": {
+    "n": 250,
+    "ends": {
+      "keep": 236,
+      "banner": 14
+    },
+    "win": 0.612,
+    "se": 0.031,
+    "median_s": 439.04999999999995
+  },
+  "relic:kings_purse": {
+    "n": 250,
+    "ends": {
+      "keep": 247,
+      "banner": 3
+    },
+    "win": 0.58,
+    "se": 0.031,
+    "median_s": 448.35
+  },
+  "relic:lucky_coin": {
+    "n": 250,
+    "ends": {
+      "keep": 236,
+      "banner": 14
+    },
+    "win": 0.6,
+    "se": 0.031,
+    "median_s": 441.95000000000005
+  },
+  "relic:wardstone": {
+    "n": 250,
+    "ends": {
+      "keep": 240,
+      "banner": 10
+    },
+    "win": 0.584,
+    "se": 0.031,
+    "median_s": 435.1
+  },
+  "skill:rebirth": {
+    "n": 250,
+    "ends": {
+      "banner": 15,
+      "keep": 235
+    },
+    "win": 0.508,
+    "se": 0.032,
+    "median_s": 441.95000000000005
+  },
+  "skill:taunting_roar": {
     "n": 250,
     "ends": {
       "keep": 242,
       "banner": 8
     },
-    "win": 0.612,
+    "win": 0.592,
     "se": 0.031,
-    "median_s": 438.45
-  },
-  "relic:kings_purse": {
-    "n": 250,
-    "ends": {
-      "keep": 248,
-      "banner": 2
-    },
-    "win": 0.544,
-    "se": 0.032,
-    "median_s": 437.4
-  },
-  "relic:lucky_coin": {
-    "n": 250,
-    "ends": {
-      "keep": 244,
-      "banner": 6
-    },
-    "win": 0.556,
-    "se": 0.031,
-    "median_s": 436.54999999999995
-  },
-  "relic:wardstone": {
-    "n": 250,
-    "ends": {
-      "keep": 246,
-      "banner": 4
-    },
-    "win": 0.572,
-    "se": 0.031,
-    "median_s": 429.95000000000005
-  },
-  "skill:rebirth": {
-    "n": 250,
-    "ends": {
-      "keep": 246,
-      "banner": 4
-    },
-    "win": 0.516,
-    "se": 0.032,
-    "median_s": 433.65
-  },
-  "skill:taunting_roar": {
-    "n": 250,
-    "ends": {
-      "keep": 245,
-      "banner": 5
-    },
-    "win": 0.556,
-    "se": 0.031,
-    "median_s": 436.2
+    "median_s": 449.75
   },
   "ascended:soul_toll@seed121000": {
     "n": 500,
     "ends": {
-      "keep": 477,
-      "banner": 23
+      "keep": 475,
+      "banner": 25
     },
-    "win": 0.56,
+    "win": 0.54,
     "se": 0.022,
-    "median_s": 397.35
+    "median_s": 403.75
   }
 }

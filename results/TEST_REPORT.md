@@ -253,26 +253,26 @@ Summary: no budget: 22, harmful: 2
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| stats:L1_vs_L10 | 25.2% | 2.7 | -24.8 | 403 |
-| built:L1_vs_L10 | 20.4% | 2.5 | -29.6 | 376 |
-| stats:L5_vs_L10 | 36.4% | 3.0 | -13.6 | 428 |
-| built:L5_vs_L10 | 29.6% | 2.9 | -20.4 | 412 |
-| stats:L20_vs_L10 | 72.0% | 2.8 | +22.0 | 421 |
-| built:L20_vs_L10 | 88.4% | 2.0 | +38.4 | 329 |
-| stats:L30_vs_L10 | 87.6% | 2.1 | +37.6 | 347 |
-| built:L30_vs_L10 | 98.0% | 0.9 | +48.0 | 274 |
+| stats:L1_vs_L10 | 21.6% | 2.6 | -28.4 | 415 |
+| built:L1_vs_L10 | 17.2% | 2.4 | -32.8 | 375 |
+| stats:L5_vs_L10 | 33.6% | 3.0 | -16.4 | 432 |
+| built:L5_vs_L10 | 28.8% | 2.9 | -21.2 | 428 |
+| stats:L20_vs_L10 | 69.2% | 2.9 | +19.2 | 428 |
+| built:L20_vs_L10 | 94.8% | 1.4 | +44.8 | 335 |
+| stats:L30_vs_L10 | 91.2% | 1.8 | +41.2 | 345 |
+| built:L30_vs_L10 | 98.0% | 0.9 | +48.0 | 290 |
 
 ## Hero retreat rule (treated side has no retreat)
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| retreat_off | 31.3% | 2.7 | -18.7 | 424 |
+| retreat_off | 31.0% | 2.7 | -19.0 | 433 |
 
 ## Crowd Boons (treated side's AI uses Healing Hymn and Iron Chant too)
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| all_boons | 51.0% | 2.9 | +1.0 | 433 |
+| all_boons | 50.0% | 2.9 | +0.0 | 441 |
 
 Boons used per match: treated 3.3, control 2.2.
 
@@ -280,19 +280,19 @@ Boons used per match: treated 3.3, control 2.2.
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| edict:eagle_eye | 59.3% | 2.8 | +9.3 | 435 |
-| edict:master_smiths | 50.0% | 2.9 | +0.0 | 427 |
-| edict:blood_haste | 56.3% | 2.9 | +6.3 | 418 |
-| edict:gate_crusher | 51.3% | 2.9 | +1.3 | 436 |
-| edict:iron_phalanx | 48.7% | 2.9 | -1.3 | 438 |
-| edict:wind_pact | 48.3% | 2.9 | -1.7 | 436 |
-| edict:wellspring | 51.3% | 2.9 | +1.3 | 435 |
-| edict:moon_shield | 47.3% | 2.9 | -2.7 | 441 |
-| edict:stone_gate | 56.0% | 2.9 | +6.0 | 441 |
-| edict:open_field | 54.7% | 2.9 | +4.7 | 422 |
-| edict:high_banner | 49.0% | 2.9 | -1.0 | 437 |
-| edict:crowd_darling | 50.7% | 2.9 | +0.7 | 430 |
-| edict:none | 48.7% | 2.9 | -1.3 | 437 |
+| edict:eagle_eye | 60.7% | 2.8 | +10.7 | 438 |
+| edict:master_smiths | 53.0% | 2.9 | +3.0 | 435 |
+| edict:blood_haste | 58.0% | 2.8 | +8.0 | 423 |
+| edict:gate_crusher | 44.7% | 2.9 | -5.3 | 440 |
+| edict:iron_phalanx | 47.0% | 2.9 | -3.0 | 441 |
+| edict:wind_pact | 50.0% | 2.9 | +0.0 | 442 |
+| edict:wellspring | 48.7% | 2.9 | -1.3 | 438 |
+| edict:moon_shield | 48.3% | 2.9 | -1.7 | 439 |
+| edict:stone_gate | 51.7% | 2.9 | +1.7 | 443 |
+| edict:open_field | 51.0% | 2.9 | +1.0 | 425 |
+| edict:high_banner | 48.3% | 2.9 | -1.7 | 437 |
+| edict:crowd_darling | 51.0% | 2.9 | +1.0 | 437 |
+| edict:none | 48.3% | 2.9 | -1.7 | 439 |
 
 ## Class sweep before the v2.5 class buffs (second hero slot; HP and damage × √p)
 
@@ -317,7 +317,7 @@ Boons used per match: treated 3.3, control 2.2.
 | stormwright:p1.25 | 44.0% | 3.1 | -6.0 | 427 |
 | stormwright:p1.5 | 54.4% | 3.2 | +4.4 | 432 |
 
-## Legends (level 20, home House, vs the same class at level 20)
+## Legends (level 20, home House, vs the same class at level 20; seeds 86000, @seed = another seed set)
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
@@ -325,6 +325,18 @@ Boons used per match: treated 3.3, control 2.2.
 | legend:sable_pale_queen | 60.8% | 3.1 | +10.8 | 481 |
 | legend:captain_rook | 66.0% | 3.0 | +16.0 | 417 |
 | legend:borr_ashfist | 62.4% | 3.1 | +12.4 | 421 |
+| legend:valen_the_bright@seed125000 | 63.0% | 2.4 | +13.0 | 420 |
+| legend:sable_pale_queen@seed125000 | 60.5% | 2.4 | +10.5 | 484 |
+| legend:captain_rook@seed125000 | 65.5% | 2.4 | +15.5 | 410 |
+| legend:borr_ashfist@seed125000 | 59.5% | 2.5 | +9.5 | 416 |
+| legend:valen_the_bright@seed210000 | 59.8% | 2.5 | +9.8 | 435 |
+| legend:sable_pale_queen@seed210000 | 63.0% | 2.4 | +13.0 | 485 |
+| legend:captain_rook@seed210000 | 63.0% | 2.4 | +13.0 | 419 |
+| legend:borr_ashfist@seed210000 | 64.5% | 2.4 | +14.5 | 423 |
+| legend:valen_the_bright@seed220000 | 65.2% | 2.4 | +15.2 | 426 |
+| legend:sable_pale_queen@seed220000 | 54.7% | 2.5 | +4.7 | 484 |
+| legend:captain_rook@seed220000 | 63.7% | 2.4 | +13.7 | 412 |
+| legend:borr_ashfist@seed220000 | 60.8% | 2.4 | +10.8 | 420 |
 
 ## Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; the rest were run before the v2.5 buffs
 
@@ -428,50 +440,50 @@ Boons used per match: treated 3.3, control 2.2.
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| skill:siege_breaker | 51.7% | 0.8 | +1.7 | 409 |
-| ascended:soul_toll | 57.2% | 3.1 | +7.2 | 405 |
-| relic:banner_sash | 61.2% | 3.1 | +11.2 | 438 |
-| relic:kings_purse | 54.4% | 3.2 | +4.4 | 437 |
-| relic:lucky_coin | 55.6% | 3.1 | +5.6 | 437 |
-| relic:wardstone | 57.2% | 3.1 | +7.2 | 430 |
-| skill:rebirth | 51.6% | 3.2 | +1.6 | 434 |
-| skill:taunting_roar | 55.6% | 3.1 | +5.6 | 436 |
-| ascended:soul_toll@seed121000 | 56.0% | 2.2 | +6.0 | 397 |
+| skill:siege_breaker | 51.0% | 0.8 | +1.0 | 423 |
+| ascended:soul_toll | 58.0% | 3.1 | +8.0 | 408 |
+| relic:banner_sash | 61.2% | 3.1 | +11.2 | 439 |
+| relic:kings_purse | 58.0% | 3.1 | +8.0 | 448 |
+| relic:lucky_coin | 60.0% | 3.1 | +10.0 | 442 |
+| relic:wardstone | 58.4% | 3.1 | +8.4 | 435 |
+| skill:rebirth | 50.8% | 3.2 | +0.8 | 442 |
+| skill:taunting_roar | 59.2% | 3.1 | +9.2 | 450 |
+| ascended:soul_toll@seed121000 | 54.0% | 2.2 | +4.0 | 404 |
 
 ## Arena-limited effects, re-tested in full matches
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| skill:unbroken | 53.2% | 3.2 | +3.2 | 441 |
-| skill:stand_firm | 50.8% | 3.2 | +0.8 | 434 |
-| skill:riposte+light_feet | 54.0% | 3.2 | +4.0 | 411 |
-| ascended:reaping_arc | 48.8% | 3.2 | -1.2 | 395 |
-| ascended:cutting_wind | 61.2% | 3.1 | +11.2 | 398 |
-| ascended:whirlwind | 52.8% | 3.2 | +2.8 | 420 |
-| skill:lightning_rod | 53.2% | 3.2 | +3.2 | 419 |
-| ascended:sun_duel | 50.8% | 3.2 | +0.8 | 441 |
-| ascended:wide_call | 55.2% | 3.1 | +5.2 | 437 |
-| relic:dawnstar_locket@ironwall | 52.8% | 3.2 | +2.8 | 435 |
-| relic:owl_feather@lightmender | 47.2% | 3.2 | -2.8 | 428 |
-| ascended:reaping_arc@seed121000 | 56.2% | 2.2 | +6.2 | 407 |
+| skill:unbroken | 50.8% | 3.2 | +0.8 | 448 |
+| skill:stand_firm | 51.2% | 3.2 | +1.2 | 445 |
+| skill:riposte+light_feet | 54.4% | 3.2 | +4.4 | 422 |
+| ascended:reaping_arc | 54.4% | 3.2 | +4.4 | 410 |
+| ascended:cutting_wind | 57.2% | 3.1 | +7.2 | 409 |
+| ascended:whirlwind | 54.0% | 3.2 | +4.0 | 431 |
+| skill:lightning_rod | 56.4% | 3.1 | +6.4 | 440 |
+| ascended:sun_duel | 45.6% | 3.2 | -4.4 | 447 |
+| ascended:wide_call | 57.6% | 3.1 | +7.6 | 441 |
+| relic:dawnstar_locket@ironwall | 50.0% | 3.2 | +0.0 | 445 |
+| relic:owl_feather@lightmender | 41.6% | 3.1 | -8.4 | 438 |
+| ascended:reaping_arc@seed121000 | 55.0% | 2.2 | +5.0 | 404 |
 
 ## Conclave rules (both sides, full table)
 
 | Rule | Median s | p90 s | Keep | Banner | Verdict | Faction spread | Widest pair |
 |---|---|---|---|---|---|---|---|
-| none | 430 | 492 | 95.5% | 4.5% | 0.0% | 20 pts | sunmarch vs marrowkin 75.0% |
-| tower_tithe | 428 | 493 | 93.5% | 6.5% | 0.0% | 13 pts | sunmarch vs brimhorn 30.0% |
-| lean_purses | 434 | 512 | 96.0% | 4.0% | 0.0% | 47 pts | sunmarch vs brimhorn 10.0% |
-| rich_purses | 400 | 479 | 95.0% | 5.0% | 0.0% | 13 pts | marrowkin vs goldbanner 30.0% |
-| short_mercy | 414 | 488 | 95.0% | 5.0% | 0.0% | 23 pts | marrowkin vs brimhorn 75.0% |
-| heavy_gates | 444 | 504 | 95.5% | 4.5% | 0.0% | 13 pts | sunmarch vs marrowkin 70.0% |
-| brittle_gates | 410 | 484 | 92.0% | 8.0% | 0.0% | 32 pts | marrowkin vs brimhorn 75.0% |
-| pricey_returns | 437 | 497 | 96.0% | 4.0% | 0.0% | 17 pts | sunmarch vs goldbanner 80.0% |
-| crowd_fever | 427 | 492 | 93.0% | 7.0% | 0.0% | 28 pts | sunmarch vs goldbanner 30.0% |
-| conclave_stipend | 429 | 488 | 93.5% | 6.5% | 0.0% | 28 pts | sunmarch vs brimhorn 30.0% |
-| short_banner | 425 | 489 | 71.0% | 29.0% | 0.0% | 20 pts | sunmarch vs marrowkin 75.0% |
-| wide_lane | 434 | 498 | 95.0% | 5.0% | 0.0% | 12 pts | sunmarch vs brimhorn 30.0% |
-| mint_ban | 435 | 494 | 94.5% | 5.5% | 0.0% | 23 pts | sunmarch vs brimhorn 20.0% |
+| none | 441 | 498 | 92.5% | 7.5% | 0.0% | 5 pts | sunmarch vs brimhorn 20.0% |
+| tower_tithe | 434 | 491 | 94.5% | 5.5% | 0.0% | 12 pts | sunmarch vs brimhorn 10.0% |
+| lean_purses | 443 | 505 | 95.0% | 5.0% | 0.0% | 33 pts | sunmarch vs marrowkin 85.0% |
+| rich_purses | 412 | 481 | 91.5% | 8.5% | 0.0% | 20 pts | marrowkin vs brimhorn 75.0% |
+| short_mercy | 425 | 494 | 93.5% | 6.5% | 0.0% | 12 pts | marrowkin vs brimhorn 80.0% |
+| heavy_gates | 451 | 503 | 94.5% | 5.5% | 0.0% | 17 pts | sunmarch vs brimhorn 20.0% |
+| brittle_gates | 426 | 487 | 92.5% | 7.5% | 0.0% | 20 pts | marrowkin vs brimhorn 75.0% |
+| pricey_returns | 444 | 499 | 91.0% | 9.0% | 0.0% | 13 pts | sunmarch vs marrowkin 75.0% |
+| crowd_fever | 440 | 491 | 94.5% | 5.5% | 0.0% | 12 pts | marrowkin vs brimhorn 60.0% |
+| conclave_stipend | 442 | 498 | 90.5% | 9.5% | 0.0% | 7 pts | sunmarch vs goldbanner 55.0% |
+| short_banner | 434 | 495 | 67.5% | 32.5% | 0.0% | 5 pts | sunmarch vs brimhorn 20.0% |
+| wide_lane | 439 | 500 | 95.0% | 5.0% | 0.0% | 18 pts | sunmarch vs brimhorn 20.0% |
+| mint_ban | 440 | 494 | 93.0% | 7.0% | 0.0% | 12 pts | sunmarch vs brimhorn 25.0% |
 
 ## AI styles and economy rules (fixed styles, mirror matches; GDD 15.4 #5)
 
@@ -557,11 +569,11 @@ Assumes each hero plays 67% of matches and earns 202 XP per match played. Win ra
 
 | Division | Rival level | Player level (mid-season) | Gap | Win rate from levels alone |
 |---|---|---|---|---|
-| div4 | 6 | 7 | +1 | 53.8% |
+| div4 | 6 | 7 | +1 | 54.5% |
 | div3 | 15 | 15 | +0 | 50.0% |
 | div2 | 20 | 20 | +0 | 50.0% |
-| div1 | 25 | 24 | -1 | 45.9% |
-| championship | 29 | 28 | -1 | 45.9% |
+| div1 | 25 | 24 | -1 | 45.8% |
+| championship | 29 | 28 | -1 | 45.8% |
 
 ## Favor and Renown pace
 
