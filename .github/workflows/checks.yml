@@ -83,3 +83,86 @@ jobs:
             echo "::error::A test stopped on a script error (see the lines above)."
             exit 1
           fi
+
+  # The Python tools on Windows: cp1252 file encoding, no python3 in Git Bash,
+  # and Godot started from Python. Bash here is Git Bash.
+  windows:
+    name: Windows tools
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      GODOT_ZIP: Godot_v4.7.2-stable_win64.exe.zip
+      # From SHA512-SUMS.txt on the 4.7.2-stable release page.
+      GODOT_SHA512: 83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.10"
+
+      - name: Cache Godot download
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/godot-download
+          key: ${{ env.GODOT_ZIP }}-${{ env.GODOT_SHA512 }}
+
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot-download
+          curl -fsSL --retry 3 -o ~/godot-download/"$GODOT_ZIP" \
+            "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/$GODOT_ZIP"
+
+      - name: Check the Godot download
+        run: echo "$GODOT_SHA512  $HOME/godot-download/$GODOT_ZIP" | sha512sum -c -
+
+      - name: Install Godot
+        shell: pwsh
+        run: |
+          Expand-Archive "$HOME\godot-download\$env:GODOT_ZIP" "$HOME\godot"
+          # The console build, so output and exit codes reach the shell (README).
+          $exe = (Join-Path $HOME "godot\Godot_v$($env:GODOT_VERSION)_win64_console.exe") -replace '\\', '/'
+          "GODOT=$exe" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Validate data files
+        run: python tools/validate_data.py --quiet
+
+      - name: Run core tests
+        run: |
+          "$GODOT" --headless --path . --script res://tests/run_tests.gd 2>&1 | tee run_tests.log
+          if grep -E "$SCRIPT_ERRORS" run_tests.log; then
+            echo "::error::A test stopped on a script error (see the lines above)."
+            exit 1
+          fi
+
+      - name: Run a small batch through tools/batch.py
+        run: |
+          python tools/batch.py table --runs 1 --tick 100 --mode full --workers 2 2>&1 >/dev/null | tee batch.log
+          if grep -E "$SCRIPT_ERRORS" batch.log; then
+            echo "::error::A match stopped on a script error (see the lines above)."
+            exit 1
+          fi
+
+      - name: Rebuild the test report
+        run: |
+          python tools/report.py
+          git diff --exit-code -- results/ || { echo "::error::tools/report.py did not reproduce results/TEST_REPORT.md."; exit 1; }
+
+      - name: Dry-run tools/run_all_tests.sh
+        # A stub stands in for python and godot: every step must reach a file that exists.
+        run: |
+          stub="$HOME/stub.sh"
+          cat > "$stub" <<'EOF'
+          #!/bin/bash
+          echo "  stub: $*"
+          case "$1" in
+            --headless) [ -f "${5#res://}" ] ;;
+            *) [ -f "$1" ] ;;
+          esac
+          EOF
+          chmod +x "$stub"
+          PYTHON="$stub" GODOT="$stub" bash tools/run_all_tests.sh
