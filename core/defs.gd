@@ -85,6 +85,7 @@ var mint_unlock := 0
 var mint_uses_tile := true
 var mint_taxed := true
 var elite_unlock := 0
+var upgrade_unlock := 0         # Tier 2 upgrades and Contracts
 
 # heroes (match rules)
 var hero_unlock := 0
@@ -135,12 +136,13 @@ func _apply_rule(rid: String) -> void:
 		_apply_patch(p)
 
 
+## A path part that names an array element is its index ("factions.goldbanner.lines.0.oath.cost").
 func _apply_patch(p: Dictionary) -> void:
 	var parts: PackedStringArray = String(p["path"]).split(".")
-	var obj: Dictionary = raw
+	var obj = raw
 	for i in parts.size() - 1:
-		obj = obj[parts[i]]
-	var key := parts[parts.size() - 1]
+		obj = obj[int(parts[i])] if obj is Array else obj[parts[i]]
+	var key = int(parts[parts.size() - 1]) if obj is Array else parts[parts.size() - 1]
 	if p.has("set"):
 		obj[key] = p["set"]
 	elif p.has("add"):
@@ -250,6 +252,7 @@ func _compile() -> void:
 	mint_uses_tile = bool(e["mint"].get("uses_build_tile", true))
 	mint_taxed = bool(e["mint"].get("taxed", true))
 	elite_unlock = fx(e["elite_hall"]["unlock_s"])
+	upgrade_unlock = fx(e.get("upgrade_unlock_s", 0))
 
 	var h: Dictionary = raw["heroes"]
 	hero_unlock = fx(h["unlock_s"])

@@ -1,12 +1,12 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.6
+**Version:** 2.7
 **Date:** 2026-10-30
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7)
 
-**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.1 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
+**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
 **Simulation:** the Godot core (`core/`, see `core/README.md`) is the reference. `sim/` is the first Python model; it is kept for history (section 15.0).
 
@@ -108,6 +108,19 @@ Decisions (Youssef): move the flat +10% stat Commons to Rare; keep Brimhorn's Ar
 
 Faction balance, classes, contracts, the Favor pace and the match rhythm keep their v0.4.1 results (15.1–15.3): no v2.6 change touches a match without Legends or Conclave rules.
 
+### 0.7 Changes in v2.7 (economy-first play)
+
+Request: fix the last open balance issue, weak economy-first play (15.4 #5), without moving faction balance.
+
+| # | Change | Result |
+|---|---|---|
+| 1 | Mints move off the build grid into 2 sockets of their own (3.8, 4.2; `balance.json` v0.4.2) | A Mint's real price was the barracks it pushed off the full grid. Every barracks also pays 3% income per tick, so economy-first play earned no extra gold (15.4 #5) |
+| 2 | Economy-first AI: upgrades from 1:40 (was 3:20), Sanctum from 2:40 (was 2:00) (10) | Its slow upgrades were the largest single cause: +12 points against rush |
+| 3 | Goldbanner Veteran Contracts 90 → 125 gold; Storm Harpooner damage 37 → 36 (7.4, 7.5, 7.7 item 5) | Offset the faction side effects of item 1: Goldbanner turns gold into troops fastest, and Brimhorn got the most tiles back |
+| 4 | Tools: `econ_ablate` experiment, `tools/econ_diag.py`, match `trace`, AI style arrays and array indexes in `balance_patches` (`core/README.md`) | On the v0.4.1 data, default matches are unchanged: 20 of 20 checksums identical |
+
+**Results.** Fixed AI styles in mirror matches, on seeds not used for tuning (1,200 matches): economy-first vs balanced 55.2%, vs rush 44.8%, rush vs balanced 50.7% (v2.6: 37.2%, 25.3%, 57.0%). Over five seed sets (2,000 matches per pair): 50.0%, 42.9% and 55.2%; no set is outside 40–60. Faction table: reference baseline 48.0–52.1% per faction and 45.0–54.0% per pairing; new seeds (500 per pairing) 48.5–51.1% and 46.8–55.0% (15.2). Matches run about 10 s longer (median 7:22). The class and Legend tests moved within sampling noise (15.2). Side effect: the Mint Master contract got easy (15.4 #14).
+
 ---
 
 ## 1. Vision
@@ -183,7 +196,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 | Position (tiles from own end) | Element |
 |---|---|
 | 1.5 | **Keep:** 4,500 HP, Fortified, Ward 20, attacks Astral 50 damage per 1.0 s, range 7 |
-| 0–9 | **Build grid:** 14 build tiles beside the path, plus 3 tower slots, 1 Shrine socket, and 1 Elite Hall socket |
+| 0–9 | **Build grid:** 14 build tiles beside the path, plus 3 tower slots, 1 Shrine socket, 1 Elite Hall socket and 2 Mint sockets |
 | 8.0 / 8.6 / 9.2 | Tower slots |
 | 8.0 | Spawn point |
 | 10.0 | **Gate:** 3,000 HP, Fortified, Ward 30 |
@@ -231,7 +244,7 @@ The Python model gave 72% / 19% / 9%. On the Godot core the Banner and the Verdi
 
 - **Trigger:** your units hold **12 Supply** inside the enemy Gate line (9 Supply from 8:00).
 - **Effect:** while the Breach lasts, the enemy Keep **loses all Ward and takes ×2.5 damage**.
-- **Timing:** the first Breach comes at a median 6:50. It happens in 98% of matches [SIM].
+- **Timing:** the first Breach comes at a median 7:11. It happens in 98% of matches [SIM].
 - **Why it exists:** in v2.0, Supremacy won the match instantly, so attackers rarely needed to kill the Keep. Breach keeps the "flood the courtyard" moment and turns it into the way to finish the Keep.
 
 ### 3.5 The Banner and Banner Points
@@ -284,9 +297,9 @@ The Architect is the player's role. It is a portrait and a cursor, not a walking
 - **Spawn intervals:** each barracks spawns its unit on a fixed interval: 16–22 s for troops, 24–30 s for Elites, 30–32 s for siege.
 - **Muster Bell:** when 4 or more enemy units stand within 8 tiles outside your Gate, your barracks spawn 25% faster. It ends at 8:00 [SIM].
 - **Build limits:**
-  - 14 build tiles hold barracks, Siege Workshops (max 2), the Sanctum (max 1), and Mints (max 2).
+  - 14 build tiles hold barracks, Siege Workshops (max 2) and the Sanctum (max 1).
   - Towers use their own 3 slots.
-  - The Shrine and the Elite Hall use their own sockets.
+  - The Shrine, the Elite Hall and the 2 Mints use their own sockets.
 - **Why the Elite Hall has its own socket:** with a build-tile cost, Marrowkin built its Elite Hall in only 0–2% of matches, because its cheap Bone Pits filled every tile first [SIM].
 
 ### 3.9 The Gate, Home Ground, and frontage
@@ -339,7 +352,7 @@ You get 3 Horns per match. They share a 30 s cooldown and unlock at 1:00.
 | Siege Workshop | 2.5% | 230 g → +5.75 | 40 ticks = 3:20 |
 | Sanctum | 2.0% | 200 g → +4.0 | 50 ticks = 4:10 |
 | Tower | 1.0% | 140 g → +1.4 | 100 ticks = 8:20 |
-| **Mint** (no troops; max 2; from 2:30) | 4.5% | 160 g → +7.2 | 22 ticks = 1:51 |
+| **Mint** (no troops; max 2, in their own sockets; from 2:30) | 4.5% | 160 g → +7.2 | 22 ticks = 1:51 |
 
 ### 4.3 Crown Tithe (tax on building income)
 
@@ -369,7 +382,7 @@ Unlocks at 3:00. Each track has 3 levels, which cost 250, 450, and 700 gold.
 | **Stout Plate** | Troop and siege Ward +8 |
 | **Swift Drills** | Barracks spawn 8% faster |
 
-**Why it exists:** both sides fill all 14 build tiles by about 3:18. Without a sink, they bank thousands of unused gold [SIM].
+**Why it exists:** both sides fill all 14 build tiles by about 4:30. Without a sink, they bank thousands of unused gold [SIM].
 
 ---
 
@@ -395,7 +408,7 @@ Unlocks at 3:00. Each track has 3 levels, which cost 250, 450, and 700 gold.
 
 **Favor → Renown:** after the match, every 12 Favor **earned** gives 1 **Renown** (rounded down). Favor counts whether you spent it or not, so a Crowd Boon costs no Renown.
 
-- **Sim data:** a side earns 272 Favor per match on average (winners 364, losers 181; 3,000 matches, Godot core, `balance.json` v0.4.1) [SIM]. That is about 22 Renown per match from Favor. The Python model gave 305.
+- **Sim data:** a side earns 282 Favor per match on average (winners 376, losers 189; 3,000 matches, Godot core, `balance.json` v0.4.2) [SIM]. That is about 23 Renown per match from Favor. The Python model gave 305.
 - **Why not 1:1 for unspent Favor (v2.2):** it paid players to skip Boons, and it reached 200 Renown in 2–3 matches.
 
 ---
@@ -559,16 +572,16 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
   - A 3rd hero slot, which needs the Paymaster.
   - Hero buyout costs 30% less, and free return is 40% faster.
 - **Passive: Company Colors.** Heroes deal 10% more damage while 3 or more friendly troops are within 3 tiles.
-- **No Tier 2.** Instead, each barracks can take a **Veteran Contract** for +90 gold: its troops get +40% HP and +30% damage.
+- **No Tier 2.** Instead, each barracks can take a **Veteran Contract** for +125 gold: its troops get +40% HP and +30% damage.
 - **Strong at:** early hero pressure and fast dives on Light backlines.
 - **Weak against:** losing its heroes together.
 
 | Building | Cost | Spawn | Output | Upgrade |
 |---|---|---|---|---|
-| Sellsword Hall | 120 | 18 s | 1 Sellsword | Veteran Contract +90 |
-| Pike Yard | 150 | 20 s | 1 Pikeman | Veteran Contract +90 |
-| Crossbow Range | 130 | 18 s | 1 Crossbow | Veteran Contract +90 |
-| Mage Tent | 170 | 22 s | 1 Hedge Mage | Veteran Contract +90 |
+| Sellsword Hall | 120 | 18 s | 1 Sellsword | Veteran Contract +125 |
+| Pike Yard | 150 | 20 s | 1 Pikeman | Veteran Contract +125 |
+| Crossbow Range | 130 | 18 s | 1 Crossbow | Veteran Contract +125 |
+| Mage Tent | 170 | 22 s | 1 Hedge Mage | Veteran Contract +125 |
 | Ram Shed (siege) | 200 | 30 s | 1 Ram | – |
 | Guard Post (tower) | 130 | – | 1,200 HP; Pierce 26 per 1.0 s; range 6 | – |
 | Paymaster (Sanctum) | 180 | – | +3 gold per tick per living hero. Free return 30% faster. Unlocks the 3rd hero. | – |
@@ -611,7 +624,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | Ironjaw | T1 | Medium | 15 | 257 | Blade | 14.7 | 1.1 | 0.8 | 2.1 | 4 | Cleave 3 within 1.0 |
 | Skullsplitter | T2 | Heavy | 25 | 478 | Blade | 26.3 | 1.1 | 0.8 | 2.1 | 7 | Cleave 4 within 1.2 |
 | Harpooner | T1 | Medium | 10 | 277 | Arcane | 22.3 | 1.5 | 5.0 | 2.0 | 4 | Ember harpoons |
-| Storm Harpooner | T2 | Medium | 15 | 478 | Arcane | 37 | 1.4 | 5.5 | 2.0 | 6 | Storm harpoons |
+| Storm Harpooner | T2 | Medium | 15 | 478 | Arcane | 36 | 1.4 | 5.5 | 2.0 | 6 | Storm harpoons |
 | Ash Shaman | T1 | Light | 5 | 336 | Arcane | 34.1 | 1.8 | 5.0 | 2.0 | 4 | Splash 2 within 1.0 |
 | Flame Seer | T2 | Light | 10 | 596 | Arcane | 59.1 | 1.8 | 5.5 | 2.0 | 7 | Splash 3 within 1.5 |
 | War Mammoth | Siege | Fortified | 20 | 1,170 | Siege | 49.8 | 2.5 | 1.2 | 1.5 | 9 | Melee siege |
@@ -656,6 +669,15 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
    | **Ghost Archer applies Rot**; **Lightbow damage 41.9 → 39.8** (−5%) | Sunmarch vs Marrowkin stayed at 57–60% on new seeds after the changes above. Ghost Archer Rot: vs Marrowkin −2, the other Marrowkin pairings unchanged. Lightbow −5%: vs Marrowkin −2, vs Goldbanner −3, vs Brimhorn −3; it gives back part of what the Lantern Tower added |
 
    Levers that were tested and dropped: Rot on the Flame Seer, Flame Seer splash, Storm Harpooner range, Pikeman or Sellsword cleave, Rotbelly death burst, Lich damage (all within noise or the wrong way). Rotbelly Medium armor (Sunmarch vs Marrowkin −34, Marrowkin vs Brimhorn +20) and Rotbelly HP +15% (vs Sunmarch −6 but Marrowkin vs Goldbanner +4, vs Brimhorn +6) moved too much at once. A −5% Ghost Archer damage trim was in the first candidate set; on new seeds it left Sunmarch vs Marrowkin at 57%, so it was taken back out. Pikeman Medium armor helped against Pierce-heavy Brimhorn only while its harpoons dealt Pierce; with Arcane harpoons it raised Goldbanner vs Brimhorn to 64%. Not changed: heroes, skills, relics, Edicts, faction passives, Shrines and the Elite units (the Sun Seraph keeps its heal).
+
+5. **Side effects of the economy fix** (`balance.json` v0.4.2; 15.4 #5). Moving Mints off the build grid gave tiles back to the factions that had built Mints on it, and more gold to every side that builds them. 10 Hz screens, no mirrors, random AI styles, 300 matches per pairing (±1.7 per faction):
+
+   | Change | Why |
+   |---|---|
+   | **Veteran Contract 90 → 125 gold** | With the Mint and AI changes, Goldbanner rose from 51.8% to 62.8% (seeds 160000, 200 per pairing). It turns gold into troop power fastest: its 14 Contracts cost 1,260 gold, other factions' 14 Tier 2 upgrades about 2,660. With a 3% Mint it still had 60.5%, so the gain comes from its cheap upgrades, not from Mint gold. Contracts at 120 / 125 / 130 gold: Goldbanner 52.1 / 50.8 / 48.1% (seeds 165000; unchanged data 49.3%) |
+   | **Storm Harpooner damage 37 → 36** | On the grid, Brimhorn built the most Mints (1.1 per match on the balanced style, 1.9 on economy-first) and so got the most tiles back. Marrowkin built almost none (0.01 / 0.30: its 90-gold Bone Pits fill the grid before Mints unlock) and got nothing back. Marrowkin vs Brimhorn fell from 51.0% to 44.0% on seeds 165000 (−8 on seeds 160000). With 36: 48.7%, and Brimhorn 53.9 → 51.8% |
+
+   Tested and dropped: balanced building fewer Mints (weight 600 → 300; Marrowkin unchanged, economy-first vs balanced −4), a 9% Mint (economy-first even with rush, but Goldbanner and Brimhorn +1 each), 1 Mint at most (Goldbanner 61%).
 
 ### 7.8 Faction roadmap (after launch)
 
@@ -902,7 +924,7 @@ Failing costs reputation with that House.
 ### 9.7 Rivals, grudges, and stories
 
 - **Rival personalities:** Rusher, Builder, Banker, Turtle, Hero-carry.
-  - The simulation measured three of the matching AI styles: rush wins 63%, balanced 50%, economy-first 37% [SIM].
+  - The Godot core measures three of the matching AI styles (faction table, random styles, v2.7): rush wins 54%, balanced 47%, economy-first 49% [SIM]. Against a fixed style in mirror matches each is within 40–60% of the others (15.4 #5).
 - **Grudges:** heroes who kill each other become rivals. Each gets +10% damage vs the other.
 - **Text content:** headlines and taunts are text. Claude can write them in bulk; you review them.
 - **Retirement:** retired heroes become staff (coach, scout, quartermaster).
@@ -950,7 +972,7 @@ All four factions and their base units are open from the start. Progression unlo
 | **Gate Hold** | Hold when 6 or more enemies are within 8 tiles of the Gate and fewer allies are outside. Release at 1.3× the pressure, after 30 s, or if the Gate falls. |
 | **Towers** | Build when 3 or more enemies are near the Gate. |
 | **Planned build** | Utility scores per action: barracks per line, upgrades after a style time, siege (double weight when stalled at the enemy Gate), Sanctum, Mint, Armory, Elite Hall. Save for the top action; after 12 s, take the best affordable one. |
-| **Style** | Rush, balanced, or economy-first, plus ±30% random line weights per match |
+| **Style** | Rush (upgrades from 1:40, siege from 2:20, no Mints), balanced (Sanctum from 1:40, upgrades from 2:30, siege from 3:00, some Mints) or economy-first (Mints first from 2:30, upgrades from 1:40; v2.7, 15.4 #5), plus ±30% random line weights per match |
 
 **Difficulty levers:**
 - decision interval (2 s → 0.5 s)
@@ -1257,62 +1279,71 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 
 ### 15.1 Match length and endings
 
-| Measure | Base (20 Hz, v0.4.1) | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
-|---|---|---|---|
-| Median length | 7:13 | 7:10 | 7:18 |
-| 10th / 90th percentile | 5:35 / 8:12 | 5:28 / 8:09 | 5:35 / 8:13 |
-| **Keep destroyed** | 93.1% | 95.2% | 95.0% |
-| Banner (100 points) | 6.9% | 4.8% | 5.0% |
-| Verdict | 0.0% | 0.0% | 0.0% |
-| Draw | 0.0% | 0.0% | 0.0% |
+| Measure | Base (20 Hz, v0.4.2) | Base (20 Hz, v0.4.1) | Base (20 Hz, v2.5) | With Elites (10 Hz, v2.4) |
+|---|---|---|---|---|
+| Median length | 7:22 | 7:13 | 7:10 | 7:18 |
+| 10th / 90th percentile | 5:49 / 8:16 | 5:35 / 8:12 | 5:28 / 8:09 | 5:35 / 8:13 |
+| **Keep destroyed** | 93.3% | 93.1% | 95.2% | 95.0% |
+| Banner (100 points) | 6.7% | 6.9% | 4.8% | 5.0% |
+| Verdict | 0.0% | 0.0% | 0.0% | 0.0% |
+| Draw | 0.0% | 0.0% | 0.0% | 0.0% |
 
 ### 15.2 Faction win rates
 
-**Matchup fixes (`balance.json` v0.4.1, 7.7).** In v2.5, 4 of 6 pairings were outside 40–60. After the unit changes in 7.7, all 6 pairings are between 43% and 57% and every faction is between 47% and 53%. Both result columns use seeds that were not used to choose any change: the reference baseline (300 matches per pairing) and a separate check (500 per pairing, seeds from 900001). "Same seeds" re-runs the 100 seeds per pairing that gave the v2.5 numbers.
+**Economy fix (`balance.json` v0.4.2, 15.4 #5).** The Mint, AI and Contract changes touch every match, so the table was re-run. Both v0.4.2 columns use seeds that chose nothing: the reference baseline (300 matches per pairing, seeds from 90001) and a separate check (500 per pairing, seeds from 940001). Every faction is between 48% and 52%, every pairing between 45% and 55%.
 
-| Faction | v2.5 (20 Hz) | v0.4.1 baseline (20 Hz) | v0.4.1 new seeds (20 Hz) | With Elites (10 Hz, v2.4) |
-|---|---|---|---|---|
-| Sunmarch | 47.7% | 47.0% | 49.7% | 53.0% |
-| Marrowkin | 57.0% | 48.6% | 47.8% | 54.7% |
-| Goldbanner Company | 49.3% | 52.8% | 50.5% | 49.7% |
-| Brimhorn Clans | 46.0% | 51.7% | 51.9% | 42.7% |
+**Matchup fixes (`balance.json` v0.4.1, 7.7).** In v2.5, 4 of 6 pairings were outside 40–60. After the unit changes in 7.7, all 6 pairings were between 43% and 57% and every faction between 47% and 53%, on the reference baseline and on a separate check (500 per pairing, seeds from 900001).
 
-| Pairing (first faction wins) | v2.5 (100) | v0.4.1, same seeds (100) | v0.4.1 baseline (300) | v0.4.1 new seeds (500) | With Elites (10 Hz, v2.4) |
-|---|---|---|---|---|---|
-| Sunmarch vs Marrowkin | 38.0% | 44.0% | 52.7% | 56.6% | 51.0% |
-| Sunmarch vs Goldbanner | 39.0% | 42.0% | 45.0% | 47.8% | 41.0% |
-| Sunmarch vs Brimhorn | 66.0% | 44.0% | 43.3% | 44.8% | 67.0% |
-| Marrowkin vs Goldbanner | 69.0% | 51.0% | 49.7% | 51.4% | 72.0% |
-| Marrowkin vs Brimhorn | 40.0% | 46.0% | 48.7% | 48.6% | 43.0% |
-| Goldbanner vs Brimhorn | 56.0% | 52.0% | 53.0% | 50.8% | 62.0% |
+| Faction | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline | v0.4.1 new seeds | v2.5 | With Elites (10 Hz, v2.4) |
+|---|---|---|---|---|---|---|
+| Sunmarch | 51.4% | 49.5% | 47.0% | 49.7% | 47.7% | 53.0% |
+| Marrowkin | 48.0% | 51.1% | 48.6% | 47.8% | 57.0% | 54.7% |
+| Goldbanner Company | 48.4% | 50.9% | 52.8% | 50.5% | 49.3% | 49.7% |
+| Brimhorn Clans | 52.1% | 48.5% | 51.7% | 51.9% | 46.0% | 42.7% |
 
-- **Least even:** Sunmarch vs Marrowkin, 55% over both seed sets (±1.8). Sunmarch vs Brimhorn now leans Brimhorn (44%), the direction of the roster intent (7.1).
-- **On the same 100 seeds**, Sunmarch's total reads 43.3% (±2.9): the 100-match baseline is too small to judge a faction against a 45% line, hence the 300-match reference (15, sampling error).
+| Pairing (first faction wins) | v0.4.2 baseline (300) | v0.4.2 new seeds (500) | v0.4.1 baseline (300) | v0.4.1 new seeds (500) | v2.5 (100) | With Elites (10 Hz, v2.4) |
+|---|---|---|---|---|---|---|
+| Sunmarch vs Marrowkin | 54.0% | 46.8% | 52.7% | 56.6% | 38.0% | 51.0% |
+| Sunmarch vs Goldbanner | 53.0% | 51.6% | 45.0% | 47.8% | 39.0% | 41.0% |
+| Sunmarch vs Brimhorn | 47.3% | 50.0% | 43.3% | 44.8% | 66.0% | 67.0% |
+| Marrowkin vs Goldbanner | 53.0% | 50.6% | 49.7% | 51.4% | 69.0% | 72.0% |
+| Marrowkin vs Brimhorn | 45.0% | 49.4% | 48.7% | 48.6% | 40.0% | 43.0% |
+| Goldbanner vs Brimhorn | 51.3% | 55.0% | 53.0% | 50.8% | 56.0% | 62.0% |
+
+All columns are 20 Hz except With Elites.
+
+- **Least even (v0.4.2, both seed sets together, ±1.8):** Goldbanner vs Brimhorn 53.6%, Marrowkin vs Brimhorn 47.8%. Sunmarch vs Brimhorn is now even (49.0%; v0.4.1 44%, which leaned Brimhorn as the roster intent in 7.1 says).
+- **Sampling (v0.4.1):** on the 100 seeds per pairing that gave the v2.5 numbers, v0.4.1 Sunmarch read 43.3% (±2.9). The 100-match baseline is too small to judge a faction against a 45% line, hence the 300-match reference (15, sampling error).
 - **The With Elites column is v2.4 data**, before these fixes; the Elites table was not re-run.
 - **v2.5 note:** the v2.5 hero changes did not move faction balance; every faction and pairing was within 2 points of v2.4.
-- **Checks on other results:** contracts and the Renown pace, re-derived from the new baseline, moved by 2 points or less (Iron Keep 41% of wins, Hero Hunter 31% of matches, Banner Bearer 39%; Favor 272 per match). The class test (15.6), re-run on its own seeds (300 matches per class): every class within 1.5 standard errors of v2.5; the largest move is Galeblade as second hero, +5.7 (±4.1); mean shift +1.9 (±1.2).
+- **Checks on other results (v0.4.2):** contracts and the Renown pace, re-derived from the new baseline: Iron Keep 36% of wins (v0.4.1 41%), Hero Hunter 33% of matches (31%), Banner Bearer 41% (39%), Swift Siege 31% of wins (39%); Favor 282 per match (272). The other contracts moved by 5 points of wins or less, except Mint Master: 18% → 62% of wins (15.4 #14). The class test (seeds 95000, 300 per class) and the Legend test (seeds 86000, 250 each), re-run on the same seeds as v2.6: every class within 1.3 standard errors of v2.6 (range 41.3–52.3%; mean shift −2.5 ±1.2; Ironwall as second hero 41.3%, was 44.3%), every Legend within 0.8 (Valen +11.6, Sable +10.8, Rook +16.0, Borr +12.4; mean +2.2). Not re-run on v0.4.2: the Elites table, levels, retreat, boons, Edicts, match-only items and Conclave rules. The arena uses neither the economy nor the faction troops.
+- **Checks in v0.4.1:** contracts moved by 2 points or less; the class test was within 1.5 standard errors of v2.5 for every class (largest move Galeblade as second hero, +5.7 ±4.1).
 
-**Side bias:** mirror matches give side 0 50.2% (1,200 matches).
+**Side bias:** mirror matches give side 0 50.1% (1,200 matches, v0.4.2; v0.4.1 50.2%).
 
-| AI style | Win rate |
-|---|---|
-| balanced | 52.2% |
-| greed | 38.4% |
-| rush | 59.4% |
+AI styles, as each side draws one at random in these tables (the fixed-style test is in 15.4 #5):
+
+| AI style | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline |
+|---|---|---|---|
+| balanced | 46.7% | 48.2% | 52.2% |
+| greed (economy-first) | 49.4% | 48.5% | 38.4% |
+| rush | 53.9% | 53.3% | 59.4% |
 
 ### 15.3 Typical match rhythm (medians, first time either side does it, 10 Hz)
 
-| Event | Time |
-|---|---|
-| First Tier 2 upgrade | 2:33 |
-| First Shrine | 3:16 |
-| First Wrathfall | 3:00 |
-| Build grid full | 3:18 (100% of matches) |
-| First Siege Workshop | 3:55 (84% of matches) |
-| First Armory level | 4:25 (99% of matches) |
-| First tower | 2:45 |
-| First Gate destroyed | 5:25 |
-| First Breach | 6:50 (98% of matches) |
+| Event | v0.4.2 | v0.4.1 |
+|---|---|---|
+| First Tier 2 upgrade | 2:05 | 2:33 |
+| First Shrine | 3:19 | 3:16 |
+| First Wrathfall | 3:00 | 3:00 |
+| Build grid full | 4:29 (98% of matches) | 3:18 (100%) |
+| First Siege Workshop | 4:05 (96% of matches) | 3:55 (84%) |
+| First Armory level | 4:51 (99% of matches) | 4:25 (99%) |
+| First tower | 2:45 | 2:45 |
+| First Gate destroyed | 5:30 | 5:25 |
+| First Breach | 7:11 (98% of matches) | 6:50 (98%) |
+
+In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fill build tiles, so the grid fills about 70 s later.
 
 ### 15.4 Known issues and next steps (v2.5)
 
@@ -1322,15 +1353,16 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 | 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
 | 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below): in v2.6 a Final Cut that leaps to its target (range +3 or +5) was worth 0 to +6 points over two seed sets, not enough to replace the raise. Gravecutter needs a redesign, not a kit tweak (open) |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54%. Check with real XP when the career is built |
-| 5 | **Economy-first play is weak** | AI style win rates: rush 59%, balanced 52%, economy-first 38% (v0.4.1; v2.5: 62 / 51 / 37) | **Open: the cause is tempo, not the Mint.** v2.6 tests (`tools/experiments.py economy`: fixed AI styles in mirror matches, 1,200 per variant, ±2.4 per pairing): greed 31%, balanced 53%, rush 66%. Mint changes help greed little: no build tile 35.5%, untaxed 34%, unlock at 1:30 33% (rush 69%), max 3 31%. No build tile and untaxed together: greed 38%, rush 61%, but it moved the faction table on its own seeds (Goldbanner 52.8 → 57.0%, Marrowkin vs Goldbanner 49.7 → 40.7%), so it was not kept. An "eco" AI style (balanced's timings, greed's Mint weight) is even with balanced (48.7%) and beats greed (63%): building Mints is neutral, the greed AI loses on its slow timings, and rush beats every style (eco 35%, balanced 43%). Next: find why rush wins (early upgrades at 1:40, siege at 2:20), then re-tune factions |
+| 5 | **Economy-first play was weak** | v2.6, fixed AI styles in mirror matches: economy-first 31%, balanced 53%, rush 66%; economy-first vs rush 25% (Goldbanner mirrors 5%). Faction table styles: rush 59%, balanced 52%, economy-first 38% | **Fixed in v2.7** (diagnosis below). Rush won on earlier upgrades (about 4 points) and on never building Mints (4–6); siege and Sanctum timing did nothing. Economy-first lost on its AI (upgrades at 3:20; at 1:40: +12 against rush) and on the Mint's build tile (no tile: +4 more; an untaxed, cheaper or 9% Mint: nothing). Mints now have their own sockets, the economy-first AI upgrades from 1:40, and Goldbanner Contracts (125 gold) and the Storm Harpooner (36) offset the faction side effects (7.7 item 5). Seeds not used for tuning: economy-first vs balanced 55.2%, vs rush 44.8%, rush vs balanced 50.7% (±2.5); five seed sets: 50.0 / 42.9 / 55.2%. Faction table in range (15.2) |
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | **Closed in v2.6: accepted; Brittle Keeps replaced.** `tools/experiments.py breach`, 500 matches per cell: with Breach Keep damage ×2.5, ×2.0 or ×1.6, a −15% Keep changes 0% of winners; the side that breaches first wins 99.8%; the Keep falls 10–12 s after the first Breach. A Breach at 9 Supply changes nothing either (median 440 s). The lane fight decides the match before the Breach, so a weaker Breach cannot make Keep HP count. The Conclave rule Brittle Keeps did nothing and is now **Brittle Gates: Gates −20% HP**, the mirror of Heavy Gates (+25%): median 428 s vs 440 s; Brimhorn −5 points on the same seeds (within the ±9 Conclave tolerance, 15.5) |
 | 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | **Closed in v2.6 (Youssef): moved to Rare.** Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart. Pools are now 10 skills with 1 Mythic and 5–6 Common (8.2). Arena (frozen troops, #13): the 5 skills test +7.6% to +15.4%, the 2 relics +8.7% to +13.3% (Rare budget 10%); only Stag Heart on Lightmender is under budget (+3.2%) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero |
-| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target |
+| 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target. v2.7 re-run on the v0.4.2 data (seeds 86000): +11.6 / +10.8 / +16.0 / +12.4, each within 0.8 standard errors of v2.6 on the same seeds; Rook is worth a check on new seeds |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change |
 | 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | **Fixed in v2.6:** the arena's 5 troop types are frozen copies of their v2.5 stats (`tools/arena_units.json`; only the Squire differed), so faction tuning no longer moves the benchmark. Re-run (120 seeds): skills 76 in budget, 0 too strong, 3 too weak, 1 harmful (as in v2.5); relics 0 too strong (v0.4.1 data: 2). Warm Glow +9.5%, Quick Challenge +12.9%, Heavy Swing +12.5%, Swift Hourglass on Lightmender +9.8%: all in budget by the report's rule |
+| 14 | **Mint Master is now easy** | "Win with 2 Mints built": 62% of wins in the v0.4.2 baseline (v0.4.1: 18%), since Mints no longer compete with barracks for build tiles (15.2) | Open. Mints are capped at 2, so the threshold cannot rise: the contract needs a second condition or a new stat (for example Mints built before 3:00) |
 
 **#3 in detail: why Runebinder's damage did not win matches.** `tools/diag.py --second <class>` runs the class test's mirror matches and splits each hero's damage by target kind and armor, by source, by overkill, and by whether the target died later. v2.5 Runebinder (×2.3 power) against Nightfang, the other side's second hero; 400 matches (10 Hz, seeds 81000):
 
@@ -1382,6 +1414,47 @@ Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39
 | No raise, leap, mark, searching below 25% HP | 41.0% | 400 |
 
 The leap is worth 0 to +6 points (±2.5 to ±2.9 each), and the mark changes nothing (the target is executed at once). The raise stays.
+
+**#5 in detail: why rush beat every style.** `tools/experiments.py econ_ablate` runs the `economy` test's mirror matches (fixed AI styles, sides alternating, 400 matches per row, ±2.5) and changes one part of a style or rule at a time; its v2.6 rows add patches that restore the v2.6 rules. `tools/econ_diag.py` logs each build and a 10 s snapshot of each side's gold and troops (match key `trace`). v2.6 rules, seeds 140000:
+
+| Rush's advantage | Win |
+|---|---|
+| Rush vs balanced | 58.3% (Goldbanner mirrors 72%) |
+| … rush upgrades at 2:30, as balanced does | 54.2% |
+| … balanced upgrades at 1:40, as rush does (vs balanced) | 52.7% |
+| … rush builds siege at 3:00 / balanced at 2:20 (vs balanced) | 58.0% / 48.5% |
+| … rush builds the Sanctum as balanced does | 57.0% |
+| … rush builds Mints as balanced does / balanced builds none (vs balanced) | 52.2% / 52.7% |
+| … no Tier 2 before 2:30 for anyone (a rule) | 55.7% |
+
+- **Not the cause:** siege timing and the Sanctum.
+- **The cause:** rush upgrades first (about 4 points) and never spends on Mints (4–6 points). A Tier 2 upgrade multiplies a line's HP × damage by 3 to 4 (Goldbanner's Contract by 1.8) for about 1.2 times the barracks' price and no tile, so the side that upgrades first leads the first big fights. An unlock time for Tier 2 moves little, because rush still upgrades first.
+
+| Economy-first | Win |
+|---|---|
+| Economy-first vs rush | 26.3% (Goldbanner mirrors 5%) |
+| … with a 9% Mint (twice the income) | 27.0% |
+| … vs balanced, no Tier 2 before 2:30 | 29.5% |
+| … upgrading at 1:40, vs rush / vs balanced | 38.5% / 44.0% |
+| … and a Mint without a build tile: vs rush / vs balanced (rush vs balanced) | 42.7% / 47.7% (57.0%) |
+| … or an untaxed Mint / a 120-gold Mint instead, vs rush | 37.5% / 34.5% |
+
+- **Economy-first earned no extra gold.** Trace of rush vs economy-first (240 matches, seeds 150000): gold earned by 5:00, 3,681 vs 3,650; by 6:00, 5,125 vs 5,159. Every barracks and upgrade already pays 3% of its price per tick; a Mint pays 4.5% and fields no troops. Its real price was its build tile: the grid was full at 3:15, and each Mint was then one barracks fewer for the rest of the match. So more Mint income did nothing, and removing the tile did.
+- **Its AI was slow.** Economy-first upgraded at 3:25 (rush 2:10) and filled its grid with Tier 1 barracks and Mints first. At 3:00 both sides had the same troop HP × DPS; at 4:00 rush led in 72% of matches.
+
+**Fix and side effects.** The rule (Mints in their own sockets) and the AI (upgrades from 1:40; Sanctum from 2:40 as rush does, +3.5 points against rush on seeds 170000) moved the faction table: Goldbanner +11, Marrowkin −3 (10 Hz screens, 7.7 item 5). Goldbanner Contracts at 125 gold and the Storm Harpooner at 36 damage offset this. Other economy-first variants (seeds 170000 and 180000) were within noise or worse: Mint weight 1300 → 1000, barracks weight 1000, upgrade weight 1300, siege at 3:00, upgrades at 2:00, Mints from 2:00 or 3:00. A 9% Mint made economy-first even with rush (50.0%, seeds 190000) but moved Goldbanner and Brimhorn; the 40–60 target does not need it.
+
+**Result** (`experiments.py economy` and `econ_ablate`, v0.4.2 data, 400 matches per cell, ±2.5):
+
+| Seeds | Economy-first vs balanced | Economy-first vs rush | Rush vs balanced |
+|---|---|---|---|
+| 92000 (not used for tuning) | 55.2% | 44.8% | 50.7% |
+| 170000 / 180000 / 190000 (used to choose the AI and the Mint rate) | 47.0 / 49.0 / 49.0% | 40.7 / 42.5 / 45.5% | 55.2 / 54.2 / 59.8% |
+| 200000 (new) | 49.7% | 41.2% | 56.0% |
+| All five (2,000 matches, ±1.1) | 50.0% | 42.9% | 55.2% |
+
+Rush still leads in Goldbanner mirrors (rush vs balanced 60–73%, economy-first vs rush 30–44%, 100 matches per cell): Goldbanner's Contracts still reward the earliest upgrades most.
+
 ### 15.5 Content tests (v2.4)
 
 Every system that the Python model did not cover, tested on the Godot core. These are the v2.4 results, before the fix batch; v2.5 results are in 15.6. Full tables: `results/TEST_REPORT.md`. Reproduce: `tools/run_all_tests.sh`.
@@ -1623,7 +1696,17 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.5 → v2.6
+### 19.0 v2.6 → v2.7
+
+| Change | Why |
+|---|---|
+| Mints use 2 sockets of their own, not build tiles (`balance.json` v0.4.2, `economy.mint.uses_build_tile`; 3.8, 4.2) | 15.4 #5: once the grid filled, a Mint cost a barracks, so economy-first play earned no extra gold |
+| Economy-first AI style: upgrades from 1:40 (was 3:20), Sanctum from 2:40 (was 2:00) (`core/architect_ai.gd`; 10). The v2.6 style stays as the test-only `greed_v26` | 15.4 #5: its slow upgrades were the largest single cause |
+| Goldbanner Veteran Contracts 90 → 125 gold; Storm Harpooner damage 37 → 36 (7.4, 7.5, 7.7 item 5) | Offset the faction side effects of the Mint change |
+| Section 15 re-run on v0.4.2: 15.1, 15.2, 15.3, contracts and the Favor pace (5.2); 15.4 #5 fixed; new 15.4 #14 (Mint Master) | The changes touch every match |
+| Tools: `econ_ablate` experiment; `economy` variants `mint_tile` and `v26_rules` (v2.6 rows kept in `economy.json` as "v2.6 …"); `tools/econ_diag.py`; match `trace`, AI style arrays, array indexes and `economy.upgrade_unlock_s` in `balance_patches` (`core/README.md`); `tools/report.py` reports the economy tests; `run_all_tests.sh` runs `economy` | Needed for the diagnosis |
+
+### 19.1 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1636,7 +1719,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.1 v2.4 → v2.5
+### 19.2 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1650,7 +1733,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.2 v2.3 → v2.4
+### 19.3 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1661,7 +1744,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.3 v2.2 → v2.3
+### 19.4 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1678,7 +1761,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.4 v2.1 → v2.2
+### 19.5 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1687,7 +1770,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.5 v2.0 → v2.1
+### 19.6 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1701,7 +1784,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.6 v1 → v2.0 (summary)
+### 19.7 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|

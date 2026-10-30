@@ -74,13 +74,17 @@ var hero_dmg := {}            # diag: "side:hero" -> damage breakdown (_diag_her
 var _hit_by := {}             # diag: unit id -> {"side:hero": damage not yet credited to "killed"}
 var arena = null              # skirmish test mode (see _arena_setup)
 var events := [{}, {}]        # first time (ms) of key events per side
+var trace := false            # record every build and a 10 s snapshot of each side (tools/econ_diag.py)
+var builds: Array = []        # trace: [t, side, type, arg] of each command that succeeded
+var snaps: Array = []         # trace: see _snap()
 var _arena_total := [0, 0]
 var _arena_waves := 0
 
 
 ## setup keys: seed, factions [a, b], elites [id or ""], ai [bool, bool], ai_seed, ai_styles,
 ## hero_mode ("standin" | "full"), heroes [specs or null], edicts ["" | id],
-## conclave [rule ids], balance_patches [tuning only], tick_ms, replay [log rows], defs (optional shared Defs)
+## conclave [rule ids], balance_patches [tuning only], tick_ms, replay [log rows], defs (optional shared Defs),
+## diag, trace [tests only]. An ai_styles entry may be a style array (architect_ai.gd STYLES) [tests only].
 func _init(p_setup: Dictionary) -> void:
 	setup = p_setup
 	var rules: Array = p_setup.get("conclave", [])
@@ -89,6 +93,7 @@ func _init(p_setup: Dictionary) -> void:
 	rng = Rng.new(int(p_setup["seed"]))
 	hero_mode = String(p_setup.get("hero_mode", "standin"))
 	diag = bool(p_setup.get("diag", false))
+	trace = bool(p_setup.get("trace", false))
 	_light = d.armor_index["light"]
 	_unarmored = d.armor_index["unarmored"]
 	_sh = rng.next_u32() | 1
@@ -120,7 +125,7 @@ func _init(p_setup: Dictionary) -> void:
 	var ai_rng := Rng.new(int(p_setup.get("ai_seed", int(p_setup["seed"]) * 7919 + 17)))
 	for i in 2:
 		if ai_on[i]:
-			ais[i] = ArchitectAI.new(self, i, ai_rng, String(styles[i]))
+			ais[i] = ArchitectAI.new(self, i, ai_rng, styles[i] if styles[i] is Array else String(styles[i]))
 	for row in p_setup.get("replay", []):
 		queue(int(row[0]), int(row[1]), String(row[2]), row[3])
 	next_econ = d.econ_tick_ms
@@ -191,6 +196,8 @@ func step() -> void:
 		next_aura += 1000
 		_auras()
 		heroes.second_tick()
+		if trace and t % 10000 == 0:
+			_snap()
 	_spawns()
 	_flags()
 	heroes.pre_act()
@@ -283,6 +290,8 @@ func command(side_i: int, type: String, arg = null) -> bool:
 	var ok := _command(side_i, type, arg)
 	if ok:
 		_event(side_i, type)
+		if trace:
+			builds.append([t, side_i, type, arg])
 		var s: SideState = sides[side_i]
 		var takes_tile: bool = type in ["barracks", "workshop", "sanctum"] or (type == "mint" and d.mint_uses_tile)
 		if takes_tile and s.tiles_used() >= heroes.side_int(s, "build_tiles", d.build_tiles):
@@ -310,7 +319,7 @@ func _command(side_i: int, type: String, arg) -> bool:
 		"upgrade":
 			var b: Dictionary = s.barracks[int(arg)]
 			var cost: int = heroes.side_cost(s, "upgrade_cost", f["lines"][b["line"]]["up_cost"])
-			if b["up"] or not _pay(s, cost):
+			if b["up"] or t < d.upgrade_unlock or not _pay(s, cost):
 				return false
 			b["up"] = true
 			b["invested"] += cost
@@ -850,6 +859,35 @@ func kill(ent: Unit, att: Unit = null, bounty := true) -> void:
 ## without overkill; overkill apart; damage taken by a hero per attacker kind.
 ## Damage to a unit is credited to "killed" when it dies (by any hand), else to "survived".
 ## "threat" weights damage by the target's weapon damage per second (average = threat / damage).
+## trace: [t_s, side, gold, gold_earned, troop supply, troop HP, troop DPS, front (tiles from own Keep),
+## barracks, upgraded, workshops, mints, sanctum, towers alive, armory levels, gate HP ‰, keep HP ‰].
+## Troops leave out heroes; HP and DPS are whole units, without Armory or aura bonuses.
+func _snap() -> void:
+	for s in sides:
+		var sup := 0
+		var hp := 0
+		var dps := 0
+		var front := 0
+		for u in s.units:
+			if u.alive and u.kind != HERO:
+				sup += u.supply
+				hp += u.hp
+				dps += u.dmg * u.dmg_mult / maxi(1, u.cd)
+				front = maxi(front, s.local(u.x))
+		var up := 0
+		for b in s.barracks:
+			up += int(b["up"])
+		var tw := 0
+		for x in s.towers:
+			tw += int(x.alive)
+		var arm := 0
+		for k in s.armory:
+			arm += s.armory[k]
+		snaps.append([t / 1000, s.idx, s.gold / 1000, s.gold_earned / 1000, sup / 1000, hp / 1000, dps / 1000, front / 1000,
+				s.barracks.size(), up, s.workshops.size(), s.mints, int(s.sanctum != null), tw, arm,
+				maxi(0, s.gate.hp) * 1000 / s.gate.maxhp, maxi(0, s.keep.hp) * 1000 / s.keep.maxhp])
+
+
 func _diag_hero(att: Unit, tgt: Unit, dmg: int, a: int, source: String) -> void:
 	if tgt.kind == HERO:
 		var th: Dictionary = hero_dmg.get_or_add("%d:%s" % [tgt.side, tgt.name], {})
@@ -1273,6 +1311,9 @@ func finish(winner: int, reason: String) -> void:
 		"events_a": events[0], "events_b": events[1],
 		"checksum": checksum(),
 	}
+	if trace:
+		result["builds"] = builds
+		result["snaps"] = snaps
 	if diag:
 		result["dmg_by"] = dmg_by
 		result["spawned"] = spawned

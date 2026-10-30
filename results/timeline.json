@@ -1,12 +1,12 @@
 {
   "upgrade": {
     "label": "First Tier 2 upgrade",
-    "median_s": 153.0,
+    "median_s": 125.0,
     "share": 1.0
   },
   "shrine": {
     "label": "First Shrine",
-    "median_s": 196.5,
+    "median_s": 199.0,
     "share": 1.0
   },
   "wrathfall": {
@@ -16,18 +16,18 @@
   },
   "grid_full": {
     "label": "Build grid full",
-    "median_s": 198.0,
-    "share": 0.995
+    "median_s": 269.0,
+    "share": 0.9816666666666667
   },
   "workshop": {
     "label": "First Siege Workshop",
-    "median_s": 235.0,
-    "share": 0.8366666666666667
+    "median_s": 245.0,
+    "share": 0.955
   },
   "armory": {
     "label": "First Armory level",
-    "median_s": 265.0,
-    "share": 0.9883333333333333
+    "median_s": 291.0,
+    "share": 0.9916666666666667
   },
   "tower": {
     "label": "First tower",
@@ -36,12 +36,12 @@
   },
   "enemy_gate_down": {
     "label": "First Gate destroyed",
-    "median_s": 325.7,
+    "median_s": 330.75,
     "share": 1.0
   },
   "breach": {
     "label": "First Breach",
-    "median_s": 410.4,
-    "share": 0.9833333333333333
+    "median_s": 431.3,
+    "share": 0.9816666666666667
   }
 }
