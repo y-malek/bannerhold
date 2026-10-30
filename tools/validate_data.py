@@ -63,6 +63,7 @@ EFFECTS = {
     "supply_override": ({"context", "supply"}, set()),
     "free_return": ({"delay_s"}, set()),
     "reflect": ({"ratio"}, {"when"}),
+    "attack_type": ({"atk"}, {"when"}),
     "block_big_hit": ({"scope", "threshold_pct_max_hp", "per"}, set()),
     "banner_bonus": ({"every_n_ticks", "extra_points"}, {"scope"}),
 }
@@ -364,6 +365,8 @@ def check_effects(where, effects, ctx):
         if "source_skill" in e:
             check_skill_ref(w, e["source_skill"], ctx)
         if t in ("damage", "dot") and e["atk"] not in ctx.atks:
+            R.error(w, f"unknown attack type '{e['atk']}'")
+        if t == "attack_type" and e["atk"] not in ctx.atks - {"weapon"}:
             R.error(w, f"unknown attack type '{e['atk']}'")
         for key in ("applies_to", "from", "kind", "resource", "cost", "context"):
             enum = ENUMS.get(f"{t}.{key}")

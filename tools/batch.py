@@ -24,7 +24,7 @@ FACTIONS = ["sunmarch", "marrowkin", "goldbanner", "brimhorn"]
 
 
 def load(name):
-    with open(os.path.join(ROOT, "data", name + ".json")) as fh:
+    with open(os.path.join(ROOT, "data", name + ".json"), encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -39,7 +39,7 @@ def run(jobs, tag, workers=None):
     # Shuffle so every shard gets a mix of slow and fast matches; results are re-sorted by id.
     order = list(jobs)
     random.Random(len(jobs)).shuffle(order)
-    with open(jpath, "w") as fh:
+    with open(jpath, "w", encoding="utf-8") as fh:
         json.dump(order, fh)
     procs = []
     t0 = time.time()
@@ -47,7 +47,8 @@ def run(jobs, tag, workers=None):
         outp = os.path.join(d, f"shard_{k}.jsonl")
         cmd = [GODOT, "--headless", "--path", ROOT, "--script", "res://tools/sim_batch.gd", "--",
                "--jobs", jpath, "--out", outp, "--shard", f"{k}/{workers}"]
-        procs.append((subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True), outp))
+        procs.append((subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                                        encoding="utf-8", errors="replace"), outp))
     rows = []
     for p, outp in procs:
         _, err = p.communicate()
@@ -57,7 +58,7 @@ def run(jobs, tag, workers=None):
         for line in err.splitlines():
             if "SCRIPT ERROR" in line or line.startswith("ERROR: ") and "resources still in use" not in line:
                 sys.stderr.write(line + "\n")
-        with open(outp) as fh:
+        with open(outp, encoding="utf-8") as fh:
             rows += [json.loads(x) for x in fh if x.strip()]
     rows.sort(key=lambda r: r["id"])
     if len(rows) != len(jobs):
@@ -186,10 +187,10 @@ def main():
         print(json.dumps(out, indent=2))
         if a.json:
             os.makedirs(os.path.dirname(os.path.abspath(a.json)), exist_ok=True)
-            with open(a.json, "w") as fh:
+            with open(a.json, "w", encoding="utf-8") as fh:
                 json.dump(out, fh, indent=2)
     else:
-        with open(a.a) as fa, open(a.b) as fb:
+        with open(a.a, encoding="utf-8") as fa, open(a.b, encoding="utf-8") as fb:
             sys.exit(1 if compare(json.load(fa), json.load(fb)) else 0)
 
 

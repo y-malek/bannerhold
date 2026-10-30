@@ -37,7 +37,7 @@ def main():
             out[key] = {"label": label, "median_s": med, "share": len(ts) / len(res)}
             print(f"{label:24} {int(med // 60)}:{int(med % 60):02d}  ({len(ts) / len(res):.0%} of matches)")
     if a.json:
-        with open(a.json, "w") as fh:
+        with open(a.json, "w", encoding="utf-8") as fh:
             json.dump(out, fh, indent=2)
 
 

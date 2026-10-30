@@ -53,12 +53,12 @@ MATCH_ONLY = {"siege_breaker", "soul_toll", "banner_sash", "kings_purse", "lucky
 
 def save(name, obj):
     os.makedirs(RES, exist_ok=True)
-    with open(os.path.join(RES, name + ".json"), "w") as fh:
+    with open(os.path.join(RES, name + ".json"), "w", encoding="utf-8") as fh:
         json.dump(obj, fh, indent=2)
 
 
 def load_res(name):
-    with open(os.path.join(RES, name + ".json")) as fh:
+    with open(os.path.join(RES, name + ".json"), encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -589,7 +589,7 @@ def cmd_baseline(a):
     res = batch.run(batch.table_jobs(a.runs, tick_ms=a.tick, seed0=90000, mode="full"), f"baseline_{a.tick}")
     s = batch.summarize(res)
     save(f"baseline_{a.tick}", {"summary": s})
-    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json"), "w") as fh:
+    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh)
     print(json.dumps(s, indent=2))
 
@@ -620,7 +620,7 @@ def _contract_ok(c, r, side):
 
 
 def cmd_contracts(a):
-    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json")) as fh:
+    with open(os.path.join(RES, f"baseline_{a.tick}_rows.json"), encoding="utf-8") as fh:
         rows = json.load(fh)
     out = {}
     for cid, c in CONTRACTS.items():

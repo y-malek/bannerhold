@@ -13,7 +13,7 @@ NAMES = {"sunmarch": "Sunmarch", "marrowkin": "Marrowkin", "goldbanner": "Goldba
 
 def load(rel):
     p = os.path.join(ROOT, rel)
-    return json.load(open(p)) if os.path.exists(p) else None
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
 def pc(x):

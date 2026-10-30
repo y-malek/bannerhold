@@ -1,13 +1,13 @@
 {
   "skill:siege_breaker": {
-    "n": 250,
+    "n": 4000,
     "ends": {
-      "keep": 243,
-      "banner": 7
+      "keep": 3876,
+      "banner": 124
     },
-    "win": 0.496,
-    "se": 0.032,
-    "median_s": 414.85
+    "win": 0.517,
+    "se": 0.008,
+    "median_s": 409.1
   },
   "ascended:soul_toll": {
     "n": 250,

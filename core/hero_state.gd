@@ -35,7 +35,7 @@ var auras: Array = []        # {radius, applies_to, stat, add}
 var cd_skills: Array = []    # runtime records with cooldown triggers
 var events := {}             # trigger type -> [records]
 var hooks := {}              # skill id -> [repeat_skill effects]
-var flags := {}              # structures_target_last, supply_banner, overheal, reflect, bounty_mult, enemy_taken
+var flags := {}              # structures_target_last, supply_banner, overheal, reflect, bounty_mult, enemy_taken, attack_type
 var heal_reach := 0           # longest range of a cooldown heal on the most injured ally (0 = not a healer)
 var errors: Array = []
 
@@ -243,6 +243,8 @@ func _add_passive(e: Dictionary, sid: String) -> void:
 			flags["overheal"] = {"ratio": Defs.fx(e["ratio"]), "duration": Defs.fx(e["duration_s"])}
 		"reflect":
 			flags["reflect"] = {"ratio": Defs.fx(e["ratio"]), "when": e.get("when", {})}
+		"attack_type":
+			flags["attack_type"] = {"atk": String(e["atk"]), "when": e.get("when", {})}
 		_:
 			errors.append("%s: passive effect %s is not supported" % [sid, e["type"]])
 

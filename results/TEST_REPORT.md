@@ -397,7 +397,7 @@ Boons used per match: treated 3.3, control 2.2.
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
-| skill:siege_breaker | 49.6% | 3.2 | -0.4 | 415 |
+| skill:siege_breaker | 51.7% | 0.8 | +1.7 | 409 |
 | ascended:soul_toll | 57.2% | 3.1 | +7.2 | 405 |
 | relic:banner_sash | 61.2% | 3.1 | +11.2 | 438 |
 | relic:kings_purse | 54.4% | 3.2 | +4.4 | 437 |

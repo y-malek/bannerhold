@@ -25,7 +25,7 @@ def get(name):
     p = os.path.join(RES, name + ".json")
     if not os.path.exists(p):
         return None
-    with open(p) as fh:
+    with open(p, encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -159,7 +159,7 @@ def main():
         L += ["## Favor and Renown pace", "",
               f"Favor earned per match: mean {fv['favor_mean']:.0f} (winner {fv['favor_winner']:.0f}, loser {fv['favor_loser']:.0f}). "
               f"Renown per match in Division IV at a 50% win rate: {fv['renown_per_match_div4']:.1f}.", ""]
-    with open(OUT, "w") as fh:
+    with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     print("wrote", OUT)
 
