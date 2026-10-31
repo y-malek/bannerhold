@@ -1,0 +1,1580 @@
+{
+  "v0.4.2@seed500000": {
+    "matches": 3000,
+    "winner_changed": 0.255,
+    "with_elites": {
+      "sunmarch": 0.448,
+      "marrowkin": 0.509,
+      "goldbanner": 0.524,
+      "brimhorn": 0.519
+    },
+    "no_elites": {
+      "sunmarch": 0.489,
+      "marrowkin": 0.484,
+      "goldbanner": 0.518,
+      "brimhorn": 0.509
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.041,
+        "se": 0.017,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.024,
+        "se": 0.017,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.007,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": 0.01,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.477,
+        "without": 0.51,
+        "d": -0.033,
+        "se": 0.03,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.42,
+        "without": 0.477,
+        "d": -0.057,
+        "se": 0.029,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.447,
+        "without": 0.48,
+        "d": -0.033,
+        "se": 0.031,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.507,
+        "without": 0.483,
+        "d": 0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.497,
+        "without": 0.48,
+        "d": 0.017,
+        "se": 0.03,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.5,
+        "without": 0.513,
+        "d": -0.013,
+        "se": 0.032,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 260,
+        "d": -0.051,
+        "se": 0.025,
+        "n": 447,
+        "win": 0.434,
+        "hall_built": 0.875,
+        "hall_median_s": 317.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 280,
+        "d": -0.031,
+        "se": 0.024,
+        "n": 453,
+        "win": 0.461,
+        "hall_built": 0.839,
+        "hall_median_s": 319.5
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.029,
+        "se": 0.024,
+        "n": 447,
+        "win": 0.512,
+        "hall_built": 0.832,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": 0.02,
+        "se": 0.024,
+        "n": 453,
+        "win": 0.506,
+        "hall_built": 0.83,
+        "hall_median_s": 336.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.007,
+        "se": 0.025,
+        "n": 461,
+        "win": 0.527,
+        "hall_built": 0.978,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.007,
+        "se": 0.025,
+        "n": 439,
+        "win": 0.522,
+        "hall_built": 0.975,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": 0.016,
+        "se": 0.026,
+        "n": 429,
+        "win": 0.501,
+        "hall_built": 0.846,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.004,
+        "se": 0.025,
+        "n": 471,
+        "win": 0.535,
+        "hall_built": 0.896,
+        "hall_median_s": 325.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.425,
+        "se": 0.041,
+        "n": 146
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.443,
+        "se": 0.038,
+        "n": 167
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.503,
+        "se": 0.039,
+        "n": 163
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.473,
+        "se": 0.041,
+        "n": 150
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300
+  },
+  "v0.4.2@seed600000": {
+    "matches": 3000,
+    "winner_changed": 0.27,
+    "with_elites": {
+      "sunmarch": 0.454,
+      "marrowkin": 0.512,
+      "goldbanner": 0.512,
+      "brimhorn": 0.521
+    },
+    "no_elites": {
+      "sunmarch": 0.479,
+      "marrowkin": 0.501,
+      "goldbanner": 0.5,
+      "brimhorn": 0.52
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.024,
+        "se": 0.019,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.011,
+        "se": 0.017,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.012,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": 0.001,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.407,
+        "without": 0.433,
+        "d": -0.027,
+        "se": 0.032,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.48,
+        "without": 0.547,
+        "d": -0.067,
+        "se": 0.032,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.477,
+        "without": 0.457,
+        "d": 0.02,
+        "se": 0.032,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.453,
+        "without": 0.447,
+        "d": 0.007,
+        "se": 0.029,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.49,
+        "without": 0.49,
+        "d": 0.0,
+        "se": 0.029,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.47,
+        "without": 0.493,
+        "d": -0.023,
+        "se": 0.033,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 260,
+        "d": -0.039,
+        "se": 0.026,
+        "n": 464,
+        "win": 0.431,
+        "hall_built": 0.894,
+        "hall_median_s": 320.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 280,
+        "d": -0.009,
+        "se": 0.026,
+        "n": 436,
+        "win": 0.479,
+        "hall_built": 0.869,
+        "hall_median_s": 325.0
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.037,
+        "se": 0.023,
+        "n": 487,
+        "win": 0.536,
+        "hall_built": 0.842,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": -0.019,
+        "se": 0.026,
+        "n": 413,
+        "win": 0.484,
+        "hall_built": 0.821,
+        "hall_median_s": 340.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.004,
+        "se": 0.026,
+        "n": 463,
+        "win": 0.503,
+        "hall_built": 0.985,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.03,
+        "se": 0.026,
+        "n": 437,
+        "win": 0.522,
+        "hall_built": 0.977,
+        "hall_median_s": 265.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": -0.031,
+        "se": 0.026,
+        "n": 447,
+        "win": 0.481,
+        "hall_built": 0.846,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.033,
+        "se": 0.026,
+        "n": 453,
+        "win": 0.561,
+        "hall_built": 0.894,
+        "hall_median_s": 328.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.447,
+        "se": 0.04,
+        "n": 152
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.477,
+        "se": 0.04,
+        "n": 155
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.515,
+        "se": 0.043,
+        "n": 134
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.469,
+        "se": 0.042,
+        "n": 143
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300
+  },
+  "v0.4.2, Sunmarch Elite units x1.15@seed500000": {
+    "matches": 3000,
+    "winner_changed": 0.26,
+    "with_elites": {
+      "sunmarch": 0.462,
+      "marrowkin": 0.504,
+      "goldbanner": 0.52,
+      "brimhorn": 0.513
+    },
+    "no_elites": {
+      "sunmarch": 0.489,
+      "marrowkin": 0.484,
+      "goldbanner": 0.518,
+      "brimhorn": 0.509
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.027,
+        "se": 0.018,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.02,
+        "se": 0.018,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.002,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": 0.004,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.49,
+        "without": 0.51,
+        "d": -0.02,
+        "se": 0.032,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.433,
+        "without": 0.477,
+        "d": -0.043,
+        "se": 0.029,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.463,
+        "without": 0.48,
+        "d": -0.017,
+        "se": 0.031,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.507,
+        "without": 0.483,
+        "d": 0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.497,
+        "without": 0.48,
+        "d": 0.017,
+        "se": 0.03,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.5,
+        "without": 0.513,
+        "d": -0.013,
+        "se": 0.032,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 260,
+        "d": -0.04,
+        "se": 0.026,
+        "n": 447,
+        "win": 0.445,
+        "hall_built": 0.875,
+        "hall_median_s": 317.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 280,
+        "d": -0.013,
+        "se": 0.024,
+        "n": 453,
+        "win": 0.479,
+        "hall_built": 0.839,
+        "hall_median_s": 319.5
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.031,
+        "se": 0.025,
+        "n": 447,
+        "win": 0.515,
+        "hall_built": 0.832,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": 0.009,
+        "se": 0.025,
+        "n": 453,
+        "win": 0.494,
+        "hall_built": 0.83,
+        "hall_median_s": 336.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.007,
+        "se": 0.025,
+        "n": 461,
+        "win": 0.527,
+        "hall_built": 0.978,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.002,
+        "se": 0.025,
+        "n": 439,
+        "win": 0.513,
+        "hall_built": 0.975,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": 0.009,
+        "se": 0.026,
+        "n": 429,
+        "win": 0.494,
+        "hall_built": 0.844,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.0,
+        "se": 0.025,
+        "n": 471,
+        "win": 0.531,
+        "hall_built": 0.896,
+        "hall_median_s": 325.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.438,
+        "se": 0.041,
+        "n": 146
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.443,
+        "se": 0.038,
+        "n": 167
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.503,
+        "se": 0.039,
+        "n": 163
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.473,
+        "se": 0.041,
+        "n": 150
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300,
+    "patches": [
+      {
+        "path": "factions.sunmarch.units.dawn_lancer.hp",
+        "mult": 1.15
+      },
+      {
+        "path": "factions.sunmarch.units.dawn_lancer.dmg",
+        "mult": 1.15
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.hp",
+        "mult": 1.15
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.dmg",
+        "mult": 1.15
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.heal",
+        "mult": 1.15
+      }
+    ]
+  },
+  "v0.4.2, Sunmarch Elite units x1.30@seed500000": {
+    "matches": 3000,
+    "winner_changed": 0.258,
+    "with_elites": {
+      "sunmarch": 0.471,
+      "marrowkin": 0.492,
+      "goldbanner": 0.523,
+      "brimhorn": 0.513
+    },
+    "no_elites": {
+      "sunmarch": 0.489,
+      "marrowkin": 0.484,
+      "goldbanner": 0.518,
+      "brimhorn": 0.509
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.018,
+        "se": 0.018,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.008,
+        "se": 0.017,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.006,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": 0.004,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.527,
+        "without": 0.51,
+        "d": 0.017,
+        "se": 0.031,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.423,
+        "without": 0.477,
+        "d": -0.053,
+        "se": 0.029,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.463,
+        "without": 0.48,
+        "d": -0.017,
+        "se": 0.031,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.507,
+        "without": 0.483,
+        "d": 0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.497,
+        "without": 0.48,
+        "d": 0.017,
+        "se": 0.03,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.5,
+        "without": 0.513,
+        "d": -0.013,
+        "se": 0.032,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 260,
+        "d": -0.034,
+        "se": 0.025,
+        "n": 447,
+        "win": 0.452,
+        "hall_built": 0.875,
+        "hall_median_s": 317.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 280,
+        "d": -0.002,
+        "se": 0.024,
+        "n": 453,
+        "win": 0.49,
+        "hall_built": 0.839,
+        "hall_median_s": 319.5
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.018,
+        "se": 0.025,
+        "n": 447,
+        "win": 0.501,
+        "hall_built": 0.83,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": -0.002,
+        "se": 0.025,
+        "n": 453,
+        "win": 0.483,
+        "hall_built": 0.83,
+        "hall_median_s": 337.5
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.004,
+        "se": 0.025,
+        "n": 461,
+        "win": 0.525,
+        "hall_built": 0.978,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.007,
+        "se": 0.025,
+        "n": 439,
+        "win": 0.522,
+        "hall_built": 0.975,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": 0.002,
+        "se": 0.027,
+        "n": 429,
+        "win": 0.487,
+        "hall_built": 0.844,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.006,
+        "se": 0.025,
+        "n": 471,
+        "win": 0.537,
+        "hall_built": 0.896,
+        "hall_median_s": 325.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.432,
+        "se": 0.041,
+        "n": 146
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.443,
+        "se": 0.038,
+        "n": 167
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.503,
+        "se": 0.039,
+        "n": 163
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.473,
+        "se": 0.041,
+        "n": 150
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300,
+    "patches": [
+      {
+        "path": "factions.sunmarch.units.dawn_lancer.hp",
+        "mult": 1.3
+      },
+      {
+        "path": "factions.sunmarch.units.dawn_lancer.dmg",
+        "mult": 1.3
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.hp",
+        "mult": 1.3
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.dmg",
+        "mult": 1.3
+      },
+      {
+        "path": "factions.sunmarch.units.sun_seraph.heal",
+        "mult": 1.3
+      }
+    ]
+  },
+  "v0.4.2, Sunmarch Elite Halls -40@seed500000": {
+    "matches": 3000,
+    "winner_changed": 0.258,
+    "with_elites": {
+      "sunmarch": 0.482,
+      "marrowkin": 0.5,
+      "goldbanner": 0.518,
+      "brimhorn": 0.5
+    },
+    "no_elites": {
+      "sunmarch": 0.489,
+      "marrowkin": 0.484,
+      "goldbanner": 0.518,
+      "brimhorn": 0.509
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.007,
+        "se": 0.017,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.016,
+        "se": 0.017,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.0,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": -0.009,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.503,
+        "without": 0.51,
+        "d": -0.007,
+        "se": 0.031,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.44,
+        "without": 0.477,
+        "d": -0.037,
+        "se": 0.029,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.503,
+        "without": 0.48,
+        "d": 0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.507,
+        "without": 0.483,
+        "d": 0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.497,
+        "without": 0.48,
+        "d": 0.017,
+        "se": 0.03,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.5,
+        "without": 0.513,
+        "d": -0.013,
+        "se": 0.032,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 220,
+        "d": -0.027,
+        "se": 0.025,
+        "n": 447,
+        "win": 0.459,
+        "hall_built": 0.893,
+        "hall_median_s": 305.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 240,
+        "d": 0.013,
+        "se": 0.024,
+        "n": 453,
+        "win": 0.506,
+        "hall_built": 0.854,
+        "hall_median_s": 310.0
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.018,
+        "se": 0.024,
+        "n": 447,
+        "win": 0.501,
+        "hall_built": 0.832,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": 0.013,
+        "se": 0.025,
+        "n": 453,
+        "win": 0.499,
+        "hall_built": 0.828,
+        "hall_median_s": 337.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.002,
+        "se": 0.025,
+        "n": 461,
+        "win": 0.518,
+        "hall_built": 0.976,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.002,
+        "se": 0.025,
+        "n": 439,
+        "win": 0.517,
+        "hall_built": 0.977,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": -0.002,
+        "se": 0.027,
+        "n": 429,
+        "win": 0.483,
+        "hall_built": 0.848,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": -0.015,
+        "se": 0.024,
+        "n": 471,
+        "win": 0.516,
+        "hall_built": 0.885,
+        "hall_median_s": 325.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.425,
+        "se": 0.041,
+        "n": 146
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.443,
+        "se": 0.038,
+        "n": 167
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.503,
+        "se": 0.039,
+        "n": 163
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.473,
+        "se": 0.041,
+        "n": 150
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300,
+    "patches": [
+      {
+        "path": "factions.sunmarch.elites.0.cost",
+        "add": -40
+      },
+      {
+        "path": "factions.sunmarch.elites.1.cost",
+        "add": -40
+      }
+    ]
+  },
+  "v0.4.2, Sunmarch Elite Halls -40@seed600000": {
+    "matches": 3000,
+    "winner_changed": 0.265,
+    "with_elites": {
+      "sunmarch": 0.452,
+      "marrowkin": 0.521,
+      "goldbanner": 0.511,
+      "brimhorn": 0.516
+    },
+    "no_elites": {
+      "sunmarch": 0.479,
+      "marrowkin": 0.501,
+      "goldbanner": 0.5,
+      "brimhorn": 0.52
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.027,
+        "se": 0.018,
+        "n": 900
+      },
+      "marrowkin": {
+        "d": 0.02,
+        "se": 0.017,
+        "n": 900
+      },
+      "goldbanner": {
+        "d": 0.011,
+        "se": 0.018,
+        "n": 900
+      },
+      "brimhorn": {
+        "d": -0.004,
+        "se": 0.018,
+        "n": 900
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.38,
+        "without": 0.433,
+        "d": -0.053,
+        "se": 0.03,
+        "n": 300
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.483,
+        "without": 0.547,
+        "d": -0.063,
+        "se": 0.031,
+        "n": 300
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.493,
+        "without": 0.457,
+        "d": 0.037,
+        "se": 0.032,
+        "n": 300
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.453,
+        "without": 0.447,
+        "d": 0.007,
+        "se": 0.029,
+        "n": 300
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.49,
+        "without": 0.49,
+        "d": 0.0,
+        "se": 0.029,
+        "n": 300
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.47,
+        "without": 0.493,
+        "d": -0.023,
+        "se": 0.033,
+        "n": 300
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 220,
+        "d": -0.056,
+        "se": 0.025,
+        "n": 464,
+        "win": 0.414,
+        "hall_built": 0.907,
+        "hall_median_s": 309.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 240,
+        "d": 0.005,
+        "se": 0.026,
+        "n": 436,
+        "win": 0.493,
+        "hall_built": 0.881,
+        "hall_median_s": 310.0
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.031,
+        "se": 0.023,
+        "n": 487,
+        "win": 0.53,
+        "hall_built": 0.842,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": 0.007,
+        "se": 0.026,
+        "n": 413,
+        "win": 0.511,
+        "hall_built": 0.821,
+        "hall_median_s": 338.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.002,
+        "se": 0.025,
+        "n": 463,
+        "win": 0.505,
+        "hall_built": 0.981,
+        "hall_median_s": 260.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.025,
+        "se": 0.025,
+        "n": 437,
+        "win": 0.517,
+        "hall_built": 0.979,
+        "hall_median_s": 265.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": -0.027,
+        "se": 0.026,
+        "n": 447,
+        "win": 0.485,
+        "hall_built": 0.85,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.018,
+        "se": 0.026,
+        "n": 453,
+        "win": 0.545,
+        "hall_built": 0.89,
+        "hall_median_s": 328.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.461,
+        "se": 0.04,
+        "n": 152
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.477,
+        "se": 0.04,
+        "n": 155
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.515,
+        "se": 0.043,
+        "n": 134
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.469,
+        "se": 0.042,
+        "n": 143
+      }
+    },
+    "tick_ms": 50,
+    "runs_per_pairing": 300,
+    "patches": [
+      {
+        "path": "factions.sunmarch.elites.0.cost",
+        "add": -40
+      },
+      {
+        "path": "factions.sunmarch.elites.1.cost",
+        "add": -40
+      }
+    ]
+  },
+  "v0.4.2, Sunmarch Elite Halls -40@seed1000": {
+    "matches": 1000,
+    "winner_changed": 0.257,
+    "with_elites": {
+      "sunmarch": 0.44,
+      "marrowkin": 0.537,
+      "goldbanner": 0.53,
+      "brimhorn": 0.493
+    },
+    "no_elites": {
+      "sunmarch": 0.457,
+      "marrowkin": 0.537,
+      "goldbanner": 0.553,
+      "brimhorn": 0.453
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.017,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin": {
+        "d": 0.0,
+        "se": 0.029,
+        "n": 300
+      },
+      "goldbanner": {
+        "d": -0.023,
+        "se": 0.03,
+        "n": 300
+      },
+      "brimhorn": {
+        "d": 0.04,
+        "se": 0.031,
+        "n": 300
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.49,
+        "without": 0.47,
+        "d": 0.02,
+        "se": 0.049,
+        "n": 100
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.35,
+        "without": 0.4,
+        "d": -0.05,
+        "se": 0.052,
+        "n": 100
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.48,
+        "without": 0.5,
+        "d": -0.02,
+        "se": 0.055,
+        "n": 100
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.55,
+        "without": 0.55,
+        "d": 0.0,
+        "se": 0.051,
+        "n": 100
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.55,
+        "without": 0.53,
+        "d": 0.02,
+        "se": 0.051,
+        "n": 100
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.49,
+        "without": 0.61,
+        "d": -0.12,
+        "se": 0.052,
+        "n": 100
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 220,
+        "d": 0.014,
+        "se": 0.043,
+        "n": 144,
+        "win": 0.389,
+        "hall_built": 0.861,
+        "hall_median_s": 303.5
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 240,
+        "d": -0.045,
+        "se": 0.042,
+        "n": 156,
+        "win": 0.487,
+        "hall_built": 0.878,
+        "hall_median_s": 305.0
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.034,
+        "se": 0.043,
+        "n": 146,
+        "win": 0.548,
+        "hall_built": 0.863,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": -0.032,
+        "se": 0.04,
+        "n": 154,
+        "win": 0.526,
+        "hall_built": 0.87,
+        "hall_median_s": 335.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.08,
+        "se": 0.042,
+        "n": 150,
+        "win": 0.527,
+        "hall_built": 0.98,
+        "hall_median_s": 265.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.033,
+        "se": 0.043,
+        "n": 150,
+        "win": 0.533,
+        "hall_built": 0.973,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": 0.039,
+        "se": 0.047,
+        "n": 129,
+        "win": 0.527,
+        "hall_built": 0.837,
+        "hall_median_s": 333.5
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.041,
+        "se": 0.04,
+        "n": 171,
+        "win": 0.468,
+        "hall_built": 0.901,
+        "hall_median_s": 327.5
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.525,
+        "se": 0.079,
+        "n": 40
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.543,
+        "se": 0.073,
+        "n": 46
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.38,
+        "se": 0.069,
+        "n": 50
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.417,
+        "se": 0.071,
+        "n": 48
+      }
+    },
+    "tick_ms": 100,
+    "runs_per_pairing": 100,
+    "patches": [
+      {
+        "path": "factions.sunmarch.elites.0.cost",
+        "add": -40
+      },
+      {
+        "path": "factions.sunmarch.elites.1.cost",
+        "add": -40
+      }
+    ]
+  },
+  "v0.4.2@seed1000": {
+    "matches": 1000,
+    "winner_changed": 0.259,
+    "with_elites": {
+      "sunmarch": 0.403,
+      "marrowkin": 0.557,
+      "goldbanner": 0.53,
+      "brimhorn": 0.51
+    },
+    "no_elites": {
+      "sunmarch": 0.457,
+      "marrowkin": 0.537,
+      "goldbanner": 0.553,
+      "brimhorn": 0.453
+    },
+    "paired": {
+      "sunmarch": {
+        "d": -0.053,
+        "se": 0.03,
+        "n": 300
+      },
+      "marrowkin": {
+        "d": 0.02,
+        "se": 0.029,
+        "n": 300
+      },
+      "goldbanner": {
+        "d": -0.023,
+        "se": 0.031,
+        "n": 300
+      },
+      "brimhorn": {
+        "d": 0.057,
+        "se": 0.031,
+        "n": 300
+      }
+    },
+    "pairs": {
+      "sunmarch vs marrowkin": {
+        "with": 0.43,
+        "without": 0.47,
+        "d": -0.04,
+        "se": 0.047,
+        "n": 100
+      },
+      "sunmarch vs goldbanner": {
+        "with": 0.35,
+        "without": 0.4,
+        "d": -0.05,
+        "se": 0.056,
+        "n": 100
+      },
+      "sunmarch vs brimhorn": {
+        "with": 0.43,
+        "without": 0.5,
+        "d": -0.07,
+        "se": 0.056,
+        "n": 100
+      },
+      "marrowkin vs goldbanner": {
+        "with": 0.55,
+        "without": 0.55,
+        "d": 0.0,
+        "se": 0.051,
+        "n": 100
+      },
+      "marrowkin vs brimhorn": {
+        "with": 0.55,
+        "without": 0.53,
+        "d": 0.02,
+        "se": 0.051,
+        "n": 100
+      },
+      "goldbanner vs brimhorn": {
+        "with": 0.49,
+        "without": 0.61,
+        "d": -0.12,
+        "se": 0.052,
+        "n": 100
+      }
+    },
+    "elites": {
+      "lancer_stable": {
+        "faction": "sunmarch",
+        "cost": 260,
+        "d": -0.014,
+        "se": 0.044,
+        "n": 144,
+        "win": 0.361,
+        "hall_built": 0.854,
+        "hall_median_s": 315.0
+      },
+      "seraph_spire": {
+        "faction": "sunmarch",
+        "cost": 280,
+        "d": -0.09,
+        "se": 0.042,
+        "n": 156,
+        "win": 0.442,
+        "hall_built": 0.859,
+        "hall_median_s": 320.0
+      },
+      "colossus_pit": {
+        "faction": "marrowkin",
+        "cost": 300,
+        "d": 0.041,
+        "se": 0.043,
+        "n": 146,
+        "win": 0.555,
+        "hall_built": 0.863,
+        "hall_median_s": 345.0
+      },
+      "wailing_tomb": {
+        "faction": "marrowkin",
+        "cost": 260,
+        "d": 0.0,
+        "se": 0.038,
+        "n": 154,
+        "win": 0.558,
+        "hall_built": 0.87,
+        "hall_median_s": 335.0
+      },
+      "errant_hall": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": -0.08,
+        "se": 0.043,
+        "n": 150,
+        "win": 0.527,
+        "hall_built": 0.98,
+        "hall_median_s": 265.0
+      },
+      "longbow_range": {
+        "faction": "goldbanner",
+        "cost": 260,
+        "d": 0.033,
+        "se": 0.044,
+        "n": 150,
+        "win": 0.533,
+        "hall_built": 0.973,
+        "hall_median_s": 260.0
+      },
+      "lava_forge": {
+        "faction": "brimhorn",
+        "cost": 300,
+        "d": 0.039,
+        "se": 0.047,
+        "n": 129,
+        "win": 0.527,
+        "hall_built": 0.845,
+        "hall_median_s": 335.0
+      },
+      "wyvern_roost": {
+        "faction": "brimhorn",
+        "cost": 270,
+        "d": 0.07,
+        "se": 0.04,
+        "n": 171,
+        "win": 0.497,
+        "hall_built": 0.895,
+        "hall_median_s": 325.0
+      }
+    },
+    "mirrors": {
+      "lancer_stable vs seraph_spire": {
+        "win": 0.575,
+        "se": 0.078,
+        "n": 40
+      },
+      "colossus_pit vs wailing_tomb": {
+        "win": 0.543,
+        "se": 0.073,
+        "n": 46
+      },
+      "errant_hall vs longbow_range": {
+        "win": 0.38,
+        "se": 0.069,
+        "n": 50
+      },
+      "lava_forge vs wyvern_roost": {
+        "win": 0.417,
+        "se": 0.071,
+        "n": 48
+      }
+    },
+    "tick_ms": 100,
+    "runs_per_pairing": 100
+  }
+}

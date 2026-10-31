@@ -691,6 +691,68 @@ def cmd_baseline(a):
     print(json.dumps(s, indent=2))
 
 
+def _mse(xs):
+    m = statistics.mean(xs)
+    return {"d": round(m, 3), "se": round(statistics.stdev(xs) / math.sqrt(len(xs)), 3), "n": len(xs)}
+
+
+def summarize_elites(el, base):
+    """Elites table vs the same seeds without Elites. Rows carry "seed" and "elites" from their job.
+
+    A faction's paired effect (d) is its win with Elites minus without, per match; mirrors excluded.
+    Each side fields an Elite, so d measures its Elites against its opponents' Elites."""
+    by_seed = {r["seed"]: r for r in base}
+    pairs = [(x, by_seed[x["seed"]]) for x in el]
+    win = lambda r, s: 0.5 if r["winner"] == -1 else float(r["winner"] == s)  # noqa: E731
+    sides = lambda x: [(s, (x["fa"], x["fb"])[s]) for s in (0, 1)]  # noqa: E731
+    out = {"matches": len(pairs), "winner_changed": round(sum(x["winner"] != y["winner"] for x, y in pairs) / len(pairs), 3),
+           "with_elites": batch.summarize(el)["overall"], "no_elites": batch.summarize(base)["overall"],
+           "paired": {}, "pairs": {}, "elites": {}, "mirrors": {}}
+    for f in FACS:
+        out["paired"][f] = _mse([win(x, s) - win(y, s) for x, y in pairs if x["fa"] != x["fb"] for s, g in sides(x) if g == f])
+    for i, fa in enumerate(FACS):
+        for fb in FACS[i + 1:]:
+            rs = [(x, y, 0 if x["fa"] == fa else 1) for x, y in pairs if {x["fa"], x["fb"]} == {fa, fb}]
+            out["pairs"][f"{fa} vs {fb}"] = {"with": round(statistics.mean(win(x, s) for x, _, s in rs), 3),
+                                             "without": round(statistics.mean(win(y, s) for _, y, s in rs), 3),
+                                             **_mse([win(x, s) - win(y, s) for x, y, s in rs])}
+    for f in FACS:
+        for e in batch.load("balance")["factions"][f]["elites"]:
+            rs = [(x, y, s) for x, y in pairs if x["fa"] != x["fb"] for s in (0, 1) if x["elites"][s] == e["id"]]
+            built = [x["events_a" if s == 0 else "events_b"].get("elite") for x, _, s in rs]
+            out["elites"][e["id"]] = {"faction": f, "cost": e["cost"], **_mse([win(x, s) - win(y, s) for x, y, s in rs]),
+                                      "win": round(statistics.mean(win(x, s) for x, _, s in rs), 3),
+                                      "hall_built": round(sum(b is not None for b in built) / len(rs), 3),
+                                      "hall_median_s": statistics.median(b / 1000 for b in built if b is not None)}
+        e1, e2 = [e["id"] for e in batch.load("balance")["factions"][f]["elites"]]
+        xs = [win(x, s) for x, _ in pairs if x["fa"] == x["fb"] == f for s in (0, 1)
+              if x["elites"][s] == e1 and x["elites"][1 - s] == e2]
+        out["mirrors"][f"{e1} vs {e2}"] = {"win": round(statistics.mean(xs), 3), "se": round(se(statistics.mean(xs), len(xs)), 3),
+                                           "n": len(xs)}
+    return out
+
+
+def cmd_elites(a):
+    """The Elites table and the same seeds without Elites, paired by seed (GDD 15.4 #15).
+
+    Adds a "v<balance version>@seedN" row to elites.json. Reference: --tick 50 --runs 300."""
+    seed0 = a.seed0 or 500000
+    rows = {}
+    for el in (True, False):
+        jobs = batch.table_jobs(a.runs, el, a.tick, seed0=seed0, mode="full")
+        res = batch.run(jobs, f"elites_{'el' if el else 'base'}_{a.tick}")
+        rows[el] = [r | {"seed": j["seed"], "elites": j.get("elites", ["", ""])} for j, r in zip(jobs, res)]
+    s = summarize_elites(rows[True], rows[False])
+    s.update({"tick_ms": a.tick, "runs_per_pairing": a.runs})
+    path = os.path.join(RES, "elites.json")
+    out = load_res("elites") if os.path.exists(path) else {}
+    out[f"v{batch.load('balance')['version']}@seed{seed0}"] = s
+    save("elites", out)
+    print(json.dumps({k: s[k] for k in ("with_elites", "no_elites", "paired")}, indent=2))
+    for eid, v in s["elites"].items():
+        print(f"{eid:14} d {v['d']:+.3f} ±{v['se']:.3f}  win {v['win']:.3f}  Hall {v['hall_built']:.0%} at {v['hall_median_s']:.0f} s")
+
+
 def _contract_ok(c, r, side):
     st = r["stats_a" if side == 0 else "stats_b"]
     win = r["winner"] == side
