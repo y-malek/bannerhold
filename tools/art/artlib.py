@@ -85,7 +85,7 @@ class Sheet:
     def rect(self, box, fill=None, outline=None, width=1):
         self.d.rectangle(box, fill=rgb(fill) if fill else None, outline=rgb(outline) if outline else None, width=width)
 
-    def line(self, pts, fill="slate_indigo", width=1):
+    def line(self, pts, fill="gunmetal", width=1):
         self.d.line(pts, fill=rgb(fill), width=width)
 
     def paste_scaled(self, img, xy, scale):

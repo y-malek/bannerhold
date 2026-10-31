@@ -1,9 +1,9 @@
 # Bannerhold Art Bible
 
-**Version:** 1.1
+**Version:** 1.2
 **Date:** 2026-10-31
-**Covers:** GDD v2.9, `data/` as of commit `3de16a2` (no data changes)
-**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; six of the seven golden master stills are generated and wait for the owner's review (C.6). The Squire Hall and all animations wait on more PixelLab generations (Appendix B #13).
+**Covers:** GDD v2.10, `data/` as of commit `3de16a2` (no data changes)
+**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; six of the seven golden master stills are generated and wait for the owner's review (C.6). The Squire Hall and all animations wait on more PixelLab generations (Appendix B #13). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). The palette change (#14) is approved and applied: guildhall-256 is the master palette (4.1, GDD v2.10). #15-#18 are still proposals.
 
 This is the central visual-production reference for Bannerhold. The GDD stays the design reference; `data/` stays the source of truth for numbers. When this document and the GDD disagree, the disagreement is listed in [AUDIT.md](AUDIT.md) and in Appendix B until the owner decides.
 
@@ -13,6 +13,7 @@ This is the central visual-production reference for Bannerhold. The GDD stays th
 | `docs/art/AUDIT.md` | Phase 1 audit: inventory, gaps, discrepancies, risks (a snapshot) |
 | `docs/art/ASSET_REGISTER.md` | Every launch and expansion asset with its status (generated, never edited by hand) |
 | `docs/art/reference_sheets/*.png` | The 15 reference sheets (Appendix A) |
+| `docs/art/proposals/` | Evidence for open proposals (Appendix B): the candidate palette, the pixelfx probe |
 | `assets/palettes/palette_master.json` | The 64 master colours, roles and ramps (source of truth for colour) |
 | `assets/palettes/palette_factions.json`, `palette_vfx.json`, `palette_ui.json` | Faction, effect and UI subsets of the master |
 | `assets/palettes/palette_reference.png`, `bannerhold_master.gpl`, `.hex`, `palette_lut.png` | Generated exports (Aseprite, PixelLab, shader LUT) |
@@ -96,7 +97,7 @@ A cool navy-black outline around every unit and building; chunky 20 px figures w
 
 ### 2.2 Outline
 
-- Every unit, building, projectile and prop has a 1 px outer outline in **#12173D** (night navy).
+- Every unit, building, projectile and prop has a 1 px outer outline in **#101E39** (night navy).
 - Inner lines use the darkest colour of the local material ramp, never the outline colour.
 - No outline on ground tiles, decals, and VFX cores (VFX keep a 1 px dark edge from their own ramp instead).
 - #000000 is never a sprite outline. It is reserved for UI frame cores, letterboxing and Voidmaw void cores.
@@ -154,20 +155,23 @@ Per-sprite budgets (outline and team slot included) live in `palette_factions.js
 
 ### 4.1 Source
 
-The palette is BLK-NX64 (64 colours), supplied as `blk-nx64-32x.png` in the reference pack. `palette_master.json` reproduces it exactly; on 2026-10-31 every HEX value and its order were checked pixel by pixel against the image (64 of 64 match). It replaces every earlier palette (4.7).
+The palette is **guildhall-256** (256 colours), supplied by the owner and approved as the master palette on 2026-10-31 (Appendix B #14; `docs/art/proposals/guildhall-256/guildhall-256.hex`). `palette_master.json` lists its colours in file order (index 0-255) with a name, family and roles. Its source and licence are not recorded yet (Appendix B #14 e).
+
+It replaced BLK-NX64 (64 colours), the first master palette. Every BLK-NX64 colour moved to a guildhall-256 colour by its main role (steel to the grey ramp, bone to khaki, team colours to the new team ramps) and keeps its name, except `deep_indigo`, `slate_indigo` and `steel_blue`, now `iron`, `gunmetal` and `steel_grey`. The 36 named ramps were redrawn on the new palette, and `palette_migration.json` keeps the map for older art and documents. guildhall-256 replaces every earlier palette (4.7).
 
 ### 4.2 Structure
 
-| Family | Colours | Main uses |
-|---|---|---|
-| Neutral blue | #000000 #12173D #293268 #464B8C #6B74B2 #909EDD #C1D9F2 #FFFFFF | Outline, cool steel, pale stone, ivory, specular |
-| Violet / purple | #A293C4 #7B6AA5 #53427F #3C2C68 #431E66 #5D2F8C #854CBF #B483EF | Crypt stone, shadows on pale materials, arcane magic, Favor |
-| Green | #8CFF9B #42BC7F #22896E #14665B #0F4A4C #0A2A33 | Healing, foliage, jade, deep water |
-| Blue / cyan | #1D1A59 … #78FAE6 (14) | Team A, water, ice, lightning, spectral cyan |
-| Earth | #CDC599 #988F64 #5C5D41 #353F23 #919B45 #AFD370 | Bone, parchment, dirt, olive, grass, poison and Rot |
-| Warm / red | #FFE091 #FFAA6E #FF695A #B23C40 #FF6675 #DD3745 #A52639 #721C2F | Gold, fire, lava, blood, Team B |
-| Magenta | #B22E69 #E54286 #FF6EAF #FFA5D5 | Goldbanner plumes, cosmic magic, Mythic rarity |
-| Skin / rose | #FFD3AD #CC817A #895654 #61393B #3F1F3C #723352 #994C69 #C37289 #F29FAA #FFCCD0 | Skin, leather, wood, copper, warm deep shadow, flesh |
+| Families (colours) | Main uses |
+|---|---|
+| `grey` (12, #000000 to #FFFFFF, faintly cool) | Steel, iron, silver, specular; #000000 is UI frame cores and letterboxing only (2.2) |
+| `slate`, `teal_grey`, `sage`, `rose_grey`, `lavender`, `khaki` (8, 8, 8, 8, 5, 8) | Muted materials: pale and crypt stone, basalt, roofs, cloth, bone, parchment |
+| `brown`, `amber_brown`, `terracotta`, `coral`, `ochre`, `orange_gold` (7, 8, 8, 10, 8, 5) | Wood, leather, skin, copper, brass, brick |
+| `orange`, `yellow`, `olive_yellow` (9, 4, 7) | Fire, ember, lava, sunlight, gold |
+| `crimson`, `pink`, `plum`, `mauve`, `magenta` (8, 8, 6, 6, 5) | Blood, team B, Goldbanner crimson and plumes, rose, cosmic magic |
+| `olive`, `green`, `emerald`, `teal_green`, `lime` (8, 8, 8, 8, 5) | Grass, foliage, healing, poison and Rot |
+| `cyan`, `sky`, `azure`, `blue`, `indigo`, `purple`, `periwinkle` (8 each, periwinkle 5) | Spectral, ice, water, team A, arcane, Favor |
+| `tint` (4 near-blacks tinted red, brown, green and plum) | Deep shadow cores |
+| `signal` (6: #FF2D2D #FFFF00 #22E040 #00E5FF #2060FF #FF30D0) | UI and gameplay signals only, never in sprites or effects (`build_palettes.py` checks the faction and VFX subsets) |
 
 Every colour's name, family and roles are in `palette_master.json`; sheet 01 shows them.
 
@@ -175,26 +179,29 @@ Every colour's name, family and roles are in `palette_master.json`; sheet 01 sho
 
 Artists shade with named ramps (dark → light), not free picks: `steel_cool`, `stone_pale`, `stone_crypt`, `stone_sand`, `basalt`, `arcane`, `foliage`, `grass`, `sea`, `teal_steel`, `ice`, `spectral`, `bone`, `gold_warm`, `brass_antique`, `copper`, `leather_wood`, `skin_light`, `skin_deep`, `skin_undead`, `skin_orc`, `fire`, `lava`, `blood`, `toxic`, `healing`, `holy`, `magenta`, `rose`, `olive_cloth`, `navy_cloth`, `violet_cloth`, `team_a`, `team_b`, `team_b_cvd`.
 
-Two facts about this palette shape the whole look:
-- **There is no neutral grey.** Steel is the cool blue-violet ramp (`steel_cool`). This is intentional and gives Bannerhold its cool metal.
-- **There is no saturated mid yellow.** Bright gold is `gold_warm` (#895654 → #FFAA6E → #FFE091 → #FFFFFF); old gold and brass are `brass_antique`. Sunmarch gold reads through placement (trim on top planes) rather than saturation.
+Three facts about this palette shape the whole look:
+- **Metal is grey, stone is not.** Steel is the neutral grey ramp (`steel_cool`, #252B34 → #FFFFFF); pale stone is the blue-grey `stone_pale`, so plate and masonry read as different materials. Generated art can be snapped to the palette without its steel turning teal (21.1).
+- **Water, blood and the teams no longer share colours.** `sea`, `blood` and the team ramps are separate ramps; BLK-NX64 had to reuse the team colours for water and blood.
+- **Saturation is kept for light.** Most ramps are muted; the saturated ones (`fire`, `holy`, `toxic`, `spectral`, `magenta`) are for effects, glows and small accents. Bright gold is `gold_warm` (#8A561C → #EFA323 → #FAC053 → #FFFFFF); old gold and brass are `brass_antique`. Sunmarch gold still reads through placement (trim on top planes).
 
 ### 4.4 Team colours and the team slot
 
 | Team | Ramp (dark, mid, light) | Health bar |
 |---|---|---|
-| A (ally, west) | #322D89 #3E83D1 #8CDAFF | #42BC7F |
-| B (enemy, east) | #721C2F #DD3745 #FF6675 | #DD3745 |
-| B, colour-vision option | #895654 #FFAA6E #FFE091 | #FFAA6E |
+| A (ally, west) | #1E2E77 #3774D4 #7ECFF6 | #47A788 |
+| B (enemy, east) | #70001E #D64642 #E97970 | #D64642 |
+| B, colour-vision option | #8A561C #EFA323 #F7DAAA | #EFA323 |
+
+The ramps are the guildhall-256 colours nearest to the BLK-NX64 ones (the colour-vision ramp moved to amber). They still need the team test at 1× on the Deck (2.7).
 
 - **Where:** each sprite has a team slot of 8-15 % of its pixels on the upper body and back: tabard stripe, sash, plume, shield face, pennant, cape lining; on buildings, banners and roof pennants. The slot is always in the same places per body type, so the eye learns where to look.
 - **How (proposed technique, to prototype in Phase 3):** artists paint the slot on a layer named `team`, in the team A ramp. The export script writes those pixels with alpha 252 (dark), 253 (mid) or 254 (light). A canvas shader (18.3) replaces them with the active team's ramp from `palette_lut.png`. Why not a colour-keyed swap (GDD 13.1's palette swap): with 20 faction palettes, any key colour would be banned from every faction; an alpha code reserves no colour.
 - **Redundancy:** team is also shown by facing direction, health-bar colour and the hero ground ring. Colour is never the only team signal.
-- **Faction colours stay off the team mids:** no faction uses #DD3745 or #3E83D1 for an area larger than 4 px on a unit (`avoid_dominant` in `palette_factions.json`).
+- **Faction colours stay off the team mids:** no faction uses #D64642 or #3774D4 for an area larger than 4 px on a unit (`avoid_dominant` in `palette_factions.json`).
 
 ### 4.5 Files
 
-`palette_master.json` (source), `palette_factions.json`, `palette_vfx.json`, `palette_ui.json` (subsets), and the generated `palette_reference.png`, `bannerhold_master.gpl` (Aseprite, GIMP), `bannerhold_master.hex` (PixelLab, Lospec), `palette_lut.png` (64×3: master row, team A row, team B row). `build_palettes.py` fails if any subset uses a colour outside the master or a UI text pair misses its contrast minimum.
+`palette_master.json` (source), `palette_factions.json`, `palette_vfx.json`, `palette_ui.json` (subsets), and the generated `palette_reference.png`, `bannerhold_master.gpl` (Aseprite, GIMP), `bannerhold_master.hex` (PixelLab, Lospec), `palette_lut.png` (256×3: master row, team A row, team B row), plus `palette_migration.json` (the BLK-NX64 → guildhall-256 map). `build_palettes.py` fails if any subset uses a colour outside the master, a faction or VFX subset uses a signal colour, or a UI text pair misses its contrast minimum.
 
 ### 4.6 Exceptions
 
@@ -210,7 +217,7 @@ A new exception needs an entry here and the owner's approval.
 
 ### 4.7 Superseded palettes
 
-The reference pack's five `.gpl`/`.hex` faction palettes (17 + 16 × 4 colours) use colours that are not in BLK-NX64, including its outline #141013. They are superseded. When an artist works from those swatch sheets, `check_sprites.py --fix` maps each colour to the nearest master colour (OKLab distance), which is a starting point, not a final palette.
+The reference pack's five `.gpl`/`.hex` faction palettes (17 + 16 × 4 colours) use colours that are in neither BLK-NX64 nor guildhall-256, including its outline #141013. They are superseded. When an artist works from those swatch sheets, `check_sprites.py --fix` maps each colour to the nearest master colour (OKLab distance), which is a starting point, not a final palette.
 
 ---
 
@@ -220,10 +227,10 @@ The reference pack's five `.gpl`/`.hex` faction palettes (17 + 16 × 4 colours) 
 
 | Faction | Principal colours | Value key | Glow / magic | Notes |
 |---|---|---|---|---|
-| Sunmarch | #FFFFFF ivory, #C1D9F2 ivory shade, #FFE091 sun gold, #909EDD plate, #293268 navy | High-key (light bodies, dark navy accents) | Holy gold, healing mint | The brief's "pale blue" is the plate and cloth shade; gold stays on trim and insignia |
-| Marrowkin | #CDC599 bone, #988F64 bone shade, #3F1F3C charcoal, #721C2F burgundy, #27D3CB spectral cyan | Low-key bodies, light bone accents | Spectral cyan, necrotic violet, Rot olive | Bone is warm and dirty; it must never be confused with Sunmarch's cool ivory |
-| Goldbanner | #CC817A copper, #CDC599 cream, #A52639 crimson, #B22E69 magenta, #61393B leather | Mid-key, warm | Coin gold, arcane splash violet | Company crimson is #A52639 with magenta, so team red still reads on top of it |
-| Brimhorn | #FFAA6E ember, #B23C40 volcanic red, #61393B dark brown, #3F1F3C blackened iron, #CDC599 horn | Low-mid warm with bright glow accents | Fire, lava, quake dust, storm arcs on harpoons | Reds lean orange to stay off team red |
+| Sunmarch | #FFFFFF ivory, #DDDEE1 ivory shade, #FAC053 sun gold, #AAADB2 plate, #203453 navy | High-key (light bodies, dark navy accents) | Holy gold, healing mint | The brief's "pale blue" is the plate and cloth shade; gold stays on trim and insignia |
+| Marrowkin | #CCC7AA bone, #A7A084 bone shade, #311E22 charcoal, #70001E burgundy, #00CBC0 spectral cyan | Low-key bodies, light bone accents | Spectral cyan, necrotic violet, Rot olive | Bone is warm and dirty; it must never be confused with Sunmarch's cool ivory |
+| Goldbanner | #CD8E68 copper, #CCC7AA cream, #AD0027 crimson, #9B1E80 magenta, #583A2F leather | Mid-key, warm | Coin gold, arcane splash violet | Company crimson is #AD0027 with magenta, so team red still reads on top of it |
+| Brimhorn | #EFA323 ember, #9B443C volcanic red, #583A2F dark brown, #311E22 blackened iron, #CCC7AA horn | Low-mid warm with bright glow accents | Fire, lava, quake dust, storm arcs on harpoons | Reds lean orange to stay off team red |
 
 Material ramps per faction are in `palette_factions.json`. Sheet 02 shows them with each faction's roster.
 
@@ -268,9 +275,9 @@ The brief's starting directions put several pairs close together. Each is separa
 
 ### 5.4 Colour roles every faction keeps
 
-- Healing is always the `healing` ramp (jade, mint, white). No faction uses #8CFF9B on a unit body.
+- Healing is always the `healing` ramp (jade, mint, white). No faction uses #8BCDAB on a unit body.
 - Rot and poison are the `toxic` ramp with a dark edge pixel, so they separate from grass.
-- Damage numbers and the enemy health bar are crimson #DD3745 for every faction.
+- Damage numbers and the enemy health bar are crimson #D64642 for every faction.
 
 ---
 
@@ -623,6 +630,7 @@ Idle 5-6 fps, walk 8-10, attack 10-12, hit 12-15, death 9-10, cast and signature
 - **Interval:** an attack animation fills at most 80 % of the current attack interval. Under attack-speed buffs (War Forge, Charged Air, Twin Fangs, Frenzied, Swift Hourglass) the view plays it up to 1.5× faster, then drops follow-through frames.
 - **Walk:** playback rate = sim speed (tiles/s) × 16 / stride_px × frames, so feet never slide. `stride_px` is in the manifest.
 - **Stuns and slows:** a stunned unit holds its hit frame 1 with the stun icon; a slowed unit's walk plays at the slowed speed.
+- **Proposed (Appendix B #17):** a view-only hit-stop of 2-3 frames on contact, absorbed by the 20 % of the interval the attack leaves free; the sim never pauses.
 
 ### 11.4 Tier 2 derivation and the Rotbelly exception
 
@@ -764,6 +772,8 @@ Every effect belongs to one family in `palette_vfx.json` (ramp, motif, priority)
 
 In-world effects are opaque palette pixels. The exceptions are the screen-space overlays in 4.6. Glow is drawn with the ramp (bright core, darker edge), never with additive blending, which would leave the palette.
 
+**Proposed (Appendix B #16, #18):** effects on their own layer at screen resolution may use alpha fades, additive light and particles, with their colour still from the family ramp; sprites stay opaque palette art. Effects would be authored with pixelfx and exported as a colour sheet plus a light sheet.
+
 ---
 
 ## 14. Building standards
@@ -847,9 +857,9 @@ Rules:
 
 | Zone | Where | Ground |
 |---|---|---|
-| Path | Lane centre, 4 tiles deep | Packed earth: umber #895654 with #61393B and khaki pebbles |
-| Verge | Between path and base edges | Trampled turf and dust: olive #5C5D41 |
-| Banner ring | Tiles 26-34, on the path | Worn stone circle: #6B74B2 slabs, bone sand in the joints |
+| Path | Lane centre, 4 tiles deep | Packed earth: rose-grey #755C5D with #583A2F and khaki pebbles |
+| Verge | Between path and base edges | Trampled turf and dust: olive #716854 |
+| Banner ring | Tiles 26-34, on the path | Worn stone circle: #7B7E85 slabs, bone sand in the joints |
 | Faction base | Tiles −6 to 10 and the mirror | Sunmarch flagstones, Marrowkin crypt stone, Goldbanner trampled straw, Brimhorn basalt with ember cracks |
 | Stands | Top and bottom screen edges, under the UI strips | Static crowd silhouettes, Conclave banners; never over the playfield |
 
@@ -860,7 +870,7 @@ Rules:
 ### 16.3 Value bands
 
 The ground is the quietest thing on screen:
-- Ground mid tones stay between 0.08 and 0.15 relative luminance (path #895654 0.13, verge #5C5D41 0.10).
+- Ground mid tones stay between 0.08 and 0.15 relative luminance (path #755C5D 0.12, verge #716854 0.14).
 - The unit outline keeps 2.5:1 contrast or more against every ground mid tone (path 2.9:1, verge 2.55:1).
 - Unit top planes use the light end of their ramps (0.5-1.0 luminance), so bodies separate from the ground by value as well as by outline.
 - No saturated colour on the ground except faction accents in the bases (Brimhorn ember cracks).
@@ -871,11 +881,11 @@ About 20 at launch (GDD 13.4): braziers, Conclave banners, weapon racks, rubble,
 
 ### 16.5 Battle debris
 
-Decals for scorch, cracks, frost and blood: at most 64 per lane, the oldest fading first (4-frame dither). Blood is small, dark (#721C2F) and fades in 10 s.
+Decals for scorch, cracks, frost and blood: at most 64 per lane, the oldest fading first (4-frame dither). Blood is small, dark (#70001E) and fades in 10 s.
 
 ### 16.6 Shadows
 
-Each unit and building has a solid ground ellipse in the zone's shadow colour (path #61393B, verge #353F23, Sunmarch #293268, Marrowkin #3C2C68, Goldbanner #353F23, Brimhorn #3F1F3C). It is a separate sprite under the unit, so it Y-sorts with the ground and stays palette-pure. Hovering units keep the ellipse on the ground.
+Each unit and building has a solid ground ellipse in the zone's shadow colour (path #583A2F, verge #3C471B, Sunmarch #252B34, Marrowkin #302355, Goldbanner #3C471B, Brimhorn #311E22). It is a separate sprite under the unit, so it Y-sorts with the ground and stays palette-pure. Hovering units keep the ellipse on the ground.
 
 ### 16.7 Atmosphere
 
@@ -915,7 +925,7 @@ Main menu, company management, recruitment and market, hero roster, hero portrai
 
 ### 17.5 Icons and portraits
 
-Icons 16×16 (HUD, status) and 32×32 (menus, skill tree). One silhouette per icon, outline #12173D, at most 6 colours. Portraits 64×64 in the match HUD and 96×96 in the roster; heroes are factionless, so portraits use guild colours and the class colour.
+Icons 16×16 (HUD, status) and 32×32 (menus, skill tree). One silhouette per icon, outline #101E39, at most 6 colours. Portraits 64×64 in the match HUD and 96×96 in the roster; heroes are factionless, so portraits use guild colours and the class colour.
 
 ### 17.6 Accessibility
 
@@ -927,7 +937,7 @@ Colour-vision team option (4.4); a setting to reduce screen shake and flashes; H
 
 ### 18.1 Verified project settings (`project.godot`)
 
-Godot 4.7.2, GL Compatibility renderer; viewport 640×360; stretch mode `viewport`; scale mode `integer`; window override 1920×1080; default canvas texture filter 0 (nearest). These are right and stay.
+Godot 4.7.2, GL Compatibility renderer; viewport 640×360; stretch mode `viewport`; scale mode `integer`; window override 1920×1080; default canvas texture filter 0 (nearest). These are right and stay. **Proposed (Appendix B #15):** stretch mode `canvas_items` instead of `viewport`, so the world draws at the screen's resolution while the art keeps its integer scale.
 
 ### 18.2 What the view must add
 
@@ -1033,7 +1043,7 @@ PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters a
 
 | Finding | Consequence |
 |---|---|
-| BLK-NX64 has no neutral grey (4.3). Snapping PixelLab's normal output to the palette afterwards turned grey steel teal and ivory peach, on the faction subset and on the full master palette alike | Masters are generated **palette-locked**: `create_image_pro_flash` with `palette` = the faction subset that `check_sprites.py` allows (team A ramp included) and `max_colors` = the tier budget. The model then draws with those colours (Appendix B #10) |
+| BLK-NX64, the first master palette, had no neutral grey. Snapping PixelLab's normal output to it afterwards turned grey steel teal and ivory peach, so the six masters were generated **palette-locked** (`create_image_pro_flash` with `palette` = the faction subset and `max_colors` = the tier budget) | guildhall-256 (4.1) has greys: raw v3 output snaps to it with a third to a half of the error (Appendix B #14), so v3 characters and their animations can be snapped, frame by frame to the master frame's own colours. Palette-locked Pro Flash stays an option |
 | Pro Flash fills about 96 % of its canvas height; v3 characters about 92-94 % of `size` | The PixelLab canvas is chosen from the spec's visible height, not from the sprite canvas (8.2): Squire 24 for 23 px, Colossus 56×60 for 58 px. `tools/art/import_pixellab.py` then pads to the spec canvas |
 | Costs: v3 character 2 generations up to 88 px (8 directions, no palette); Pro Flash image 5 up to 96 px; making a Pro Flash image an animatable character later bills only its rotations (1 at 48 px); v3 animation `ceil(w·h·frames / 65536)` per direction | A golden master costs 5; turning it into a character and animating one direction costs about 1 per animation at 64 px |
 | Custom animation (v3 mode) takes 4-16 frames with w·h·frames ≤ 8·256·256, so 16 frames fit up to about 180 px | GDD 13.2's "4 frames above 64 px" no longer holds for the current tools (Appendix B #12) |
@@ -1147,7 +1157,7 @@ All in `docs/art/reference_sheets/`, rebuilt by `make_reference_sheets.py`. Figu
 
 | # | Sheet | Contents |
 |---|---|---|
-| 01 | Master palette | 64 colours with index, HEX, name, family; all ramps |
+| 01 | Master palette | 256 colours with index, HEX, name, family; all ramps |
 | 02 | Launch factions | Principal colours, material ramps, silhouette and architecture notes, the full roster at 2× |
 | 03 | Roadmap factions | Eight concept cards with the GDD mechanic and the art it needs |
 | 04 | Proposed factions | Six concept cards (proposals) |
@@ -1178,10 +1188,16 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 7 | Mark the reference pack's faction palettes and the concept images as superseded mood references | Yes (1.4, 4.7) | Approved, GDD 13.5 |
 | 8 | Proposed faction priority (6.7) | A: Tideborn, Deepforge, Primal Conclave, Jade Shogunate | Approved, GDD 7.8 (as proposals) |
 | 9 | Connect PixelLab MCP before Phase 3 | Required for the golden sample | Done 2026-10-31 (local config); schemas read (21.1). Commercial terms still to be checked by you |
-| 10 | Generate masters palette-locked (Pro Flash with the faction palette) instead of "quantize in cleanup" (21.2 step 4) | Yes: snapping afterwards cannot work on a palette without greys (21.1); keep `check_sprites.py --fix` only for hand-made art | Proposed |
+| 10 | Generate masters palette-locked (Pro Flash with the faction palette) instead of "quantize in cleanup" (21.2 step 4) | Yes: snapping afterwards cannot work on a palette without greys (21.1); keep `check_sprites.py --fix` only for hand-made art | Closed by #14 (2026-10-31): with greys in the palette, snapping works |
 | 11 | Skullsplitter: the cleaver held forward is 30 px wide, more than the 32×32 canvas allows with the feet on the anchor (the feet sit 4 px behind it, and the helm's top row is clipped) | Keep 32×32 and redraw the idle with the cleaver upright or on the shoulder; give the attack a 48×48 canvas only if the swing needs it (as the Pikeman) | Proposed |
 | 12 | GDD 13.2: "PixelLab Pro text animation gives 4 frames at 65-128 px", so the Trebuchet and War Mammoth get hand in-betweens | Test v3 animation (16 frames fit at 96 px, 21.1) on the War Mammoth before planning hand in-betweens; GDD edit only after the test | Proposed |
 | 13 | PixelLab plan: the trial's 40 generations are spent (38 used: 8 on v3 calibration and style references, 30 on the six masters) | A paid plan before the rest of the golden sample. Estimate for one direction: Squire Hall 5 plus its damage states about 15, re-rolls of Boneling, Skullsplitter and Colossus 15, rotations about 6, animations about 40 (32 clips, the Mammoth's at 2 each); about 80 without retries, about 200 at GDD 14.1's ×2.5 | Open: your decision |
+| 14 | Master palette: replace BLK-NX64 with guildhall-256 (256 colours, `docs/art/proposals/guildhall-256/`) | Yes, with conditions. It has what BLK-NX64 lacks: 11 near-neutral colours (BLK-NX64 has 2), muted ramps for stone, slate, parchment and leather, and 32 hue-shifted ramps of 5 or more steps. Raw PixelLab v3 output snaps to it with much less error (mean OKLab ΔE: Squire 0.068 → 0.025, Skullsplitter 0.054 → 0.040, Boneling 0.030 → 0.013; `tools/art/compare_palettes.py`), so steel stays grey and skin stays skin. Conditions: (a) faction subsets and the per-sprite budgets (2.6) stay: the palette is the range, the subset is what an artist uses; (b) animation frames snap to their master frame's colours, not to all 256, so a colour near a boundary cannot flip between frames; (c) the six pure colours at the end of the file (#FF2D2D #FFFF00 #22E040 #00E5FF #2060FF #FF30D0), the most saturated in it, are kept for UI and gameplay signals; (d) outline #12173D → #101E39 (nearest, ΔE 0.025); team ramps re-picked and confirmed in the team test (2.7), starting from the nearest colours: A #1E2E77 #3774D4 #7ECFF6, B #70001E #D64642 #E97970, colour-vision B #755C5D #FFAD8D #F7DAAA; (e) the file's source and licence are recorded (4.1). Then the palette files, LUT and sheets are rebuilt, the six masters are recoloured ramp by ramp or regenerated (their steel is BLK-NX64's violet), #10 closes, and GDD 0.9 #7, 13.1 and 13.5 change (AUDIT D24) | Approved and applied 2026-10-31 (GDD v2.10): palette files, LUT, sheets, art lab and the six masters converted; (e) source and licence still to record; team ramps still to test at 1× |
+| 15 | Rendering: draw the world at the screen's resolution with the art kept on the 640×360 grid: stretch mode `canvas_items`, scale mode `integer` (art pixels stay whole: ×3 at 1080p, ×2 on the Deck), transforms snapped to screen pixels (`rendering/2d/snap/snap_2d_transforms_to_pixel`) | Yes, after an art-lab test. Units, projectiles and the camera move by screen pixels (a third of an art pixel at 1080p) instead of 3-pixel steps; 2.1 does not change (no runtime scaling or rotation of art). Cost: neighbouring sprites no longer share one pixel grid. Test: captures at 1920×1080 and 1280×800 in motion, beside today's `viewport` mode; `verify_art_lab.py` gains the native-resolution captures. GDD 12.2 changes (AUDIT D25) | Proposed |
+| 16 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer at screen resolution; unit and building sprites stay opaque palette art (13.6) | Yes. An effect's colour still comes from its family ramp; only its light and its fades leave the palette on screen, as a new exception in 4.6. Limits: the caps in 23.3 stay; troop-level effects (priority 4) get light on the impact frame only, with no light pools; 2D lights only on priority 1-3 effects and on the Keep and Shrine, never per unit (GDD 12.6). Overdraw and frame time with 360 units are profiled on the Deck before the rule is final (AUDIT R11) | Proposed |
+| 17 | Animation feel: attack smears, drawn squash frames on heavy impacts, and a view-only hit-stop of 2-3 frames (0.03-0.1 s) on contact | Yes. The sim never pauses (it is deterministic at 20 Hz): the view holds the attacker's and target's frames and catches up inside the 20 % of the attack interval that 11.3 leaves free. Squash is drawn, not a runtime scale (2.1). Screen shake stays Wrathfall only (1.3) | Proposed |
+| 18 | Effects toolkit: author the VFX families with pixelfx (github.com/patch-gg/pixelfx, MIT, pinned at `a841596`) as an offline tool that exports, per effect, a palette colour sheet, an additive light sheet (#16) and JSON with fps, pivot and hit timing | Yes, adapted. The probe (`tools/art/probe_pixelfx.mjs`, results in `docs/art/proposals/pixelfx/`) gave three effects guildhall-256 ramps: the hit spark kept every colour pixel on the palette (914 px, 0 off; its look is in the light buffer, 13,673 px); the torch did not (20,460 of 30,022 off: built-in wood and iron colours and the library's own fire and smoke ramps), nor the heal (11,182 of 21,702 off: its stock character). Rules: (a) effects are re-authored at Bannerhold's scale: the library draws for a 24×38 character and its everyday hit spark is 136×80, ours 5×5 to 9×9 (13.1); sheets are never rescaled (2.1); (b) every colour comes from the family ramp in `palette_vfx.json`: the vendored copy's built-in ramps are replaced and the exporter fails any colour pixel off the palette; (c) floor rings at 2:1 (10.3), not the library's flatter default; (d) effects drawn on a body (frozen, poisoned, blessed) become shaders, like the troop hit (11.7), not baked sheets; (e) the library's stock character and acting are not used (our characters are PixelLab sprites); its hit timings inform #17; (f) no generic explosion (13.3): its effects are technique references, each family keeps its own shape; (g) Node is a dev tool only and the game ships no JavaScript; the copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover. Its Claude Code skill (`skills/pixelfx`) can also be installed as a plugin | Proposed |
+| 19 | Raise the minimum canvas from 32 to 64 px (art redrawn at twice the detail) | No. On the 640×360 view the camera would show 20 of the 60 lane tiles instead of 40 (GDD 12.3). With a 1280×720 view instead, 1080p scales ×1.5 (not a whole number); the 1,640 character frames hold about 4× the pixels to clean (5.3M → 21.1M canvas pixels per direction); PixelLab animation costs about 2.4× (283 → 684 generations per direction, from its cost formula); and the Trebuchet and War Mammoth (192 px) and the Keep (256 px) reach PixelLab's 256 px limit. #15-#17 give a smoother, more modern look for less | Not taken: you chose #14-#18 on 2026-10-31 |
 
 ## Appendix C. Phase 3 status (golden sample)
 
@@ -1255,15 +1271,16 @@ python tools/art/verify_art_lab.py
 - Three hero ability presentations, projectiles, impacts and status effects (Phase 4).
 - The atlas test, the hero ground ring and nameplate, shadows at `draw_cx`.
 - A look at 1× on the Steam Deck hardware, and a capture of the scaled window on PC.
+- The team test (2.7) for the guildhall-256 team ramps, and the palette's source and licence (Appendix B #14).
 
 ### C.6 Golden master stills (2026-10-31, status `generated`)
 
-East-facing stills, palette-locked to each faction's subset of BLK-NX64 (21.1), imported with `import_pixellab.py`. The review sheet is `docs/art/golden_sample/review_masters.png`; the art lab frame with them is `docs/art/golden_sample/art_lab_640x360.png`. None is reviewed by the owner yet.
+East-facing stills, generated palette-locked to each faction's subset of BLK-NX64 (21.1), imported with `import_pixellab.py`, then recoloured to guildhall-256 when it became the master palette: each colour moved to the same step of its material's new ramp in the faction palette (steel to grey, bone to khaki, skin to `skin_light`). `source/` keeps the BLK-NX64 generations. The review sheet is `docs/art/golden_sample/review_masters.png`; the art lab frame with them is `docs/art/golden_sample/art_lab_640x360.png`. None is reviewed by the owner yet.
 
 | Asset | PixelLab → spec canvas | Visible (spec) | Colours (budget) | Team slot | `check_sprites.py` | Assessment and hand pass |
 |---|---|---|---|---|---|---|
 | Squire | 24×24 → 32×32 | 20×23 (16×23) | 10 (14) | 5.7 %, the shield face | 57 orphans (troop limit 6) | Strong: wide-brim kettle hat, face, ivory surcoat, kite shield held forward. Turned slightly toward the camera. Hand pass: orphans, a wider team stripe |
-| Boneling | 20×20 → 32×32 | 18×18 (13×17) | 11 (14) | 1.5 %: fails the team test | 26 orphans | Weak: the bone is drawn partly in rot olive (#919B45) with a checker pattern (2.4 bans dithering on troops). Re-roll, or recolour to the `bone` ramp and paint the waist rag |
+| Boneling | 20×20 → 32×32 | 18×18 (13×17) | 11 (14) | 1.5 %: fails the team test | 26 orphans | Weak: the bone is drawn partly in rot olive (now the `toxic` lime #95B000 and #DBEB48 after the palette change, which makes it more visible) with a checker pattern (2.4 bans dithering on troops). Re-roll, or recolour to the `bone` ramp and paint the waist rag |
 | Captain Rook | 28×28 → 64×64 | 27×27 (18×27, rapier extended) | 17 (22) | 2.2 %: fails the team test | OK | Strong: magenta plume, crimson coat, rapier lunge. Hand pass: sash and coat lining as the team slot |
 | Skullsplitter | 32×32 → 32×32 | 30×29 (19×29) | 12 (16) | 6.7 %, the sash | 52 orphans | Mixed: the ember-edged cleaver reads; the curled ram horns (its hook) did not survive, and the shoulder plate reads as a face. The cleaver is too wide for the canvas (Appendix B #11). The v3 reference in `source/style_reference.png` has the better horns |
 | Bone Colossus | 56×60 → 64×64 | 53×52 (40×58) | 11 (18) | 5.2 %, the hanging cloth | OK | Strong: fused ribcage, small skull, fists forward. 6 px short of 2.8 H (it is 2.55 H, inside the golem range). Re-roll 64 px high, or accept and update the spec |

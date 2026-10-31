@@ -6,7 +6,7 @@ It does the mechanical part of the cleanup. The hand pass in Aseprite still foll
 - 1-bit alpha: alpha below 128 becomes transparent, the rest opaque
 - palette: every pixel snaps to the faction palette (OKLab nearest, as check_sprites.py --fix), then the least-used
   colours merge into their nearest neighbour until the tier colour budget fits (2.6)
-- outline: every opaque pixel that touches transparency becomes #12173D (2.2)
+- outline: every opaque pixel that touches transparency becomes #101E39 (2.2)
 - orphans (--fix-orphans): lone pixels take their most common neighbour's colour, least distinct first, until at most
   6 remain (2.4). Off by default: on generated art most lone pixels are highlights and faces, which only the hand pass
   can tell from noise
@@ -30,7 +30,7 @@ from PIL import Image  # noqa: E402
 import artlib as A  # noqa: E402
 import check_sprites as C  # noqa: E402
 
-OUTLINE = "#12173D"
+OUTLINE = "#101E39"
 N8 = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))
 N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
@@ -149,7 +149,7 @@ def preview(px, size, ramps, path):
         sil.putpixel(k, (0, 0, 0, 255))
     w, h = size
     S = 4
-    sheet = Image.new("RGBA", (w * 3 + 16 + (w * S + 8) * 3, max(h * S, h) + 8), A.hex_rgb("#895654") + (255,))
+    sheet = Image.new("RGBA", (w * 3 + 16 + (w * S + 8) * 3, max(h * S, h) + 8), A.hex_rgb("#755C5D") + (255,))
     for i, im in enumerate((a, b, sil)):
         sheet.alpha_composite(im, (4 + i * w, 4))
         sheet.alpha_composite(im.resize((w * S, h * S), Image.NEAREST), (w * 3 + 16 + i * (w * S + 8), 4))

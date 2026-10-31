@@ -1,0 +1,263 @@
+{
+  "notes": [
+    "How each BLK-NX64 colour moved to guildhall-256 on 2026-10-31 (ART_BIBLE.md Appendix B #14). Used once to remap the palette subsets, the six golden masters and the tools; kept so older art and documents can be read."
+  ],
+  "map": {
+    "#000000": {
+      "to": "#000000",
+      "name": "void_black"
+    },
+    "#12173D": {
+      "to": "#101E39",
+      "name": "night_navy"
+    },
+    "#293268": {
+      "to": "#252B34",
+      "name": "iron"
+    },
+    "#464B8C": {
+      "to": "#4E535B",
+      "name": "gunmetal"
+    },
+    "#6B74B2": {
+      "to": "#7B7E85",
+      "name": "steel_grey"
+    },
+    "#909EDD": {
+      "to": "#AAADB2",
+      "name": "pale_steel"
+    },
+    "#C1D9F2": {
+      "to": "#DDDEE1",
+      "name": "frost_white"
+    },
+    "#FFFFFF": {
+      "to": "#FFFFFF",
+      "name": "pure_white"
+    },
+    "#A293C4": {
+      "to": "#978AB2",
+      "name": "lavender_grey"
+    },
+    "#7B6AA5": {
+      "to": "#746B91",
+      "name": "dusk_violet"
+    },
+    "#53427F": {
+      "to": "#534D6F",
+      "name": "shadow_violet"
+    },
+    "#3C2C68": {
+      "to": "#302355",
+      "name": "deep_violet"
+    },
+    "#431E66": {
+      "to": "#4B1E6F",
+      "name": "royal_purple_dark"
+    },
+    "#5D2F8C": {
+      "to": "#682F91",
+      "name": "royal_purple"
+    },
+    "#854CBF": {
+      "to": "#8545B0",
+      "name": "amethyst"
+    },
+    "#B483EF": {
+      "to": "#BB7BE0",
+      "name": "lilac_glow"
+    },
+    "#8CFF9B": {
+      "to": "#8BCDAB",
+      "name": "mint_glow"
+    },
+    "#42BC7F": {
+      "to": "#47A788",
+      "name": "jade"
+    },
+    "#22896E": {
+      "to": "#278249",
+      "name": "pine_teal"
+    },
+    "#14665B": {
+      "to": "#006A3C",
+      "name": "deep_pine"
+    },
+    "#0F4A4C": {
+      "to": "#003825",
+      "name": "abyss_teal"
+    },
+    "#0A2A33": {
+      "to": "#002116",
+      "name": "abyss_black"
+    },
+    "#1D1A59": {
+      "to": "#151C53",
+      "name": "midnight_blue"
+    },
+    "#322D89": {
+      "to": "#1E2E77",
+      "name": "ultramarine"
+    },
+    "#354AB2": {
+      "to": "#254399",
+      "name": "royal_blue"
+    },
+    "#3E83D1": {
+      "to": "#3774D4",
+      "name": "azure"
+    },
+    "#50B9EB": {
+      "to": "#59BCEC",
+      "name": "sky_blue"
+    },
+    "#8CDAFF": {
+      "to": "#7ECFF6",
+      "name": "ice_blue"
+    },
+    "#53A1AD": {
+      "to": "#60888E",
+      "name": "sea_glass"
+    },
+    "#3B768F": {
+      "to": "#3B656D",
+      "name": "harbor_blue"
+    },
+    "#21526B": {
+      "to": "#18444D",
+      "name": "deep_harbor"
+    },
+    "#163755": {
+      "to": "#04343E",
+      "name": "storm_navy"
+    },
+    "#008782": {
+      "to": "#008589",
+      "name": "deep_cyan"
+    },
+    "#00AAA5": {
+      "to": "#00A8A5",
+      "name": "teal_cyan"
+    },
+    "#27D3CB": {
+      "to": "#00CBC0",
+      "name": "spectral_cyan"
+    },
+    "#78FAE6": {
+      "to": "#68EAD8",
+      "name": "spirit_glow"
+    },
+    "#CDC599": {
+      "to": "#CCC7AA",
+      "name": "bone_cream"
+    },
+    "#988F64": {
+      "to": "#A7A084",
+      "name": "old_bone"
+    },
+    "#5C5D41": {
+      "to": "#716854",
+      "name": "olive_drab"
+    },
+    "#353F23": {
+      "to": "#3C471B",
+      "name": "forest_shadow"
+    },
+    "#919B45": {
+      "to": "#899457",
+      "name": "moss"
+    },
+    "#AFD370": {
+      "to": "#A6AF71",
+      "name": "lime_moss"
+    },
+    "#FFE091": {
+      "to": "#FAC053",
+      "name": "sun_gold"
+    },
+    "#FFAA6E": {
+      "to": "#EFA323",
+      "name": "amber"
+    },
+    "#FF695A": {
+      "to": "#E76C00",
+      "name": "flame"
+    },
+    "#B23C40": {
+      "to": "#9B443C",
+      "name": "brick_red"
+    },
+    "#FF6675": {
+      "to": "#E97970",
+      "name": "rose_red"
+    },
+    "#DD3745": {
+      "to": "#D64642",
+      "name": "crimson"
+    },
+    "#A52639": {
+      "to": "#AD0027",
+      "name": "blood_red"
+    },
+    "#721C2F": {
+      "to": "#70001E",
+      "name": "oxblood"
+    },
+    "#B22E69": {
+      "to": "#9B1E80",
+      "name": "deep_magenta"
+    },
+    "#E54286": {
+      "to": "#CB40A0",
+      "name": "magenta"
+    },
+    "#FF6EAF": {
+      "to": "#F070BB",
+      "name": "hot_pink"
+    },
+    "#FFA5D5": {
+      "to": "#FFAED4",
+      "name": "blossom"
+    },
+    "#FFD3AD": {
+      "to": "#F0C8AB",
+      "name": "peach"
+    },
+    "#CC817A": {
+      "to": "#CD8E68",
+      "name": "clay"
+    },
+    "#895654": {
+      "to": "#755C5D",
+      "name": "umber"
+    },
+    "#61393B": {
+      "to": "#583A2F",
+      "name": "dark_umber"
+    },
+    "#3F1F3C": {
+      "to": "#311E22",
+      "name": "plum_black"
+    },
+    "#723352": {
+      "to": "#6B234B",
+      "name": "wine"
+    },
+    "#994C69": {
+      "to": "#A44D6E",
+      "name": "mauve"
+    },
+    "#C37289": {
+      "to": "#D16485",
+      "name": "dusty_rose"
+    },
+    "#F29FAA": {
+      "to": "#F4869E",
+      "name": "rose_pink"
+    },
+    "#FFCCD0": {
+      "to": "#FFD1D3",
+      "name": "pale_rose"
+    }
+  }
+}

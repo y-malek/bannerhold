@@ -1,0 +1,44 @@
+[
+ {
+  "id": "impacts/hit-spark",
+  "canvas": [
+   136,
+   80
+  ],
+  "frames": 16,
+  "fps": 30,
+  "colour_px_opaque": 914,
+  "colour_px_off_palette": 0,
+  "off_palette_colours": 0,
+  "colour_px_translucent": 0,
+  "light_px": 13673
+ },
+ {
+  "id": "fire/torch",
+  "canvas": [
+   72,
+   120
+  ],
+  "frames": 60,
+  "fps": 30,
+  "colour_px_opaque": 30022,
+  "colour_px_off_palette": 20460,
+  "off_palette_colours": 180,
+  "colour_px_translucent": 12661,
+  "light_px": 435247
+ },
+ {
+  "id": "holy/heal",
+  "canvas": [
+   80,
+   104
+  ],
+  "frames": 58,
+  "fps": 30,
+  "colour_px_opaque": 21702,
+  "colour_px_off_palette": 11182,
+  "off_palette_colours": 474,
+  "colour_px_translucent": 4461,
+  "light_px": 107856
+ }
+]

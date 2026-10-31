@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.9
+**Version:** 2.10
 **Date:** 2026-10-31
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -148,9 +148,18 @@ Decisions (Youssef): accept the recommendations in the Art Bible (`docs/art/ART_
 | 4 | Troop hit reactions are a shader flash and a 1 px recoil, not drawn frames; Elites and heroes keep drawn hits (13.3) | Saves 22 animations (66 frames); with up to 360 units drawn troop hits are rarely seen |
 | 5 | Team colours use a team slot on every sprite; the alpha-coded mask is prototyped in milestone 3 before it is final (13.1) | A colour-keyed swap would ban its key colours from every faction palette |
 | 6 | Brimhorn are human war-clans, not orcs or dwarves (7.5) | Keeps them distinct from the proposed Redmaw and Deepforge factions |
-| 7 | The master palette is BLK-NX64 (64 colours). The reference pack's faction palettes and the concept images are mood references only (13.5) | One authoritative palette |
+| 7 | The master palette is BLK-NX64 (64 colours; replaced by guildhall-256 in v2.10, 0.10). The reference pack's faction palettes and the concept images are mood references only (13.5) | One authoritative palette |
 | 8 | Eight proposed expansion factions added to the roadmap as proposals, with a priority (7.8) | Proposals only; each still needs the budget check and a 45–55% win rate |
 | 9 | Milestone 3 is the 7-asset golden sample of the Art Bible (16.3) | It tests every scale tier, not only troops and one hero |
+
+### 0.10 Changes in v2.10 (master palette)
+
+Decision (Youssef): approve Art Bible Appendix B #14. No number in `data/` and no simulation rule changed.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | The master palette is guildhall-256 (256 colours) instead of BLK-NX64 (13.1, 13.5). Faction subsets and per-sprite colour budgets stay; six signal colours are kept for UI and gameplay signals | BLK-NX64 has no neutral grey: generated art snapped to it turned steel teal. With greys, PixelLab output can be snapped to the palette, so its characters and animations can be used |
+| 2 | Outline #101E39 instead of #12173D (13.1); team ramps A #1E2E77 #3774D4 #7ECFF6, B #70001E #D64642 #E97970 (Art Bible 4.4) | The nearest guildhall-256 colours; the team ramps still need the 1× team test |
 
 ---
 
@@ -1147,8 +1156,8 @@ The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary
 - **Facing:** every unit faces east. The engine mirrors sprites for the enemy side, with a parent node scaled −1 at the sprite's anchor.
 - **Light:** from the top and slightly toward the camera, with no left/right bias, so mirrored sprites keep the same light.
 - **Team colors:** every sprite has a team slot (tabard, sash, plume, shield face, banners) that a shader recolours, so one sprite serves both teams. The slot is marked with alpha codes 252–254; the technique is prototyped in milestone 3 before it is final (v2.9).
-- **Outlines:** 1 px #12173D on all units and structures.
-- **Palette:** BLK-NX64, 64 colours (`assets/palettes/palette_master.json`).
+- **Outlines:** 1 px #101E39 on all units and structures.
+- **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10).
 
 ### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale)
 
@@ -1215,7 +1224,7 @@ Frame counts and rates per profile are in `assets/manifests/art_specs.json`; rul
 ### 13.5 Consistency rules
 
 1. Make the golden sample first (16.3), cleaned by hand. Use it as the style reference.
-2. One master palette (BLK-NX64, 64 colours); each faction uses a subset (`palette_factions.json`) within a colour budget of 14–24 per sprite. `tools/art/check_sprites.py` checks every output and proposes a quantized copy. The reference pack's faction palettes are superseded (v2.9).
+2. One master palette (guildhall-256, 256 colours; v2.10); each faction uses a subset (`palette_factions.json`) within a colour budget of 14–24 per sprite. `tools/art/check_sprites.py` checks every output and proposes a quantized copy. The reference pack's faction palettes are superseded (v2.9).
 3. Canvases from `art_specs.json`; the outline under the feet on the same pixel row (canvas height − 4) in every frame.
 4. Save every PixelLab character ID and skeleton. Always animate from the saved character.
 5. Store files as `assets/units/<faction>/<unit>/<anim>.png` plus a JSON manifest (`assets/manifests/manifest_schema.json`). A script builds Godot `SpriteFrames`.
@@ -1773,6 +1782,8 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 | 1 | Price and business model | Premium, no microtransactions |
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
 | 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
+**Closed in v2.10 (Youssef):** the master palette is guildhall-256 (Art Bible Appendix B #14; 0.10).
+
 **Closed in v2.9 (Youssef):** the art spec of the Art Bible (`docs/art/ART_BIBLE.md` Appendix B): human-sized heroes, canvases sized to real scale, the view-only base area, troop hits as a shader, the team slot (alpha mask to be prototyped), Brimhorn as human war-clans, BLK-NX64 as the only palette, the proposed factions' priority (0.9).
 
 **Closed in v2.6 (Youssef):** flat +10% stat Commons move to Rare: Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart (8.2, 8.8; was 17 #2). Brimhorn's harpoons keep Arcane (7.7; was 17 #3). The Legends' +3% home House bonus is removed, since it brought the Legends closer to their target (8.10, 15.4 #11); Borr's Mountain's Wrath goes 75 → 60.
@@ -1857,7 +1868,14 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.8 → v2.9
+### 19.0 v2.9 → v2.10
+
+| Change | Why |
+|---|---|
+| Master palette guildhall-256 instead of BLK-NX64; outline #101E39; new team ramps (0.10, 13.1, 13.5) | BLK-NX64 has no neutral grey, so generated art could not be snapped to it |
+| Palette files, LUT, reference sheets, art lab and the six golden masters converted (`assets/palettes/palette_migration.json` keeps the colour map) | One palette everywhere |
+
+### 19.1 v2.8 → v2.9
 
 | Change | Why |
 |---|---|
@@ -1869,7 +1887,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Brimhorn are human (7.5); proposed expansion factions listed as proposals (7.8) | Faction distinctness |
 | Milestone 3 is the 7-asset golden sample (16.3) | Tests every scale tier |
 
-### 19.1 v2.7 → v2.8
+### 19.2 v2.7 → v2.8
 
 | Change | Why |
 |---|---|
@@ -1879,7 +1897,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `kit_sweep` rows `gravecutter:v28_*` (seeds 300000+); the older Gravecutter rows restore the v2.7 kit and raise explicitly; the report's kit table explains the new rows | Kit screens; the older rows keep their meaning on the new data |
 | Re-run: class test, arena items and calibration, Soul Toll and Reaping Arc in full matches (both seed sets); 15.4 #3 and #12, 15.6 and decision 17 #5 updated | Every test with a Gravecutter in it |
 
-### 19.2 v2.6 → v2.7
+### 19.3 v2.6 → v2.7
 
 | Change | Why |
 |---|---|
@@ -1895,7 +1913,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `legend_kit` rows with `rules` (both AI styles fixed from the seed, on the current or the v2.6 rules); `legend_kit --seed0` adds "@seedN" to row names | The Rook diagnosis (15.4 #11) |
 | Elites table at the reference settings, paired with the same seeds without Elites, on two new seed sets: new `experiments.py elites` (`results/experiments/elites.json`; in `run_all_tests.sh` and `report.py`). 7.6, 15.2 and 15.6 updated; 15.4 #15 closed without a data change | 15.4 #15: at 10 Hz and 100 matches per pairing, a 5-point Elite effect was within 2 standard errors of 0. Tested and dropped: Sunmarch Elite units ×1.15 / ×1.30, and both Sunmarch Halls 40 gold cheaper (it held on the seeds it was chosen on, not on new ones) |
 
-### 19.3 v2.5 → v2.6
+### 19.4 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1908,7 +1926,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.4 v2.4 → v2.5
+### 19.5 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1922,7 +1940,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.5 v2.3 → v2.4
+### 19.6 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1933,7 +1951,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.6 v2.2 → v2.3
+### 19.7 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1950,7 +1968,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.7 v2.1 → v2.2
+### 19.8 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1959,7 +1977,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.8 v2.0 → v2.1
+### 19.9 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1973,7 +1991,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.9 v1 → v2.0 (summary)
+### 19.10 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|
