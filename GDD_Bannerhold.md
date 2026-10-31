@@ -1157,7 +1157,7 @@ The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary
 - **Light:** from the top and slightly toward the camera, with no left/right bias, so mirrored sprites keep the same light.
 - **Team colors:** every sprite has a team slot (tabard, sash, plume, shield face, banners) that a shader recolours, so one sprite serves both teams. The slot is marked with alpha codes 252–254; the technique is prototyped in milestone 3 before it is final (v2.9).
 - **Outlines:** 1 px #101E39 on all units and structures.
-- **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10).
+- **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10). It is [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson (Lospec); no licence is stated, so the credits name him (Art Bible 4.1).
 
 ### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale)
 

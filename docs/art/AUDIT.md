@@ -91,3 +91,4 @@ The game has no art, so no palette is in use. The only palettes in the project's
 | R11 | Translucent and additive effects (Appendix B #16) add overdraw, and 23.2 assumes opaque art; pixelfx's torch lights most of its own canvas | Profile 360 units on the Deck before the rule is final; keep the 23.3 caps; light only where #16 allows |
 | R12 | Snapping animation frames to a 256-colour palette can flip a colour from one frame to the next | Snap each frame to its master frame's own colours (Appendix B #14 b) |
 | R13 | pixelfx is young (v0.3.0, last pushed 2026-10-31) and may change under us | Pin the commit; vendor only `src/core` and the effects in use, with its LICENSE and NOTICE |
+| R14 | The master palette, Guildhall 256 by Eric Johnson (Lospec), states no licence | Credit him in the game's credits; ask for written permission before release (ART_BIBLE 4.1) |

@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "name": "Bannerhold Master Palette",
-  "source": "guildhall-256 (256 colours), supplied by the owner on 2026-10-31 (docs/art/proposals/guildhall-256/guildhall-256.hex); approved as the master palette the same day (ART_BIBLE.md Appendix B #14). Replaces BLK-NX64; palette_migration.json maps every BLK-NX64 colour to its replacement.",
+  "source": "Guildhall 256 by Eric Johnson, from the Lospec Palette List (https://lospec.com/palette-list/guildhall-256), made for his SNES-style MMO. Supplied by the owner and approved as the master palette on 2026-10-31 (ART_BIBLE.md Appendix B #14); the 256 colours and their order match the Lospec palette exactly (checked 2026-10-31). No licence is stated on the Lospec page (ART_BIBLE.md 4.1). Replaces BLK-NX64; palette_migration.json maps every BLK-NX64 colour to its replacement.",
   "rules": [
     "This file is the colour source of truth. No colour outside it may appear in a shipped sprite, tile, effect or UI frame without a documented exception (docs/art/ART_BIBLE.md, section 4.6).",
     "index is the position in guildhall-256.hex (0-255). It is also the index used by the palette LUT (palette_lut.png).",
