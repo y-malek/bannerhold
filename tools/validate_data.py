@@ -151,6 +151,7 @@ CONTRACT_STATS = {
     "match_time_s": "num", "banner_points": "int", "wrathfall_used": "int", "buyouts": "int",
     "gate_lost": "int", "hero_kills": "int", "armory_levels": "int", "elite_hall_built": "int",
     "faction": "faction", "keep_hp_pct_end": "frac", "mints_built": "int", "boons_used": "int",
+    "second_mint_s": "int",
 }
 TOL = 1e-6
 
@@ -763,6 +764,10 @@ def check_contracts(D):
                   "faction": v in B["factions"] or v == "sponsor"}.get(kind) if isinstance(kind, str) else v in kind
             if not ok:
                 R.error(w, f"bad value {v!r} for '{st}'")
+        # second_mint_s is -1 when no 2nd Mint was built, so "<" and "<=" alone would pass without Mints.
+        if any(cond["stat"] == "second_mint_s" for cond in c["conditions"]) and not any(
+                cond["stat"] == "mints_built" and cond["op"] in (">=", "==") and cond["value"] >= 2 for cond in c["conditions"]):
+            R.error(w, "a second_mint_s condition also needs mints_built >= 2")
         check_text(w + ".text", c["text"], c)
         if not feasible(c, limits):
             R.error(w, "cannot be met under the base rules")
@@ -779,17 +784,20 @@ def check_contracts(D):
 
 
 def contract_limits(B):
-    return {"mints_built": B["economy"]["mint"]["max"], "towers_built": B["economy"]["tower_slots"],
-            "match_time_s": B["match"]["length_s"], "banner_points": B["match"]["banner"]["win_points"]}
+    """(lowest, highest) value a stat can reach under these rules."""
+    m = B["economy"]["mint"]
+    return {"mints_built": (0, m["max"]), "towers_built": (0, B["economy"]["tower_slots"]),
+            "match_time_s": (0, B["match"]["length_s"]), "banner_points": (0, B["match"]["banner"]["win_points"]),
+            "second_mint_s": (m["unlock_s"], B["match"]["length_s"])}
 
 
 def feasible(c, lim):
     for cond in c["conditions"]:
-        top = lim.get(cond["stat"])
-        if top is None:
+        if cond["stat"] not in lim:
             continue
-        v = cond["value"]
-        if (cond["op"] in (">=", "==") and v > top) or (cond["op"] == ">" and v >= top):
+        lo, hi = lim[cond["stat"]]
+        v, op = cond["value"], cond["op"]
+        if (op in (">=", "==") and v > hi) or (op == ">" and v >= hi) or (op in ("<=", "==") and v < lo) or (op == "<" and v <= lo):
             return False
     return True
 

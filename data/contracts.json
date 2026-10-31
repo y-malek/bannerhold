@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "notes": "Sponsor contracts. A sponsor is one of the launch Houses. Conditions are checked against post-match stats (see data/README.md).",
   "sponsors": [
     "sunmarch",
@@ -190,9 +190,14 @@
           "stat": "mints_built",
           "op": ">=",
           "value": 2
+        },
+        {
+          "stat": "second_mint_s",
+          "op": "<=",
+          "value": 315
         }
       ],
-      "text": "Win with 2 Mints built."
+      "text": "Win with both Mints built by 5:15."
     },
     "short_work": {
       "name": "Short Work",
