@@ -2,82 +2,81 @@
   "stats:L1_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 239,
-      "banner": 11
+      "keep": 238,
+      "banner": 12
     },
-    "win": 0.252,
-    "se": 0.027,
-    "median_s": 402.65
+    "win": 0.216,
+    "se": 0.026,
+    "median_s": 415.0
   },
   "built:L1_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 240,
-      "banner": 10
+      "keep": 239,
+      "banner": 11
     },
-    "win": 0.204,
-    "se": 0.025,
-    "median_s": 376.0
+    "win": 0.172,
+    "se": 0.024,
+    "median_s": 374.75
   },
   "stats:L5_vs_L10": {
     "n": 250,
     "ends": {
       "keep": 241,
-      "banner": 8,
-      "verdict": 1
+      "banner": 9
     },
-    "win": 0.364,
+    "win": 0.336,
     "se": 0.03,
-    "median_s": 428.0
+    "median_s": 432.05
   },
   "built:L5_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 243,
-      "banner": 7
+      "keep": 242,
+      "banner": 8
     },
-    "win": 0.296,
+    "win": 0.288,
     "se": 0.029,
-    "median_s": 411.5
+    "median_s": 428.0
   },
   "stats:L20_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 240,
-      "banner": 10
+      "keep": 238,
+      "banner": 12
     },
-    "win": 0.72,
-    "se": 0.028,
-    "median_s": 420.85
+    "win": 0.692,
+    "se": 0.029,
+    "median_s": 428.3
   },
   "built:L20_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 240,
-      "banner": 10
+      "keep": 236,
+      "banner": 14
     },
-    "win": 0.884,
-    "se": 0.02,
-    "median_s": 329.15
+    "win": 0.948,
+    "se": 0.014,
+    "median_s": 335.45
   },
   "stats:L30_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 241,
-      "banner": 9
+      "keep": 235,
+      "banner": 15
     },
-    "win": 0.876,
-    "se": 0.021,
-    "median_s": 346.55
+    "win": 0.912,
+    "se": 0.018,
+    "median_s": 345.0
   },
   "built:L30_vs_L10": {
     "n": 250,
     "ends": {
-      "keep": 243,
-      "banner": 7
+      "keep": 244,
+      "banner": 6
     },
     "win": 0.98,
     "se": 0.009,
-    "median_s": 273.75
+    "median_s": 289.75
   }
 }

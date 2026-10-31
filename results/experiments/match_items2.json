@@ -5,79 +5,79 @@
       "keep": 241,
       "banner": 9
     },
-    "win": 0.532,
+    "win": 0.508,
     "se": 0.032,
-    "median_s": 440.55
+    "median_s": 448.5
   },
   "skill:stand_firm": {
     "n": 250,
     "ends": {
-      "keep": 245,
-      "banner": 5
+      "keep": 240,
+      "banner": 10
     },
-    "win": 0.508,
+    "win": 0.512,
     "se": 0.032,
-    "median_s": 434.2
+    "median_s": 444.7
   },
   "skill:riposte+light_feet": {
-    "n": 250,
-    "ends": {
-      "keep": 242,
-      "banner": 8
-    },
-    "win": 0.54,
-    "se": 0.032,
-    "median_s": 411.15
-  },
-  "ascended:reaping_arc": {
-    "n": 250,
-    "ends": {
-      "keep": 245,
-      "banner": 5
-    },
-    "win": 0.488,
-    "se": 0.032,
-    "median_s": 395.4
-  },
-  "ascended:cutting_wind": {
-    "n": 250,
-    "ends": {
-      "keep": 241,
-      "banner": 9
-    },
-    "win": 0.612,
-    "se": 0.031,
-    "median_s": 398.3
-  },
-  "ascended:whirlwind": {
-    "n": 250,
-    "ends": {
-      "keep": 243,
-      "banner": 7
-    },
-    "win": 0.528,
-    "se": 0.032,
-    "median_s": 419.55
-  },
-  "skill:lightning_rod": {
-    "n": 250,
-    "ends": {
-      "keep": 246,
-      "banner": 4
-    },
-    "win": 0.532,
-    "se": 0.032,
-    "median_s": 419.35
-  },
-  "ascended:sun_duel": {
     "n": 250,
     "ends": {
       "keep": 239,
       "banner": 11
     },
-    "win": 0.508,
+    "win": 0.544,
     "se": 0.032,
-    "median_s": 440.6
+    "median_s": 422.05
+  },
+  "ascended:reaping_arc": {
+    "n": 250,
+    "ends": {
+      "keep": 238,
+      "banner": 12
+    },
+    "win": 0.544,
+    "se": 0.032,
+    "median_s": 409.5
+  },
+  "ascended:cutting_wind": {
+    "n": 250,
+    "ends": {
+      "keep": 233,
+      "banner": 17
+    },
+    "win": 0.572,
+    "se": 0.031,
+    "median_s": 409.15
+  },
+  "ascended:whirlwind": {
+    "n": 250,
+    "ends": {
+      "keep": 231,
+      "banner": 19
+    },
+    "win": 0.54,
+    "se": 0.032,
+    "median_s": 430.55
+  },
+  "skill:lightning_rod": {
+    "n": 250,
+    "ends": {
+      "keep": 239,
+      "banner": 11
+    },
+    "win": 0.564,
+    "se": 0.031,
+    "median_s": 440.4
+  },
+  "ascended:sun_duel": {
+    "n": 250,
+    "ends": {
+      "keep": 233,
+      "banner": 17
+    },
+    "win": 0.456,
+    "se": 0.032,
+    "median_s": 447.1
   },
   "ascended:wide_call": {
     "n": 250,
@@ -85,38 +85,38 @@
       "keep": 242,
       "banner": 8
     },
-    "win": 0.552,
+    "win": 0.576,
     "se": 0.031,
-    "median_s": 437.4
+    "median_s": 440.65
   },
   "relic:dawnstar_locket@ironwall": {
     "n": 250,
     "ends": {
-      "keep": 241,
-      "banner": 9
+      "keep": 238,
+      "banner": 12
     },
-    "win": 0.528,
+    "win": 0.5,
     "se": 0.032,
-    "median_s": 435.3
+    "median_s": 444.7
   },
   "relic:owl_feather@lightmender": {
     "n": 250,
     "ends": {
-      "keep": 245,
-      "banner": 5
+      "keep": 239,
+      "banner": 11
     },
-    "win": 0.472,
-    "se": 0.032,
-    "median_s": 428.4
+    "win": 0.416,
+    "se": 0.031,
+    "median_s": 438.5
   },
   "ascended:reaping_arc@seed121000": {
     "n": 500,
     "ends": {
-      "keep": 477,
-      "banner": 23
+      "keep": 480,
+      "banner": 20
     },
-    "win": 0.562,
+    "win": 0.55,
     "se": 0.022,
-    "median_s": 406.8
+    "median_s": 404.5
   }
 }

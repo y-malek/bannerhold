@@ -449,8 +449,11 @@ def cmd_boons(a):
 
 
 def cmd_legends(a):
+    """--seed0 N adds "@seedN" rows and --only picks Legends; either merges into legends.json."""
     spec = {}
     for lid, lg in H["legends"].items():
+        if a.only and lid not in a.only.split(","):
+            continue
         def f(job, side, fac, lid=lid, lg=lg):
             hs = [dict(h) for h in job["heroes"][side]]
             other = [dict(h) for h in job["heroes"][1 - side]]
@@ -463,7 +466,13 @@ def cmd_legends(a):
             job["heroes"][1 - side] = other
             job["factions"] = [lg["home"], lg["home"]]
         spec[f"legend:{lid}"] = f
-    out, _, _ = run_mirror(spec, a.n, "legends", 86000)
+    out, _, _ = run_mirror(spec, a.n, "legends", a.seed0 or 86000)
+    if a.seed0:
+        out = {f"{k}@seed{a.seed0}": v for k, v in out.items()}
+    if a.seed0 or a.only:
+        old = load_res("legends")
+        old.update(out)
+        out = old
     save("legends", out)
 
 
@@ -948,7 +957,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--points", default="1.25,1.5")
     ap.add_argument("--bonus", default="0:0,0.05:0.05")
-    ap.add_argument("--seed0", type=int, default=0, help="first seed (classes, kit_sweep); 0 = the command's default")
+    ap.add_argument("--seed0", type=int, default=0, help="first seed (classes, kit_sweep, legends, match items); 0 = the command's default")
     ap.add_argument("--pairs", default="styles", choices=list(PAIR_SETS), help="economy: AI style pairs")
     a = ap.parse_args()
     globals()["cmd_" + a.cmd](a)

@@ -14,6 +14,7 @@ step "$PY" tools/experiments.py baseline --tick 50 --runs 300
 step "$PY" tools/experiments.py contracts --tick 50
 step "$PY" tools/experiments.py economy --only base --n 100
 step "$PY" tools/batch.py table --runs 100 --tick 100 --mode full --elites --json results/godot_full_elites_10hz.json
+step "$PY" tools/batch.py table --runs 100 --tick 100 --mode full --json results/godot_full_10hz.json
 step "$PY" tools/timeline.py --runs 60 --tick 100 --json results/timeline.json
 step "$PY" tools/experiments.py arena --n 120
 step "$PY" tools/experiments.py retreat --n 300

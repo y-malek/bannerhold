@@ -38,5 +38,126 @@
     "win": 0.624,
     "se": 0.031,
     "median_s": 420.6
+  },
+  "legend:valen_the_bright@seed125000": {
+    "n": 400,
+    "ends": {
+      "banner": 29,
+      "keep": 371
+    },
+    "win": 0.63,
+    "se": 0.024,
+    "median_s": 420.15
+  },
+  "legend:sable_pale_queen@seed125000": {
+    "n": 400,
+    "ends": {
+      "keep": 380,
+      "banner": 19,
+      "verdict": 1
+    },
+    "win": 0.605,
+    "se": 0.024,
+    "median_s": 484.0
+  },
+  "legend:captain_rook@seed125000": {
+    "n": 400,
+    "ends": {
+      "keep": 397,
+      "banner": 3
+    },
+    "win": 0.655,
+    "se": 0.024,
+    "median_s": 409.85
+  },
+  "legend:borr_ashfist@seed125000": {
+    "n": 400,
+    "ends": {
+      "keep": 397,
+      "banner": 3
+    },
+    "win": 0.595,
+    "se": 0.025,
+    "median_s": 416.15
+  },
+  "legend:valen_the_bright@seed210000": {
+    "n": 400,
+    "ends": {
+      "keep": 361,
+      "banner": 39
+    },
+    "win": 0.598,
+    "se": 0.025,
+    "median_s": 434.7
+  },
+  "legend:sable_pale_queen@seed210000": {
+    "n": 400,
+    "ends": {
+      "keep": 372,
+      "banner": 28
+    },
+    "win": 0.63,
+    "se": 0.024,
+    "median_s": 484.95
+  },
+  "legend:captain_rook@seed210000": {
+    "n": 400,
+    "ends": {
+      "keep": 394,
+      "banner": 6
+    },
+    "win": 0.63,
+    "se": 0.024,
+    "median_s": 419.45000000000005
+  },
+  "legend:borr_ashfist@seed210000": {
+    "n": 400,
+    "ends": {
+      "keep": 394,
+      "banner": 6
+    },
+    "win": 0.645,
+    "se": 0.024,
+    "median_s": 423.4
+  },
+  "legend:valen_the_bright@seed220000": {
+    "n": 400,
+    "ends": {
+      "banner": 36,
+      "keep": 364
+    },
+    "win": 0.652,
+    "se": 0.024,
+    "median_s": 426.35
+  },
+  "legend:sable_pale_queen@seed220000": {
+    "n": 400,
+    "ends": {
+      "keep": 375,
+      "banner": 25
+    },
+    "win": 0.547,
+    "se": 0.025,
+    "median_s": 484.20000000000005
+  },
+  "legend:captain_rook@seed220000": {
+    "n": 400,
+    "ends": {
+      "keep": 389,
+      "banner": 11
+    },
+    "win": 0.637,
+    "se": 0.024,
+    "median_s": 411.75
+  },
+  "legend:borr_ashfist@seed220000": {
+    "n": 400,
+    "ends": {
+      "keep": 396,
+      "banner": 4
+    },
+    "win": 0.608,
+    "se": 0.024,
+    "median_s": 419.7
   }
 }
