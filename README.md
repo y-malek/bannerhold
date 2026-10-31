@@ -2,7 +2,7 @@
 
 A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You are the Architect of a mercenary guild: build barracks, place towers, send heroes, and break the enemy Keep in under 10 minutes. A PvE guild career wraps the matches.
 
-**Status:** design document v2.5, data files, and a deterministic match simulation (no graphics yet).
+**Status:** design document v2.9, data files, a deterministic match simulation, and the Art Bible with palettes, art specs and reference sheets (no game art yet).
 
 ## Start here
 
@@ -12,6 +12,7 @@ A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You 
 | `data/` | Every number and every skill, relic, Edict, contract and career rule. `data/README.md` explains the format. |
 | `core/` | The match simulation (GDScript). `core/README.md` explains the rules it follows. |
 | `results/TEST_REPORT.md` | Every balance and content test, with numbers. |
+| `docs/art/ART_BIBLE.md` | The art standard: palette, scale, animation, VFX, buildings, UI, pipeline. `docs/art/ASSET_REGISTER.md` tracks every asset. |
 
 ## Requirements
 
@@ -47,3 +48,7 @@ GitHub Actions (`.github/workflows/checks.yml`) runs the quick checks on every p
 | `tools/` | Batch runner, tuning, experiments, report and data validator |
 | `results/` | Result summaries cited by the GDD (`results/v2.4/` holds the results before the v2.5 fixes) |
 | `sim/` | The first Python lane model (history; Godot ignores it) |
+| `assets/` | Palettes (`palettes/`), art specs and the manifest schema (`manifests/`); game art goes here by faction and unit |
+| `docs/art/` | Art Bible, art audit, asset register and reference sheets (Godot ignores `docs/`) |
+| `tools/art/` | Art checks and builders; they need Pillow (`pip install pillow`) and are not part of CI |
+| `view/` | Rendering. Only the team shader so far (`view/shaders/team_slot.gdshader`) |

@@ -1,0 +1,234 @@
+{
+  "version": "1.0.0",
+  "notes": [
+    "Every hex value here must exist in palette_master.json. tools/art/build_palettes.py checks this.",
+    "principal: the 3-5 colours that carry a faction's identity on units and buildings. ramps: the master ramps used for each material (names from palette_master.json ramps, or explicit hex lists).",
+    "status: launch (GDD 7.1-7.5), roadmap (GDD 7.8, mechanic fixed by the GDD), proposed (this Art Bible; not approved content).",
+    "Team colour is not a faction colour. It is applied by the team shader to the team slot only (ART_BIBLE.md 4.4). Faction palettes must stay readable next to both team ramps.",
+    "colour_budget: the most unique colours (outline and team slot included) allowed in one sprite of that tier."
+  ],
+  "colour_budget": {"troop": 14, "tier2": 16, "elite": 18, "siege": 16, "hero": 20, "legend": 22, "structure": 20, "keep": 24},
+  "teams": {
+    "a": {"label": "Ally (west side, faces east)", "ramp": ["#322D89", "#3E83D1", "#8CDAFF"], "health_bar": "#42BC7F"},
+    "b": {"label": "Enemy (east side, faces west)", "ramp": ["#721C2F", "#DD3745", "#FF6675"], "health_bar": "#DD3745"},
+    "b_cvd": {"label": "Enemy, colour-vision-deficiency option (blue vs amber)", "ramp": ["#895654", "#FFAA6E", "#FFE091"], "health_bar": "#FFAA6E"}
+  },
+  "factions": {
+    "sunmarch": {
+      "status": "launch",
+      "principal": [
+        {"hex": "#FFFFFF", "role": "ivory tabards and surcoats (light)"},
+        {"hex": "#C1D9F2", "role": "ivory cloth shade, pale stone"},
+        {"hex": "#FFE091", "role": "sun gold trim, sun insignia"},
+        {"hex": "#909EDD", "role": "polished plate"},
+        {"hex": "#293268", "role": "navy cloth, roofs, deep plate shadow"}
+      ],
+      "ramps": {"plate": "steel_cool", "trim": "gold_warm", "cloth": ["#909EDD", "#C1D9F2", "#FFFFFF"], "cloth_dark": "navy_cloth", "leather": "leather_wood", "skin": "skin_light", "stone": "stone_pale", "roof": ["#12173D", "#293268", "#464B8C"]},
+      "vfx": ["holy", "healing", "barrier", "radiant_projectile"],
+      "architecture": {"primary": "pale dressed stone (stone_pale)", "secondary": "gilded bronze fittings (gold_warm)", "roof": "navy slate", "glow": "sunlight gold from windows"},
+      "avoid_dominant": [{"hex": "#DD3745", "why": "team B mid; Sunmarch red only as 1-2 px velvet trim (#A52639)"}],
+      "silhouette_key": "rectangular and vertical: kite shields, flat-top great helms, upright spears and lances, tall narrow banners"
+    },
+    "marrowkin": {
+      "status": "launch",
+      "principal": [
+        {"hex": "#CDC599", "role": "bone"},
+        {"hex": "#988F64", "role": "bone shade, aged metal"},
+        {"hex": "#3F1F3C", "role": "charcoal robes and rotten cloth"},
+        {"hex": "#721C2F", "role": "burgundy shrouds and tomb velvet"},
+        {"hex": "#27D3CB", "role": "spectral cyan (eyes, ghost fire, magic)"}
+      ],
+      "ramps": {"bone": "bone", "cloth": ["#3F1F3C", "#723352", "#721C2F"], "metal_rusted": ["#3F1F3C", "#61393B", "#895654", "#988F64"], "stone": "stone_crypt", "spectral": "spectral", "rot": "toxic", "flesh": ["#723352", "#994C69", "#C37289"]},
+      "vfx": ["spectral", "necrotic", "rot", "bone_burst", "raise"],
+      "architecture": {"primary": "cold crypt stone (stone_crypt)", "secondary": "bone lattice and ribs (bone)", "roof": "broken charcoal slate", "glow": "spectral cyan lanterns"},
+      "avoid_dominant": [{"hex": "#8CFF9B", "why": "reserved for healing; Rot uses the toxic ramp, never mint"}],
+      "silhouette_key": "thin, jagged, uneven: exposed ribs, hunched spines, tattered hems, asymmetric weapons; giants are stitched lumps"
+    },
+    "goldbanner": {
+      "status": "launch",
+      "principal": [
+        {"hex": "#CC817A", "role": "copper fittings and coin"},
+        {"hex": "#CDC599", "role": "cream padded jacks and canvas"},
+        {"hex": "#A52639", "role": "crimson company colours"},
+        {"hex": "#B22E69", "role": "magenta slashed sleeves and plumes"},
+        {"hex": "#61393B", "role": "boiled leather"}
+      ],
+      "ramps": {"metal": "copper", "steel": ["#293268", "#464B8C", "#6B74B2", "#909EDD"], "cloth_cream": ["#988F64", "#CDC599", "#FFE091"], "cloth_red": ["#721C2F", "#A52639", "#B22E69", "#E54286"], "leather": "leather_wood", "skin": "skin_light", "coin": "gold_warm", "canvas": ["#988F64", "#CDC599"]},
+      "vfx": ["coin", "rally", "weapon_trail", "arcane_splash"],
+      "architecture": {"primary": "timber frame and canvas pavilions (leather_wood, canvas)", "secondary": "striped crimson and cream awnings", "roof": "red-and-cream striped canvas, tiled guildhall roofs", "glow": "warm lamplight, coin glints"},
+      "avoid_dominant": [{"hex": "#DD3745", "why": "team B mid; company crimson is #A52639 with magenta, so team red still reads on top"}],
+      "silhouette_key": "mixed and practical: broad hats, slashed puffed sleeves, pikes and crossbows, mismatched pauldrons, company pennants"
+    },
+    "brimhorn": {
+      "status": "launch",
+      "principal": [
+        {"hex": "#FFAA6E", "role": "ember orange (glow, war paint)"},
+        {"hex": "#B23C40", "role": "volcanic red (cloth, paint, hot iron)"},
+        {"hex": "#61393B", "role": "dark brown hides and basalt"},
+        {"hex": "#3F1F3C", "role": "blackened iron and scorched stone"},
+        {"hex": "#CDC599", "role": "horn"}
+      ],
+      "ramps": {"iron_black": ["#12173D", "#3F1F3C", "#61393B", "#895654"], "hide": "leather_wood", "horn": "bone", "skin": "skin_deep", "lava": "lava", "stone": "basalt", "cloth": ["#721C2F", "#B23C40", "#FF695A"]},
+      "vfx": ["fire", "lava", "quake", "ember", "storm_harpoon"],
+      "architecture": {"primary": "rough basalt blocks (basalt)", "secondary": "blackened iron bands and spikes", "roof": "hide tents and turf over stone, horned gables", "glow": "magma channels and forge mouths"},
+      "avoid_dominant": [{"hex": "#DD3745", "why": "team B mid; Brimhorn reds lean orange (#B23C40, #FF695A) to keep team red readable"}],
+      "silhouette_key": "wide and heavy: big shoulders, low centre of mass, curled horns, two-handed cleavers, harpoons with hooked heads"
+    },
+
+    "thornwild": {
+      "status": "roadmap",
+      "principal": [{"hex": "#22896E", "role": "living leaf"}, {"hex": "#919B45", "role": "moss"}, {"hex": "#353F23", "role": "dark bark shadow"}, {"hex": "#61393B", "role": "bark"}, {"hex": "#FFE091", "role": "natural gold: pollen, sap, fireflies"}],
+      "ramps": {"leaf": "foliage", "moss": "grass", "bark": "leather_wood", "glow": ["#AFD370", "#FFE091", "#FFFFFF"]},
+      "vfx": ["briar", "pollen", "nature_heal"],
+      "architecture": {"primary": "living trees and woven briar", "secondary": "standing stones with moss", "roof": "leaf canopy", "glow": "sap gold"},
+      "silhouette_key": "organic and asymmetric: antlers, root legs, thorned limbs; no metal armour",
+      "distinct_from": {"aetherion": "Thornwild is wild, grown, unbuilt. No dressed stone, no ivory, no violet."}
+    },
+    "moonspire": {
+      "status": "roadmap",
+      "principal": [{"hex": "#293268", "role": "indigo robes"}, {"hex": "#464B8C", "role": "indigo stone"}, {"hex": "#909EDD", "role": "moonlit silver"}, {"hex": "#C1D9F2", "role": "moon white"}, {"hex": "#854CBF", "role": "violet mana"}],
+      "ramps": {"robe": "navy_cloth", "silver": "steel_cool", "mana": "arcane", "glass": ["#50B9EB", "#8CDAFF", "#FFFFFF"]},
+      "vfx": ["mana_link", "arcane", "moonbeam"],
+      "architecture": {"primary": "indigo stone spires", "secondary": "silver filigree, crescent finials", "roof": "pointed cones", "glow": "cool white moonlight"},
+      "silhouette_key": "tall thin points: crescent staffs, pointed hoods, floating orbs",
+      "distinct_from": {"starfallen": "Moonspire is calm and cool (indigo/silver); Starfallen is vivid magenta.", "glass_court": "Moonspire has no black and no pink."}
+    },
+    "voidmaw": {
+      "status": "roadmap",
+      "principal": [{"hex": "#0F4A4C", "role": "deep teal flesh"}, {"hex": "#0A2A33", "role": "abyss black"}, {"hex": "#431E66", "role": "dark purple"}, {"hex": "#1D1A59", "role": "abyssal blue"}, {"hex": "#8CFF9B", "role": "sickly glow (eyes, mouths) - small areas only"}],
+      "ramps": {"flesh": ["#0A2A33", "#0F4A4C", "#14665B", "#22896E"], "void": ["#000000", "#12173D", "#431E66", "#5D2F8C"], "glow": ["#42BC7F", "#8CFF9B"]},
+      "vfx": ["void", "sacrifice", "tendril"],
+      "architecture": {"primary": "black wet rock", "secondary": "bone-ringed maws, tentacle growths", "roof": "none: organic domes", "glow": "teal-green bioluminescence"},
+      "silhouette_key": "maws and tendrils, too many eyes, low value overall",
+      "distinct_from": {"tideborn": "Voidmaw is low-key and corrupt; Tideborn is high-key and ordered."}
+    },
+    "cogwrights": {
+      "status": "roadmap",
+      "principal": [{"hex": "#5C5D41", "role": "olive drab plating"}, {"hex": "#353F23", "role": "charcoal-olive iron"}, {"hex": "#AFD370", "role": "industrial green indicator glow"}, {"hex": "#988F64", "role": "brass"}, {"hex": "#C1D9F2", "role": "steam"}],
+      "ramps": {"plate": "olive_cloth", "brass": "brass_antique", "glow": ["#919B45", "#AFD370", "#FFFFFF"], "steam": ["#909EDD", "#C1D9F2", "#FFFFFF"], "hazard": ["#895654", "#FFAA6E", "#FFE091"]},
+      "vfx": ["steam", "sparks", "overclock", "repair"],
+      "architecture": {"primary": "riveted olive plate", "secondary": "brass pipes, gears, smokestacks", "roof": "corrugated iron", "glow": "acid-green gauges"},
+      "silhouette_key": "boxes, pistons, wheels, exhaust stacks",
+      "distinct_from": {"deepforge": "Cogwrights are cold olive and steam; Deepforge is warm copper, carved stone and jade runes."}
+    },
+    "silver_ledger": {
+      "status": "roadmap",
+      "principal": [{"hex": "#909EDD", "role": "silver"}, {"hex": "#C1D9F2", "role": "silver light"}, {"hex": "#CDC599", "role": "cream paper"}, {"hex": "#0F4A4C", "role": "ledger-ink teal"}, {"hex": "#FFE091", "role": "restrained gold (seals only)"}],
+      "ramps": {"silver": "steel_cool", "paper": ["#988F64", "#CDC599", "#FFE091"], "ink": ["#0A2A33", "#0F4A4C", "#14665B"], "wax": ["#721C2F", "#A52639"]},
+      "vfx": ["coin_silver", "debt_chain", "seal"],
+      "architecture": {"primary": "white marble columns", "secondary": "silver grilles, vault doors", "roof": "flat colonnade roofs, domes", "glow": "none: cool daylight"},
+      "silhouette_key": "squared and formal: tall collars, scale-balances, ledgers, strongboxes",
+      "distinct_from": {"sunmarch": "Silver Ledger is silver and ink-teal with almost no gold; Sunmarch is gold, ivory and navy."}
+    },
+    "glass_court": {
+      "status": "roadmap",
+      "principal": [{"hex": "#000000", "role": "black lacquer"}, {"hex": "#3F1F3C", "role": "plum black"}, {"hex": "#FFCCD0", "role": "pale pink"}, {"hex": "#8CDAFF", "role": "reflective blue"}, {"hex": "#854CBF", "role": "violet"}],
+      "ramps": {"lacquer": ["#000000", "#12173D", "#3F1F3C"], "glass": ["#53A1AD", "#8CDAFF", "#C1D9F2", "#FFFFFF"], "silk": ["#C37289", "#F29FAA", "#FFCCD0"], "magic": "arcane"},
+      "vfx": ["mirror", "decoy", "shatter"],
+      "architecture": {"primary": "black lacquered frames", "secondary": "glass panes and mirrors", "roof": "faceted glass", "glow": "prismatic glints"},
+      "silhouette_key": "masks, high collars, faceted shards; decoys are glassy duplicates",
+      "distinct_from": {"moonspire": "Glass Court is black and pink with hard glints."}
+    },
+    "frostwake": {
+      "status": "roadmap",
+      "principal": [{"hex": "#8CDAFF", "role": "ice blue"}, {"hex": "#163755", "role": "navy"}, {"hex": "#FFFFFF", "role": "snow"}, {"hex": "#53A1AD", "role": "muted cyan"}, {"hex": "#C1D9F2", "role": "frost"}],
+      "ramps": {"ice": "ice", "fur": ["#53A1AD", "#C1D9F2", "#FFFFFF"], "metal": "teal_steel", "cloth": ["#12173D", "#163755", "#21526B"]},
+      "vfx": ["frost", "time_slow", "glacier"],
+      "architecture": {"primary": "packed ice and snow-capped stone", "secondary": "whalebone and fur", "roof": "snow-laden peaks", "glow": "pale cyan"},
+      "silhouette_key": "heavy furs, icicle crowns, glacial artillery sleds"
+    },
+    "starfallen": {
+      "status": "roadmap",
+      "principal": [{"hex": "#5D2F8C", "role": "cosmic purple"}, {"hex": "#E54286", "role": "magenta"}, {"hex": "#FFA5D5", "role": "star glow"}, {"hex": "#909EDD", "role": "pale celestial blue"}, {"hex": "#1D1A59", "role": "night void"}],
+      "ramps": {"cosmic": ["#1D1A59", "#431E66", "#5D2F8C", "#854CBF"], "star": "magenta", "metal": "steel_cool"},
+      "vfx": ["starfall", "cosmic", "astral"],
+      "architecture": {"primary": "meteoric black glass", "secondary": "star-metal spires", "roof": "crystal crowns", "glow": "magenta starlight"},
+      "silhouette_key": "angular star-metal, halo rings, levitating shards (campaign boss faction)"
+    },
+
+    "jade_shogunate": {
+      "status": "proposed",
+      "principal": [{"hex": "#1D1A59", "role": "deep indigo lacquer and cloth"}, {"hex": "#A52639", "role": "crimson lacquer"}, {"hex": "#FFFFFF", "role": "ivory paper and plaster"}, {"hex": "#988F64", "role": "muted gold fittings"}, {"hex": "#42BC7F", "role": "jade accents"}],
+      "ramps": {"lacquer_red": ["#721C2F", "#A52639", "#DD3745"], "lacquer_indigo": ["#12173D", "#1D1A59", "#322D89"], "plaster": ["#C1D9F2", "#FFFFFF"], "timber": "leather_wood", "gold": "brass_antique", "jade": ["#14665B", "#22896E", "#42BC7F"]},
+      "vfx": ["ofuda_paper", "foxfire", "formation_link"],
+      "architecture": {"primary": "white plaster over stone bases", "secondary": "dark timber, layered eaves", "roof": "curved tiled roofs, stacked tiers", "glow": "paper-lantern warm light"},
+      "silhouette_key": "layered lamellar plates, wide shoulder guards, long spears and bows held level; formations read as tight blocks",
+      "distinct_from": {"aetherion": "Shogunate is indigo and crimson lacquer; jade is an accent only."}
+    },
+    "aetherion": {
+      "status": "proposed",
+      "principal": [{"hex": "#22896E", "role": "emerald"}, {"hex": "#FFE091", "role": "pale gold"}, {"hex": "#FFFFFF", "role": "ivory"}, {"hex": "#854CBF", "role": "violet"}, {"hex": "#50B9EB", "role": "sky blue"}],
+      "ramps": {"emerald": ["#14665B", "#22896E", "#42BC7F", "#8CFF9B"], "gold": "gold_warm", "stone": "stone_pale", "arcane": "arcane", "sky": ["#3E83D1", "#50B9EB", "#8CDAFF"]},
+      "vfx": ["attunement", "leaf_arcane", "phoenix"],
+      "architecture": {"primary": "pale carved stone grown around ancient trees", "secondary": "gold filigree", "roof": "tall leaf-shaped spires", "glow": "violet attunement runes"},
+      "silhouette_key": "tall, slender, long curves: leaf blades, glaives, recurve bows, flowing capes",
+      "distinct_from": {"thornwild": "Aetherion is built, carved and gilded.", "sunmarch": "Aetherion has emerald and violet; Sunmarch has navy and no green."}
+    },
+    "deepforge": {
+      "status": "proposed",
+      "principal": [{"hex": "#CC817A", "role": "warm bronze and copper"}, {"hex": "#61393B", "role": "earth brown"}, {"hex": "#14665B", "role": "deep green (rune stone)"}, {"hex": "#988F64", "role": "muted gold"}, {"hex": "#3F1F3C", "role": "charcoal"}],
+      "ramps": {"bronze": "copper", "stone": ["#3F1F3C", "#61393B", "#5C5D41", "#988F64"], "rune": ["#14665B", "#22896E", "#42BC7F", "#8CFF9B"], "forge": ["#B23C40", "#FF695A", "#FFAA6E"], "gold": "brass_antique"},
+      "vfx": ["rune_glow", "forge_sparks", "masterwork"],
+      "architecture": {"primary": "huge carved stone blocks", "secondary": "bronze doors and braziers", "roof": "stepped stone, carved into the mountain", "glow": "forge orange and jade runes"},
+      "silhouette_key": "short and very wide (0.80H), huge beards, tower shields, hammers and runic guns",
+      "distinct_from": {"cogwrights": "Deepforge has no steam, no olive, no gauges: craft, stone and runes."}
+    },
+    "redmaw": {
+      "status": "proposed",
+      "principal": [{"hex": "#B23C40", "role": "rust red paint and iron"}, {"hex": "#5C5D41", "role": "dark olive skin"}, {"hex": "#CDC599", "role": "bone trophies"}, {"hex": "#12173D", "role": "charcoal leather"}, {"hex": "#FFAA6E", "role": "muted orange (war drums, totems)"}],
+      "ramps": {"skin": "skin_orc", "rust": ["#61393B", "#B23C40", "#FF695A"], "bone": "bone", "leather": ["#12173D", "#3F1F3C", "#61393B"]},
+      "vfx": ["momentum", "war_drum", "blood_frenzy"],
+      "architecture": {"primary": "hide yurts on wooden frames", "secondary": "bone and tusk fences", "roof": "stretched hides with painted marks", "glow": "campfires"},
+      "silhouette_key": "orcs (1.20H), hunched forward, huge axes, tusks, totem standards; beasts are boars and wolves",
+      "distinct_from": {"brimhorn": "Redmaw has green skin, no lava and no glowing magic; Brimhorn is volcanic and human."}
+    },
+    "tideborn": {
+      "status": "proposed",
+      "principal": [{"hex": "#008782", "role": "deep teal scales"}, {"hex": "#27D3CB", "role": "turquoise"}, {"hex": "#322D89", "role": "indigo"}, {"hex": "#FF695A", "role": "coral"}, {"hex": "#8CDAFF", "role": "pale aquatic blue"}],
+      "ramps": {"scales": ["#21526B", "#008782", "#00AAA5", "#27D3CB"], "coral": ["#B23C40", "#FF695A", "#F29FAA"], "shell": ["#C37289", "#FFCCD0", "#FFFFFF"], "water": "sea"},
+      "vfx": ["tide", "water", "siren_song"],
+      "architecture": {"primary": "coral and shell masonry", "secondary": "pearl domes, kelp banners", "roof": "spiral shell spires", "glow": "turquoise water light"},
+      "silhouette_key": "serpent tails instead of legs (no walk cycle: a slither cycle), tridents, fin crests",
+      "distinct_from": {"voidmaw": "Tideborn is bright and ordered; never use abyss black as a main colour."}
+    },
+    "primal_conclave": {
+      "status": "proposed",
+      "principal": [{"hex": "#53427F", "role": "conclave stone (shared body)"}, {"hex": "#FF695A", "role": "fire element"}, {"hex": "#3E83D1", "role": "water element"}, {"hex": "#919B45", "role": "earth element"}, {"hex": "#C1D9F2", "role": "air element"}],
+      "ramps": {"stone": "stone_crypt", "fire": "fire", "water": "sea", "earth": ["#3F1F3C", "#61393B", "#919B45", "#AFD370"], "air": ["#909EDD", "#C1D9F2", "#FFFFFF"], "crystal": ["#5D2F8C", "#854CBF", "#B483EF", "#FFFFFF"]},
+      "vfx": ["elemental_resonance", "fire", "water", "earth_shard", "wind"],
+      "architecture": {"primary": "floating monoliths", "secondary": "elemental cores in stone rings", "roof": "none", "glow": "the element of each structure"},
+      "silhouette_key": "non-humanoid: orbs, shard clusters, vortices, floating fragments around a core",
+      "distinct_from": {"all": "Each elemental unit owns one element ramp; the shared conclave stone keeps the faction coherent."}
+    },
+    "sandveil": {
+      "status": "proposed",
+      "principal": [{"hex": "#CDC599", "role": "sand"}, {"hex": "#CC817A", "role": "sandstone"}, {"hex": "#FFE091", "role": "sunlit sand"}, {"hex": "#27D3CB", "role": "turquoise inlay"}, {"hex": "#B483EF", "role": "mirage lilac"}],
+      "ramps": {"sandstone": ["#895654", "#CC817A", "#FFD3AD"], "sand": "stone_sand", "inlay": ["#008782", "#27D3CB", "#78FAE6"], "mirage": ["#854CBF", "#B483EF", "#FFA5D5"], "cloth": ["#988F64", "#CDC599", "#FFFFFF"]},
+      "vfx": ["sandstorm", "mirage", "djinn_smoke"],
+      "architecture": {"primary": "sandstone blocks half-buried in dunes", "secondary": "turquoise tile inlay", "roof": "domes and flat terraces", "glow": "lilac mirage shimmer"},
+      "silhouette_key": "layered robes and veils, curved blades, djinn with smoke tails"
+    },
+    "beastclans": {
+      "status": "proposed",
+      "principal": [{"hex": "#895654", "role": "fur brown"}, {"hex": "#988F64", "role": "ochre"}, {"hex": "#B23C40", "role": "red-ochre hunting paint"}, {"hex": "#CDC599", "role": "bone and tooth"}, {"hex": "#353F23", "role": "forest shadow"}],
+      "ramps": {"fur": ["#3F1F3C", "#61393B", "#895654", "#CC817A"], "ochre": ["#5C5D41", "#988F64", "#CDC599"], "paint": ["#721C2F", "#B23C40"], "bone": "bone"},
+      "vfx": ["hunt_mark", "pack_howl", "claw"],
+      "architecture": {"primary": "timber long-lodges with carved animal posts", "secondary": "pelts and antler racks", "roof": "thatched, shaped like crouching beasts", "glow": "firelight"},
+      "silhouette_key": "beastfolk built on four body plans (hyena, wolf, bear, great cat), each with its own gait; hunting spears and nets"
+    }
+  },
+  "hero_classes": {
+    "notes": "Heroes have no faction (GDD 8.1). A class sprite uses neutral guild materials, the team slot and one signature colour family. Legends use their home faction palette.",
+    "guild_materials": {"steel": "steel_cool", "leather": "leather_wood", "cloth": ["#3C2C68", "#53427F", "#7B6AA5"], "skin": "skin_light"},
+    "classes": {
+      "ironwall":    {"signature": ["#464B8C", "#6B74B2", "#FFAA6E"], "family": "iron and amber sparks"},
+      "brightshield":{"signature": ["#FFE091", "#FFFFFF", "#FFAA6E"], "family": "radiant gold"},
+      "nightfang":   {"signature": ["#431E66", "#5D2F8C", "#AFD370"], "family": "shadow violet and venom lime"},
+      "galeblade":   {"signature": ["#53A1AD", "#C1D9F2", "#FFFFFF"], "family": "wind teal and white"},
+      "lightmender": {"signature": ["#42BC7F", "#8CFF9B", "#FFE091"], "family": "warm mint and gold"},
+      "runebinder":  {"signature": ["#FF695A", "#8CDAFF", "#B483EF"], "family": "fire / frost / star rune triad"},
+      "gravecutter": {"signature": ["#12173D", "#CDC599", "#A52639"], "family": "black, bone and blood"},
+      "stormwright": {"signature": ["#163755", "#50B9EB", "#FFFFFF"], "family": "storm navy and white-blue lightning"}
+    }
+  }
+}

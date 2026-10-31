@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.8
+**Version:** 2.9
 **Date:** 2026-10-31
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -136,6 +136,22 @@ Request (Youssef): Gravecutter first, before the art work. It was the last class
 
 **Side effect:** as the first hero, in Ironwall's Vanguard slot, Gravecutter reads 43.3% (v2.7: 49.0%, ±2.9). Without the raise it has less HP to hold the front line. It is a Striker, not a Vanguard; not changed. Every other class row in the class test is identical to v2.7, every other arena item is unchanged, and no default match has a Gravecutter, so faction balance and the other tests are untouched.
 
+### 0.9 Changes in v2.9 (art spec)
+
+Decisions (Youssef): accept the recommendations in the Art Bible (`docs/art/ART_BIBLE.md`, Appendix B). The Art Bible is now the art standard; this section and section 13 summarise it. No number in `data/` and no simulation rule changed.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | Heroes are human-sized: classes 1.03–1.15× troop height (21–23 px), Legends up to 1.25× (25 px). The 64×64 canvas stays (13.2) | At 2× (about 38 px) heroes read as giants and collide with the golems; heroes now stand out by silhouette, motion, a team ground ring and their class colour |
+| 2 | New canvases sized to the artwork, not the reverse: Elites 48, large Elites and siege 64, Trebuchet and War Mammoth 96, Pikeman 48, barracks 48, tower 32×64, Shrine 64×80, Elite Hall 64, Keep 128, Gate 48×112 (13.2) | Golems must tower, siege must look like siege, a Keep must look like a fortress, and the Gate must span the path |
+| 3 | The view draws 6 more tiles of base behind the Keep; base layout v1 at true scale (3.1) | The 10-tile base holds 14 build sockets beside the path only in a 3-column grid. Only the Keep, towers, spawn and Gate have simulation positions, so nothing in the simulation moves |
+| 4 | Troop hit reactions are a shader flash and a 1 px recoil, not drawn frames; Elites and heroes keep drawn hits (13.3) | Saves 22 animations (66 frames); with up to 360 units drawn troop hits are rarely seen |
+| 5 | Team colours use a team slot on every sprite; the alpha-coded mask is prototyped in milestone 3 before it is final (13.1) | A colour-keyed swap would ban its key colours from every faction palette |
+| 6 | Brimhorn are human war-clans, not orcs or dwarves (7.5) | Keeps them distinct from the proposed Redmaw and Deepforge factions |
+| 7 | The master palette is BLK-NX64 (64 colours). The reference pack's faction palettes and the concept images are mood references only (13.5) | One authoritative palette |
+| 8 | Eight proposed expansion factions added to the roadmap as proposals, with a priority (7.8) | Proposals only; each still needs the budget check and a 45–55% win rate |
+| 9 | Milestone 3 is the 7-asset golden sample of the Art Bible (16.3) | It tests every scale tier, not only troops and one hero |
+
 ---
 
 ## 1. Vision
@@ -222,6 +238,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 - Units walk the center path.
 - Barracks sit beside the path, so troops do not attack them.
 - Only Siege units, and heroes set to the Raze priority, target barracks [DESIGN].
+- **On screen** (v2.9): 1 tile = 16 px; the path is 4 tiles deep. The view draws 6 more tiles of base behind the Keep (tiles −6 to 0) for the Shrine and Elite Hall sockets. Build tiles, Mints, the Shrine and the Elite Hall have no simulation position, so this is view-only (layout: `docs/art/ART_BIBLE.md` 10.2, sheet 09).
 
 ### 3.2 Match timeline
 
@@ -616,7 +633,7 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 
 ### 7.5 Brimhorn Clans
 
-**Fantasy:** horned war-clans from the fire mountains. They cleave through crowds and hit harder as they bleed.
+**Fantasy:** horned war-clans from the fire mountains. They cleave through crowds and hit harder as they bleed. They are human, built heavier than lowlanders; not orcs or dwarves (v2.9).
 
 - **Passive: Ember Blood.** Troops deal +1% damage per 4% missing HP, up to +20%.
 - **Strong at:** cleaving massed fronts and shaking the enemy front line with quakes.
@@ -709,6 +726,21 @@ Matchup numbers are in section 15. Scouting (9.6) lets the player counter-pick.
 | **Starfallen** | STAR-fallen | v1 Star-Forged Exiles | – | Campaign boss faction, AI-only at first |
 
 Every new faction must pass the budget check and a simulated 45–55% win rate before release.
+
+**Proposed in the Art Bible (v2.9; proposals, not approved content).** Their mechanics need a design review before any of the work above. Art direction: `docs/art/ART_BIBLE.md` 6.6; priority 6.7.
+
+| Faction | Proposed mechanic | Priority |
+|---|---|---|
+| **Tideborn** (Naga Empire) | Tidal Cycle: high and low tide change movement, attack or defence | A |
+| **Deepforge** (Dwarven Holds) | Masterwork: units and buildings bank upgrade potential | A |
+| **Primal Conclave** (Elemental Dominion) | Elemental Resonance: compatible elements deployed together combine | A |
+| **Jade Shogunate** | Formation Discipline: formations grant bonuses; breaking them weakens them | A |
+| **Aetherion** (High Elven Dominion) | Ancient Attunement: bonuses grow with time on the battlefield | B |
+| **Redmaw** (Orc Warbands) | War Momentum: kills and pushes strengthen later waves | B |
+| **Sandveil** (Desert Covenant) | Battlefield visibility and temporary mirages | C |
+| **Beastclans** (Wild Pact) | Pack bonuses and hunting marks | C |
+
+The names are not yet checked for uniqueness (18.1).
 
 ---
 
@@ -1109,66 +1141,85 @@ Pixel art stays crisp only at whole-number scale factors. The game renders the w
 
 ### 13.1 View and style
 
-- **Look:** pixel art, low top-down view, horizontal lane.
-- **Facing:** every unit faces east. The engine mirrors sprites for the enemy side.
-- **Team colors:** a palette-swap shader, so one sprite serves both teams.
-- **Outlines:** 1 px dark outline on all units and structures.
+The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary.
 
-### 13.2 Sizes (changed in v2.1 for integer scaling)
+- **Look:** pixel art, low top-down view, horizontal lane. The lane is the Conclave arena floor: neutral packed earth, each base dressed by its House.
+- **Facing:** every unit faces east. The engine mirrors sprites for the enemy side, with a parent node scaled −1 at the sprite's anchor.
+- **Light:** from the top and slightly toward the camera, with no left/right bias, so mirrored sprites keep the same light.
+- **Team colors:** every sprite has a team slot (tabard, sash, plume, shield face, banners) that a shader recolours, so one sprite serves both teams. The slot is marked with alpha codes 252–254; the technique is prototyped in milestone 3 before it is final (v2.9).
+- **Outlines:** 1 px #12173D on all units and structures.
+- **Palette:** BLK-NX64, 64 colours (`assets/palettes/palette_master.json`).
+
+### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale)
+
+1 tile = 16 px. Troop height H = 20 px. **The canvas does not set an entity's size:** each entity's height, visible size, canvas, anchor and footprint are in `assets/manifests/art_specs.json`.
 
 | Asset | Canvas | Visible size |
 |---|---|---|
-| Troops and siege | 32×32 | Silhouette about 20 px |
-| Elite troops | 32×32 (Colossus and Lava Golem: 48×48) | – |
-| Heroes and Legends | 64×64 | Silhouette about 38 px (2× troop height) |
-| Barracks, towers, Sanctums, Mints | 32×32 | – |
-| Shrine, Elite Hall | 48×48 | – |
-| Keep | 64×64 | – |
-| Gate, Banner | 16×32 | – |
+| Troops and Tier 2 | 32×32 (Pikeman 48×48 for its reach; Rotbelly 48×48) | 15–27 px tall (Boneling 0.75 H, humans 1.0 H, heavies up to 1.3 H) |
+| Humanoid Elites and cavalry | 48×48 | 26–34 px |
+| Large Elites (Lava Golem, Bone Colossus, Wyvern Rider) | 64×64 | 38–56 px (golems 2.6–2.8 H) |
+| Siege: Ram, Stitch Giant | 64×64 | Ram 48×28, Stitch Giant 44 px tall |
+| Siege: Trebuchet, War Mammoth | 96×96 | Trebuchet 52 px (arm to 64), Mammoth 60×48 |
+| Heroes and Legends | 64×64 | 21–23 px (1.03–1.15 H); Legends up to 25 px (v2.9; was about 38 px) |
+| Barracks, workshops, Sanctums, Mints | 48×48 | 40–46 px, 2×2-tile socket |
+| Towers | 32×64 | 28×58, 2×2-tile socket |
+| Shrine | 64×80 | 60×76, 3×3-tile socket |
+| Elite Hall | 64×64 | 60×60, 3×3-tile socket |
+| Keep | 128×128 | 112×120 (6 H), 4×4 tiles |
+| Gate | 48×112, three Y-sorted pieces | Spans the 4-tile path |
+| Banner | 32×64 | 20×60 |
 | Lane tiles | 16×16 | – |
 | Icons | 16×16 and 32×32 | – |
-| Portraits | 64×64 | – |
+| Portraits | 64×64 (match), 96×96 (roster) | – |
 
 **Why smaller than v2.0 (64/128):**
 - At a 640×360 logical view, these sizes scale ×3 on 1080p and ×2 on the Deck, with no blur.
-- PixelLab's Pro text animation gives **16 frames** at 32 and 64 px, but only 4 frames at 65–128 px.
+- PixelLab's Pro text animation gives **16 frames** at 32 and 64 px, but only 4 frames at 65–128 px. So the large Elites stay at 64×64; only the Trebuchet and War Mammoth use 96×96, with hand-drawn in-betweens.
 
 **The trade-off:** less detail per unit than an HD spec.
 
 **Decided (v2.2): keep 32/64.** The HD option (logical 1280×720 with 64/128 sprites) is dropped. It would scale ×1.5 on 1080p, where about half of Steam users play, and it costs about 2–3× more to generate and clean.
 
+**Changed (v2.9): heroes are human-sized, and large units, siege and buildings get canvases that fit their real size.** The 32/64 base and the 640×360 view stay.
+
 ### 13.3 Animations
+
+Frame counts and rates per profile are in `assets/manifests/art_specs.json`; rules in `docs/art/ART_BIBLE.md` 11.
 
 | Asset | Animations (frames) |
 |---|---|
-| Troop | Idle 4, walk 6, attack 6, death 6 |
-| Hero | Idle 4, walk 6, attack 6, skill 6–8, hit 3, death 6 |
-| Tier 2 troop | Tier 1 base with armor overlays and a new palette, plus its own attack |
+| Troop | Idle 4, walk 6, attack 6, death 6. Hit: a shader flash and 1 px recoil, no drawn frames (v2.9). Raised units: rise 6 |
+| Tier 2 troop | Tier 1 base with armor overlays and a new palette, plus its own attack. The Rotbelly is a new body |
+| Elite | Idle 4, walk 6, attack 8, hit 3, death 8; signature 8 where the unit has one |
+| Hero | Idle 6, walk 8, attack 8, hit 4, death 8, cast 8, signature 12, deploy 6 |
+| Legend | As a hero, plus a 16-frame Legend signature |
 | Veteran Contract | Palette and banner overlay only |
-| Structures | 3 damage states (100%, 50%, 25%) and a construction state |
+| Structures | A construction state and 3 damage states (100%, 50%, 25%); towers, the Gate and the Keep also have a destroyed state |
 
 ### 13.4 Launch asset count (estimate)
 
+`docs/art/ASSET_REGISTER.md` is generated from `data/` and the art specs and tracks every asset's status. Totals from it (v2.9):
+
 | Group | Count |
 |---|---|
-| Troops, siege, and Elites | 34 types → 136 animations |
-| Hero classes | 8 → 48 animations |
-| Legends | 4 → 24 animations |
-| Structures | 56 sprites × 3 states (states made by editing) |
-| Lane tilesets and props | 4 tilesets, about 20 props |
+| Troops, siege, and Elites | 34 types → 151 animations |
+| Hero classes | 8 → 64 animations |
+| Legends | 4 → 36 animations |
+| Structures | 63 (incl. Keep, Gate and Mint per faction, the Banner and 4 Contract overlays) with 4–5 states each |
+| Lane tilesets and props | 4 base grounds plus the arena path, verge and Banner ring; about 20 props |
 | Icons | About 140 |
 | Portraits and crests | About 30 |
-| Effects | About 25 animations |
+| Effects | 33 launch VFX families (`assets/palettes/palette_vfx.json`) |
 
 ### 13.5 Consistency rules
 
-1. Make 3–5 "golden" sprites first, cleaned by hand. Use them as the style reference.
-2. One base palette plus one 16–24 color palette per faction. A script quantizes every output.
-3. Fixed canvases; feet on the same pixel row.
+1. Make the golden sample first (16.3), cleaned by hand. Use it as the style reference.
+2. One master palette (BLK-NX64, 64 colours); each faction uses a subset (`palette_factions.json`) within a colour budget of 14–24 per sprite. `tools/art/check_sprites.py` checks every output and proposes a quantized copy. The reference pack's faction palettes are superseded (v2.9).
+3. Canvases from `art_specs.json`; the outline under the feet on the same pixel row (canvas height − 4) in every frame.
 4. Save every PixelLab character ID and skeleton. Always animate from the saved character.
-5. Store files as `assets/units/<faction>/<unit>/<anim>.png` plus a JSON manifest. A script builds Godot `SpriteFrames`.
+5. Store files as `assets/units/<faction>/<unit>/<anim>.png` plus a JSON manifest (`assets/manifests/manifest_schema.json`). A script builds Godot `SpriteFrames`.
 6. **Human review gate:** Youssef reviews every batch in the game at 1× (on the Deck too) before import.
-
 ---
 
 ## 14. Tools and pipeline
@@ -1245,8 +1296,10 @@ bannerhold/
   data/career.json         divisions, season map, nodes, facilities, rivals, unlocks
   tools/validate_data.py   checks all data files and the section 8 tables
   sim/                     first Python model (history; Godot ignores it via .gdignore)
-  view/                    rendering, UI, audio (not started)
-  assets/                  art by faction and unit, with manifests (not started)
+  view/                    rendering, UI, audio (not started; the team shader is in view/shaders/)
+  assets/                  palettes (assets/palettes/), art specs and the manifest schema (assets/manifests/); art by faction and unit (not started)
+  docs/art/                Art Bible, art audit, asset register, reference sheets (Godot ignores docs/)
+  tools/art/               palette, spec and sprite checks; register and reference-sheet builders (need Pillow)
 ```
 
 ---
@@ -1705,7 +1758,7 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 |---|---|---|
 | 1 | Data and docs | `data/*.json` holds every number; the GDD matches it |
 | 2 | Deterministic core | Headless Godot matches match `sim/` within ±5 points; replays pass checksum tests. **Done in v2.4** (15.0): the port matches `sim/` at the same 2 Hz step; replays pass. |
-| 3 | Art bake-off | 5 golden sprites pass review at 1× on PC and on the Deck |
+| 3 | Art bake-off | The golden sample passes review at 1× on PC and on the Deck: one Sunmarch infantry unit, one Marrowkin small creature, one Goldbanner hero, one Brimhorn heavy unit, one large golem, one siege engine, one building, with complete animations and three hero ability presentations (v2.9; `docs/art/ART_BIBLE.md` 8.8) |
 | 4 | Vertical slice | 2 factions, 4 heroes, full match UI, controller support. 5–10 outside players test it. |
 | 5 | Career slice | One season map, market, fatigue, rivals, unlocks |
 | 6 | Content complete | 4 factions, 5 seasons, Deck Verified checklist passed, Steam page, demo |
@@ -1720,6 +1773,8 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 | 1 | Price and business model | Premium, no microtransactions |
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
 | 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
+**Closed in v2.9 (Youssef):** the art spec of the Art Bible (`docs/art/ART_BIBLE.md` Appendix B): human-sized heroes, canvases sized to real scale, the view-only base area, troop hits as a shader, the team slot (alpha mask to be prototyped), Brimhorn as human war-clans, BLK-NX64 as the only palette, the proposed factions' priority (0.9).
+
 **Closed in v2.6 (Youssef):** flat +10% stat Commons move to Rare: Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart (8.2, 8.8; was 17 #2). Brimhorn's harpoons keep Arcane (7.7; was 17 #3). The Legends' +3% home House bonus is removed, since it brought the Legends closer to their target (8.10, 15.4 #11); Borr's Mountain's Wrath goes 75 → 60.
 
 **Closed in v2.5 (Youssef):** keep the Banner win at 100 points; apply the content fix batch (done, 15.6); keep the hero retreat rule. See 0.5.
@@ -1802,7 +1857,19 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.7 → v2.8
+### 19.0 v2.8 → v2.9
+
+| Change | Why |
+|---|---|
+| Art Bible adopted as the art standard: `docs/art/ART_BIBLE.md`, `AUDIT.md`, `ASSET_REGISTER.md`, 15 reference sheets, palettes and specs in `assets/`, tools in `tools/art/` (0.9) | Phases 1-2 of the art plan; decisions in Appendix B |
+| Heroes human-sized; canvases sized to real scale; Gate spans the path (13.2) | Scale sheets 06-09 |
+| Troop hits as a shader; hero and Legend frame counts raised; Elite and structure states (13.3, 13.4) | Coverage of the brief, 22 animations saved on troops |
+| Team slot with an alpha-coded mask (13.1, prototype) | No faction palette has to give up colours |
+| View-only base area behind the Keep (3.1) | 14 sockets fit beside the path only that way |
+| Brimhorn are human (7.5); proposed expansion factions listed as proposals (7.8) | Faction distinctness |
+| Milestone 3 is the 7-asset golden sample (16.3) | Tests every scale tier |
+
+### 19.1 v2.7 → v2.8
 
 | Change | Why |
 |---|---|
@@ -1812,7 +1879,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `kit_sweep` rows `gravecutter:v28_*` (seeds 300000+); the older Gravecutter rows restore the v2.7 kit and raise explicitly; the report's kit table explains the new rows | Kit screens; the older rows keep their meaning on the new data |
 | Re-run: class test, arena items and calibration, Soul Toll and Reaping Arc in full matches (both seed sets); 15.4 #3 and #12, 15.6 and decision 17 #5 updated | Every test with a Gravecutter in it |
 
-### 19.1 v2.6 → v2.7
+### 19.2 v2.6 → v2.7
 
 | Change | Why |
 |---|---|
@@ -1828,7 +1895,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `legend_kit` rows with `rules` (both AI styles fixed from the seed, on the current or the v2.6 rules); `legend_kit --seed0` adds "@seedN" to row names | The Rook diagnosis (15.4 #11) |
 | Elites table at the reference settings, paired with the same seeds without Elites, on two new seed sets: new `experiments.py elites` (`results/experiments/elites.json`; in `run_all_tests.sh` and `report.py`). 7.6, 15.2 and 15.6 updated; 15.4 #15 closed without a data change | 15.4 #15: at 10 Hz and 100 matches per pairing, a 5-point Elite effect was within 2 standard errors of 0. Tested and dropped: Sunmarch Elite units ×1.15 / ×1.30, and both Sunmarch Halls 40 gold cheaper (it held on the seeds it was chosen on, not on new ones) |
 
-### 19.2 v2.5 → v2.6
+### 19.3 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1841,7 +1908,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.3 v2.4 → v2.5
+### 19.4 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1855,7 +1922,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.4 v2.3 → v2.4
+### 19.5 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1866,7 +1933,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.5 v2.2 → v2.3
+### 19.6 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1883,7 +1950,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.6 v2.1 → v2.2
+### 19.7 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1892,7 +1959,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.7 v2.0 → v2.1
+### 19.8 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1906,7 +1973,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.8 v1 → v2.0 (summary)
+### 19.9 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|
