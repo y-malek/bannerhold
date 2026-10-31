@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.7
-**Date:** 2026-10-30
+**Version:** 2.8
+**Date:** 2026-10-31
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -122,6 +122,19 @@ Request: fix the last open balance issue, weak economy-first play (15.4 #5), wit
 | 6 | Captain Rook: WRD Strong instead of MGT Strong (8.10; `heroes.json` v0.2.3) | Rook read +14.4 on v0.4.2. Pay Day was not the cause (about 1.5 points on both the v2.6 and the v2.7 rules); the evener AI styles let Rook's stat edge decide more Goldbanner mirrors. Now +9.4 on five seed sets not used for choosing (15.4 #11) |
 
 **Results.** Fixed AI styles in mirror matches, on seeds not used for tuning (1,200 matches): economy-first vs balanced 55.2%, vs rush 44.8%, rush vs balanced 50.7% (v2.6: 37.2%, 25.3%, 57.0%). Over five seed sets (2,000 matches per pair): 50.0%, 42.9% and 55.2%; no set is outside 40–60. Faction table: reference baseline 48.0–52.1% per faction and 45.0–54.0% per pairing; new seeds (500 per pairing) 48.5–51.1% and 46.8–55.0% (15.2). Matches run about 10 s longer (median 7:22). The class and Legend tests moved within sampling noise on the same seeds (15.2), but on three new seed sets Captain Rook read +14.4, above the +8 to +12 target; with WRD Strong instead of MGT Strong (item 6) Rook reads +9.4 on five seed sets not used for choosing (15.4 #11). Of the other content tests re-run on v0.4.2 (15.6), only the Elites table and one level-gap row moved beyond noise: with Elites, Sunmarch won 40% at 10 Hz. At the reference settings (20 Hz, two new seed sets) it wins 45%, and the Elites cost it about 3 points, mostly through the Lancer Stable (15.4 #15, closed without a data change). Side effect: the Mint Master contract got easy (62% of wins), so it now asks for both Mints by 5:15 (item 5, 15.4 #14).
+
+### 0.8 Changes in v2.8 (Gravecutter kit)
+
+Request (Youssef): Gravecutter first, before the art work. It was the last class carried by a stat raise (×1.75 power since v2.5; 15.4 #3).
+
+| # | Change | Result |
+|---|---|---|
+| 1 | **Final Cut** hunts: every 8 s (was 12), leap to the lowest-HP enemy within 4 tiles and strike it for 200% damage; execute it if it is left below 15% HP; a kill resets it (8.2; `skills.json` v0.2.3) | Its damage now reaches the back line. The leap alone or the strike alone is worth about +6 points, both together +27 (15.6) |
+| 2 | Gravecutter's ×1.75 stat raise is removed: VIT 105, MGT 115 at level 10 (was 139, 152; `heroes.json` v0.2.4) | As a second hero: 49.6% on three new seed sets (1,200 matches, ±1.4; the v2.7 Gravecutter 47.7% on the same seeds), 53.7% in the class test (v2.7: 44.0%) (15.4 #3) |
+| 3 | Reaping Arc strikes the 2 lowest-HP enemies for 125% each and executes below 20%; Death's Door strikes for 300% and executes below 35% (8.2) | Arena: Reaping Arc +19.2%, Soul Toll +17.7%; full matches +5.7 and +5.9 points (15.4 #12). Death's Door +17.2% (Mythic budget 18%); with only the new Final Cut it fell to +4.2% |
+| 4 | Tools: `kit_sweep` rows `gravecutter:v28_*`; the older Gravecutter rows restore the v2.7 kit and raise explicitly (`tools/experiments.py`) | The older rows keep their meaning on the v2.8 data: the v2.7 row reproduces 48.0% (47.5% recorded) |
+
+**Side effect:** as the first hero, in Ironwall's Vanguard slot, Gravecutter reads 43.3% (v2.7: 49.0%, ±2.9). Without the raise it has less HP to hold the front line. It is a Striker, not a Vanguard; not changed. Every other class row in the class test is identical to v2.7, every other arena item is unchanged, and no default match has a Gravecutter, so faction balance and the other tests are untouched.
 
 ---
 
@@ -712,7 +725,7 @@ Every new faction must pass the budget check and a simulated 45–55% win rate b
 
 Heroes have no faction. They fight for whichever House the guild flies.
 
-**Simulation baselines:** the Python sim used Ironwall (Vanguard), Nightfang (Skirmisher), and Lightmender (Weaver) at level 10. Ironwall and Nightfang keep those level 10 numbers, and the validator checks it. v2.5 raised Lightmender and 5 other classes from Godot core tests (15.6).
+**Simulation baselines:** the Python sim used Ironwall (Vanguard), Nightfang (Skirmisher), and Lightmender (Weaver) at level 10. Ironwall and Nightfang keep those level 10 numbers, and the validator checks it. v2.5 raised Lightmender and 5 other classes from Godot core tests (15.6); Runebinder (v2.5) and Gravecutter (v2.8) later got kit changes instead (15.4 #3).
 
 ### 8.2 Class skills [DESIGN]
 
@@ -731,7 +744,7 @@ Three pool examples per class are shown. All 116 skills, with exact numbers, are
 | **Galeblade** | **Gale Flurry:** 3 fast strikes at +15% damage, every 8 s (*Whirlwind:* hits up to 2 within 1 / *Cutting Wind:* +60% damage, +40% more vs siege) | **Siegebane:** +15% damage vs siege units, +10% dodge | **Wind Step:** +20% dodge for 2 s after Gale Flurry | **Crosswind:** Gale Flurry strikes 4 times | **Tempest Dance:** Gale Flurry repeats once if the target dies |
 | **Lightmender** | **Mending Light:** heal 70 every 2.5 s (*Bright Ring:* heals 2 targets / *Deep Mend:* +60% on targets below 30% HP) | **Steady Hands:** heals scale with VIT, not MGT: healing × (0.5 + VIT / 170) | **Warm Glow:** healed allies take 5% less damage for 2 s | **Dawn Pulse:** every 4th heal also heals all within 2 tiles for 15 | **Rebirth:** once per life, bring a fallen allied hero back at 70% HP, free |
 | **Runebinder** | **Rune Chain:** every 4 s, cycles Fire (AoE 40), Frost (slow 30% for 3 s), Star (Astral bolt 80) (*Rune Storm:* cooldown −0.7 s / *True Name:* Star hits 2) | **Runic Focus:** after each hit, its attacks and runes fix on the lowest-HP Light enemy in range (+10% damage to it for 3 s) | **Quick Script:** runes cast 8% faster | **Rune of Ruin:** Fire burns 6 per second for 3 s | **Grand Glyph:** every 3rd cycle casts all three runes at once |
-| **Gravecutter** | **Final Cut:** execute a target below 15% HP; a kill resets it (*Reaping Arc:* 2 targets below 20% / *Soul Toll:* +1 Favor and heal 5% per Final Cut kill) | **Grim Focus:** +20% damage vs targets below 35% HP | **Bloodletting:** hits bleed 2 per second for 3 s | **Harvest:** each kill heals 4% max HP | **Death's Door:** execute threshold 25% HP |
+| **Gravecutter** | **Final Cut:** every 8 s, leap to the lowest-HP enemy within 4 tiles and strike it for 200% damage; execute it if it is left below 15% HP; a kill resets it (*Reaping Arc:* strikes the 2 lowest-HP enemies for 125% each, executes below 20% / *Soul Toll:* +1 Favor and heal 5% per Final Cut kill) | **Grim Focus:** +20% damage vs targets below 35% HP | **Bloodletting:** hits bleed 2 per second for 3 s | **Harvest:** each kill heals 4% max HP | **Death's Door:** Final Cut strikes for 300% and executes below 35% HP |
 | **Stormwright** | **Chain Storm:** 3 s channel; lightning chains to 5 targets (*Thunderhead:* 7 targets / *Static Field:* slows move and attack 30% for 3 s) | **Charged Air:** +15% attack speed for 4 s after Chain Storm ends | **Static:** every 5th hit stuns for 1 s | **Overcharge:** +25% damage on the first chain | **Eye of the Storm:** takes 40% less damage while channeling; Chain Storm +8% damage |
 
 ### 8.3 Heroes in the match [SIM]
@@ -1369,7 +1382,7 @@ In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fi
 |---|---|---|---|
 | 1 | **4 of 6 pairings were outside 40–60** | v2.5: Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz). Factions 46.0–57.0% | Fixed in `balance.json` v0.4.1 with per-unit matchup levers (7.7). On seeds not used for tuning (3,000 + 3,000 matches): every pairing 43–57%, every faction 47–53% (15.2). Least even: Sunmarch vs Marrowkin, 55% (±1.8). Brimhorn's harpoons now deal Arcane (open decision 17 #3) |
 | 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
-| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below): in v2.6 a Final Cut that leaps to its target (range +3 or +5) was worth 0 to +6 points over two seed sets, not enough to replace the raise. Gravecutter needs a redesign, not a kit tweak (open) |
+| 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below): in v2.6 a Final Cut that leaps to its target (range +3 or +5) was worth 0 to +6 points over two seed sets, not enough to replace the raise. Gravecutter needs a redesign, not a kit tweak. **Gravecutter fixed in v2.8 with a kit change** (15.6): Final Cut leaps to the lowest-HP enemy within 4 tiles and strikes it for 200%, and the ×1.75 raise is gone: 49.6% as a second hero on three new seed sets (±1.4), 53.7% in the class test (±2.9) |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54% (v0.4.2: 46–55%). Check with real XP when the career is built |
 | 5 | **Economy-first play was weak** | v2.6, fixed AI styles in mirror matches: economy-first 31%, balanced 53%, rush 66%; economy-first vs rush 25% (Goldbanner mirrors 5%). Faction table styles: rush 59%, balanced 52%, economy-first 38% | **Fixed in v2.7** (diagnosis below). Rush won on earlier upgrades (about 4 points) and on never building Mints (4–6); siege and Sanctum timing did nothing. Economy-first lost on its AI (upgrades at 3:20; at 1:40: +12 against rush) and on the Mint's build tile (no tile: +4 more; an untaxed, cheaper or 9% Mint: nothing). Mints now have their own sockets, the economy-first AI upgrades from 1:40, and Goldbanner Contracts (125 gold) and the Storm Harpooner (36) offset the faction side effects (7.7 item 5). Seeds not used for tuning: economy-first vs balanced 55.2%, vs rush 44.8%, rush vs balanced 50.7% (±2.5); five seed sets: 50.0 / 42.9 / 55.2%. Faction table in range (15.2) |
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | **Closed in v2.6: accepted; Brittle Keeps replaced.** `tools/experiments.py breach`, 500 matches per cell: with Breach Keep damage ×2.5, ×2.0 or ×1.6, a −15% Keep changes 0% of winners; the side that breaches first wins 99.8%; the Keep falls 10–12 s after the first Breach. A Breach at 9 Supply changes nothing either (median 440 s). The lane fight decides the match before the Breach, so a weaker Breach cannot make Keep HP count. The Conclave rule Brittle Keeps did nothing and is now **Brittle Gates: Gates −20% HP**, the mirror of Heavy Gates (+25%): median 428 s vs 440 s; Brimhorn −5 points on the same seeds (within the ±9 Conclave tolerance, 15.5) |
@@ -1378,7 +1391,7 @@ In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fi
 | 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero. v0.4.2 (v2.7), same 4,000 seeds: +1.0 (±0.8), median 423 s |
 | 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target. **v2.7 (v0.4.2 data): Rook rose above the target again; fixed in v2.7 with WRD Strong instead of MGT Strong (8.10; diagnosis below).** Seeds 86000: +11.6 / +10.8 / +16.0 / +12.4, each within 0.8 standard errors of v2.6 on the same seeds. Three more sets (125000, 210000, 220000; 400 each, ±2.5): Valen +13.0 / +9.8 / +15.2, Sable +10.5 / +13.0 / +4.7, Rook +15.5 / +13.0 / +13.7, Borr +9.5 / +14.5 / +10.8. Pooled (1,450 matches each, ±1.3): Valen +12.5, Sable +9.6, **Rook +14.4**, Borr +11.7. Rook read +13 to +16 on every set; on the two sets also run in v2.6 it rose by +3.2 (86000) and +5.5 (125000). The cause was not Pay Day (worth about 1.5 points on both the v2.6 and the v2.7 rules): v2.7 evened the AI styles, so Rook's stat edge now decides Goldbanner mirrors that the style used to decide. **After the fix:** Rook +8.4 / +10.3 / +10.5 / +9.0 on the same four sets (+9.7 pooled, ±1.3); on the five sets not used for choosing (210000–250000, 2,000 matches) **+9.4 (±1.1)**. The other three Legends are unchanged (same data, identical rows). Valen is at the top of the target |
-| 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change. v0.4.2 (v2.7), same seeds: +4.0 / +5.0, still even |
+| 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change. v0.4.2 (v2.7), same seeds: +4.0 / +5.0, still even. **v2.8** (new Final Cut; Reaping Arc strikes 2 targets for 125% each): Soul Toll +5.9, Reaping Arc +5.7 (seeds 87000 and 121000, 750 matches each, ±1.8); arena +17.7% / +19.2%. Even |
 | 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | **Fixed in v2.6:** the arena's 5 troop types are frozen copies of their v2.5 stats (`tools/arena_units.json`; only the Squire differed), so faction tuning no longer moves the benchmark. Re-run (120 seeds): skills 76 in budget, 0 too strong, 3 too weak, 1 harmful (as in v2.5); relics 0 too strong (v0.4.1 data: 2). Warm Glow +9.5%, Quick Challenge +12.9%, Heavy Swing +12.5%, Swift Hourglass on Lightmender +9.8%: all in budget by the report's rule |
 | 14 | **Mint Master got easy** | "Win with 2 Mints built": 62% of wins in the v0.4.2 baseline (v0.4.1: 18%), since Mints no longer compete with barracks for build tiles (15.2) | **Fixed in v2.7 (Youssef: both Mints by 5:15).** Every balanced (94%) and economy-first (100%) win had 2 Mints and no rush win did, so the contract only meant "do not rush". New post-match stat `second_mint_s` (when the 2nd Mint was built; −1 if never) and the condition "Win with both Mints built by 5:15": **32.6% of wins** (±0.9; reference baseline, re-run with the stat: 0 of 3,000 matches changed). Economy-first wins meet it 79%, balanced 23%, rush 0. By faction 16–44% (Marrowkin lowest; Swift Siege 10–46%, Iron Keep 22–55%). Other deadlines: 5:00 28.5%, 5:30 39.5%, 3:00 1.9%. Rejected: 2 Mints and the Gate standing (35.7%; a third Gate contract), 2 Mints in under 7:30 (33.1%; overlaps Short Work and Swift Siege) |
 | 15 | **Sunmarch is weak with Elites** | Elites table (v0.4.2, 10 Hz, 100 matches per pairing): Sunmarch 40.3% (±2.8; v2.4 53.0%). Same seeds without Elites: 45.7%. Paired Elite effect: Sunmarch −5.3, Brimhorn +5.7 (±3.0); Seraph Spire −9.0 (±4.2) (15.2) | **Closed in v2.7: Sunmarch is at the 45% line, not at 40%; no data change.** Reference settings on two new seed sets (20 Hz, 300 per pairing, 6,000 matches with Elites and the same seeds without; 15.2): Sunmarch 45.1% with Elites (±1.2), 48.4% without. The 10 Hz seed set already had Sunmarch at 45.7% without Elites. The Elites do cost Sunmarch 3.3 points (±1.3), mostly through the Lancer Stable (−4.5 ±1.8; it loses Sunmarch mirrors to the Seraph Spire, 43.6% ±2.9). The Seraph Spire's −9.0 does not repeat at 20 Hz (−2.0 ±1.8). Levers tried, as Sunmarch's paired effect on seeds 500001+ (unchanged data −4.1): both Sunmarch Elite units' HP, damage and heal ×1.15 −2.7, ×1.30 −1.8; both Halls 40 gold cheaper (220 / 240) −0.7. The Hall cut did not hold on new seeds. Same matches with and without it: Sunmarch +3.4 (±1.0) on the seeds it was chosen on, −0.2 (±1.0) on 600001+ (20 Hz), +3.7 (±1.7) on 1001+ (10 Hz). Every Elite's table win rate (43.2–54.8%) is inside the 43–55% band (7.6), the Lancer Stable at the bottom. If it should rise, find out why it loses first (`tools/diag.py`): stats ×1.30 moved it only +1.7 |
@@ -1421,7 +1434,7 @@ Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39
 - Arena (v2.4 stats): all 12 Runebinder pool and Ascended skills stay in budget by the report's rule. Echo Rune +10% → +17%, Grand Glyph +16% → +24%, Quick Script +8% → +10.5%, Frost Lock +9% → +2.5%. Quick Script and Sharp Glyphs (+13.5%) sit at 2–3× the Common budget; their lower bounds stay under 2×. Rune Storm / True Name is now an even pair (+27% / +26%; v2.5: +22% / +9%).
 - Sable (a Runebinder Legend): +10 → +9 points, inside the +8 to +12 target.
 
-**Gravecutter (×1.75 raise kept).** Same diag, current stats, seeds 81000: Light gets 11% of its damage (Nightfang 55%). Medium, Heavy and enemy heroes get 64%; it has 1.2 hero kills per match. It deals 4,800 damage (Nightfang 7,100) and retreats 10 times per match (Nightfang 5). Its side's Light ranged troops dealt 7% less than the enemy's. The cause looks the same: wrong targets, plus less damage and less time fighting. But Gravecutter is melee (range 0.9), so an aim-at-Light rule cannot reach the back line without a leap or more reach. Open: redesign with mobility (15.4 #3).
+**Gravecutter (×1.75 raise kept).** Same diag, current stats, seeds 81000: Light gets 11% of its damage (Nightfang 55%). Medium, Heavy and enemy heroes get 64%; it has 1.2 hero kills per match. It deals 4,800 damage (Nightfang 7,100) and retreats 10 times per match (Nightfang 5). Its side's Light ranged troops dealt 7% less than the enemy's. The cause looks the same: wrong targets, plus less damage and less time fighting. But Gravecutter is melee (range 0.9), so an aim-at-Light rule cannot reach the back line without a leap or more reach. Redesigned in v2.8 (below).
 
 **v2.6 leap test** (`tools/experiments.py kit_sweep`, second slot vs Nightfang; HP and damage scaled to undo or shrink the raise). Final Cut searches range +3 or +5 tiles and leaps to its execute target first. Seeds 81000:
 
@@ -1433,6 +1446,28 @@ Aiming at the lowest-HP enemy of any armor works as well as the Light filter (39
 | No raise, leap, mark, searching below 25% HP | 41.0% | 400 |
 
 The leap is worth 0 to +6 points (±2.5 to ±2.9 each), and the mark changes nothing (the target is executed at once). The raise stays.
+
+**v2.8 redesign** (`kit_sweep`, second slot vs Nightfang, no stat raise, 400 matches per row, ±2.4). Final Cut leaps to the lowest-HP enemy within range + 4 tiles unless stated. Seeds 300000; the picks were also run on 310000:
+
+| Variant | Win |
+|---|---|
+| v2.7 Gravecutter (×1.75 raise) / no raise | 47.5% / 29.5% |
+| Leap and a +20% mark (its attacks follow the mark), every 8 s / Light and Unarmored targets only / every 6 s | 36.0% / 36.7% / 41.7% |
+| Leap, mark and a 200% strike / range +5 and every 6 s | 56.8% / 60.8% |
+| 200% strike without the leap (lowest HP in reach) / a 200% swing at the current target | 36.0% / 35.5% |
+| Attacks fix on the weakest enemy in reach (on-hit mark, like Runic Focus) / with +0.6 reach / with the leap | 36.5% / 35.2% / 43.8% |
+| Leap and strike with: a +0% mark / a 150% strike / every 10 s / range +3 | 52.2% / 52.5% / 48.2% / 52.5% |
+| Same on 310000: +0% mark / 150% strike / every 10 s; v2.7 Gravecutter | 52.2% / 53.7% / 52.0%; 50.2% |
+| **Leap and 200% strike, no mark (chosen)**; on 310000 | **47.2%**; 48.7% |
+
+The leap and the strike are each worth about +6 points, and +27 together, as with Runebinder's two parts: a strike pays only when it lands on a weak back-line unit, and a leap pays only when that unit then dies. The plain version was chosen for its short text; the mark variants test 2 to 5 points higher, if Gravecutter needs more later.
+
+**Confirmation** (the data as shipped):
+- Seeds 320000, not used for choosing: **52.5%** (±2.5); the v2.7 Gravecutter on the same seeds 45.5%. Over seeds 300000–320000 (1,200 matches, ±1.4): 49.6% vs 47.7%.
+- Class test (seeds 95000, 300 matches, ±2.9): second hero **53.7%** (v2.7: 44.0%); first hero 43.3% (v2.7: 49.0%). Every other row is identical to v2.7.
+- Before the change (v2.7 kit, seeds 81000, 400 matches, `diag.py --second`): Gravecutter put 11% of its damage on Light troops (Nightfang 54%) and dealt 4,763 per match (Nightfang 6,877), the same profile as Galeblade, the other melee class.
+- Arena (120 seeds): all 10 pool skills in budget by the report's rule; Quick Cut (Common) +11.0% (lower bound +4.8%), Widow Maker +17.5%, Death's Door +17.2%. Death's Door with only the new Final Cut (execute below 25%) fell to +4.2%; execute below 35% +8.3%, strike 300% +12.0%, both +17.2%. Ascended: Soul Toll +17.7%, Reaping Arc +19.2%; with 200% on both targets Reaping Arc was +43.2%, with 150% +26.4%, with 100% +4.2%.
+- Ascended pair in full matches (level 20): Soul Toll +8.8 / +4.4, Reaping Arc +5.2 / +6.0 (seeds 87000 at 250 matches / 121000 at 500); pooled +5.9 and +5.7 (±1.8).
 
 **#5 in detail: why rush beat every style.** `tools/experiments.py econ_ablate` runs the `economy` test's mirror matches (fixed AI styles, sides alternating, 400 matches per row, ±2.5) and changes one part of a style or rule at a time; its v2.6 rows add patches that restore the v2.6 rules. `tools/econ_diag.py` logs each build and a 10 s snapshot of each side's gold and troops (match key `trace`). v2.6 rules, seeds 140000:
 
@@ -1684,6 +1719,7 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 |---|---|---|
 | 1 | Price and business model | Premium, no microtransactions |
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
+| 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
 **Closed in v2.6 (Youssef):** flat +10% stat Commons move to Rare: Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart (8.2, 8.8; was 17 #2). Brimhorn's harpoons keep Arcane (7.7; was 17 #3). The Legends' +3% home House bonus is removed, since it brought the Legends closer to their target (8.10, 15.4 #11); Borr's Mountain's Wrath goes 75 → 60.
 
 **Closed in v2.5 (Youssef):** keep the Banner win at 100 points; apply the content fix batch (done, 15.6); keep the hero retreat rule. See 0.5.
@@ -1766,7 +1802,17 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.6 → v2.7
+### 19.0 v2.7 → v2.8
+
+| Change | Why |
+|---|---|
+| Final Cut: every 8 s, leap to the lowest-HP enemy within 4 tiles, strike it for 200%, execute it below 15%, a kill resets it (`skills.json` v0.2.3; 8.2) | 15.4 #3: Gravecutter's damage did not reach the back line, so it needed a ×1.75 stat raise |
+| Gravecutter's ×1.75 raise removed: level 10 VIT 105, MGT 115 (`heroes.json` v0.2.4) | The kit change carries it (15.6) |
+| Reaping Arc: 2 targets at 125% each, execute below 20%. Death's Door: strike 300%, execute below 35% (8.2) | Keep the Ascended pair even (15.4 #12) and Death's Door in its Mythic budget after the new Final Cut |
+| Tools: `kit_sweep` rows `gravecutter:v28_*` (seeds 300000+); the older Gravecutter rows restore the v2.7 kit and raise explicitly; the report's kit table explains the new rows | Kit screens; the older rows keep their meaning on the new data |
+| Re-run: class test, arena items and calibration, Soul Toll and Reaping Arc in full matches (both seed sets); 15.4 #3 and #12, 15.6 and decision 17 #5 updated | Every test with a Gravecutter in it |
+
+### 19.1 v2.6 → v2.7
 
 | Change | Why |
 |---|---|
@@ -1782,7 +1828,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `legend_kit` rows with `rules` (both AI styles fixed from the seed, on the current or the v2.6 rules); `legend_kit --seed0` adds "@seedN" to row names | The Rook diagnosis (15.4 #11) |
 | Elites table at the reference settings, paired with the same seeds without Elites, on two new seed sets: new `experiments.py elites` (`results/experiments/elites.json`; in `run_all_tests.sh` and `report.py`). 7.6, 15.2 and 15.6 updated; 15.4 #15 closed without a data change | 15.4 #15: at 10 Hz and 100 matches per pairing, a 5-point Elite effect was within 2 standard errors of 0. Tested and dropped: Sunmarch Elite units ×1.15 / ×1.30, and both Sunmarch Halls 40 gold cheaper (it held on the seeds it was chosen on, not on new ones) |
 
-### 19.1 v2.5 → v2.6
+### 19.2 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1795,7 +1841,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.2 v2.4 → v2.5
+### 19.3 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1809,7 +1855,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.3 v2.3 → v2.4
+### 19.4 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1820,7 +1866,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.4 v2.2 → v2.3
+### 19.5 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1837,7 +1883,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.5 v2.1 → v2.2
+### 19.6 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1846,7 +1892,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.6 v2.0 → v2.1
+### 19.7 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1860,7 +1906,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.7 v1 → v2.0 (summary)
+### 19.8 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|

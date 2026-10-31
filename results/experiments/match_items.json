@@ -13,12 +13,12 @@
   "ascended:soul_toll": {
     "n": 250,
     "ends": {
-      "keep": 243,
-      "banner": 7
+      "keep": 237,
+      "banner": 13
     },
-    "win": 0.58,
+    "win": 0.588,
     "se": 0.031,
-    "median_s": 408.05
+    "median_s": 430.4
   },
   "relic:banner_sash": {
     "n": 250,
@@ -86,8 +86,8 @@
       "keep": 475,
       "banner": 25
     },
-    "win": 0.54,
+    "win": 0.544,
     "se": 0.022,
-    "median_s": 403.75
+    "median_s": 434.15
   }
 }
