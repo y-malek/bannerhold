@@ -105,7 +105,8 @@ def check():
 def write_exports():
     colors, _, ramps = A.master()
     with open(os.path.join(A.PALETTES, "bannerhold_master.gpl"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("GIMP Palette\nName: Bannerhold Master (guildhall-256)\nColumns: 16\n#\n")
+        f.write("GIMP Palette\nName: Bannerhold Master (guildhall-256)\nColumns: 16\n"
+                "# Guildhall 256 by Eric Johnson, https://lospec.com/palette-list/guildhall-256\n#\n")
         for c in colors:
             r, g, b = A.hex_rgb(c["hex"])
             f.write(f"{r:3d} {g:3d} {b:3d}\t{c['index']:03d} {c['name']}\n")
