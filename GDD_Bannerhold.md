@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.10
+**Version:** 2.11
 **Date:** 2026-10-31
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10); v2.11 alpha scope, price, palette credit and the effects layer (0.11)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -160,6 +160,18 @@ Decision (Youssef): approve Art Bible Appendix B #14. No number in `data/` and n
 |---|---|---|
 | 1 | The master palette is guildhall-256 (256 colours) instead of BLK-NX64 (13.1, 13.5). Faction subsets and per-sprite colour budgets stay; six signal colours are kept for UI and gameplay signals | BLK-NX64 has no neutral grey: generated art snapped to it turned steel teal. With greys, PixelLab output can be snapped to the palette, so its characters and animations can be used |
 | 2 | Outline #101E39 instead of #12173D (13.1); team ramps A #1E2E77 #3774D4 #7ECFF6, B #70001E #D64642 #E97970 (Art Bible 4.4) | The nearest guildhall-256 colours; the team ramps still need the 1× team test |
+
+### 0.11 Changes in v2.11 (alpha, price, effects)
+
+Decisions (Youssef): #1-#3. Youssef left Art Bible Appendix B #16 and #18 to Claude ("you decide the best for the game"); Claude approved both with the Art Bible's conditions (#4, #5). No number in `data/` and no simulation rule changed.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | Milestone 4, the vertical slice that 5–10 outside players test (the alpha), has all 4 factions instead of 2 (16.3) | Testers play the whole launch roster, and every faction pairing gets played by people as well as tested in simulation (15.2) |
+| 2 | Business model: premium, no microtransactions. Price $9 (USD), $5 at launch (17) | Steam caps a launch discount at 40% for 7–14 days, so $9 can go no lower than $5.40 at launch; how to reach $5 is open (17 #1) |
+| 3 | The master palette, Guildhall 256, is used with credit to its author, Eric Johnson, in the game's credits (13.1) | Its page states no licence |
+| 4 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer. Unit and building sprites stay opaque palette art, and an effect's colour still comes from its family ramp (13.1; Art Bible 4.6, 13.6) | Light and soft fades make hits, heals and spells read at a glance, and opaque dithered fades cannot do that; the sprites keep the pixel look. The effect caps stay; the overdraw with 360 units is profiled on the Deck before the caps are final |
+| 5 | Effects are authored offline with pixelfx (MIT, pinned), redrawn at Bannerhold's scale in the family ramps. It exports a colour sheet, a light sheet and the hit timing per effect; the game ships no JavaScript (14.1; Art Bible 21.1) | A free toolkit for the 33 launch effect families. In the probe, its hit spark kept every colour pixel on the palette; its torch and heal used their own colours, which the Art Bible's rules replace |
 
 ---
 
@@ -1157,7 +1169,8 @@ The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary
 - **Light:** from the top and slightly toward the camera, with no left/right bias, so mirrored sprites keep the same light.
 - **Team colors:** every sprite has a team slot (tabard, sash, plume, shield face, banners) that a shader recolours, so one sprite serves both teams. The slot is marked with alpha codes 252–254; the technique is prototyped in milestone 3 before it is final (v2.9).
 - **Outlines:** 1 px #101E39 on all units and structures.
-- **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10). It is [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson (Lospec); no licence is stated, so the credits name him (Art Bible 4.1).
+- **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10). It is [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson (Lospec). No licence is stated; the game uses it and credits him in its credits (v2.11; Art Bible 4.1).
+- **Effects:** on their own canvas layer, effects may use alpha fades, additive light and particles, with colours from their family ramp; units and buildings stay opaque palette art (v2.11; Art Bible 13.6).
 
 ### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale)
 
@@ -1254,6 +1267,8 @@ v2.0 compared PixelLab and SpriteCook in detail. The decision stands.
 | Total | **About $50** | **About $276** |
 
 **Pixel size:** the smaller 32/64 spec suits PixelLab well. Pro animations at these sizes give 16 frames.
+
+**Effects:** [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, pinned at `a841596`), an offline tool that exports each effect as a colour sheet, a light sheet and its timing. Effects are redrawn at Bannerhold's scale in their family ramps (v2.11; Art Bible 21.1, Appendix B #18).
 
 **Risks and fixes:**
 
@@ -1768,7 +1783,7 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 | 1 | Data and docs | `data/*.json` holds every number; the GDD matches it |
 | 2 | Deterministic core | Headless Godot matches match `sim/` within ±5 points; replays pass checksum tests. **Done in v2.4** (15.0): the port matches `sim/` at the same 2 Hz step; replays pass. |
 | 3 | Art bake-off | The golden sample passes review at 1× on PC and on the Deck: one Sunmarch infantry unit, one Marrowkin small creature, one Goldbanner hero, one Brimhorn heavy unit, one large golem, one siege engine, one building, with complete animations and three hero ability presentations (v2.9; `docs/art/ART_BIBLE.md` 8.8) |
-| 4 | Vertical slice | 2 factions, 4 heroes, full match UI, controller support. 5–10 outside players test it. |
+| 4 | Vertical slice (the alpha) | 4 factions (v2.11; was 2), 4 heroes, full match UI, controller support. 5–10 outside players test it. |
 | 5 | Career slice | One season map, market, fatigue, rivals, unlocks |
 | 6 | Content complete | 4 factions, 5 seasons, Deck Verified checklist passed, Steam page, demo |
 | 7 | Launch, then Ghost Guilds | – |
@@ -1779,9 +1794,11 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 
 | # | Question | Default |
 |---|---|---|
-| 1 | Price and business model | Premium, no microtransactions |
+| 1 | How to reach the $5 launch price. Steam caps a launch discount at 40% for 7–14 days, set up before release, so $9 can go no lower than $5.40. Options: $8.99 with 40% off ($5.39); $5 as the price at release, raised to $9 later (no discount for 30 days after a raise); or Early Access at $5 and $9 at full release | $8.99 with the 40% launch discount ($5.39) |
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
 | 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
+**Closed in v2.11 (Youssef):** the business model and price (was #1): premium, no microtransactions, $9 with $5 at launch; the alpha has all 4 factions; Guildhall 256 is used with credit to Eric Johnson (0.11). **Decided by Claude at Youssef's request:** Art Bible Appendix B #16 (effects layer) and #18 (pixelfx), both approved with their conditions (0.11).
+
 **Closed in v2.10 (Youssef):** the master palette is guildhall-256 (Art Bible Appendix B #14; 0.10).
 
 **Closed in v2.9 (Youssef):** the art spec of the Art Bible (`docs/art/ART_BIBLE.md` Appendix B): human-sized heroes, canvases sized to real scale, the view-only base area, troop hits as a shader, the team slot (alpha mask to be prototyped), Brimhorn as human war-clans, BLK-NX64 as the only palette, the proposed factions' priority (0.9).
@@ -1868,14 +1885,24 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.9 → v2.10
+### 19.0 v2.10 → v2.11
+
+| Change | Why |
+|---|---|
+| Milestone 4, the alpha, has all 4 factions instead of 2 (0.11, 16.3) | Owner decision |
+| Price: premium, no microtransactions, $9 with $5 at launch (0.11, 17) | Owner decision. Steam caps a launch discount at 40%, so how to reach $5 is still open (17 #1) |
+| Guildhall 256 is used with credit to Eric Johnson (0.11, 13.1) | Owner decision; the palette states no licence |
+| Effects layer with alpha fades, additive light and particles; sprites stay opaque (0.11, 13.1) | Art Bible Appendix B #16, decided by Claude at the owner's request |
+| pixelfx is the offline effects toolkit (0.11, 14.1) | Art Bible Appendix B #18, decided by Claude at the owner's request |
+
+### 19.1 v2.9 → v2.10
 
 | Change | Why |
 |---|---|
 | Master palette guildhall-256 instead of BLK-NX64; outline #101E39; new team ramps (0.10, 13.1, 13.5) | BLK-NX64 has no neutral grey, so generated art could not be snapped to it |
 | Palette files, LUT, reference sheets, art lab and the six golden masters converted (`assets/palettes/palette_migration.json` keeps the colour map) | One palette everywhere |
 
-### 19.1 v2.8 → v2.9
+### 19.2 v2.8 → v2.9
 
 | Change | Why |
 |---|---|
@@ -1887,7 +1914,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Brimhorn are human (7.5); proposed expansion factions listed as proposals (7.8) | Faction distinctness |
 | Milestone 3 is the 7-asset golden sample (16.3) | Tests every scale tier |
 
-### 19.2 v2.7 → v2.8
+### 19.3 v2.7 → v2.8
 
 | Change | Why |
 |---|---|
@@ -1897,7 +1924,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `kit_sweep` rows `gravecutter:v28_*` (seeds 300000+); the older Gravecutter rows restore the v2.7 kit and raise explicitly; the report's kit table explains the new rows | Kit screens; the older rows keep their meaning on the new data |
 | Re-run: class test, arena items and calibration, Soul Toll and Reaping Arc in full matches (both seed sets); 15.4 #3 and #12, 15.6 and decision 17 #5 updated | Every test with a Gravecutter in it |
 
-### 19.3 v2.6 → v2.7
+### 19.4 v2.6 → v2.7
 
 | Change | Why |
 |---|---|
@@ -1913,7 +1940,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `legend_kit` rows with `rules` (both AI styles fixed from the seed, on the current or the v2.6 rules); `legend_kit --seed0` adds "@seedN" to row names | The Rook diagnosis (15.4 #11) |
 | Elites table at the reference settings, paired with the same seeds without Elites, on two new seed sets: new `experiments.py elites` (`results/experiments/elites.json`; in `run_all_tests.sh` and `report.py`). 7.6, 15.2 and 15.6 updated; 15.4 #15 closed without a data change | 15.4 #15: at 10 Hz and 100 matches per pairing, a 5-point Elite effect was within 2 standard errors of 0. Tested and dropped: Sunmarch Elite units ×1.15 / ×1.30, and both Sunmarch Halls 40 gold cheaper (it held on the seeds it was chosen on, not on new ones) |
 
-### 19.4 v2.5 → v2.6
+### 19.5 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1926,7 +1953,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.5 v2.4 → v2.5
+### 19.6 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1940,7 +1967,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.6 v2.3 → v2.4
+### 19.7 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1951,7 +1978,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.7 v2.2 → v2.3
+### 19.8 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1968,7 +1995,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.8 v2.1 → v2.2
+### 19.9 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -1977,7 +2004,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.9 v2.0 → v2.1
+### 19.10 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -1991,7 +2018,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.10 v1 → v2.0 (summary)
+### 19.11 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|

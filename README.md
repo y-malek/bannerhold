@@ -2,7 +2,7 @@
 
 A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You are the Architect of a mercenary guild: build barracks, place towers, send heroes, and break the enemy Keep in under 10 minutes. A PvE guild career wraps the matches.
 
-**Status:** design document v2.9, data files, a deterministic match simulation, and the Art Bible with palettes, art specs and reference sheets (no game art yet).
+**Status:** design document v2.11, data files, a deterministic match simulation, and the Art Bible with palettes, art specs, reference sheets and seven golden master stills (no animations or game view yet).
 
 ## Start here
 

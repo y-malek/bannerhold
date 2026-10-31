@@ -1,0 +1,71 @@
+{
+ "asset_id": "building.sunmarch.squire_hall",
+ "name": "Squire Hall",
+ "faction": "sunmarch",
+ "category": "structure",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  5,
+  2,
+  38,
+  43
+ ],
+ "world_size_wu": [
+  2.38,
+  2.69
+ ],
+ "height_h": 2.1,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 20,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pixflux",
+  "image_id": "e5b4fc58-7122-50dc-969e-f24290fab22f",
+  "job_id": "90fc636d-eee5-439d-aa90-4534d551f461",
+  "generations_charged": 1,
+  "style_reference": null,
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "90fc636d-eee5-439d-aa90-4534d551f461",
+   "79eca4c1-0e4b-4c12-a6b3-9e432e28e849"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still (the 100 % state), front-facing, palette-forced to the sunmarch subset of guildhall-256, with the spec blockout as init image (strength 60). Made with pixflux (1 generation) because the trial's last 2 generations could not pay for Pro Flash (5); there is no style reference, so it is the one golden master not drawn against the Squire. Second candidate (79eca4c1, strength 110) rejected: it copied the blockout's flat walls and lost the banners and racks. Visible 38x43 px against the spec's 46x44 (8 px narrow); team slot 1.0 % (target 8-15 %); 91 orphan pixels; 20 colours (budget 20). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Stand-in. Reads as a Sunmarch building but as a chapel, not the infantry hall of ART_BIBLE.md 14.2; team slot 1.0 %: on the Deck the two halls cannot be told apart. Re-roll with Pro Flash and the Squire as style reference. Not the owner's review."
+  }
+ ],
+ "integration_status": "none"
+}

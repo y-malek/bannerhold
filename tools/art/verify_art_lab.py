@@ -93,7 +93,34 @@ def main():
         same = ImageChops.difference(caps["lab_imported_640x360"], caps["lab_raw_640x360"]).getbbox() is None
         print(("  OK    " if same else "  ERROR ") + "imported and raw-PNG textures render " + ("identically: the team alpha code survives import" if same else "differently: check the import settings"))
         fails += 0 if same else 1
+    fails += check_screens(caps)
     sys.exit(1 if fails else 0)
+
+
+def check_screens(caps):
+    """Screen captures (art_lab.gd -- --screen): the window as the monitor shows it must be the logical
+    frame scaled by a whole number with nearest filtering, every art pixel a k x k block."""
+    fails = 0
+    for name, logical, size, k in (("screen_pc", "lab_imported_640x360", (1920, 1080), 3),
+                                   ("screen_deck", "lab_imported_640x400", (1280, 800), 2)):
+        path = os.path.join(OUT, name + ".png")
+        if not os.path.isfile(path) or logical not in caps:
+            print(f"  SKIP  {name}: no screen capture (run the art lab with -- --screen)")
+            continue
+        cap = Image.open(path).convert("RGB")
+        if cap.size != size:
+            print(f"  ERROR {name}: {cap.size[0]}x{cap.size[1]}, expected {size[0]}x{size[1]}")
+            fails += 1
+            continue
+        exp = caps[logical].resize(size, Image.NEAREST)
+        bad = ImageChops.difference(cap, exp).convert("L").point(lambda v: 255 if v else 0).histogram()[255]
+        if bad:
+            exp.save(os.path.join(OUT, name + ".expected.png"))
+            print(f"  ERROR {name}: {bad} pixels differ from {logical} at x{k} (see {name}.expected.png)")
+            fails += 1
+        else:
+            print(f"  OK    {name}: the {size[0]}x{size[1]} screen is {logical} at exactly x{k}, nearest filtering")
+    return fails
 
 
 if __name__ == "__main__":
