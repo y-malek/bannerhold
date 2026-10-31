@@ -1,0 +1,64 @@
+{
+ "asset_id": "unit.sunmarch.squire",
+ "name": "Squire",
+ "faction": "sunmarch",
+ "category": "troop_t1",
+ "canvas": [
+  32,
+  32
+ ],
+ "visible_bounds": [
+  8,
+  6,
+  20,
+  23
+ ],
+ "world_size_wu": [
+  1.25,
+  1.44
+ ],
+ "height_h": 1.05,
+ "footprint": [
+  0.9,
+  0.45
+ ],
+ "anchor": [
+  16,
+  29
+ ],
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 10,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "cb97a02f-4100-58ed-a6ee-ca49afe5d104",
+  "job_id": "3163d14f-899a-4960-b405-d0cfd16fe82b",
+  "generations_charged": 5,
+  "style_reference": "east rotation of PixelLab v3 character 4b46b38e-9616-45c3-8a4c-b956f705ffc2 (2 generations), colours ignored",
+  "style_character_id": "4b46b38e-9616-45c3-8a4c-b956f705ffc2",
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "3163d14f-899a-4960-b405-d0cfd16fe82b"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the sunmarch subset of BLK-NX64. Visible 20x23 px; team slot 5.7 % of pixels (target 8-15 %); 56 orphan pixels and 41 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  }
+ ],
+ "integration_status": "none"
+}

@@ -66,6 +66,7 @@ None of these were changed when the audit was written. On 2026-10-31 the owner a
 | D20 | GDD 13.2 vs brief canvases | PixelLab Pro animation gives 4 frames above 64 px; the brief suggests 96-128 px for large units | Large Elites stay at 64; only the Trebuchet and War Mammoth use 96, with hand in-betweens |
 | D21 | Brief scale table | "Orcs 1.10-1.35×" could read as Brimhorn | Brimhorn are human war-clans; orcs are the proposed Redmaw |
 | D22 | Data | Wyvern Rider, Sun Seraph and others hover, but the sim has no flight | Hover is visual only, with a fixed ground shadow |
+| D23 | GDD 13.2 vs PixelLab MCP (2026-10-31) | "4 frames above 64 px"; the current custom animation takes 4-16 frames up to about 180 px | Test on the War Mammoth before planning hand in-betweens (ART_BIBLE Appendix B #12) |
 
 ## 5. Existing palette usage
 
@@ -75,7 +76,7 @@ The game has no art, so no palette is in use. The only palettes in the project's
 
 | # | Risk | Mitigation |
 |---|---|---|
-| R1 | PixelLab MCP is not connected; current frame limits and terms are unverified | Connect and read the schemas before Phase 3 (ART_BIBLE 21.1) |
+| R1 | PixelLab MCP is not connected; current frame limits and terms are unverified | Connect and read the schemas before Phase 3 (ART_BIBLE 21.1). Connected and read on 2026-10-31; the terms are still unverified |
 | R2 | Large canvases get few PixelLab frames | 64 px for large Elites; hand in-betweens for the two 96 px engines |
 | R3 | No view layer: nothing is tested in Godot yet | Phase 3 builds a minimal art lab scene (golden sample, mirroring, team shader, resolutions) |
 | R4 | The team alpha code may not survive import, atlasing or compression | Lossless import, no mipmaps; prove it in Phase 3, else fall back to a mask texture |
@@ -84,3 +85,4 @@ The game has no art, so no palette is in use. The only palettes in the project's
 | R7 | `Sprite2D.flip_h` breaks off-centre anchors | Mirror with a parent `Node2D` scale (ART_BIBLE 11.6) |
 | R8 | UI text at native resolution and pixel frames at integer scale may misalign on odd sizes | Lay out UI in logical pixels; text boxes snap to the scale factor |
 | R9 | Hero readability at human size in big fights | Ground ring, nameplate, motion, class colour (ART_BIBLE 7.4); validate in the crowd test |
+| R10 | Found in Phase 3: generated art snapped to BLK-NX64 afterwards loses its look (no neutral grey: steel turns teal, ivory peach) | Generate palette-locked (ART_BIBLE 21.1, Appendix B #10) |

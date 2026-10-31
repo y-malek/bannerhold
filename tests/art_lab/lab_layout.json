@@ -77,7 +77,7 @@
  ],
  "sprites": {
   "squire": {
-   "file": "res://tests/art_lab/fixtures/squire.png",
+   "file": "res://assets/units/sunmarch/squire/master.png",
    "anchor": [
     16,
     29
@@ -88,7 +88,7 @@
    ]
   },
   "boneling": {
-   "file": "res://tests/art_lab/fixtures/boneling.png",
+   "file": "res://assets/units/marrowkin/boneling/master.png",
    "anchor": [
     16,
     29
@@ -99,7 +99,7 @@
    ]
   },
   "captain_rook": {
-   "file": "res://tests/art_lab/fixtures/captain_rook.png",
+   "file": "res://assets/legends/captain_rook/master.png",
    "anchor": [
     32,
     61
@@ -110,7 +110,7 @@
    ]
   },
   "skullsplitter": {
-   "file": "res://tests/art_lab/fixtures/skullsplitter.png",
+   "file": "res://assets/units/brimhorn/skullsplitter/master.png",
    "anchor": [
     16,
     29
@@ -121,7 +121,7 @@
    ]
   },
   "bone_colossus": {
-   "file": "res://tests/art_lab/fixtures/bone_colossus.png",
+   "file": "res://assets/units/marrowkin/bone_colossus/master.png",
    "anchor": [
     44,
     61
@@ -132,7 +132,7 @@
    ]
   },
   "war_mammoth": {
-   "file": "res://tests/art_lab/fixtures/war_mammoth.png",
+   "file": "res://assets/units/brimhorn/war_mammoth/master.png",
    "anchor": [
     58,
     93
