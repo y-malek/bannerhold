@@ -308,7 +308,15 @@ OLD_FOCUS = [{"skill": "runic_focus", "path": "trigger", "set": {"type": "passiv
              {"skill": "runic_focus", "path": "effects", "set": [{"type": "modifier", "stat": "damage", "add": 0.1,
                                                                   "when": {"target_armor": ["heavy"]}}]}]
 # v2.5 candidates for classes that stat boosts do not fix (second slot, like class_sweep).
-_NORAISE = {"hp_mult": 1.75 ** -0.5, "dmg_mult": 1.75 ** -0.5}   # undoes Gravecutter's v2.5 x1.75 raise
+# Gravecutter rows are relative to the data at hand: v2.8 dropped the v2.5-v2.7 x1.75 raise and changed
+# Final Cut, so the older rows restore both explicitly (_RAISE, _V27_CUT) to mean what they meant when run.
+_RAISE = {"hp_mult": 1.75 ** 0.5, "dmg_mult": 1.75 ** 0.5}
+_V27_CUT = [{"skill": "final_cut", "path": "trigger.cd_s", "set": 12},
+            {"skill": "final_cut", "path": "target", "set": {"type": "lowest_hp_enemy", "count": 1, "range_bonus": 0,
+                                                             "filter": {"hp_below": 0.15}}},
+            {"skill": "final_cut", "path": "effects", "set": [
+                {"type": "execute", "below_hp": 0.15},
+                {"type": "reset_cooldown", "skill": "final_cut", "when": {"target_died": True}}]}]
 
 
 def _cut_leap(reach, cd=None, mark=None, seek=None):
@@ -328,28 +336,98 @@ def _cut_leap(reach, cd=None, mark=None, seek=None):
     return p
 
 
-_P15 = {"hp_mult": (1.5 / 1.75) ** 0.5, "dmg_mult": (1.5 / 1.75) ** 0.5}  # x1.5 instead of x1.75
+_P15 = {"hp_mult": 1.5 ** 0.5, "dmg_mult": 1.5 ** 0.5}  # x1.5 instead of x1.75
+
+
+def _reap(reach=4, cd=8, strike=None, light=False, mark=0.2, current=False):
+    """v2.8 redesign candidates (15.4 #3): Final Cut hunts instead of waiting for a target below 15% HP.
+    It leaps to the lowest-HP enemy within range + reach tiles and marks it (+mark damage from Gravecutter
+    for 4 s; its attacks follow the mark), strikes it for strike x weapon damage, then executes it below 15%.
+    light: only Light and Unarmored targets, like Shadow Leap. current: the current target instead (no hunt)."""
+    tgt = {"type": "lowest_hp_enemy", "count": 1, "range_bonus": reach, "filter": {}}
+    if light:
+        tgt["filter"]["armor"] = ["light", "unarmored"]
+    if current:
+        tgt = {"type": "current_target"}
+    effects = [{"type": "leap"}]
+    if mark is not None:
+        effects.append({"type": "mark", "damage_taken_add": mark, "from": "self", "duration_s": 4})
+    if strike:
+        effects.append({"type": "damage", "atk": "weapon", "mult": strike})
+    effects += [{"type": "execute", "below_hp": 0.15},
+                {"type": "reset_cooldown", "skill": "final_cut", "when": {"target_died": True}}]
+    return [{"skill": "final_cut", "path": "target", "set": tgt},
+            {"skill": "final_cut", "path": "effects", "set": effects},
+            {"skill": "final_cut", "path": "trigger.cd_s", "set": cd}]
+
+
+# Grim Focus as an on-hit retarget (like Runic Focus): after each hit Gravecutter fixes on the lowest-HP
+# enemy in reach, which takes +20% damage from it for 3 s.
+_FOCUS = [{"skill": "grim_focus", "path": "trigger", "set": {"type": "on_hit"}},
+          {"skill": "grim_focus", "path": "effects", "set": [
+              {"type": "mark", "damage_taken_add": 0.2, "from": "self", "duration_s": 3,
+               "target": {"type": "lowest_hp_enemy", "count": 1}}]}]
+
+
+def _reach(add):
+    """+add tiles of weapon reach, through a pool pick turned into a range modifier (tests only)."""
+    return {"skills": ["grim_edge"],
+            "patches": [{"skill": "grim_edge", "path": "effects", "set": [{"type": "modifier", "stat": "range", "add": add}]}]}
+
+
+def _kit(*parts):
+    """Merge spec parts: stat multipliers are taken from the first part that has them, patches and skills add up."""
+    out = {}
+    for p in parts:
+        for k, v in p.items():
+            if isinstance(v, list):
+                out[k] = out.get(k, []) + v
+            else:
+                out.setdefault(k, v)
+    return out
 
 
 KIT_VARIANTS = {
-    # v2.6: replace Gravecutter's raise with mobility (15.4 #3)
-    "gravecutter:raised": {},
-    "gravecutter:noraise": dict(_NORAISE),
-    "gravecutter:noraise_leap3": dict(_NORAISE, patches=_cut_leap(3)),
-    "gravecutter:noraise_leap5": dict(_NORAISE, patches=_cut_leap(5)),
-    "gravecutter:noraise_leap3_cd8": dict(_NORAISE, patches=_cut_leap(3, cd=8)),
-    "gravecutter:raised_leap3": {"patches": _cut_leap(3)},
+    # v2.8: a Final Cut that hunts, an on-hit retarget, more reach; no stat raise (15.4 #3). Run on new seeds
+    # (300000+) on the v2.7 data with the raise undone, which the v2.8 stats now are (rounded).
+    "gravecutter:v28_reap4": _kit({"patches": _reap(4)}),
+    "gravecutter:v28_reap4_light": _kit({"patches": _reap(4, light=True)}),
+    "gravecutter:v28_reap4_strike2": _kit({"patches": _reap(4, strike=2.0)}),
+    "gravecutter:v28_reap4_cd6": _kit({"patches": _reap(4, cd=6)}),
+    "gravecutter:v28_reap5_cd6_strike2": _kit({"patches": _reap(5, cd=6, strike=2.0)}),
+    "gravecutter:v28_focus": _kit({"patches": _FOCUS}),
+    "gravecutter:v28_focus_reach06": _kit({"patches": _FOCUS}, _reach(0.6)),
+    "gravecutter:v28_reap4_focus": _kit({"patches": _reap(4) + _FOCUS}),
+    # round 2: what the strike is worth without the hunt, and smaller versions of the strike
+    "gravecutter:v28_strike2_noleap": _kit({"patches": _reap(0, strike=2.0)}),
+    "gravecutter:v28_swing2_current": _kit({"patches": _reap(0, strike=2.0, current=True)}),
+    "gravecutter:v28_reap4_strike2_nomark": _kit({"patches": _reap(4, strike=2.0, mark=0.0)}),
+    "gravecutter:v28_reap4_strike15": _kit({"patches": _reap(4, strike=1.5)}),
+    "gravecutter:v28_reap4_cd10_strike2": _kit({"patches": _reap(4, cd=10, strike=2.0)}),
+    "gravecutter:v28_reap3_strike2": _kit({"patches": _reap(3, strike=2.0)}),
+    # round 3: the plainest text (no mark at all), on a second seed set with the round 2 picks
+    "gravecutter:v28_reap4_strike2_plain": _kit({"patches": _reap(4, strike=2.0, mark=None)}),
+    # the chosen kit as it is in the data files (heroes.json v0.2.4, skills.json v0.2.3)
+    "gravecutter:v28_kit": {},
+    # v2.6: replace Gravecutter's raise with mobility (15.4 #3). raised = the v2.5-v2.7 Gravecutter
+    "gravecutter:raised": _kit(_RAISE, {"patches": _V27_CUT}),
+    "gravecutter:noraise": {"patches": _V27_CUT},
+    "gravecutter:noraise_leap3": {"patches": _V27_CUT + _cut_leap(3)},
+    "gravecutter:noraise_leap5": {"patches": _V27_CUT + _cut_leap(5)},
+    "gravecutter:noraise_leap3_cd8": {"patches": _V27_CUT + _cut_leap(3, cd=8)},
+    "gravecutter:raised_leap3": _kit(_RAISE, {"patches": _V27_CUT + _cut_leap(3)}),
     # round 2: a smaller raise (x1.5) with the leap, a mark, and a wider search
-    "gravecutter:p1.5": dict(_P15),
-    "gravecutter:p1.5_leap3": dict(_P15, patches=_cut_leap(3)),
-    "gravecutter:p1.5_leap3_mark": dict(_P15, patches=_cut_leap(3, mark=0.2)),
-    "gravecutter:p1.5_leap3_seek25_mark": dict(_P15, patches=_cut_leap(3, mark=0.2, seek=0.25)),
-    "gravecutter:noraise_leap3_seek25_mark": dict(_NORAISE, patches=_cut_leap(3, mark=0.2, seek=0.25)),
-    "gravecutter:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
-    "gravecutter:hp1.5": {"hp_mult": 1.5},
-    "gravecutter:grim40": {"patches": [{"skill": "grim_focus", "path": "effects.0.add", "set": 0.4},
-                                       {"skill": "grim_focus", "path": "effects.0.when.target_hp_below", "set": 0.5}]},
-    "gravecutter:cut6": {"patches": [{"skill": "final_cut", "path": "trigger.cd_s", "set": 6}]},
+    "gravecutter:p1.5": _kit(_P15, {"patches": _V27_CUT}),
+    "gravecutter:p1.5_leap3": _kit(_P15, {"patches": _V27_CUT + _cut_leap(3)}),
+    "gravecutter:p1.5_leap3_mark": _kit(_P15, {"patches": _V27_CUT + _cut_leap(3, mark=0.2)}),
+    "gravecutter:p1.5_leap3_seek25_mark": _kit(_P15, {"patches": _V27_CUT + _cut_leap(3, mark=0.2, seek=0.25)}),
+    "gravecutter:noraise_leap3_seek25_mark": {"patches": _V27_CUT + _cut_leap(3, mark=0.2, seek=0.25)},
+    # v2.5 screens, run on the v2.4 stats (the v2.8 stats) and the v2.7 Final Cut
+    "gravecutter:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5, "patches": _V27_CUT},
+    "gravecutter:hp1.5": {"hp_mult": 1.5, "patches": _V27_CUT},
+    "gravecutter:grim40": {"patches": _V27_CUT + [{"skill": "grim_focus", "path": "effects.0.add", "set": 0.4},
+                                                  {"skill": "grim_focus", "path": "effects.0.when.target_hp_below", "set": 0.5}]},
+    "gravecutter:cut6": {"patches": _V27_CUT + [{"skill": "final_cut", "path": "trigger.cd_s", "set": 6}]},
     "runebinder:p2.0": {"hp_mult": 2 ** 0.5, "dmg_mult": 2 ** 0.5},
     "runebinder:hp1.5": {"hp_mult": 1.5},
     "runebinder:cd4": {"patches": [{"skill": "rune_chain", "path": "trigger.cd_s", "set": 4}]},
@@ -357,7 +435,7 @@ KIT_VARIANTS = {
                                       {"skill": "rune_chain", "path": "effects.0.steps.0.target.radius", "set": 2}]},
     "nightfang:no_unseen": {"patches": [{"skill": "unseen", "path": "effects", "set": []}]},
     # round 2: bracket the stat fit; Star rune aimed at the weakest enemy in range
-    "gravecutter:p1.75": {"hp_mult": 1.75 ** 0.5, "dmg_mult": 1.75 ** 0.5},
+    "gravecutter:p1.75": {"hp_mult": 1.75 ** 0.5, "dmg_mult": 1.75 ** 0.5, "patches": _V27_CUT},
     "runebinder:p2.5": {"hp_mult": 2.5 ** 0.5, "dmg_mult": 2.5 ** 0.5},
     "runebinder:star_low": {"patches": [STAR_LOW]},
     "runebinder:star_low_p1.5": {"patches": [STAR_LOW], "hp_mult": 1.5 ** 0.5, "dmg_mult": 1.5 ** 0.5},

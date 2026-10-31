@@ -32,12 +32,12 @@
   "ascended:reaping_arc": {
     "n": 250,
     "ends": {
-      "keep": 238,
-      "banner": 12
+      "keep": 246,
+      "banner": 4
     },
-    "win": 0.544,
-    "se": 0.032,
-    "median_s": 409.5
+    "win": 0.552,
+    "se": 0.031,
+    "median_s": 428.6
   },
   "ascended:cutting_wind": {
     "n": 250,
@@ -112,11 +112,11 @@
   "ascended:reaping_arc@seed121000": {
     "n": 500,
     "ends": {
-      "keep": 480,
-      "banner": 20
+      "keep": 474,
+      "banner": 26
     },
-    "win": 0.55,
+    "win": 0.56,
     "se": 0.022,
-    "median_s": 404.5
+    "median_s": 429.6
   }
 }

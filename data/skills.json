@@ -1,6 +1,6 @@
 {
-  "version": "0.2.2",
-  "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them. v0.2.2 (GDD v2.6): flat +10% stat Commons are Rare; Mountain's Wrath 75 -> 60.",
+  "version": "0.2.3",
+  "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them. v0.2.2 (GDD v2.6): flat +10% stat Commons are Rare; Mountain's Wrath 75 -> 60. v0.2.3 (GDD v2.8): Final Cut leaps to the lowest-HP enemy within 4 tiles and strikes it (Gravecutter kit change, GDD 15.4 #3); Reaping Arc strikes 2 targets for 125% each; Death's Door strikes for 300% and executes below 35%.",
   "rarity_budget": {
     "common": "about +5% hero power",
     "rare": "about +10% hero power",
@@ -1935,17 +1935,22 @@
       "rarity": "core",
       "trigger": {
         "type": "cooldown",
-        "cd_s": 12
+        "cd_s": 8
       },
       "target": {
         "type": "lowest_hp_enemy",
         "count": 1,
-        "range_bonus": 0,
-        "filter": {
-          "hp_below": 0.15
-        }
+        "range_bonus": 4
       },
       "effects": [
+        {
+          "type": "leap"
+        },
+        {
+          "type": "damage",
+          "atk": "weapon",
+          "mult": 2.0
+        },
         {
           "type": "execute",
           "below_hp": 0.15
@@ -1958,7 +1963,7 @@
           }
         }
       ],
-      "text": "Every 12 s, execute an enemy in range below 15% HP. A kill resets the cooldown."
+      "text": "Every 8 s, leap to the lowest-HP enemy within 4 tiles and strike it for 200% damage; execute it if it is left below 15% HP. A kill resets the cooldown."
     },
     {
       "id": "reaping_arc",
@@ -1979,18 +1984,18 @@
         {
           "type": "modify_skill",
           "skill": "final_cut",
-          "path": "effects.0.below_hp",
-          "set": 0.2
+          "path": "effects.1.mult",
+          "set": 1.25
         },
         {
           "type": "modify_skill",
           "skill": "final_cut",
-          "path": "target.filter.hp_below",
+          "path": "effects.2.below_hp",
           "set": 0.2
         }
       ],
       "evolves": "final_cut",
-      "text": "Final Cut executes enemies below 20% HP and can execute 2 targets."
+      "text": "Final Cut strikes the 2 lowest-HP enemies in reach for 125% damage each and executes below 20% HP."
     },
     {
       "id": "soul_toll",
@@ -2239,17 +2244,17 @@
         {
           "type": "modify_skill",
           "skill": "final_cut",
-          "path": "effects.0.below_hp",
-          "set": 0.25
+          "path": "effects.1.mult",
+          "set": 3.0
         },
         {
           "type": "modify_skill",
           "skill": "final_cut",
-          "path": "target.filter.hp_below",
-          "set": 0.25
+          "path": "effects.2.below_hp",
+          "set": 0.35
         }
       ],
-      "text": "Final Cut executes targets below 25% HP."
+      "text": "Final Cut strikes for 300% damage and executes targets below 35% HP."
     },
     {
       "id": "chain_storm",

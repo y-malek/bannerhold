@@ -1,6 +1,6 @@
 {
-  "version": "0.2.3",
-  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 4 other classes from Godot core tests (GDD 15.6); Runebinder's v2.5 raise was replaced by a kit change (GDD 15.4 #3). v0.2.2 (GDD v2.6): pools allow 5-6 Common and 3-4 Rare (pool_size, pool_rarity_counts ranges); no Legend home House bonus. v0.2.3 (GDD v2.7): Captain Rook WRD Strong instead of MGT Strong (GDD 15.4 #11).",
+  "version": "0.2.4",
+  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 4 other classes from Godot core tests (GDD 15.6); Runebinder's v2.5 raise was replaced by a kit change (GDD 15.4 #3). v0.2.2 (GDD v2.6): pools allow 5-6 Common and 3-4 Rare (pool_size, pool_rarity_counts ranges); no Legend home House bonus. v0.2.3 (GDD v2.7): Captain Rook WRD Strong instead of MGT Strong (GDD 15.4 #11). v0.2.4 (GDD v2.8): Gravecutter's x1.75 stat raise is replaced by a kit change (Final Cut hunts and strikes; GDD 15.4 #3).",
   "stat_formulas": {
     "max_hp": "10 * VIT",
     "damage_mult": "MGT / 100",
@@ -455,20 +455,20 @@
       },
       "speed": 2.1,
       "level10_target": {
-        "vit": 139,
-        "mgt": 152,
+        "vit": 105,
+        "mgt": 115,
         "wrd": 30,
         "hst": 105
       },
       "stats_l1": {
-        "vit": 113.3,
-        "mgt": 123.9,
+        "vit": 85.6,
+        "mgt": 93.7,
         "wrd": 25.5,
         "hst": 97
       },
       "growth_per_level": {
-        "vit": 2.86,
-        "mgt": 3.12,
+        "vit": 2.16,
+        "mgt": 2.36,
         "wrd": 0.5,
         "hst": 0.89
       },

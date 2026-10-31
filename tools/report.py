@@ -127,7 +127,7 @@ def main():
                         ("edicts", "Edicts (treated side drafts the Edict; target 0 to +10 points)"),
                         ("class_sweep", "Class sweep before the v2.5 class buffs (second hero slot; HP and damage × √p)"),
                         ("legends", "Legends (level 20, home House, vs the same class at level 20; seeds 86000, @seed = another seed set)"),
-                        ("kit_sweep", "Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; the rest were run before the v2.5 buffs"),
+                        ("kit_sweep", "Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; gravecutter:v28_* = the v2.8 Final Cut candidates and the chosen kit (v28_kit) on seeds 300000+, @seed rows of raised/noraise on the v0.4.2 data; the rest were run before the v2.5 buffs"),
                         ("legend_sweep", "Legend stat bonus sweep before the v2.5 Legend cuts (legend@birth:home bonus)"),
                         ("legend_kit", "Legend kit variants (variant@birth:home bonus; normal_1per45 and vit_normal_nova75 on a second seed set; @seed = that seed set). captain_rook @seed rows: the v2.7 diagnosis on Rook's HST + MGT data (v26/v27 = AI styles fixed from the seed on the v2.6 or current rules; GDD 15.4 #11)"),
                         ("match_items", "Items that need full matches"),

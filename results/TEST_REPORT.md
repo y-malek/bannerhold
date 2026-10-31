@@ -64,8 +64,8 @@ Per Elite, for the side that fielded it: paired effect; cost, Hall built, median
 | brightshield@20 | -0.046 | +0.045 | +0.088 | +0.168 |
 | galeblade@10 | -0.052 | +0.074 | +0.129 | +0.262 |
 | galeblade@20 | -0.087 | +0.089 | +0.167 | +0.283 |
-| gravecutter@10 | -0.103 | +0.089 | +0.193 | +0.314 |
-| gravecutter@20 | -0.129 | +0.079 | +0.175 | +0.318 |
+| gravecutter@10 | -0.101 | +0.100 | +0.160 | +0.314 |
+| gravecutter@20 | -0.137 | +0.088 | +0.147 | +0.286 |
 | ironwall@10 | -0.072 | +0.085 | +0.177 | +0.286 |
 | ironwall@20 | -0.109 | +0.099 | +0.166 | +0.286 |
 | lightmender@10 | -0.044 | +0.045 | +0.070 | +0.160 |
@@ -101,16 +101,16 @@ Per Elite, for the side that fielded it: paired effect; cost, Hall built, median
 | tailwind | galeblade | common | +8.9% | +6.1 to +12.2 | +5% | in budget |
 | tempest_dance | galeblade | mythic | +6.9% | +3.9 to +9.9 | +18% | in budget |
 | wind_step | galeblade | common | +4.0% | +2.4 to +5.5 | +5% | in budget |
-| bloodletting | gravecutter | common | +12.1% | +8.6 to +15.5 | +5% | in budget |
-| deaths_door | gravecutter | mythic | +16.4% | +12.5 to +20.4 | +18% | in budget |
-| dread | gravecutter | common | +9.2% | +5.2 to +12.7 | +5% | in budget |
-| grim_edge | gravecutter | common | +10.8% | +7.2 to +14.1 | +5% | in budget |
-| hardened | gravecutter | rare | +9.6% | +6.6 to +12.2 | +10% | in budget |
-| harvest | gravecutter | rare | +14.5% | +11.5 to +17.6 | +10% | in budget |
-| marked_for_death | gravecutter | rare | +6.1% | +2.3 to +9.9 | +10% | in budget |
-| quick_cut | gravecutter | common | +3.2% | +0.4 to +6.0 | +5% | in budget |
-| scent_of_blood | gravecutter | common | +3.6% | -0.1 to +7.3 | +5% | in budget |
-| widow_maker | gravecutter | rare | +15.0% | +11.8 to +18.2 | +10% | in budget |
+| bloodletting | gravecutter | common | +8.1% | +3.4 to +14.6 | +5% | in budget |
+| deaths_door | gravecutter | mythic | +17.2% | +11.0 to +22.6 | +18% | in budget |
+| dread | gravecutter | common | +5.1% | +0.9 to +9.3 | +5% | in budget |
+| grim_edge | gravecutter | common | +3.7% | -0.7 to +8.2 | +5% | in budget |
+| hardened | gravecutter | rare | +8.8% | +4.1 to +15.7 | +10% | in budget |
+| harvest | gravecutter | rare | +9.4% | +6.4 to +14.1 | +10% | in budget |
+| marked_for_death | gravecutter | rare | +4.8% | -0.2 to +9.8 | +10% | in budget |
+| quick_cut | gravecutter | common | +11.0% | +4.8 to +20.5 | +5% | in budget |
+| scent_of_blood | gravecutter | common | +0.7% | -2.1 to +3.5 | +5% | in budget |
+| widow_maker | gravecutter | rare | +17.5% | +8.3 to +26.2 | +10% | in budget |
 | brace | ironwall | common | +7.3% | +5.4 to +9.2 | +5% | in budget |
 | heavy_swing | ironwall | common | +12.5% | +9.7 to +15.4 | +5% | in budget |
 | iron_skin | ironwall | common | +5.0% | +3.4 to +6.5 | +5% | in budget |
@@ -172,8 +172,8 @@ Summary: harmful: 1, in budget: 76, too weak: 3
 | wide_call | brightshield | ascended | +3.1% | -0.4 to +6.5 |  |  |
 | cutting_wind | galeblade | ascended | +22.7% | +18.1 to +28.0 |  |  |
 | whirlwind | galeblade | ascended | +27.1% | +21.2 to +33.0 |  |  |
-| reaping_arc | gravecutter | ascended | +10.0% | +6.5 to +13.0 |  |  |
-| soul_toll | gravecutter | ascended | +11.7% | +9.1 to +14.2 |  |  |
+| reaping_arc | gravecutter | ascended | +19.2% | +10.9 to +26.4 |  |  |
+| soul_toll | gravecutter | ascended | +17.7% | +11.3 to +23.5 |  |  |
 | iron_storm | ironwall | ascended | +21.2% | +16.6 to +26.2 |  |  |
 | iron_verdict | ironwall | ascended | +13.3% | +10.2 to +16.4 |  |  |
 | bright_ring | lightmender | ascended | +20.6% | +16.6 to +25.1 |  |  |
@@ -271,10 +271,10 @@ Summary: no budget: 22, harmful: 2
 | second:galeblade | 46.7% | 2.9 | -3.3 | 431 |
 | second:lightmender | 45.7% | 2.9 | -4.3 | 432 |
 | second:runebinder | 45.7% | 2.9 | -4.3 | 442 |
-| second:gravecutter | 44.0% | 2.9 | -6.0 | 429 |
+| second:gravecutter | 53.7% | 2.9 | +3.7 | 438 |
 | second:stormwright | 51.0% | 2.9 | +1.0 | 438 |
 | first:brightshield | 52.3% | 2.9 | +2.3 | 442 |
-| first:gravecutter | 49.0% | 2.9 | -1.0 | 435 |
+| first:gravecutter | 43.3% | 2.9 | -6.7 | 435 |
 | first:galeblade | 53.3% | 2.9 | +3.3 | 439 |
 
 ## Hero level gap (treated side's heroes at level L, other side level 10)
@@ -369,7 +369,7 @@ Boons used per match: treated 3.3, control 2.2.
 | legend:captain_rook@seed240000 | 57.8% | 2.5 | +7.8 | 414 |
 | legend:captain_rook@seed250000 | 59.5% | 2.5 | +9.5 | 411 |
 
-## Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; the rest were run before the v2.5 buffs
+## Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; gravecutter:v28_* = the v2.8 Final Cut candidates and the chosen kit (v28_kit) on seeds 300000+, @seed rows of raised/noraise on the v0.4.2 data; the rest were run before the v2.5 buffs
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
@@ -408,6 +408,31 @@ Boons used per match: treated 3.3, control 2.2.
 | gravecutter:p1.5_leap3_mark | 45.3% | 2.5 | -4.7 | 426 |
 | gravecutter:p1.5_leap3_seek25_mark | 46.5% | 2.5 | -3.5 | 428 |
 | gravecutter:noraise_leap3_seek25_mark | 41.0% | 2.5 | -9.0 | 415 |
+| gravecutter:v28_reap4@seed300000 | 36.0% | 2.4 | -14.0 | 429 |
+| gravecutter:v28_reap4_light@seed300000 | 36.7% | 2.4 | -13.3 | 436 |
+| gravecutter:v28_reap4_strike2@seed300000 | 56.8% | 2.5 | +6.8 | 442 |
+| gravecutter:v28_reap4_cd6@seed300000 | 41.7% | 2.5 | -8.3 | 420 |
+| gravecutter:v28_reap5_cd6_strike2@seed300000 | 60.8% | 2.4 | +10.8 | 438 |
+| gravecutter:v28_focus@seed300000 | 36.5% | 2.4 | -13.5 | 420 |
+| gravecutter:v28_focus_reach06@seed300000 | 35.2% | 2.4 | -14.8 | 420 |
+| gravecutter:v28_reap4_focus@seed300000 | 43.8% | 2.5 | -6.2 | 429 |
+| gravecutter:raised@seed300000 | 47.5% | 2.5 | -2.5 | 434 |
+| gravecutter:noraise@seed300000 | 29.5% | 2.3 | -20.5 | 425 |
+| gravecutter:v28_strike2_noleap@seed300000 | 36.0% | 2.4 | -14.0 | 427 |
+| gravecutter:v28_swing2_current@seed300000 | 35.5% | 2.4 | -14.5 | 417 |
+| gravecutter:v28_reap4_strike2_nomark@seed300000 | 52.2% | 2.5 | +2.2 | 436 |
+| gravecutter:v28_reap4_strike15@seed300000 | 52.5% | 2.5 | +2.5 | 434 |
+| gravecutter:v28_reap4_cd10_strike2@seed300000 | 48.2% | 2.5 | -1.8 | 436 |
+| gravecutter:v28_reap3_strike2@seed300000 | 52.5% | 2.5 | +2.5 | 434 |
+| gravecutter:v28_reap4_strike2_plain@seed300000 | 47.2% | 2.5 | -2.8 | 435 |
+| gravecutter:v28_reap4_strike2_nomark@seed310000 | 52.2% | 2.5 | +2.2 | 434 |
+| gravecutter:v28_reap4_strike15@seed310000 | 53.7% | 2.5 | +3.7 | 436 |
+| gravecutter:v28_reap4_cd10_strike2@seed310000 | 52.0% | 2.5 | +2.0 | 434 |
+| gravecutter:v28_reap4_strike2_plain@seed310000 | 48.7% | 2.5 | -1.3 | 432 |
+| gravecutter:raised@seed310000 | 50.2% | 2.5 | +0.2 | 424 |
+| gravecutter:v28_kit@seed300000 | 47.5% | 2.5 | -2.5 | 435 |
+| gravecutter:v28_kit@seed320000 | 52.5% | 2.5 | +2.5 | 430 |
+| gravecutter:raised@seed320000 | 45.5% | 2.5 | -4.5 | 413 |
 
 ## Legend stat bonus sweep before the v2.5 Legend cuts (legend@birth:home bonus)
 
@@ -496,14 +521,14 @@ Boons used per match: treated 3.3, control 2.2.
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
 | skill:siege_breaker | 51.0% | 0.8 | +1.0 | 423 |
-| ascended:soul_toll | 58.0% | 3.1 | +8.0 | 408 |
+| ascended:soul_toll | 58.8% | 3.1 | +8.8 | 430 |
 | relic:banner_sash | 61.2% | 3.1 | +11.2 | 439 |
 | relic:kings_purse | 58.0% | 3.1 | +8.0 | 448 |
 | relic:lucky_coin | 60.0% | 3.1 | +10.0 | 442 |
 | relic:wardstone | 58.4% | 3.1 | +8.4 | 435 |
 | skill:rebirth | 50.8% | 3.2 | +0.8 | 442 |
 | skill:taunting_roar | 59.2% | 3.1 | +9.2 | 450 |
-| ascended:soul_toll@seed121000 | 54.0% | 2.2 | +4.0 | 404 |
+| ascended:soul_toll@seed121000 | 54.4% | 2.2 | +4.4 | 434 |
 
 ## Arena-limited effects, re-tested in full matches
 
@@ -512,7 +537,7 @@ Boons used per match: treated 3.3, control 2.2.
 | skill:unbroken | 50.8% | 3.2 | +0.8 | 448 |
 | skill:stand_firm | 51.2% | 3.2 | +1.2 | 445 |
 | skill:riposte+light_feet | 54.4% | 3.2 | +4.4 | 422 |
-| ascended:reaping_arc | 54.4% | 3.2 | +4.4 | 410 |
+| ascended:reaping_arc | 55.2% | 3.1 | +5.2 | 429 |
 | ascended:cutting_wind | 57.2% | 3.1 | +7.2 | 409 |
 | ascended:whirlwind | 54.0% | 3.2 | +4.0 | 431 |
 | skill:lightning_rod | 56.4% | 3.1 | +6.4 | 440 |
@@ -520,7 +545,7 @@ Boons used per match: treated 3.3, control 2.2.
 | ascended:wide_call | 57.6% | 3.1 | +7.6 | 441 |
 | relic:dawnstar_locket@ironwall | 50.0% | 3.2 | +0.0 | 445 |
 | relic:owl_feather@lightmender | 41.6% | 3.1 | -8.4 | 438 |
-| ascended:reaping_arc@seed121000 | 55.0% | 2.2 | +5.0 | 404 |
+| ascended:reaping_arc@seed121000 | 56.0% | 2.2 | +6.0 | 430 |
 
 ## Conclave rules (both sides, full table)
 
