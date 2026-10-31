@@ -66,7 +66,7 @@ func _init(p_idx: int, p_fk: String, p_f: Dictionary, p_lane: int) -> void:
 	p_rage_per = p.get("per_missing", 0)
 	stats = {"towers_built": 0, "vanguard_deaths": 0, "buyouts": 0, "wrathfall_used": 0,
 			"gate_lost": 0, "hero_kills": 0, "armory_levels": 0, "elite_hall_built": 0,
-			"mints_built": 0, "boons_used": 0, "hero_deaths": 0}
+			"mints_built": 0, "second_mint_s": -1, "boons_used": 0, "hero_deaths": 0}  # second_mint_s: -1 = never
 
 
 func pos(local_x: int) -> int:

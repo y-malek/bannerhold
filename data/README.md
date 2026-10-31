@@ -196,7 +196,9 @@ Some rules make a contract impossible (for example, Mint Ban and Mint Master). T
 
 A condition is `{"stat", "op", "value"}`. `op` is one of `<`, `<=`, `==`, `>=`, `>`. The game records these stats after each match:
 
-`towers_built`, `vanguard_deaths`, `win_reason` (`keep`/`banner`/`verdict`), `match_time_s`, `banner_points`, `wrathfall_used`, `buyouts`, `gate_lost`, `hero_kills`, `armory_levels`, `elite_hall_built`, `faction` (a faction ID or `"sponsor"`), `keep_hp_pct_end`, `mints_built`, `boons_used`.
+`towers_built`, `vanguard_deaths`, `win_reason` (`keep`/`banner`/`verdict`), `match_time_s`, `banner_points`, `wrathfall_used`, `buyouts`, `gate_lost`, `hero_kills`, `armory_levels`, `elite_hall_built`, `faction` (a faction ID or `"sponsor"`), `keep_hp_pct_end`, `mints_built`, `second_mint_s`, `boons_used`.
+
+`second_mint_s` is the match time in whole seconds when the side built its 2nd Mint, and −1 if it never did. A contract that tests it must also require `mints_built >= 2`, so a side with no Mints cannot meet it; the validator checks this, and that the value is not below `economy.mint.unlock_s`.
 
 ## What the validator checks
 

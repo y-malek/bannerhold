@@ -337,6 +337,8 @@ func _command(side_i: int, type: String, arg) -> bool:
 				return false
 			s.mints += 1
 			s.stats["mints_built"] += 1
+			if s.stats["mints_built"] == 2:
+				s.stats["second_mint_s"] = t / 1000
 		"armory":
 			var lvl: int = s.armory[arg]
 			if t < d.armory_unlock or lvl >= d.armory_costs.size() or not _pay(s, d.armory_costs[lvl]):

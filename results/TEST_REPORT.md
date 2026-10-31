@@ -586,7 +586,7 @@ Win rate of the first style. Rows without @seed use the v2.6 economy rules, and 
 | elite_showcase | 0.0% | 0.0% |
 | flying_colors | 0.0% | 0.0% |
 | iron_keep | 17.8% | 35.6% |
-| mint_master | 31.0% | 62.0% |
+| mint_master | 16.3% | 32.6% |
 | short_work | 6.5% | 13.0% |
 | crowd_pleaser | 37.9% |  |
 
