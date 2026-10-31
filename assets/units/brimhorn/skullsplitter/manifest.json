@@ -1,0 +1,66 @@
+{
+ "asset_id": "unit.brimhorn.skullsplitter",
+ "name": "Skullsplitter",
+ "faction": "brimhorn",
+ "category": "troop_t2",
+ "canvas": [
+  32,
+  32
+ ],
+ "visible_bounds": [
+  2,
+  0,
+  30,
+  29
+ ],
+ "world_size_wu": [
+  1.88,
+  1.81
+ ],
+ "height_h": 1.2,
+ "footprint": [
+  1.0,
+  0.5
+ ],
+ "anchor": [
+  16,
+  29
+ ],
+ "palette": "brimhorn",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "ember"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "e6e15d1c-97d7-5a2a-8dc0-ec711262b121",
+  "job_id": "9eb59a68-1b2c-4f6f-ad4b-aadf4e401b02",
+  "generations_charged": 5,
+  "style_reference": "east rotation of PixelLab v3 character 6d08eff9-1056-4b70-a177-7dae559f0550 (2 generations), colours ignored",
+  "style_character_id": "6d08eff9-1056-4b70-a177-7dae559f0550",
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "9eb59a68-1b2c-4f6f-ad4b-aadf4e401b02"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the brimhorn subset of BLK-NX64. Visible 30x29 px; team slot 6.7 % of pixels (target 8-15 %); 52 orphan pixels and 171 interior outline-colour pixels left for the hand pass. Feet sit -4.1 px from the anchor x (the pose is wider than the canvas allows). 4 px clipped at the canvas edge. Not yet reviewed by the owner."
+  }
+ ],
+ "integration_status": "none"
+}

@@ -302,8 +302,13 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
     w("**Status rule.** A status comes only from the asset's own `manifest.json` (`review_status`). An image without a manifest "
       "shows as *unreviewed*. Stages: " + " → ".join(LABEL[s] for s in STAGES) + ".")
     w("")
-    w("**Today (2026-10-31): no game art exists in the repository.** `assets/` holds only palettes and specs; `view/` does not exist. "
-      "Every launch asset below is *Not started*. The four concept PNGs in the repository root are mood images, not assets (ART_BIBLE.md 1.4).")
+    started = [e["id"] for e in list(ents.values()) + structs if status_of(e) != LABEL["not_started"]]
+    if started:
+        w(f"**Started: {len(started)} assets** ({', '.join(started)}); every other launch asset below is *Not started*. "
+          "The four concept PNGs in the repository root are mood images, not assets (ART_BIBLE.md 1.4).")
+    else:
+        w("**No game art exists in the repository yet.** Every launch asset below is *Not started*. "
+          "The four concept PNGs in the repository root are mood images, not assets (ART_BIBLE.md 1.4).")
     w("")
 
     units = {i: e for i, e in ents.items() if e["cat"] not in ("hero", "legend")}

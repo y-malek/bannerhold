@@ -1,0 +1,67 @@
+{
+ "asset_id": "legend.goldbanner.captain_rook",
+ "name": "Captain Rook",
+ "faction": "goldbanner",
+ "category": "legend",
+ "canvas": [
+  64,
+  64
+ ],
+ "visible_bounds": [
+  24,
+  34,
+  27,
+  27
+ ],
+ "world_size_wu": [
+  1.69,
+  1.69
+ ],
+ "height_h": 1.05,
+ "footprint": [
+  0.9,
+  0.45
+ ],
+ "anchor": [
+  32,
+  61
+ ],
+ "palette": "goldbanner",
+ "palette_exceptions": [],
+ "unique_colors": 17,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "gale",
+  "coin"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "19e9a181-9c4a-57af-a04d-be3e1c9f87ce",
+  "job_id": "05dcfa52-8538-474e-b87d-1f0724df8fb9",
+  "generations_charged": 5,
+  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "05dcfa52-8538-474e-b87d-1f0724df8fb9"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the goldbanner subset of BLK-NX64. Visible 27x27 px; team slot 2.2 % of pixels (target 8-15 %); 47 orphan pixels and 53 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  }
+ ],
+ "integration_status": "none"
+}

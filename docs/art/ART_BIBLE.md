@@ -3,7 +3,7 @@
 **Version:** 1.1
 **Date:** 2026-10-31
 **Covers:** GDD v2.9, `data/` as of commit `3de16a2` (no data changes)
-**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. Golden sprites wait on PixelLab (Appendix B #9).
+**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; six of the seven golden master stills are generated and wait for the owner's review (C.6). The Squire Hall and all animations wait on more PixelLab generations (Appendix B #13).
 
 This is the central visual-production reference for Bannerhold. The GDD stays the design reference; `data/` stays the source of truth for numbers. When this document and the GDD disagree, the disagreement is listed in [AUDIT.md](AUDIT.md) and in Appendix B until the owner decides.
 
@@ -1029,7 +1029,18 @@ No separate `characters/`, `elites/` or `siege/` folders: they would duplicate `
 
 ### 21.1 Tools
 
-PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters and skeletons, low top-down view. **PixelLab MCP was not connected in this session**, so no tool schema was inspected and nothing was generated. Before Phase 3: connect it, read its current tool schemas, confirm frame limits per canvas size and the commercial terms (GDD 14.1 risks).
+PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters and skeletons, low top-down view. **PixelLab MCP was connected on 2026-10-31** (`claude mcp add pixellab https://api.pixellab.ai/mcp -t http`, local scope, token in the user's config, never in the repository). Its 103 tool schemas were read. What they and the first golden masters showed:
+
+| Finding | Consequence |
+|---|---|
+| BLK-NX64 has no neutral grey (4.3). Snapping PixelLab's normal output to the palette afterwards turned grey steel teal and ivory peach, on the faction subset and on the full master palette alike | Masters are generated **palette-locked**: `create_image_pro_flash` with `palette` = the faction subset that `check_sprites.py` allows (team A ramp included) and `max_colors` = the tier budget. The model then draws with those colours (Appendix B #10) |
+| Pro Flash fills about 96 % of its canvas height; v3 characters about 92-94 % of `size` | The PixelLab canvas is chosen from the spec's visible height, not from the sprite canvas (8.2): Squire 24 for 23 px, Colossus 56×60 for 58 px. `tools/art/import_pixellab.py` then pads to the spec canvas |
+| Costs: v3 character 2 generations up to 88 px (8 directions, no palette); Pro Flash image 5 up to 96 px; making a Pro Flash image an animatable character later bills only its rotations (1 at 48 px); v3 animation `ceil(w·h·frames / 65536)` per direction | A golden master costs 5; turning it into a character and animating one direction costs about 1 per animation at 64 px |
+| Custom animation (v3 mode) takes 4-16 frames with w·h·frames ≤ 8·256·256, so 16 frames fit up to about 180 px | GDD 13.2's "4 frames above 64 px" no longer holds for the current tools (Appendix B #12) |
+| `create_character` v3 without a reference draws humanoids only; quadruped templates are bear, cat, dog, horse, lion (no elephant) | The War Mammoth was made as a Pro Flash image; it can become an object (`create_object_pro_flash` from `source_image_id`, free for one direction) and use `animate_object` |
+| Trial plan: 40 generations, one job at a time. The daily bonus did not cover Pro Flash | Not enough for the golden sample's animations (Appendix B #13) |
+
+Not checked: the commercial terms (GDD 14.1 risks). Only the owner can accept them.
 
 ### 21.2 Pipeline per asset
 
@@ -1166,11 +1177,15 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 6 | Brimhorn are human war-clans (not orcs or dwarves) | Yes (6.4) | Approved, GDD 7.5 |
 | 7 | Mark the reference pack's faction palettes and the concept images as superseded mood references | Yes (1.4, 4.7) | Approved, GDD 13.5 |
 | 8 | Proposed faction priority (6.7) | A: Tideborn, Deepforge, Primal Conclave, Jade Shogunate | Approved, GDD 7.8 (as proposals) |
-| 9 | Connect PixelLab MCP before Phase 3 | Required for the golden sample | Open: not connected on 2026-10-31. Only you can connect it |
+| 9 | Connect PixelLab MCP before Phase 3 | Required for the golden sample | Done 2026-10-31 (local config); schemas read (21.1). Commercial terms still to be checked by you |
+| 10 | Generate masters palette-locked (Pro Flash with the faction palette) instead of "quantize in cleanup" (21.2 step 4) | Yes: snapping afterwards cannot work on a palette without greys (21.1); keep `check_sprites.py --fix` only for hand-made art | Proposed |
+| 11 | Skullsplitter: the cleaver held forward is 30 px wide, more than the 32×32 canvas allows with the feet on the anchor (the feet sit 4 px behind it, and the helm's top row is clipped) | Keep 32×32 and redraw the idle with the cleaver upright or on the shoulder; give the attack a 48×48 canvas only if the swing needs it (as the Pikeman) | Proposed |
+| 12 | GDD 13.2: "PixelLab Pro text animation gives 4 frames at 65-128 px", so the Trebuchet and War Mammoth get hand in-betweens | Test v3 animation (16 frames fit at 96 px, 21.1) on the War Mammoth before planning hand in-betweens; GDD edit only after the test | Proposed |
+| 13 | PixelLab plan: the trial's 40 generations are spent (38 used: 8 on v3 calibration and style references, 30 on the six masters) | A paid plan before the rest of the golden sample. Estimate for one direction: Squire Hall 5 plus its damage states about 15, re-rolls of Boneling, Skullsplitter and Colossus 15, rotations about 6, animations about 40 (32 clips, the Mammoth's at 2 each); about 80 without retries, about 200 at GDD 14.1's ×2.5 | Open: your decision |
 
 ## Appendix C. Phase 3 status (golden sample)
 
-**Started 2026-10-31.** The rendering pipeline is proven in Godot with stand-ins. The golden sprites themselves wait on PixelLab (Appendix B #9).
+**Started 2026-10-31.** The rendering pipeline is proven in Godot, first with stand-ins, then with six generated master stills (C.6). The Squire Hall and the animations wait on PixelLab generations (Appendix B #13).
 
 ### C.1 The golden sample (GDD 16.3)
 
@@ -1192,6 +1207,9 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | `tests/art_lab/art_lab.gd` | Renders the sample the way the view will: a node at the sim position, the sprite offset by its anchor, the enemy mirrored by a parent scale of −1, a Y-sorted lane, the team shader. Captures 640×360 with imported textures, 640×360 with raw PNGs, and 640×400 (Deck) |
 | `tests/art_lab/lab_layout.json`, `tests/art_lab/fixtures/` | Placements at sim melee range and the stand-in sprites (blockouts with team codes), written by `tools/art/make_art_lab.py` |
 | `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel |
+| `tools/art/import_pixellab.py` | Raw PixelLab sprite → first-pass frame on the spec canvas: palette snap, colour budget, outline, team codes, feet on the anchor; reports what the hand pass must fix |
+| `tools/art/make_golden_review.py` | `docs/art/golden_sample/review_masters.png` (blockout, team A, team B, silhouette at 1× and 4×) and a copy of the art lab frame |
+| `assets/units/…`, `assets/legends/captain_rook/` | The six masters: `master.png`, `manifest.json`, `prompt.md`, and `source/` (raw PixelLab output and style reference, ignored by Godot) |
 
 ```bash
 python tools/art/make_art_lab.py
@@ -1219,6 +1237,7 @@ python tools/art/verify_art_lab.py
 | Team swap | Team A and team B ramps both present (369 and 228 pixels); a composite with the teams swapped does not match, so the check can fail |
 | Mirroring around the anchor, Y-sort, nearest filtering | Covered by the pixel match |
 | ×2 and ×3 previews | Written by nearest-neighbour upscaling of the logical frame. This is not a capture of the scaled window |
+| Rerun with the six generated masters (Squire Hall still a stand-in) | All three captures pixel-identical to the composite, every pixel a master colour, team code intact after import |
 
 **Appendix B #5 (team slot):** the alpha-coded mask works in the prototype. Recommendation: adopt it, subject to the atlas test.
 
@@ -1231,7 +1250,24 @@ python tools/art/verify_art_lab.py
 
 ### C.5 Not done yet
 
-- The golden sprites and their animations: PixelLab is not connected.
+- The Squire Hall master, every animation, and the PixelLab characters and skeletons built from the masters (Appendix B #13).
+- The hand pass on the six masters (C.6) and the owner's review at 1×.
 - Three hero ability presentations, projectiles, impacts and status effects (Phase 4).
 - The atlas test, the hero ground ring and nameplate, shadows at `draw_cx`.
 - A look at 1× on the Steam Deck hardware, and a capture of the scaled window on PC.
+
+### C.6 Golden master stills (2026-10-31, status `generated`)
+
+East-facing stills, palette-locked to each faction's subset of BLK-NX64 (21.1), imported with `import_pixellab.py`. The review sheet is `docs/art/golden_sample/review_masters.png`; the art lab frame with them is `docs/art/golden_sample/art_lab_640x360.png`. None is reviewed by the owner yet.
+
+| Asset | PixelLab → spec canvas | Visible (spec) | Colours (budget) | Team slot | `check_sprites.py` | Assessment and hand pass |
+|---|---|---|---|---|---|---|
+| Squire | 24×24 → 32×32 | 20×23 (16×23) | 10 (14) | 5.7 %, the shield face | 57 orphans (troop limit 6) | Strong: wide-brim kettle hat, face, ivory surcoat, kite shield held forward. Turned slightly toward the camera. Hand pass: orphans, a wider team stripe |
+| Boneling | 20×20 → 32×32 | 18×18 (13×17) | 11 (14) | 1.5 %: fails the team test | 26 orphans | Weak: the bone is drawn partly in rot olive (#919B45) with a checker pattern (2.4 bans dithering on troops). Re-roll, or recolour to the `bone` ramp and paint the waist rag |
+| Captain Rook | 28×28 → 64×64 | 27×27 (18×27, rapier extended) | 17 (22) | 2.2 %: fails the team test | OK | Strong: magenta plume, crimson coat, rapier lunge. Hand pass: sash and coat lining as the team slot |
+| Skullsplitter | 32×32 → 32×32 | 30×29 (19×29) | 12 (16) | 6.7 %, the sash | 52 orphans | Mixed: the ember-edged cleaver reads; the curled ram horns (its hook) did not survive, and the shoulder plate reads as a face. The cleaver is too wide for the canvas (Appendix B #11). The v3 reference in `source/style_reference.png` has the better horns |
+| Bone Colossus | 56×60 → 64×64 | 53×52 (40×58) | 11 (18) | 5.2 %, the hanging cloth | OK | Strong: fused ribcage, small skull, fists forward. 6 px short of 2.8 H (it is 2.55 H, inside the golem range). Re-roll 64 px high, or accept and update the spec |
+| War Mammoth | 64×52 → 96×96 | 60×51 (62×50) | 11 (16) | 9.2 %, the banner | OK | Strong: howdah with two horned riders, banner, long tusks, tusk tips on the front anchor (`--front-x 76`). Tusks are ivory with ember tips, not iron caps; check the banner emblem mirrored |
+| Squire Hall | | | | | | Not generated: the trial ran out (Appendix B #13). The lab still uses its blockout |
+
+Every master also uses the outline colour for inner lines (33-214 px each), where 2.2 asks for the darkest colour of the local ramp: a hand-pass item. Each folder's `prompt.md` records the exact call; `manifest.json` records the PixelLab image and job IDs.

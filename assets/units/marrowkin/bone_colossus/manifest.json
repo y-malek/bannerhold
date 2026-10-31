@@ -1,0 +1,67 @@
+{
+ "asset_id": "unit.marrowkin.bone_colossus",
+ "name": "Bone Colossus",
+ "faction": "marrowkin",
+ "category": "elite",
+ "canvas": [
+  64,
+  64
+ ],
+ "visible_bounds": [
+  11,
+  9,
+  53,
+  52
+ ],
+ "world_size_wu": [
+  3.31,
+  3.25
+ ],
+ "height_h": 2.8,
+ "footprint": [
+  2.4,
+  1.0
+ ],
+ "anchor": [
+  44,
+  61
+ ],
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "bone_burst",
+  "siege_slam"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "a92be8b2-aee3-55b1-8682-6f538996e2aa",
+  "job_id": "1bd259c3-6d42-4814-b0fd-37dc19a80d06",
+  "generations_charged": 5,
+  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "1bd259c3-6d42-4814-b0fd-37dc19a80d06"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the marrowkin subset of BLK-NX64. Visible 53x52 px; team slot 5.2 % of pixels (target 8-15 %); 281 orphan pixels and 214 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  }
+ ],
+ "integration_status": "none"
+}

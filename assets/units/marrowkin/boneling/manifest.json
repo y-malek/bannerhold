@@ -1,0 +1,67 @@
+{
+ "asset_id": "unit.marrowkin.boneling",
+ "name": "Boneling",
+ "faction": "marrowkin",
+ "category": "troop_t1",
+ "canvas": [
+  32,
+  32
+ ],
+ "visible_bounds": [
+  11,
+  11,
+  18,
+  18
+ ],
+ "world_size_wu": [
+  1.12,
+  1.12
+ ],
+ "height_h": 0.75,
+ "footprint": [
+  0.6,
+  0.3
+ ],
+ "anchor": [
+  16,
+  29
+ ],
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "rot",
+  "raise"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "9ade7382-c727-51b2-ae0a-46d3d94915f2",
+  "job_id": "3b7bb880-4976-4d7a-a6b2-3d099c046914",
+  "generations_charged": 5,
+  "style_reference": "east rotation of PixelLab v3 character 4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206 (2 generations), colours ignored",
+  "style_character_id": "4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206",
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "3b7bb880-4976-4d7a-a6b2-3d099c046914"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the marrowkin subset of BLK-NX64. Visible 18x18 px; team slot 1.5 % of pixels (target 8-15 %); 25 orphan pixels and 33 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  }
+ ],
+ "integration_status": "none"
+}
