@@ -67,6 +67,8 @@ None of these were changed when the audit was written. On 2026-10-31 the owner a
 | D21 | Brief scale table | "Orcs 1.10-1.35×" could read as Brimhorn | Brimhorn are human war-clans; orcs are the proposed Redmaw |
 | D22 | Data | Wyvern Rider, Sun Seraph and others hover, but the sim has no flight | Hover is visual only, with a fixed ground shadow |
 | D23 | GDD 13.2 vs PixelLab MCP (2026-10-31) | "4 frames above 64 px"; the current custom animation takes 4-16 frames up to about 180 px | Test on the War Mammoth before planning hand in-betweens (ART_BIBLE Appendix B #12) |
+| D24 | GDD 0.9 #7, 13.1, 13.5 #2 vs the owner's new direction (2026-10-31) | "The master palette is BLK-NX64 (64 colours)", outline #12173D; the proposal is guildhall-256 with outline #101E39 | ART_BIBLE Appendix B #14; GDD edit only after approval |
+| D25 | GDD 12.2 vs the owner's new direction (2026-10-31) | "The game renders the world at a small logical resolution and scales it by an integer"; the proposal draws the world at the screen's resolution and keeps only the art at an integer scale | ART_BIBLE Appendix B #15; GDD wording after the art-lab test |
 
 ## 5. Existing palette usage
 
@@ -85,4 +87,7 @@ The game has no art, so no palette is in use. The only palettes in the project's
 | R7 | `Sprite2D.flip_h` breaks off-centre anchors | Mirror with a parent `Node2D` scale (ART_BIBLE 11.6) |
 | R8 | UI text at native resolution and pixel frames at integer scale may misalign on odd sizes | Lay out UI in logical pixels; text boxes snap to the scale factor |
 | R9 | Hero readability at human size in big fights | Ground ring, nameplate, motion, class colour (ART_BIBLE 7.4); validate in the crowd test |
-| R10 | Found in Phase 3: generated art snapped to BLK-NX64 afterwards loses its look (no neutral grey: steel turns teal, ivory peach) | Generate palette-locked (ART_BIBLE 21.1, Appendix B #10) |
+| R10 | Found in Phase 3: generated art snapped to BLK-NX64 afterwards loses its look (no neutral grey: steel turns teal, ivory peach) | Generate palette-locked (ART_BIBLE 21.1, Appendix B #10); a palette with greys removes the risk (Appendix B #14) |
+| R11 | Translucent and additive effects (Appendix B #16) add overdraw, and 23.2 assumes opaque art; pixelfx's torch lights most of its own canvas | Profile 360 units on the Deck before the rule is final; keep the 23.3 caps; light only where #16 allows |
+| R12 | Snapping animation frames to a 256-colour palette can flip a colour from one frame to the next | Snap each frame to its master frame's own colours (Appendix B #14 b) |
+| R13 | pixelfx is young (v0.3.0, last pushed 2026-10-31) and may change under us | Pin the commit; vendor only `src/core` and the effects in use, with its LICENSE and NOTICE |
