@@ -750,8 +750,10 @@ def cmd_career(a):
 # ------------------------------------------------------------------ economy and Breach (GDD 15.4 #5, #6)
 STYLE_PAIRS = [("greed", "balanced"), ("greed", "rush"), ("rush", "balanced")]
 # balance_patches for each variant (same format as Conclave rule patches)
+# (v2.7: Mints no longer use a build tile; results from v2.6 rules are kept in economy.json as "v2.6 <name>")
 ECON_VARIANTS = {
     "base": [],
+    "mint_tile": [{"path": "economy.mint.uses_build_tile", "set": True}],
     "mint_no_tile": [{"path": "economy.mint.uses_build_tile", "set": False}],
     "mint_untaxed": [{"path": "economy.mint.taxed", "set": False}],
     "mint_90s": [{"path": "economy.mint.unlock_s", "set": 90}],
@@ -811,6 +813,94 @@ def cmd_economy(a):
         for k, v in old[name]["pairs"].items():
             print(f"    {k:22} {v['win']:.3f} ±{v['se']:.3f}")
     save("economy", old)
+
+
+# Style arrays in the core/architect_ai.gd STYLES layout, for the 15.4 #5 diagnosis (a setup may pass an array).
+STYLE_KEYS = ["barracks", "up", "up_t", "siege", "siege_t", "sanctum", "sanctum_t", "mint"]
+S_BAL = [1000, 900, 150000, 800, 180000, 900, 100000, 600]
+S_RUSH = [1000, 1100, 100000, 1000, 140000, 500, 160000, 0]
+S_GREED26 = [900, 800, 200000, 700, 220000, 700, 120000, 1300]    # economy-first before v2.7 ("greed_v26")
+
+
+def style(base, **kw):
+    s = list(base)
+    for k, v in kw.items():
+        s[STYLE_KEYS.index(k)] = v
+    return s
+
+
+S_G100 = style(S_GREED26, up=1100, up_t=100000)
+
+
+def _gb_contract(cost):
+    return [{"path": f"factions.goldbanner.lines.{i}.oath.cost", "set": cost} for i in range(4)]
+
+
+def _p(key, val):
+    return [{"path": key, "set": val}]
+
+
+# The v2.6 rules and data that v2.7 changed (Mints on a build tile, Goldbanner Contracts 90 g, Storm Harpooner 37),
+# on top of the current data
+V26 = (_p("economy.mint.uses_build_tile", True) + _gb_contract(90)
+       + _p("factions.brimhorn.units.storm_harpooner.dmg", 37.0))
+NO_TILE = _p("economy.mint.uses_build_tile", False)
+ECON_VARIANTS["v26_rules"] = V26     # the current AI styles on the v2.6 economy rules
+# name: (style A, style B, balance_patches, first seed). A's win rate; mirror matches as in `economy`.
+ECON_ABLATIONS = {
+    # v2.6 rules: what rush gains from each part of its style (seeds 140000)
+    "rush vs balanced": (S_RUSH, S_BAL, V26, 140000),
+    "rush (upgrades at 2:30) vs balanced": (style(S_RUSH, up=900, up_t=150000), S_BAL, V26, 140000),
+    "balanced (upgrades at 1:40) vs balanced": (style(S_BAL, up_t=100000), S_BAL, V26, 140000),
+    "rush (siege at 3:00) vs balanced": (style(S_RUSH, siege=800, siege_t=180000), S_BAL, V26, 140000),
+    "balanced (siege at 2:20) vs balanced": (style(S_BAL, siege=1000, siege_t=140000), S_BAL, V26, 140000),
+    "rush (balanced's Sanctum) vs balanced": (style(S_RUSH, sanctum=900, sanctum_t=100000), S_BAL, V26, 140000),
+    "rush (builds Mints) vs balanced": (style(S_RUSH, mint=600), S_BAL, V26, 140000),
+    "balanced (no Mints) vs balanced": (style(S_BAL, mint=0), S_BAL, V26, 140000),
+    "rush vs balanced: Tier 2 from 2:30": (S_RUSH, S_BAL, V26 + _p("economy.upgrade_unlock_s", 150), 140000),
+    # v2.6 rules: economy-first
+    "greed vs rush": (S_GREED26, S_RUSH, V26, 140000),
+    "greed vs balanced: Tier 2 from 2:30": (S_GREED26, S_BAL, V26 + _p("economy.upgrade_unlock_s", 150), 140000),
+    "greed vs rush: Mint 9%": (S_GREED26, S_RUSH, V26 + _p("economy.income_rate.mint", 0.09), 140000),
+    "greed (upgrades at 1:40) vs rush": (S_G100, S_RUSH, V26, 140000),
+    "greed (upgrades at 1:40) vs balanced": (S_G100, S_BAL, V26, 140000),
+    "balanced (upgrades at 1:40) vs rush": (style(S_BAL, up=1100, up_t=100000), S_RUSH, V26, 140000),
+    # greed upgrading at 1:40, one Mint rule changed at a time
+    "greed (1:40) vs rush: Mint without a tile": (S_G100, S_RUSH, V26 + NO_TILE, 140000),
+    "greed (1:40) vs balanced: Mint without a tile": (S_G100, S_BAL, V26 + NO_TILE, 140000),
+    "rush vs balanced: Mint without a tile": (S_RUSH, S_BAL, V26 + NO_TILE, 140000),
+    "greed (1:40) vs rush: Mint untaxed": (S_G100, S_RUSH, V26 + _p("economy.mint.taxed", False), 140000),
+    "greed (1:40) vs rush: Mint 120 g": (S_G100, S_RUSH, V26 + _p("economy.mint.cost", 120), 140000),
+    # v2.7 data and styles: 170000-190000 were used to choose the greed Sanctum timing and the Mint rate, 200000 is new
+}
+for _s in (170000, 180000, 190000, 200000):
+    ECON_ABLATIONS[f"greed vs rush @{_s}"] = ("greed", "rush", [], _s)
+    ECON_ABLATIONS[f"greed vs balanced @{_s}"] = ("greed", "balanced", [], _s)
+    ECON_ABLATIONS[f"rush vs balanced @{_s}"] = ("rush", "balanced", [], _s)
+
+
+def cmd_econ_ablate(a):
+    """Fixed-style mirror matches for the rows of ECON_ABLATIONS (--only name1,name2), GDD 15.4 #5."""
+    names = a.only.split(",") if a.only else list(ECON_ABLATIONS)
+    old = load_res("economy_ablations") if os.path.exists(os.path.join(RES, "economy_ablations.json")) else {}
+    jobs = []
+    for k, name in enumerate(names):
+        sa, sb, patches, seed0 = ECON_ABLATIONS[name]
+        for j in style_jobs(a.n, seed0, patches, [(sa, sb)]):
+            j["_k"] = k
+            jobs.append(j)
+    res = batch.run(jobs, "econ_ablate")
+    for k, name in enumerate(names):
+        rows = [(j, r) for j, r in zip(jobs, res) if j["_k"] == k]
+        w = [0.5 if r["winner"] == -1 else float(r["winner"] == j["_first"]) for j, r in rows]
+        byf = {f: round(statistics.mean(0.5 if r["winner"] == -1 else float(r["winner"] == j["_first"])
+                                        for j, r in rows if j["factions"][0] == f), 3) for f in batch.FACTIONS}
+        m = statistics.mean(w)
+        old[name] = {"win": round(m, 3), "se": round(se(m, len(w)), 3), "by_faction": byf,
+                     "median_s": statistics.median(r["t"] / 1000 for _, r in rows), "seed0": ECON_ABLATIONS[name][3],
+                     "n": len(w)}
+        print(f"{name:48} {m:.3f} ±{se(m, len(w)):.3f}  " + " ".join(f"{f[:4]} {v:.2f}" for f, v in byf.items()))
+    save("economy_ablations", old)
 
 
 def cmd_breach(a):

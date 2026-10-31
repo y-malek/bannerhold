@@ -1,6 +1,6 @@
 {
-  "version": "0.4.1",
-  "notes": "Bannerhold balance data v0.4.1 (GDD v2.5). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction. v0.4.1: per-unit matchup fixes for the faction pairings (GDD 7.7), not included in 'tuning'.",
+  "version": "0.4.2",
+  "notes": "Bannerhold balance data v0.4.1 (GDD v2.5). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction. v0.4.1: per-unit matchup fixes for the faction pairings (GDD 7.7), not included in 'tuning'. v0.4.2 (GDD v2.7): Mints have their own sockets (no build tile); Goldbanner Contracts 90 -> 125; Storm Harpooner dmg 37 -> 36 (GDD 15.4 #5).",
   "damage_matrix": {
     "armor_types": [
       "unarmored",
@@ -271,7 +271,8 @@
     "mint": {
       "cost": 160,
       "max": 2,
-      "unlock_s": 150
+      "unlock_s": 150,
+      "uses_build_tile": false
     },
     "elite_hall": {
       "unlock_s": 90,
@@ -898,7 +899,7 @@
           "count": 1,
           "unit": "sellsword",
           "oath": {
-            "cost": 90,
+            "cost": 125,
             "hp_mult": 1.4,
             "dmg_mult": 1.3
           }
@@ -910,7 +911,7 @@
           "count": 1,
           "unit": "pikeman",
           "oath": {
-            "cost": 90,
+            "cost": 125,
             "hp_mult": 1.4,
             "dmg_mult": 1.3
           }
@@ -922,7 +923,7 @@
           "count": 1,
           "unit": "crossbow",
           "oath": {
-            "cost": 90,
+            "cost": 125,
             "hp_mult": 1.4,
             "dmg_mult": 1.3
           }
@@ -934,7 +935,7 @@
           "count": 1,
           "unit": "hedge_mage",
           "oath": {
-            "cost": 90,
+            "cost": 125,
             "hp_mult": 1.4,
             "dmg_mult": 1.3
           }
@@ -1048,7 +1049,7 @@
           "ward": 15,
           "hp": 478,
           "atk": "arcane",
-          "dmg": 37.0,
+          "dmg": 36.0,
           "cd": 1.4,
           "range": 5.5,
           "speed": 2.0,

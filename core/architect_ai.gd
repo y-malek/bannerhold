@@ -9,9 +9,11 @@ extends RefCounted
 const STYLES := {
 	"balanced": [1000, 900, 150000, 800, 180000, 900, 100000, 600],
 	"rush": [1000, 1100, 100000, 1000, 140000, 500, 160000, 0],
-	"greed": [900, 800, 200000, 700, 220000, 700, 120000, 1300],
-	# tests only (not in STYLE_ORDER): balanced timings with greed's Mint weight
+	# economy-first: Mints first from 2:30, but upgrades as early as rush (v2.7, GDD 15.4 #5)
+	"greed": [900, 1100, 100000, 700, 220000, 500, 160000, 1300],
+	# tests only (not in STYLE_ORDER): balanced timings with greed's Mint weight; the v2.6 greed
 	"eco": [1000, 900, 150000, 800, 180000, 900, 100000, 1300],
+	"greed_v26": [900, 800, 200000, 700, 220000, 700, 120000, 1300],
 }
 const STYLE_ORDER := ["balanced", "rush", "greed"]
 
@@ -25,12 +27,19 @@ var wait := 0
 var use_all_boons := false
 
 
-func _init(p_match, p_idx: int, p_rng, p_style := "") -> void:
+## p_style: a STYLES key, "" for a random style, or a style array (tests only).
+func _init(p_match, p_idx: int, p_rng, p_style = "") -> void:
 	m = p_match
 	idx = p_idx
 	rng = p_rng
-	style_name = p_style if p_style != "" else String(rng.pick(STYLE_ORDER))
-	style = STYLES[style_name]
+	if p_style is Array:
+		style_name = "custom"
+		style = []
+		for v in p_style:
+			style.append(int(v))
+	else:
+		style_name = p_style if p_style != "" else String(rng.pick(STYLE_ORDER))
+		style = STYLES[style_name]
 	for _i in m.sides[idx].f["lines"].size():
 		w_line.append(rng.range_int(700, 1300))
 	var ab = m.setup.get("ai_all_boons", [false, false])
@@ -172,7 +181,7 @@ func _planned(s, enemy, t: int) -> void:
 					todo = bi
 		if tiles_free:
 			cands.append([b_w * w_line[i] / 1000 / (1 + n), m.heroes.side_cost(s, "t1_barracks_cost", line["cost"]), "barracks", i])
-		if t >= up_t and todo >= 0:
+		if t >= up_t and t >= d.upgrade_unlock and todo >= 0:
 			cands.append([up_w * w_line[i] / 1000 * 1100 / 1000, m.heroes.side_cost(s, "upgrade_cost", line["up_cost"]), "upgrade", todo])
 	var stalled := false
 	if enemy.gate.alive:

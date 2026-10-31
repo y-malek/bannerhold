@@ -1,0 +1,418 @@
+{
+  "rush vs balanced": {
+    "win": 0.583,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.58,
+      "marrowkin": 0.52,
+      "goldbanner": 0.72,
+      "brimhorn": 0.51
+    },
+    "median_s": 435.05,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush (upgrades at 2:30) vs balanced": {
+    "win": 0.542,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.57,
+      "marrowkin": 0.55,
+      "goldbanner": 0.53,
+      "brimhorn": 0.52
+    },
+    "median_s": 439.7,
+    "seed0": 140000,
+    "n": 400
+  },
+  "balanced (upgrades at 1:40) vs balanced": {
+    "win": 0.527,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.56,
+      "marrowkin": 0.44,
+      "goldbanner": 0.65,
+      "brimhorn": 0.46
+    },
+    "median_s": 441.6,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush (siege at 3:00) vs balanced": {
+    "win": 0.58,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.56,
+      "marrowkin": 0.5,
+      "goldbanner": 0.76,
+      "brimhorn": 0.5
+    },
+    "median_s": 439.15,
+    "seed0": 140000,
+    "n": 400
+  },
+  "balanced (siege at 2:20) vs balanced": {
+    "win": 0.485,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.51,
+      "marrowkin": 0.53,
+      "goldbanner": 0.47,
+      "brimhorn": 0.43
+    },
+    "median_s": 439.15,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush (balanced's Sanctum) vs balanced": {
+    "win": 0.57,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.56,
+      "marrowkin": 0.45,
+      "goldbanner": 0.74,
+      "brimhorn": 0.53
+    },
+    "median_s": 434.35,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush (builds Mints) vs balanced": {
+    "win": 0.522,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.53,
+      "marrowkin": 0.52,
+      "goldbanner": 0.59,
+      "brimhorn": 0.45
+    },
+    "median_s": 436.0,
+    "seed0": 140000,
+    "n": 400
+  },
+  "balanced (no Mints) vs balanced": {
+    "win": 0.527,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.49,
+      "marrowkin": 0.55,
+      "goldbanner": 0.57,
+      "brimhorn": 0.5
+    },
+    "median_s": 440.0,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush vs balanced: Tier 2 from 2:30": {
+    "win": 0.557,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.6,
+      "marrowkin": 0.58,
+      "goldbanner": 0.53,
+      "brimhorn": 0.52
+    },
+    "median_s": 438.75,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed vs rush": {
+    "win": 0.263,
+    "se": 0.022,
+    "by_faction": {
+      "sunmarch": 0.39,
+      "marrowkin": 0.26,
+      "goldbanner": 0.05,
+      "brimhorn": 0.35
+    },
+    "median_s": 429.95,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed vs balanced: Tier 2 from 2:30": {
+    "win": 0.295,
+    "se": 0.023,
+    "by_faction": {
+      "sunmarch": 0.45,
+      "marrowkin": 0.22,
+      "goldbanner": 0.14,
+      "brimhorn": 0.37
+    },
+    "median_s": 439.5,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed vs rush: Mint 9%": {
+    "win": 0.27,
+    "se": 0.022,
+    "by_faction": {
+      "sunmarch": 0.41,
+      "marrowkin": 0.23,
+      "goldbanner": 0.07,
+      "brimhorn": 0.37
+    },
+    "median_s": 430.0,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (upgrades at 1:40) vs rush": {
+    "win": 0.385,
+    "se": 0.024,
+    "by_faction": {
+      "sunmarch": 0.43,
+      "marrowkin": 0.39,
+      "goldbanner": 0.39,
+      "brimhorn": 0.33
+    },
+    "median_s": 434.65,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (upgrades at 1:40) vs balanced": {
+    "win": 0.44,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.49,
+      "marrowkin": 0.35,
+      "goldbanner": 0.54,
+      "brimhorn": 0.38
+    },
+    "median_s": 439.9,
+    "seed0": 140000,
+    "n": 400
+  },
+  "balanced (upgrades at 1:40) vs rush": {
+    "win": 0.435,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.52,
+      "marrowkin": 0.46,
+      "goldbanner": 0.4,
+      "brimhorn": 0.36
+    },
+    "median_s": 432.9,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (1:40) vs rush: Mint without a tile": {
+    "win": 0.427,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.41,
+      "marrowkin": 0.48,
+      "goldbanner": 0.47,
+      "brimhorn": 0.35
+    },
+    "median_s": 435.75,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (1:40) vs balanced: Mint without a tile": {
+    "win": 0.477,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.5,
+      "marrowkin": 0.4,
+      "goldbanner": 0.61,
+      "brimhorn": 0.4
+    },
+    "median_s": 439.0,
+    "seed0": 140000,
+    "n": 400
+  },
+  "rush vs balanced: Mint without a tile": {
+    "win": 0.57,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.56,
+      "marrowkin": 0.53,
+      "goldbanner": 0.7,
+      "brimhorn": 0.49
+    },
+    "median_s": 437.8,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (1:40) vs rush: Mint untaxed": {
+    "win": 0.375,
+    "se": 0.024,
+    "by_faction": {
+      "sunmarch": 0.48,
+      "marrowkin": 0.41,
+      "goldbanner": 0.34,
+      "brimhorn": 0.27
+    },
+    "median_s": 437.65,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed (1:40) vs rush: Mint 120 g": {
+    "win": 0.345,
+    "se": 0.024,
+    "by_faction": {
+      "sunmarch": 0.42,
+      "marrowkin": 0.27,
+      "goldbanner": 0.36,
+      "brimhorn": 0.33
+    },
+    "median_s": 433.4,
+    "seed0": 140000,
+    "n": 400
+  },
+  "greed vs rush @170000": {
+    "win": 0.407,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.45,
+      "marrowkin": 0.49,
+      "goldbanner": 0.3,
+      "brimhorn": 0.39
+    },
+    "median_s": 438.0,
+    "seed0": 170000,
+    "n": 400
+  },
+  "greed vs balanced @170000": {
+    "win": 0.47,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.52,
+      "marrowkin": 0.34,
+      "goldbanner": 0.55,
+      "brimhorn": 0.47
+    },
+    "median_s": 439.65,
+    "seed0": 170000,
+    "n": 400
+  },
+  "rush vs balanced @170000": {
+    "win": 0.552,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.53,
+      "marrowkin": 0.51,
+      "goldbanner": 0.67,
+      "brimhorn": 0.5
+    },
+    "median_s": 439.3,
+    "seed0": 170000,
+    "n": 400
+  },
+  "greed vs rush @180000": {
+    "win": 0.425,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.43,
+      "marrowkin": 0.41,
+      "goldbanner": 0.38,
+      "brimhorn": 0.48
+    },
+    "median_s": 435.95,
+    "seed0": 180000,
+    "n": 400
+  },
+  "greed vs balanced @180000": {
+    "win": 0.49,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.54,
+      "marrowkin": 0.39,
+      "goldbanner": 0.48,
+      "brimhorn": 0.55
+    },
+    "median_s": 438.54999999999995,
+    "seed0": 180000,
+    "n": 400
+  },
+  "rush vs balanced @180000": {
+    "win": 0.542,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.51,
+      "marrowkin": 0.47,
+      "goldbanner": 0.6,
+      "brimhorn": 0.59
+    },
+    "median_s": 430.65,
+    "seed0": 180000,
+    "n": 400
+  },
+  "greed vs rush @190000": {
+    "win": 0.455,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.57,
+      "marrowkin": 0.44,
+      "goldbanner": 0.44,
+      "brimhorn": 0.37
+    },
+    "median_s": 439.4,
+    "seed0": 190000,
+    "n": 400
+  },
+  "greed vs balanced @190000": {
+    "win": 0.49,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.59,
+      "marrowkin": 0.36,
+      "goldbanner": 0.56,
+      "brimhorn": 0.45
+    },
+    "median_s": 440.05,
+    "seed0": 190000,
+    "n": 400
+  },
+  "rush vs balanced @190000": {
+    "win": 0.598,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.63,
+      "marrowkin": 0.5,
+      "goldbanner": 0.73,
+      "brimhorn": 0.53
+    },
+    "median_s": 440.6,
+    "seed0": 190000,
+    "n": 400
+  },
+  "greed vs rush @200000": {
+    "win": 0.412,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.53,
+      "marrowkin": 0.37,
+      "goldbanner": 0.39,
+      "brimhorn": 0.36
+    },
+    "median_s": 438.1,
+    "seed0": 200000,
+    "n": 400
+  },
+  "greed vs balanced @200000": {
+    "win": 0.497,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.55,
+      "marrowkin": 0.42,
+      "goldbanner": 0.6,
+      "brimhorn": 0.42
+    },
+    "median_s": 440.0,
+    "seed0": 200000,
+    "n": 400
+  },
+  "rush vs balanced @200000": {
+    "win": 0.56,
+    "se": 0.025,
+    "by_faction": {
+      "sunmarch": 0.59,
+      "marrowkin": 0.48,
+      "goldbanner": 0.69,
+      "brimhorn": 0.48
+    },
+    "median_s": 438.75,
+    "seed0": 200000,
+    "n": 400
+  }
+}

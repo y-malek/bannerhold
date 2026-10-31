@@ -134,6 +134,26 @@ def main():
                      f"{pct(e.get('verdict', 0))} | {v['spread'] * 100:.0f} pts | {v['widest'][0]} {pct(v['widest'][1])} |")
         L.append("")
 
+    ec = get("economy")
+    if ec:
+        L += ["## AI styles and economy rules (fixed styles, mirror matches; GDD 15.4 #5)", "",
+              "Each row is one rule variant (`v2.6 …` rows: the v2.6 economy and AI styles). Style columns: mean win rate of that style.", "",
+              "| Variant | Pairs (first style wins, ±SE) | Styles | Mints per match | Median s |", "|---|---|---|---|---|"]
+        for k, v in ec.items():
+            prs = "; ".join(f"{p} {pct(x['win'])} ±{x['se'] * 100:.1f}" for p, x in v["pairs"].items())
+            sts = ", ".join(f"{s} {pct(x)}" for s, x in v["styles"].items())
+            L.append(f"| {k} | {prs} | {sts} | {v.get('mints', '–')} | {v['median_s']:.0f} |")
+        L.append("")
+    ea = get("economy_ablations")
+    if ea:
+        L += ["## Economy diagnosis: one part of a style or rule changed at a time (GDD 15.4 #5)", "",
+              "Win rate of the first style. Rows without @seed use the v2.6 economy rules, and their `greed` is the v2.6 "
+              "economy-first style; rows with @seed use the v2.7 data and styles.", "",
+              "| Row | Win rate | ±SE | By faction (S / M / G / B) | Seeds from |", "|---|---|---|---|---|"]
+        for k, v in ea.items():
+            bf = " / ".join(pct(v["by_faction"][f]) for f in batch.FACTIONS)
+            L.append(f"| {k} | {pct(v['win'])} | {v['se'] * 100:.1f} | {bf} | {v['seed0']} |")
+        L.append("")
     ct = get("contracts")
     if ct:
         L += ["## Sponsor contracts (how often the AI meets each one, baseline matches)", "",
