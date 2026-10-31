@@ -323,20 +323,23 @@ Boons used per match: treated 3.3, control 2.2.
 |---|---|---|---|---|
 | legend:valen_the_bright | 61.6% | 3.1 | +11.6 | 438 |
 | legend:sable_pale_queen | 60.8% | 3.1 | +10.8 | 481 |
-| legend:captain_rook | 66.0% | 3.0 | +16.0 | 417 |
+| legend:captain_rook | 58.4% | 3.1 | +8.4 | 421 |
 | legend:borr_ashfist | 62.4% | 3.1 | +12.4 | 421 |
 | legend:valen_the_bright@seed125000 | 63.0% | 2.4 | +13.0 | 420 |
 | legend:sable_pale_queen@seed125000 | 60.5% | 2.4 | +10.5 | 484 |
-| legend:captain_rook@seed125000 | 65.5% | 2.4 | +15.5 | 410 |
+| legend:captain_rook@seed125000 | 60.3% | 2.4 | +10.3 | 418 |
 | legend:borr_ashfist@seed125000 | 59.5% | 2.5 | +9.5 | 416 |
 | legend:valen_the_bright@seed210000 | 59.8% | 2.5 | +9.8 | 435 |
 | legend:sable_pale_queen@seed210000 | 63.0% | 2.4 | +13.0 | 485 |
-| legend:captain_rook@seed210000 | 63.0% | 2.4 | +13.0 | 419 |
+| legend:captain_rook@seed210000 | 60.5% | 2.4 | +10.5 | 420 |
 | legend:borr_ashfist@seed210000 | 64.5% | 2.4 | +14.5 | 423 |
 | legend:valen_the_bright@seed220000 | 65.2% | 2.4 | +15.2 | 426 |
 | legend:sable_pale_queen@seed220000 | 54.7% | 2.5 | +4.7 | 484 |
-| legend:captain_rook@seed220000 | 63.7% | 2.4 | +13.7 | 412 |
+| legend:captain_rook@seed220000 | 59.0% | 2.5 | +9.0 | 417 |
 | legend:borr_ashfist@seed220000 | 60.8% | 2.4 | +10.8 | 420 |
+| legend:captain_rook@seed230000 | 60.0% | 2.4 | +10.0 | 419 |
+| legend:captain_rook@seed240000 | 57.8% | 2.5 | +7.8 | 414 |
+| legend:captain_rook@seed250000 | 59.5% | 2.5 | +9.5 | 411 |
 
 ## Class kit and stat variants (second hero slot; @seed = another seed set). runebinder:kit* = the 15.4 #3 kit and its parts taken back, on new seeds; the rest were run before the v2.5 buffs
 
@@ -395,7 +398,7 @@ Boons used per match: treated 3.3, control 2.2.
 | legend:captain_rook@0.0:0.03 | 64.8% | 2.1 | +14.8 | 410 |
 | legend:borr_ashfist@0.0:0.03 | 67.8% | 2.1 | +17.8 | 417 |
 
-## Legend kit variants (variant@birth:home bonus; normal_1per45 and vit_normal_nova75 on a second seed set)
+## Legend kit variants (variant@birth:home bonus; normal_1per45 and vit_normal_nova75 on a second seed set; @seed = that seed set). captain_rook @seed rows: the v2.7 diagnosis on Rook's HST + MGT data (v26/v27 = AI styles fixed from the seed on the v2.6 or current rules; GDD 15.4 #11)
 
 | Item | Win rate | ±SE | Effect (points) | Median s |
 |---|---|---|---|---|
@@ -435,6 +438,30 @@ Boons used per match: treated 3.3, control 2.2.
 | valen_the_bright:base@0.0:0.0 | 62.0% | 2.4 | +12.0 | 444 |
 | sable_pale_queen:base@0.0:0.0 | 58.3% | 2.5 | +8.3 | 481 |
 | borr_ashfist:nova60@0.0:0.0 | 56.5% | 2.5 | +6.5 | 416 |
+| captain_rook:base@0.0:0.0@seed86000 | 63.7% | 2.4 | +13.7 | 414 |
+| captain_rook:hst_normal@0.0:0.0@seed86000 | 63.5% | 2.4 | +13.5 | 421 |
+| captain_rook:mgt_normal@0.0:0.0@seed86000 | 57.5% | 2.5 | +7.5 | 423 |
+| captain_rook:payday125@0.0:0.0@seed86000 | 64.2% | 2.4 | +14.2 | 414 |
+| captain_rook:v27@0.0:0.0@seed86000 | 60.3% | 2.4 | +10.3 | 411 |
+| captain_rook:v27_nopay@0.0:0.0@seed86000 | 58.8% | 2.5 | +8.8 | 422 |
+| captain_rook:v26@0.0:0.0@seed86000 | 56.5% | 2.5 | +6.5 | 410 |
+| captain_rook:v26_nopay@0.0:0.0@seed86000 | 55.5% | 2.5 | +5.5 | 414 |
+| captain_rook:base@0.0:0.0@seed125000 | 65.5% | 2.4 | +15.5 | 410 |
+| captain_rook:hst_normal@0.0:0.0@seed125000 | 62.7% | 2.4 | +12.7 | 411 |
+| captain_rook:mgt_normal@0.0:0.0@seed125000 | 56.8% | 2.5 | +6.8 | 417 |
+| captain_rook:payday125@0.0:0.0@seed125000 | 67.0% | 2.4 | +17.0 | 414 |
+| captain_rook:v27@0.0:0.0@seed125000 | 62.5% | 2.4 | +12.5 | 415 |
+| captain_rook:v27_nopay@0.0:0.0@seed125000 | 61.3% | 2.4 | +11.3 | 421 |
+| captain_rook:v26@0.0:0.0@seed125000 | 62.0% | 2.4 | +12.0 | 417 |
+| captain_rook:v26_nopay@0.0:0.0@seed125000 | 59.8% | 2.5 | +9.8 | 424 |
+| captain_rook:nopay@0.0:0.0@seed86000 | 64.2% | 2.4 | +14.2 | 417 |
+| captain_rook:vit_for_mgt@0.0:0.0@seed86000 | 64.5% | 2.4 | +14.5 | 414 |
+| captain_rook:wrd_for_mgt@0.0:0.0@seed86000 | 59.0% | 2.5 | +9.0 | 419 |
+| captain_rook:steady@0.0:0.0@seed86000 | 59.0% | 2.5 | +9.0 | 414 |
+| captain_rook:nopay@0.0:0.0@seed125000 | 62.5% | 2.4 | +12.5 | 418 |
+| captain_rook:vit_for_mgt@0.0:0.0@seed125000 | 65.2% | 2.4 | +15.2 | 410 |
+| captain_rook:wrd_for_mgt@0.0:0.0@seed125000 | 60.3% | 2.4 | +10.3 | 418 |
+| captain_rook:steady@0.0:0.0@seed125000 | 56.5% | 2.5 | +6.5 | 410 |
 
 ## Items that need full matches
 

@@ -520,11 +520,32 @@ LEGEND_VARIANTS = {
     "borr_ashfist:steady": {"legend_temperament": "steady"},
     "sable_pale_queen:base": {},
     "borr_ashfist:nova60": {"patches": [{"skill": "mountains_wrath", "path": "effects.0.amount", "set": 60}]},
+    # round 6 (v2.7, GDD 15.4 #11): Rook +14.4 on v0.4.2. "rules" fixes both AI styles from the seed (the same draw
+    # in every row) and plays the current rules ("v27") or the v2.6 ones ("v26": V26 data, greed_v26 AI)
+    "captain_rook:v27": {"rules": "v27"},
+    "captain_rook:v27_nopay": {"rules": "v27", "patches": [{"skill": "pay_day", "path": "effects", "set": []}]},
+    "captain_rook:v26": {"rules": "v26"},
+    "captain_rook:v26_nopay": {"rules": "v26", "patches": [{"skill": "pay_day", "path": "effects", "set": []}]},
+    # fix candidates: Pay Day is worth 1-2 points, MGT Strong about 6; move the second Strong affinity instead
+    "captain_rook:nopay": {"patches": [{"skill": "pay_day", "path": "effects", "set": []}]},
+    "captain_rook:vit_for_mgt": {"legend_affinities": {"hst": "strong", "vit": "strong"}},
+    "captain_rook:wrd_for_mgt": {"legend_affinities": {"hst": "strong", "wrd": "strong"}},
+    "captain_rook:steady": {"legend_temperament": "steady"},
 }
 
 
+def _legend_rules(job, rules):
+    r = random.Random(job["seed"])
+    styles = [r.choice(["balanced", "rush", "greed"]) for _ in range(2)]
+    if rules == "v26":
+        styles = ["greed_v26" if s == "greed" else s for s in styles]
+        job["balance_patches"] = V26
+    job["ai_styles"] = styles
+
+
 def cmd_legend_kit(a):
-    """Legend kit variants (LEGEND_VARIANTS) at --bonus birth:home (one pair); merged into legend_kit.json."""
+    """Legend kit variants (LEGEND_VARIANTS) at --bonus birth:home (one pair); merged into legend_kit.json.
+    --seed0 N adds "@seedN" to the row names."""
     b, h = (float(x) for x in a.bonus.split(",")[0].split(":"))
     spec = {}
     for name, extra in LEGEND_VARIANTS.items():
@@ -536,12 +557,15 @@ def cmd_legend_kit(a):
             slot = 0 if H["classes"][lg["class"]]["role"] == "vanguard" else 1
             hs = [dict(x, level=20) for x in job["heroes"][side]]
             other = [dict(x, level=20) for x in job["heroes"][1 - side]]
-            hs[slot] = dict({"legend": lid, "level": 20, "legend_birth": b, "legend_home": h}, **extra)
+            spec_extra = {k: v for k, v in extra.items() if k != "rules"}
+            hs[slot] = dict({"legend": lid, "level": 20, "legend_birth": b, "legend_home": h}, **spec_extra)
             other[slot] = hero(lg["class"], 20)
             job["heroes"][side] = hs
             job["heroes"][1 - side] = other
             job["factions"] = [lg["home"], lg["home"]]
-        spec[f"{name}@{b}:{h}"] = f
+            if "rules" in extra:
+                _legend_rules(job, extra["rules"])
+        spec[f"{name}@{b}:{h}" + (f"@seed{a.seed0}" if a.seed0 else "")] = f
     out, _, _ = run_mirror(spec, a.n, "legend_kit", a.seed0 or 87000)
     old = load_res("legend_kit") if os.path.exists(os.path.join(RES, "legend_kit.json")) else {}
     old.update(out)
