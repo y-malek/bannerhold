@@ -1,0 +1,1237 @@
+# Bannerhold Art Bible
+
+**Version:** 1.1
+**Date:** 2026-10-31
+**Covers:** GDD v2.9, `data/` as of commit `3de16a2` (no data changes)
+**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. Golden sprites wait on PixelLab (Appendix B #9).
+
+This is the central visual-production reference for Bannerhold. The GDD stays the design reference; `data/` stays the source of truth for numbers. When this document and the GDD disagree, the disagreement is listed in [AUDIT.md](AUDIT.md) and in Appendix B until the owner decides.
+
+| File | Role |
+|---|---|
+| `docs/art/ART_BIBLE.md` | This document: the standard |
+| `docs/art/AUDIT.md` | Phase 1 audit: inventory, gaps, discrepancies, risks (a snapshot) |
+| `docs/art/ASSET_REGISTER.md` | Every launch and expansion asset with its status (generated, never edited by hand) |
+| `docs/art/reference_sheets/*.png` | The 15 reference sheets (Appendix A) |
+| `assets/palettes/palette_master.json` | The 64 master colours, roles and ramps (source of truth for colour) |
+| `assets/palettes/palette_factions.json`, `palette_vfx.json`, `palette_ui.json` | Faction, effect and UI subsets of the master |
+| `assets/palettes/palette_reference.png`, `bannerhold_master.gpl`, `.hex`, `palette_lut.png` | Generated exports (Aseprite, PixelLab, shader LUT) |
+| `assets/manifests/art_specs.json` | Scale, canvas, anchor and animation spec for every launch entity |
+| `assets/manifests/manifest_schema.json` | The per-asset manifest format |
+| `tools/art/*.py` | Checks and generators (need Pillow; not part of CI) |
+
+```bash
+python tools/art/build_palettes.py
+```
+
+```bash
+python tools/art/build_register.py
+```
+
+```bash
+python tools/art/make_reference_sheets.py
+```
+
+```bash
+python tools/art/check_sprites.py assets/units/sunmarch/squire
+```
+
+---
+
+## 1. Art direction and philosophy
+
+### 1.1 The one-line rule
+
+**Read the battle at a glance; reward a second look.** At 1× on a Steam Deck the player must tell a swordsman from an archer, a giant from a hero, and ally from enemy in under a second. Up close, every unit, building and effect must still look hand-made.
+
+### 1.2 The world on screen
+
+The GDD's premise decides the setting (GDD 1.2): every match is a sanctioned siege in the **Grand Siege Conclave**, a single-lane coliseum in Valewyn. That gives the art three layers:
+
+| Layer | What it is | Look |
+|---|---|---|
+| The Conclave | The neutral arena floor, the Banner ring, the stands at the screen edges, Conclave banners | Packed earth, worn stone, low saturation. It belongs to nobody. |
+| The Houses | Each base is dressed by the House the guild flies: its ground, buildings, Keep, Gate, banners | Strong faction identity, concentrated at the two ends of the lane |
+| The guild | Heroes are the guild's mercenaries, not the House's (GDD 8.1) | Neutral guild materials, the team colour, one class colour |
+
+The concept images in the repository root show an open map with a river and forests. That is not this game: the lane is an arena floor (1.4).
+
+### 1.3 Visual hierarchy
+
+Attention is earned in this order. A lower level may never out-shout a higher one.
+
+| Level | Entity | Earns attention with | Not allowed |
+|---|---|---|---|
+| 6 | Signature abilities, Wrathfall, Shrine raise, Breach | Large shapes, the brightest values, 1-2 px screen shake (Wrathfall only) | Lasting longer than 1.2 s on screen |
+| 5 | Major structures (Keep, Gate, Shrine) | Size, silhouette, idle loops (flags, fire, lanterns) | Effects brighter than heroes' |
+| 4 | Siege engines | Size, slow heavy motion, impact dust | Particle trails |
+| 3 | Heroes and Legends | Unique silhouette, more animation frames, a team ground ring, nameplate, class colour | Being larger than 1.25 H (8) |
+| 2 | Elites | Distinct silhouette, richer trim, an Elite pennant or plume | Hero markers |
+| 1 | Standard troops | Clean silhouette, team colour slot, readable weapon | Glow, idle particles |
+
+### 1.4 References and what to take from them
+
+| Reference | Take | Reject |
+|---|---|---|
+| `Bannerhold_ Four Factions, One Realm.png` (repo root, untracked) | Each faction's colour mood, the idea of a faction "postcard" | Painterly rendering, hundreds of colours |
+| `Bannerhold_ Four Factions, Twelve Heroes.png` | Character attitude, faction trim ideas | The 12 named faction heroes: the GDD has 8 factionless classes and 4 Legends |
+| `Bannerhold Gameplay & UI Concept.png` | Dark-navy UI panels, gold framing, hero panel with ability icons | Isometric open map, river, wood and mana resources, a 12:34 timer (the cap is 10:00), Town Hall / Wall / Watchtower, 2-4 player modes |
+| Artist Reference Pack (Downloads) | Canvas templates, pivot guides, arena wireframes, curated links | Its faction palettes (off the master palette, 4.7), its 2× hero rule (8.6), its base wireframe proportions (10.2) |
+| ESLABONG | A coverage benchmark only: every unit has anticipation, impact and death; every skill has a cast and a visible result | Its art, characters, designs and identity. No ESLABONG asset was opened or copied. |
+
+### 1.5 The identity in one paragraph
+
+A cool navy-black outline around every unit and building; chunky 20 px figures with oversized, readable weapons; factions told apart first by shape (Sunmarch rectangles, Marrowkin jagged thin lines, Goldbanner mixed practical gear, Brimhorn wide horned masses), second by value key, third by hue; architecture as each House's signature; effects that use the master palette's saturated ramps so they pop against a deliberately quiet arena floor.
+
+---
+
+## 2. Pixel-art standards
+
+### 2.1 Grid and scale
+
+- All art is drawn at 1× on an integer grid. One art pixel is one logical pixel of the 640×360 view.
+- No art is scaled, rotated or skewed at runtime. Rotations a sprite needs (a spinning axe, a trebuchet arm) are drawn as frames.
+- No upscaled art. A 32×32 drawing doubled to 64×64 is rejected.
+- Transparency is 1-bit: a pixel is fully opaque or fully transparent. The only exception is the team mask code in alpha 252-254 (4.4).
+
+### 2.2 Outline
+
+- Every unit, building, projectile and prop has a 1 px outer outline in **#12173D** (night navy).
+- Inner lines use the darkest colour of the local material ramp, never the outline colour.
+- No outline on ground tiles, decals, and VFX cores (VFX keep a 1 px dark edge from their own ramp instead).
+- #000000 is never a sprite outline. It is reserved for UI frame cores, letterboxing and Voidmaw void cores.
+
+### 2.3 Shading
+
+- 3-4 tones per material, taken from one ramp in `palette_master.json`. Five tones only on structures, giants and heroes.
+- Hue shift is built into the ramps (cool shadows on steel, warm shadows on skin). Do not invent extra steps.
+- No pillow shading (dark rim all round, light centre). Planes are lit by direction (2.5).
+- No gradients longer than the ramp, no banding (two parallel stair-steps of different colours).
+
+### 2.4 Anti-aliasing, dithering and clusters
+
+- Manual anti-aliasing: at most 1 px, only inside the silhouette, only on curves. Never on the outer edge against transparency.
+- Dithering: only two patterns (50 % checker, 25 % ordered), only on areas of 8×8 px or more (structures, giants, large effects, fades). Never on standard troops.
+- No orphan pixels: every pixel touches at least one pixel of the same colour (diagonals count, so 1 px diagonal lines are fine), except deliberate accents (eyes, glints, sparks). `check_sprites.py` counts orphans; more than 6 per frame on a troop fails.
+- No noise textures. Ground and stone detail is placed on purpose (pebbles with a lit pixel and a shadow pixel, mortar lines), as on sheet 14.
+
+### 2.5 Light rule (mirror-safe)
+
+The enemy side is a mirror image (GDD 13.1). A light from the left becomes a light from the right after mirroring, which breaks "consistent light direction". So:
+
+- **Key light comes from the top and slightly toward the camera.** Top planes and the camera-facing front are lit; undersides and the far side are shaded.
+- **No left/right bias.** A mirrored sprite keeps the same lighting.
+- Cast shadows fall straight down as a ground ellipse (16.6), never to one side.
+
+### 2.6 Colour count
+
+Per-sprite budgets (outline and team slot included) live in `palette_factions.json` `colour_budget`: troop 14, Tier 2 16, Elite 18, siege 16, hero 20, Legend 22, structure 20, Keep 24. Three to five of those are the faction's principal colours (5).
+
+### 2.7 Readability tests (every new sprite)
+
+| Test | Pass |
+|---|---|
+| Silhouette | Filled solid black at 1×, the unit type is still identifiable |
+| Squint | At 1× from arm's length the weapon and body type read |
+| Team | Team A and team B versions side by side at 1× are told apart in under a second |
+| Crowd | 12 of the unit and 12 enemies on the lane at 1×: the unit can be found and followed |
+| Ground | On the path, the verge and its own base ground, the outline stays visible (16.3) |
+
+---
+
+## 3. Camera and perspective
+
+- **View:** low top-down (three-quarter). The camera looks down at about 35°: top planes and front faces are visible; characters and buildings stand upright; the ground is drawn with square 16×16 tiles.
+- **Lane:** horizontal. Own base on the west (left), enemy base on the east. Units face east; the enemy side mirrors (11.6).
+- **Depth:** the simulation lane has no width (core/unit.gd has `x` only). Screen y is depth inside the 4-tile path plus height. Y-sorting by the anchor's y resolves overlap (18.4).
+- **Logical view:** 640×360 (PC), 640×400 (Deck, 40 extra rows of battlefield; GDD 12.2). The view shows 40 of the 60 lane tiles: 640 px / 40 = **16 px per tile**, which matches the 16×16 tiles.
+- **No camera zoom.** Integer scaling only (GDD 12.2). Snap views Home and Front (GDD 12.3).
+- **Never mix:** no side-view sprites, no isometric diamonds, no straight-down top views.
+
+---
+
+## 4. Master colour palette
+
+### 4.1 Source
+
+The palette is BLK-NX64 (64 colours), supplied as `blk-nx64-32x.png` in the reference pack. `palette_master.json` reproduces it exactly; on 2026-10-31 every HEX value and its order were checked pixel by pixel against the image (64 of 64 match). It replaces every earlier palette (4.7).
+
+### 4.2 Structure
+
+| Family | Colours | Main uses |
+|---|---|---|
+| Neutral blue | #000000 #12173D #293268 #464B8C #6B74B2 #909EDD #C1D9F2 #FFFFFF | Outline, cool steel, pale stone, ivory, specular |
+| Violet / purple | #A293C4 #7B6AA5 #53427F #3C2C68 #431E66 #5D2F8C #854CBF #B483EF | Crypt stone, shadows on pale materials, arcane magic, Favor |
+| Green | #8CFF9B #42BC7F #22896E #14665B #0F4A4C #0A2A33 | Healing, foliage, jade, deep water |
+| Blue / cyan | #1D1A59 … #78FAE6 (14) | Team A, water, ice, lightning, spectral cyan |
+| Earth | #CDC599 #988F64 #5C5D41 #353F23 #919B45 #AFD370 | Bone, parchment, dirt, olive, grass, poison and Rot |
+| Warm / red | #FFE091 #FFAA6E #FF695A #B23C40 #FF6675 #DD3745 #A52639 #721C2F | Gold, fire, lava, blood, Team B |
+| Magenta | #B22E69 #E54286 #FF6EAF #FFA5D5 | Goldbanner plumes, cosmic magic, Mythic rarity |
+| Skin / rose | #FFD3AD #CC817A #895654 #61393B #3F1F3C #723352 #994C69 #C37289 #F29FAA #FFCCD0 | Skin, leather, wood, copper, warm deep shadow, flesh |
+
+Every colour's name, family and roles are in `palette_master.json`; sheet 01 shows them.
+
+### 4.3 Ramps
+
+Artists shade with named ramps (dark → light), not free picks: `steel_cool`, `stone_pale`, `stone_crypt`, `stone_sand`, `basalt`, `arcane`, `foliage`, `grass`, `sea`, `teal_steel`, `ice`, `spectral`, `bone`, `gold_warm`, `brass_antique`, `copper`, `leather_wood`, `skin_light`, `skin_deep`, `skin_undead`, `skin_orc`, `fire`, `lava`, `blood`, `toxic`, `healing`, `holy`, `magenta`, `rose`, `olive_cloth`, `navy_cloth`, `violet_cloth`, `team_a`, `team_b`, `team_b_cvd`.
+
+Two facts about this palette shape the whole look:
+- **There is no neutral grey.** Steel is the cool blue-violet ramp (`steel_cool`). This is intentional and gives Bannerhold its cool metal.
+- **There is no saturated mid yellow.** Bright gold is `gold_warm` (#895654 → #FFAA6E → #FFE091 → #FFFFFF); old gold and brass are `brass_antique`. Sunmarch gold reads through placement (trim on top planes) rather than saturation.
+
+### 4.4 Team colours and the team slot
+
+| Team | Ramp (dark, mid, light) | Health bar |
+|---|---|---|
+| A (ally, west) | #322D89 #3E83D1 #8CDAFF | #42BC7F |
+| B (enemy, east) | #721C2F #DD3745 #FF6675 | #DD3745 |
+| B, colour-vision option | #895654 #FFAA6E #FFE091 | #FFAA6E |
+
+- **Where:** each sprite has a team slot of 8-15 % of its pixels on the upper body and back: tabard stripe, sash, plume, shield face, pennant, cape lining; on buildings, banners and roof pennants. The slot is always in the same places per body type, so the eye learns where to look.
+- **How (proposed technique, to prototype in Phase 3):** artists paint the slot on a layer named `team`, in the team A ramp. The export script writes those pixels with alpha 252 (dark), 253 (mid) or 254 (light). A canvas shader (18.3) replaces them with the active team's ramp from `palette_lut.png`. Why not a colour-keyed swap (GDD 13.1's palette swap): with 20 faction palettes, any key colour would be banned from every faction; an alpha code reserves no colour.
+- **Redundancy:** team is also shown by facing direction, health-bar colour and the hero ground ring. Colour is never the only team signal.
+- **Faction colours stay off the team mids:** no faction uses #DD3745 or #3E83D1 for an area larger than 4 px on a unit (`avoid_dominant` in `palette_factions.json`).
+
+### 4.5 Files
+
+`palette_master.json` (source), `palette_factions.json`, `palette_vfx.json`, `palette_ui.json` (subsets), and the generated `palette_reference.png`, `bannerhold_master.gpl` (Aseprite, GIMP), `bannerhold_master.hex` (PixelLab, Lospec), `palette_lut.png` (64×3: master row, team A row, team B row). `build_palettes.py` fails if any subset uses a colour outside the master or a UI text pair misses its contrast minimum.
+
+### 4.6 Exceptions
+
+No colour outside the master palette may ship. Allowed exceptions, all outside the world sprites:
+
+| Exception | Why |
+|---|---|
+| UI text anti-aliasing at native resolution | Text renders at native resolution (GDD 12.2) |
+| Screen-space overlays at 50 % alpha of a palette colour: pause dim, Breach edge tint, Final Charge vignette | Full-screen state signals |
+| Team-mask alpha codes 252-254 | Replaced by palette colours in the shader before display |
+
+A new exception needs an entry here and the owner's approval.
+
+### 4.7 Superseded palettes
+
+The reference pack's five `.gpl`/`.hex` faction palettes (17 + 16 × 4 colours) use colours that are not in BLK-NX64, including its outline #141013. They are superseded. When an artist works from those swatch sheets, `check_sprites.py --fix` maps each colour to the nearest master colour (OKLab distance), which is a starting point, not a final palette.
+
+---
+
+## 5. Faction colour systems
+
+### 5.1 Launch factions
+
+| Faction | Principal colours | Value key | Glow / magic | Notes |
+|---|---|---|---|---|
+| Sunmarch | #FFFFFF ivory, #C1D9F2 ivory shade, #FFE091 sun gold, #909EDD plate, #293268 navy | High-key (light bodies, dark navy accents) | Holy gold, healing mint | The brief's "pale blue" is the plate and cloth shade; gold stays on trim and insignia |
+| Marrowkin | #CDC599 bone, #988F64 bone shade, #3F1F3C charcoal, #721C2F burgundy, #27D3CB spectral cyan | Low-key bodies, light bone accents | Spectral cyan, necrotic violet, Rot olive | Bone is warm and dirty; it must never be confused with Sunmarch's cool ivory |
+| Goldbanner | #CC817A copper, #CDC599 cream, #A52639 crimson, #B22E69 magenta, #61393B leather | Mid-key, warm | Coin gold, arcane splash violet | Company crimson is #A52639 with magenta, so team red still reads on top of it |
+| Brimhorn | #FFAA6E ember, #B23C40 volcanic red, #61393B dark brown, #3F1F3C blackened iron, #CDC599 horn | Low-mid warm with bright glow accents | Fire, lava, quake dust, storm arcs on harpoons | Reds lean orange to stay off team red |
+
+Material ramps per faction are in `palette_factions.json`. Sheet 02 shows them with each faction's roster.
+
+### 5.2 Roadmap and proposed factions
+
+All 16 have a principal set, material ramps, VFX families and an architecture note in `palette_factions.json`; sheets 03-05 show them. Summary:
+
+| Faction | Status | Principal direction |
+|---|---|---|
+| Thornwild | Roadmap | Living leaf, moss, bark, pollen gold |
+| Moonspire | Roadmap | Indigo, moonlit silver, moon white, violet mana |
+| Voidmaw | Roadmap | Deep teal, abyss black, dark purple, small sickly-green glows |
+| Cogwrights | Roadmap | Olive plate, charcoal-olive iron, acid-green gauges, brass, steam |
+| Silver Ledger | Roadmap | Silver, cream paper, ink teal, gold only on seals |
+| Glass Court | Roadmap | Black lacquer, plum black, pale pink silk, reflective blue glass, violet |
+| Frostwake | Roadmap | Ice blue, storm navy, snow, muted cyan |
+| Starfallen | Roadmap | Cosmic purple, magenta, star pink, pale celestial blue |
+| Jade Shogunate | Proposed | Indigo and crimson lacquer, ivory plaster, muted gold, jade accents |
+| Aetherion | Proposed | Emerald, pale gold, ivory stone, violet, sky blue |
+| Deepforge | Proposed | Warm bronze, earth brown, rune green, muted gold, charcoal |
+| Redmaw | Proposed | Rust red, dark olive skin, bone, charcoal leather, muted orange |
+| Tideborn | Proposed | Deep teal scales, turquoise, indigo, coral, pale aqua |
+| Primal Conclave | Proposed | Shared violet stone body plus one element ramp per unit |
+| Sandveil | Proposed | Sand, sandstone, sunlit sand, turquoise inlay, mirage lilac |
+| Beastclans | Proposed | Fur browns, ochre, red-ochre paint, bone, forest shadow |
+
+### 5.3 Overlaps found and how they are separated
+
+The brief's starting directions put several pairs close together. Each is separated by value key, a reserved accent and silhouette:
+
+| Pair | Risk | Separation |
+|---|---|---|
+| Sunmarch / Silver Ledger | Both silver, cream, gold, navy | Sunmarch: gold-dominant, navy roofs, sun motifs. Silver Ledger: silver-dominant, ink teal, gold only on seals, colonnades and vaults |
+| Sunmarch / Aetherion | Ivory and gold | Aetherion adds emerald and violet and has no navy; long curved silhouettes vs Sunmarch's rectangles |
+| Aetherion / Thornwild | Green | Aetherion is carved, gilded and built; Thornwild has no dressed stone, ivory or violet |
+| Aetherion / Jade Shogunate | Jade and ivory | Shogunate is indigo and crimson lacquer; jade is an accent only |
+| Deepforge / Cogwrights | Both bronze, charcoal, green | Deepforge: warm copper, carved stone, jade runes, forge orange, no steam. Cogwrights: cold olive plate, acid-green gauges, steam, hazard amber |
+| Brimhorn / Redmaw | Red and orange | Redmaw: green orc skin, rust iron, no lava, no glowing magic. Brimhorn: human, basalt, magma glow |
+| Tideborn / Voidmaw | Teal | Tideborn high-key and ordered; Voidmaw low-key, abyss black, corruption |
+| Moonspire / Starfallen / Glass Court | Violet | Moonspire calm indigo and silver; Starfallen vivid magenta; Glass Court black and pink with hard glints |
+| Goldbanner / Brimhorn | Warm browns (seen on sheet 13) | Goldbanner: striped canvas roofs, cream and crimson; Brimhorn: horned gables, basalt, magma cracks |
+
+### 5.4 Colour roles every faction keeps
+
+- Healing is always the `healing` ramp (jade, mint, white). No faction uses #8CFF9B on a unit body.
+- Rot and poison are the `toxic` ramp with a dark edge pixel, so they separate from grass.
+- Damage numbers and the enemy health bar are crimson #DD3745 for every faction.
+
+---
+
+## 6. Faction design language
+
+Each faction is told apart by **shape first**. A faction's buildings use the same roof, door and ornament grammar, so its whole base reads as one civilisation (14.2).
+
+### 6.1 Sunmarch: the Sunlit Order
+
+- **Shape:** rectangles and verticals. Kite and tower shields, flat-top great helms, upright spears and lances, tall narrow banners, square crenellations.
+- **Materials:** polished cool plate (`steel_cool`), ivory surcoats, gold trim on top planes, navy cloth and roofs.
+- **Motifs:** the sun disc with 8 rays; dawn half-sun on shields; lantern cages.
+- **VFX:** holy gold rays, mint healing motes rising, shield-shaped barriers, light arrows.
+
+| Unit | Silhouette hook at 1× |
+|---|---|
+| Squire | Kite shield on the front arm, open kettle helm |
+| Sun Knight | Great helm with a sun crest; full plate; same skeleton as the Squire |
+| Bowman | Hood, short bow held level, quiver |
+| Lightbow | Tall white-and-gold longbow; arrows of light |
+| Acolyte | Hooded ivory robe, censer chain |
+| Dawn Priest | Sun mitre, sun-disc staff |
+| Trebuchet | Wheeled counterweight trebuchet; arm rises above everything on the lane |
+| Dawn Lancer | Barded horse, couched lance |
+| Sun Seraph | Wings, halo ring, 4 px hover |
+
+### 6.2 Marrowkin: the Bone Court
+
+- **Shape:** thin, jagged, uneven lines; exposed ribs; hunched spines; tattered hems; asymmetric weapons. Giants are stitched lumps with small heads.
+- **Materials:** warm dirty bone, charcoal and burgundy shrouds, rusted iron, cold violet crypt stone.
+- **Motifs:** ribcages, skull keystones, cracked tombstones, spectral lanterns.
+- **VFX:** spectral cyan wisps, necrotic violet smoke, Rot drips and flies, bone-shard bursts, raise-from-ground.
+
+| Unit | Silhouette hook at 1× |
+|---|---|
+| Boneling | Tiny hunched skeleton with an oversized skull (0.75 H) |
+| Rotbelly | Bloated corpse, distended gut, cleaver (new body, 11.4) |
+| Bone Archer | Skeleton, sinew bow |
+| Ghost Archer | Spectral hood, legs fading into a hovering hem |
+| Grave Witch | Hunched crone, crooked hat, lantern staff |
+| Lich | Floating crowned skeleton, burgundy shroud |
+| Stitch Giant | Lumpy stitched giant dragging a tombstone maul |
+| Bone Colossus | Towering ribcage giant built from many skeletons |
+| Banshee | Floating woman, streaming hair, open-mouth wail |
+
+### 6.3 Goldbanner Company: the Mercenary Companies
+
+- **Shape:** mixed and practical. Broad hats, slashed puffed sleeves, mismatched pauldrons, pikes and crossbows, company pennants.
+- **Materials:** boiled leather, cream padded jacks, crimson and magenta cloth, copper fittings, cool munitions steel.
+- **Motifs:** the coin, contract seals, striped awnings, company numbers drawn as pips (never text: sprites are mirrored).
+- **VFX:** coin glints, contract seal stamps, rally chevrons, weapon smears, the Hedge Mage's violet splash.
+- **Veteran Contract:** the barracks gets a company banner overlay; its troops get gold trim and a brighter crimson (palette shift plus a 2-4 px badge). No new animation (GDD 13.3).
+
+| Unit | Silhouette hook at 1× |
+|---|---|
+| Sellsword | Broad-brim hat, arming sword and buckler |
+| Pikeman | Morion helm, 36 px pike upright on the walk, levelled to attack |
+| Crossbow | Heavy crossbow, pavise on the back |
+| Hedge Mage | Patched travelling robe, book |
+| Ram | Roofed ram on six wheels, iron ram head |
+| Knight Errant | Mismatched plate, long cape, plumed helm |
+| Longbow Captain | Feathered hat, longbow taller than the archer |
+
+### 6.4 Brimhorn Clans: the Fire Mountains
+
+- **People:** human war-clans of the fire mountains, built heavier than lowlanders (1.05-1.25 H). Not orcs (reserved for the proposed Redmaw) and not dwarves (Deepforge).
+- **Shape:** wide and heavy. Big shoulders, low centre of mass, curled horns on helms, two-handed cleavers, hooked harpoons.
+- **Materials:** hides, blackened iron, horn, basalt, magma.
+- **Motifs:** ram horns, iron bands with spikes, war paint in ember orange, totems.
+- **VFX:** fire, magma cracks and drips, quake dust rings, embers (Ember Blood), crackling arcs on storm harpoons.
+
+| Unit | Silhouette hook at 1× |
+|---|---|
+| Ironjaw | Horned half-helm, iron jaw guard, broad cleaver |
+| Skullsplitter | Curled ram horns, two-handed cleaver, iron shoulder |
+| Harpooner | Hooked harpoon with an ember head, rope coil |
+| Storm Harpooner | Storm-iron harpoon crackling with arcs |
+| Ash Shaman | Horned skull headdress, ember staff |
+| Flame Seer | Burning headdress, magma brazier staff |
+| War Mammoth | Woolly mammoth, iron-capped tusks, war howdah with two riders |
+| Lava Golem | Basalt plates over a magma core |
+| Wyvern Rider | Red-scaled wyvern hovering 8 px, rider with a harpoon lance |
+
+### 6.5 Roadmap factions (GDD 7.8)
+
+Mechanics are the GDD's and are not changed. Art direction:
+
+| Faction | Rule it breaks | Silhouette key | Art the mechanic needs |
+|---|---|---|---|
+| Thornwild | Terrain | Antlers, root legs, thorned limbs; no metal | Briar slow-zone decals that read under units |
+| Moonspire | Mana | Crescent staffs, pointed hoods, floating orbs | A shared mana bar; thin links between casters |
+| Voidmaw | Sacrifice | Maws, tendrils, too many eyes | Dissolve-and-rise sacrifice effect |
+| Cogwrights | Repair | Boxes, pistons, wheels, exhaust stacks | Overclocked and self-damaged building states |
+| Silver Ledger | Economy | Tall collars, scale-balances, strongboxes | Debt UI, vault buildings |
+| Glass Court | Information | Masks, faceted shards | A decoy version of every building |
+| Frostwake | Time | Heavy furs, icicle crowns, glacial sleds | A lane-wide slow ripple (priority 2) |
+| Starfallen | Campaign boss | Angular star-metal, halo rings, floating shards | A boss-scale Keep; Starfall at priority 1 |
+
+### 6.6 Proposed factions (not approved content)
+
+Each needs a design review, the budget check and a 45-55 % simulated win rate before it becomes content (GDD 7.8). Full cards: sheets 04-05.
+
+| Faction | Proposed mechanic | Visual direction | Care points |
+|---|---|---|---|
+| **Jade Shogunate** | Formation Discipline: formations grant bonuses; breaking formation weakens them | Castle architecture with stone bases, white plaster and layered curved roofs; lamellar armour; Ashigaru Guard, Katana Vanguard, Yumi Archer, Onmyoji, Oni Crusher (2.2 H), Kitsune Adept, Shogun Champion | Build from historical construction (lamellar lacing, timber joinery, plaster walls), not from franchise imagery or stereotypes. Oni and kitsune are original designs. Name review with a cultural consultant before release |
+| **Aetherion** | Ancient Attunement: bonuses grow with time on the battlefield | Pale carved stone grown around ancient trees, gold filigree, glaives and recurve bows; Elven Sentinel, Moon Archer, Arcane Dancer, Grove Oracle, Crystal Warden (2.6 H), Phoenix Knight | Built and ordered, never wild (Thornwild) |
+| **Deepforge** | Masterwork: units and buildings bank upgrade potential | Mountain halls, carved blocks, bronze doors, runes; dwarves 0.80 H and very wide; Shieldthane, Forgeguard, Rune Gunner, Demolition Crew, Iron Behemoth (2.8 H), Siege Engineer | No steam or gauges (Cogwrights) |
+| **Redmaw** | War Momentum: kills and pushes strengthen later waves | Hide yurts, bone fences, war drums, totem standards; orcs 1.20 H hunched forward; War Grunt, Cleaver, Beast Rider (boar), War Drummer, Bloodcaller, War Chief | No lava, no glowing magic (Brimhorn) |
+| **Tideborn** | Tidal Cycle: high and low tide change movement, attack or defence | Coral and shell masonry, pearl domes, tridents; serpent tails; Tide Guard, Coil Spearman, Coral Archer, Siren, Abyssal Priest, Leviathan (3.6 H) | A slither cycle replaces walk: a new locomotion rig. Bright and ordered (not Voidmaw) |
+| **Primal Conclave** | Elemental Resonance: compatible elements deployed together combine | Floating monoliths, cores in stone rings; Emberling (0.7 H), Stone Sentinel, Gale Wisp, Tide Elemental, Crystal Golem (2.8 H), Storm Titan (3.5 H) | Non-humanoid body plans (orb, shard cluster, vortex, fragments around a core); the highest VFX cost of any faction |
+| **Sandveil** | Visibility and temporary mirages | Sandstone half-buried in dunes, turquoise inlay, djinn with smoke tails | Mirage units need a readable "not real" tell |
+| **Beastclans** | Pack bonuses and hunting marks | Timber long-lodges with carved animal posts; four body plans (hyena, wolf, bear, great cat) with their own gaits | A civilisation with architecture and tools, not animal heads on humans |
+
+### 6.7 Expansion priority
+
+| Priority | Factions | Why |
+|---|---|---|
+| A | Tideborn, Deepforge, Primal Conclave, Jade Shogunate | The most visually distinct from the launch four, and each mechanic is new (tide state, banked upgrades, combinations, formations) |
+| B | Aetherion, Redmaw | Strong, popular fantasies, but closer to existing factions; they need the separations in 5.3 |
+| C | Sandveil, Beastclans | Long-term: their mechanics overlap Glass Court (information) and need new body plans |
+
+The GDD's eight roadmap factions keep their own order; this table ranks only the proposals. For every proposed faction the eleven deliverables (concept sheet, palette, architecture, infantry, Elite, siege, hero concepts, signature VFX, gameplay identity, mechanic, estimate) are tracked in the register, section 7. **Production estimate per faction** (scaled from GDD 14.1's 7,100 PixelLab generations for the launch set, ×2.5 retries included): about 1,300-1,700 generations and 4-6 weeks of cleanup and animation for one person; Tideborn and Primal Conclave sit at the top of that range (new locomotion, heavy VFX).
+
+---
+
+## 7. Character design rules
+
+### 7.1 Proportions by body type
+
+| Body type | Height | Head height | Notes |
+|---|---|---|---|
+| Tiny (Boneling, Emberling) | 0.60-0.80 H | 1/3 of the body | Big heads read as small |
+| Human infantry | 0.95-1.05 H (19-21 px) | 5 px (1/4) | Stylised, chunky |
+| Human tall (heroes, Lich, Seraph) | 1.00-1.20 H | 5-6 px | Same head as infantry: height comes from the body |
+| Human heavy | 1.10-1.30 H | 5 px | Wider shoulders (+20-40 %), not just taller |
+| Mounted | 1.40-1.80 H | Rider's head 5 px | Horse about 1.7 wu long |
+| Large beast, giant | 1.80-2.50 H | 1/6 of the body | |
+| Golem | 2.50-3.50 H | 1/7 to 1/8 | A small head on a huge body is what reads as scale |
+
+### 7.2 Weapons and gear
+
+- Weapons are drawn 1.2-1.5× real size so they read at 1×. A sword is 7-9 px, a bow 10-12 px, a longbow taller than its archer.
+- Reach weapons show their reach: the Pikeman's pike tip reaches 24 px (1.5 tiles, its sim range) in front of the anchor when levelled.
+- No text, letters or asymmetric emblems on any sprite (they mirror). Faction emblems are symmetric.
+
+### 7.3 Tier 2 and Veteran Contracts
+
+- A Tier 2 unit keeps its Tier 1 skeleton and canvas, adds an armour overlay and a new palette, and gets its own attack (GDD 13.3). Exception: the **Rotbelly** is a new body (11.4).
+- Goldbanner's Veteran Contract is an overlay only (6.3).
+
+### 7.4 Heroes and Legends
+
+- Heroes are human-sized (1.03-1.15 H; Legends up to 1.25 H). They stand out by:
+  1. a unique silhouette element (tower shield, scythe, lantern staff, orbiting runes),
+  2. more frames and a busier idle (6 frames, cloth and cape motion),
+  3. a 1 px team-coloured ground ring under the feet (ellipse 14×5 px),
+  4. a nameplate and health bar (UI layer),
+  5. their class colour family (`palette_factions.json` hero_classes).
+- Classes use neutral guild materials because heroes have no faction (GDD 8.1). Legends use their home faction's palette and regalia: Valen (Sunmarch, Brightshield), Sable (Marrowkin, Runebinder), Rook (Goldbanner, Galeblade), Borr (Brimhorn, Ironwall).
+- A Legend shares its base class's VFX family and adds its own Legend signature (12.3).
+
+### 7.5 Elites
+
+Elites are sidegrades (GDD 7.6), so their tell is identity, not power: a distinct body plan or an Elite plume or pennant in the team slot, richer trim, and 8-frame attacks and deaths.
+
+### 7.6 Raised and spawned units
+
+- Raised units (Boneyard, Lich, Grave Call, Necropolis) play a 6-frame **rise** from the ground with the `raise` effect; their first 2 s show a faint cyan grave-light ring.
+- Barracks spawns appear at the spawn point (8.0) with a 4-frame dust puff; the producing barracks plays its `spawn_pulse` loop once (flag snap).
+
+### 7.7 Consistency across frames
+
+Same proportions, face, gear, weapon, palette and outline in every frame of every animation. Feet stay on the floor row (11.5). A change of weapon or a missing limb between frames is a reject.
+
+---
+
+## 8. Realistic scale specification
+
+### 8.1 Constants
+
+- **1 world unit (wu) = 1 lane tile = 16 px at 1×.** The simulation measures distance in tiles (milli-tiles internally), so art and sim share one unit: a 1.5-tile cleave radius is 24 px.
+- **H = 20 px = 1.25 wu:** the reference human infantry height, feet to crown, without helmet crests (GDD 13.2's "silhouette about 20 px").
+- If H is a 1.75 m person, 1 wu is about 1.4 m and the lane is about 84 m long. Buildings are compressed about 2× in height (14.4), as in most pixel strategy games; characters are not.
+
+### 8.2 The five measurements
+
+Every asset defines all five, in `art_specs.json` and later in its manifest:
+
+| Measurement | Meaning | Example (Squire) |
+|---|---|---|
+| Canvas | The PNG frame size | 32×32 |
+| Visible bounds | The artwork's box over all frames, outline included (spec body + 2 px) | 16×23 |
+| World size | Body / 16, and height in H | 0.88×1.31 wu, 1.05 H |
+| Footprint | Ground ellipse (units) or socket (structures), in wu or tiles. It is not collision: the sim has no unit size | 0.9×0.45 wu |
+| Anchor | The canvas pixel that sits on the sim position, and the pixel density (always 1 px = 1/16 wu) | (16, 29) |
+
+**The canvas never decides the size.** A hero on a 64×64 canvas is 23 px tall; a Bone Colossus on a 64×64 canvas is 56 px tall.
+
+### 8.3 Height ranges
+
+| Body type | Range (H) | Launch entities |
+|---|---|---|
+| Tiny | 0.60-0.80 | Boneling 0.75 |
+| Human | 0.95-1.05 | Squire 1.05, Bowman, Lightbow, Acolyte 0.98, Dawn Priest 1.02, Bone Archer, Ghost Archer, Grave Witch 0.95, Sellsword, Crossbow, Hedge Mage, Ash Shaman 1.05, Longbow Captain 1.05, Banshee 1.05 |
+| Human tall | 1.00-1.20 | Sun Seraph 1.10, Lich 1.20, Flame Seer 1.08, all 8 classes 1.03-1.12, Valen 1.15, Sable 1.10, Rook 1.05 |
+| Human heavy | 1.10-1.30 | Sun Knight 1.15, Rotbelly 1.30, Pikeman 1.10, Ironjaw 1.12, Skullsplitter 1.20, Harpooner 1.10, Storm Harpooner 1.10, Borr 1.25 |
+| Elite fighter | 1.15-1.45 | Knight Errant 1.20 |
+| Mounted | 1.40-1.80 | Dawn Lancer 1.60 |
+| Large beast | 1.80-2.50 | Stitch Giant 2.20, Wyvern Rider 1.90, War Mammoth 2.40 |
+| Golem | 2.50-3.50 | Lava Golem 2.60, Bone Colossus 2.80 |
+| Machine | sized by mechanism | Trebuchet 2.6 (arm 3.2 on the throw), Ram 1.4 high and 3 wu long |
+
+`build_register.py` fails if an entity leaves its range.
+
+### 8.4 Reviewed assets
+
+| Asset | GDD 13.2 | This Bible | Why |
+|---|---|---|---|
+| Boneling | 32×32 | 32×32, 15 px (0.75 H) | Small, hunched; the canvas leaves room for the rise |
+| Squire | 32×32, ~20 px | 32×32, 21 px | The reference human |
+| Sun Knight | 32×32 | 32×32, 25 px with crest (1.15 H) | Heavier plate on the Squire skeleton |
+| Dawn Lancer | 32×32 | **48×48**, 40×32 px | A horse is 27 px long; a couched lance adds 13 px |
+| Bone Colossus | 48×48 | **64×64**, 56 px (2.8 H) | Must tower; 48×48 caps it at 45 px |
+| Stitch Giant | 32×32 | **64×64**, 44 px (2.2 H) | "Enormous undead creature" |
+| Lava Golem | 48×48 | **64×64**, 52 px (2.6 H) | Must tower |
+| War Mammoth | 32×32 | **96×96**, 60×48 px | Shoulder about 1.9 H, close to a real mammoth; 3.6 wu long |
+| Wyvern Rider | 32×32 | **64×64**, 44×38 px | A wyvern with a rider cannot fit 32 px |
+| Trebuchet | 32×32 | **96×96**, 56×52 px, arm to 64 px | A long mechanical siege structure |
+| Ram | 32×32 | **64×64**, 48×28 px | A horizontal assault machine 3 wu long |
+
+Sheets 06-09 show every launch entity against the same grid.
+
+### 8.5 Heroes are not twice as tall
+
+GDD 13.2 and the reference pack's golden chart say heroes are "about 38 px (2× troop height)". This Bible replaces that with **1.03-1.15 H (21-23 px) for classes, up to 1.25 H for Legends**, as the brief requires. The 64×64 canvas stays (GDD decision v2.2), now as room for weapons, capes and skill poses rather than for a bigger body. Approved 2026-10-31; GDD 13.2 updated (v2.9).
+
+### 8.6 Why not keep 2× heroes
+
+At 2× a hero is 40 px among 20 px troops: it reads as a giant, collides with the golem tier (52-56 px), and makes every Legend look like a boss. With human-sized heroes, the hierarchy in 1.3 is carried by motion, silhouette and markers, and the giants keep their meaning.
+
+### 8.7 Sim facts that shape scale
+
+- Units are points: `core/unit.gd` stores `x` only. Melee range is 0.8-1.2 tiles centre to centre. A body longer than twice its reach would overlap its target, so long bodies use a **front anchor** (10.4).
+- Only the Keep, towers, spawn point and Gate have positions (`balance.json` match). Barracks, Mints, the Shrine and the Elite Hall do not, so the base layout is a view decision (10.2).
+- Supply is not size: a Bone Colossus is 2 Supply and 2.8 H; a Rotbelly is 1 Supply and 1.3 H.
+
+### 8.8 Approval gate
+
+The scale spec on sheets 06-09 was approved on 2026-10-31 (Appendix B #1-#3). The 1× check on PC and on the Deck happens with the golden sample; no mass production starts before the golden sample passes review. Changes go into `art_specs.json`, and the sheets are rebuilt.
+
+---
+
+## 9. Sprite canvas dimensions
+
+| Asset | Canvas | Visible size | Notes |
+|---|---|---|---|
+| Standard troops, Tier 2 | 32×32 | 15-27 px tall | Pikeman 48×48 (reach) |
+| Rotbelly | 48×48 | 20×26 | New body, death burst |
+| Humanoid Elites, cavalry | 48×48 | 22-34 px | Knight Errant, Longbow Captain, Banshee, Sun Seraph, Dawn Lancer |
+| Large Elites, flyer | 64×64 | 38-56 px | Lava Golem, Bone Colossus, Wyvern Rider |
+| Siege | 64×64 | Ram, Stitch Giant | |
+| Large siege | 96×96 | Trebuchet, War Mammoth | PixelLab frame limit (21.4) |
+| Heroes, Legends | 64×64 | 21-28 px | Room for weapons and skill poses |
+| Barracks (T1, T2), workshop, Sanctum, Mint | 48×48 | 40-46 × 40-44 | 2×2-tile socket; art rises above it |
+| Tower | 32×64 | 28×58 | 2×2 socket |
+| Shrine | 64×80 | 60×76 | 3×3 socket |
+| Elite Hall | 64×64 | 60×60 | 3×3 socket |
+| Keep | 128×128 | 112×120 (6 H) | 4×4 footprint |
+| Gate | 48×112 (3 pieces) | 40×108 | Spans the 4-tile path (14.6) |
+| Banner | 32×64 | 20×60 | |
+| Lane tiles | 16×16 | | |
+| Icons | 16×16, 32×32 | | |
+| Portraits | 64×64 (match HUD), 96×96 (roster, Legends) | | |
+| Projectiles | 8×8 to 16×8 | | Boulder 8×8 plus its own shadow |
+| Status icons | 7×7 | | Blunder icons 9×9 |
+
+Rules: the smallest canvas that holds the artwork and every frame of its animation, with the 3-row floor margin; no stretching to fit; never upscale.
+
+---
+
+## 10. World-space measurements
+
+### 10.1 The lane
+
+| Element | Position (tiles from own end) | px at 1× |
+|---|---|---|
+| Lane length | 60 | 960 |
+| Keep (sim) | 1.5 | 24 |
+| Spawn point, tower 1 | 8.0 | 128 |
+| Towers 2, 3 | 8.6, 9.2 | 138, 147 |
+| Gate | 10.0 | 160 |
+| Home Ground | 10-12 | 160-192 |
+| Banner ring | 26-34 | 416-544 |
+| Enemy mirror | 60 − x | |
+| Path depth (view only) | 4 tiles | 64 px |
+
+### 10.2 Base layout (proposed, sheet 09)
+
+- The view adds 6 tiles of base behind the Keep (tiles −6 to 0, view only; the minimap shows them).
+- 14 build sockets of 2×2 tiles in two 3-column grids above and below the path (rows at 2.0, 4.25, 6.5 and 14.0, 16.25, 18.5 tiles from the top of the view).
+- 2 Mint sockets (2×2) in the last cells of those grids; Shrine (3×3) and Elite Hall (3×3) behind the Keep.
+- Towers on the path edges at their sim x: 8.0 (upper edge), 8.6 (lower edge), 9.2 (upper, one row back).
+- The reference pack's 640×360 wireframe draws the base about 25 tiles long. At 16 px per tile the sim's base is 10 tiles (160 px); this layout is the correction.
+
+### 10.3 Conversions
+
+- px = tiles × 16; tiles = sim milli-tiles / 1000.
+- Area effects are drawn as ellipses: horizontal radius = data radius × 16 px, vertical radius = half that (the path depth is foreshortened). Iron Sweep's 1.5-tile cleave is a 48×24 px ellipse.
+
+### 10.4 Anchors and contact
+
+- Default anchor: (canvas width / 2, canvas height − 3). The lowest pixel, the outline under the feet, is on row height − 4; the anchor is the bottom edge of that row. Rows height − 3 to height − 1 are the floor margin.
+- **Front anchor:** when half a unit's visible length is more than its melee reach in px, the anchor moves to its front contact point, so the strike lands where the sim says. War Mammoth (anchor 58, 93: tusks 18 px ahead), Ram (40, 61: ram head 14 px ahead), Bone Colossus and Lava Golem (44, 61: fists 12-13 px ahead), Dawn Lancer (34, 45: lance tip 13 px ahead). The body trails behind, over its own allies. `draw_cx` in the spec is the body centre; the shadow and the selection box centre there, not on the anchor. `build_register.py` fails any melee unit that breaks this rule.
+- **Melee overlap:** troops at 0.8 tiles (13 px between anchors) overlap by 1-3 px when they share a depth slot (art lab, Appendix C). Accepted: it reads as a clash, and in a match units spread over 9 depth slots.
+- Ranged units and small units keep the centre anchor.
+
+### 10.5 Depth slots (view only)
+
+The view spreads units over the path depth: 9 slots, 7 px apart, chosen by a hash of the unit's id. The view never draws from the simulation's random generator (`core/rng.gd`), so rendering cannot change a match.
+
+### 10.6 Footprints
+
+Units: the ground ellipse in `art_specs.json` (shadow, Y-sort spread, selection). Structures: the socket in tiles. Neither is collision.
+
+---
+
+## 11. Animation standards
+
+### 11.1 Baseline
+
+| Group | Idle | Walk | Attack | Hit | Death | Other |
+|---|---|---|---|---|---|---|
+| Standard troops, Tier 2 | 4 | 6 | 6 | shader (11.7 A) | 6 | Rise 6 (raised units) |
+| Elites | 4 | 6 | 8 | 3 | 8 | Signature 8 where the unit has one (Sun Seraph heal, Banshee wail) |
+| Large Elites, siege | 4 | 6 | 8 | 2-3 | 8 | |
+| Heroes | 6 | 8 | 8 | 4 | 8 | Cast 8, signature 12, deploy 6, retreat (walk, facing home) |
+| Legends | 6 | 8 | 8 | 4 | 8 | Cast 8, signature 12, Legend signature 16, deploy 6 |
+| Structures | idle loop 4-6 | | Tower and Keep attack 4-6 | | | Construct, 100 %, 50 %, 25 %, destroyed (14.5) |
+
+Frame counts may differ where the action needs it; timing need not be uniform. Exact values per profile are in `art_specs.json`; sheet 10 shows the timing bars.
+
+### 11.2 Frame rates
+
+Idle 5-6 fps, walk 8-10, attack 10-12, hit 12-15, death 9-10, cast and signature 12. The render runs at 60 fps; the sim at 20 Hz.
+
+### 11.3 Sync with the simulation
+
+- **Attack:** the sim applies damage instantly at the attack time (`core/unit.gd` `t_atk`; there are no projectiles in the sim). The view reads the attack timer and starts the wind-up early, so the impact frame lands on the sim's hit. Ranged projectiles are cosmetic: they leave on the release frame and arrive on the hit.
+- If the timer cannot be read ahead (a skill that triggers on an event), the view plays from the impact frame and shows the anticipation as a 2-frame smear; the visible lag stays under 100 ms.
+- **Interval:** an attack animation fills at most 80 % of the current attack interval. Under attack-speed buffs (War Forge, Charged Air, Twin Fangs, Frenzied, Swift Hourglass) the view plays it up to 1.5× faster, then drops follow-through frames.
+- **Walk:** playback rate = sim speed (tiles/s) × 16 / stride_px × frames, so feet never slide. `stride_px` is in the manifest.
+- **Stuns and slows:** a stunned unit holds its hit frame 1 with the stun icon; a slowed unit's walk plays at the slowed speed.
+
+### 11.4 Tier 2 derivation and the Rotbelly exception
+
+Tier 2 animations are edits of the Tier 1 frames (overlay plus palette) with a new attack. The Rotbelly does not share the Boneling's body: the Bone Pit's upgrade produces a bloated heavy corpse (1.3 H) with its own skeleton, 48×48 canvas and an 8-frame death that sets up its death burst.
+
+### 11.5 Quality rules
+
+- The outline under the feet on the floor row (height − 4) in every grounded frame; body drift at most 1 px between consecutive frames of a loop (GDD 14.1 allowed 2 px off the pivot; this is stricter).
+- Same face, gear, weapon, palette and outline in every frame.
+- Loops loop: the last frame leads into the first.
+- Hovering units (Ghost Archer, Lich, Banshee, Sun Seraph, Wyvern) bob 1 px on the idle and keep their ground shadow fixed.
+
+### 11.6 Transitions and mirroring
+
+- Idle ↔ walk on any frame; walk → attack at the next contact frame; any → death immediately; cast and signature lock movement for their frames; hit interrupts idle and walk only.
+- The enemy side mirrors with a parent `Node2D` whose `scale.x = -1` sits at the anchor. `Sprite2D.flip_h` mirrors around the texture centre and would break front anchors.
+- Check every mirrored animation for weapon hand swaps (accepted), asymmetric emblems (not allowed) and effects that must keep their direction (projectiles are spawned in world space, not mirrored sprites).
+
+### 11.7 Cost-saving options (owner decision, Appendix B #4)
+
+| Option | Saves | Cost |
+|---|---|---|
+| A. Troop hits as a shader (2-frame white flash and 1 px recoil) instead of 3 drawn frames | 22 animations (66 frames: 21 troops and Tier 2 units plus the Rotbelly) | Less expressive hits on troops (Elites and heroes keep drawn hits). **Approved 2026-10-31 (GDD v2.9)** |
+| B. Tier 2 from Tier 1 edits (already GDD 13.3) | About 60 % of Tier 2 cost | None |
+| C. Heroes share one walk and hit base per build (light, medium, heavy) with class overlays | About 30 % of hero locomotion | Less individual movement; signatures stay unique |
+
+The register counts option A (approved) and the full baseline otherwise.
+
+---
+
+## 12. Hero skill animation standards
+
+### 12.1 What every skill gets
+
+`build_register.py` reads each skill's effect, trigger and target types in `data/skills.json` and lists the VFX components it needs (register section 3). Rules:
+
+- **Signature:** a dedicated 12-frame body animation (wind-up 4, action 4, recover 4) plus its full VFX set.
+- **Ascended:** changes the signature's numbers, so it changes the signature's VFX (more targets = more arcs, more radius = a larger ring, a new effect = a new component). No new body animation.
+- **Pool skills:** procs on hit or kill get a 2-3 frame overlay on the attack (no new body animation); cooldown actives get the class's 8-frame cast; flat-number passives get no visual.
+- **Passives with a state** show it: Shelter (Ironwall) draws a faint 2-tile ally ring only while allies stand in it; Unseen (Nightfang) gives a 1 px shimmer when a tower skips it.
+
+### 12.2 Class identities
+
+Numbers from `data/skills.json`; sizes at 1 tile = 16 px; VFX families from `palette_vfx.json`; sheet 11 shows them.
+
+| Class | Body language | Signature presentation | Ascended changes |
+|---|---|---|---|
+| Ironwall | Planted, heavy, shield forward | **Iron Sweep** (every 10 s, 60 to up to 4 within 1.5 tiles): 4-frame wind-up with the greatsword drawn back, heavy crescent arc 48×24 px, amber sparks, ground scuff; Brace shows a 4 s steel shimmer | Iron Storm: arc 64×32, 6 hits; Iron Verdict: the arc turns crimson-edged on heroes |
+| Brightshield | Upright, shield held high | **Challenge** (every 15 s, taunt within 3 tiles for 3 s): shield flare, a gold ring 96×48 px, red ! over each taunted enemy with a 6-frame line to the hero | Sun Duel: a gold line to one enemy hero within 6 tiles; Wide Call: ring 160×80 |
+| Nightfang | Crouched, always moving | **Shadow Leap** (every 6 s, to the lowest-HP Light or Unarmored enemy within range + 2): smoke puff, 2 dithered afterimages on the arc, landing puff, crosshair mark on the target | Twin Fangs: violet speed lines for 4 s; Deep Leap: longer arc |
+| Galeblade | Light on the feet, sash flowing | **Gale Flurry** (every 8 s, 3 strikes at +15 %): 3 wind crescents in 6 frames, white-teal streaks | Whirlwind: a 360° spin ring 32×16; Cutting Wind: wider, brighter crescents |
+| Lightmender | Calm, lantern raised | **Mending Light** (every 2.5 s, heal 70 within 5 tiles): warm beam hand to target, rising plus-motes, a gold ring at the target's feet | Bright Ring: 2 beams; Deep Mend: a brighter core on targets below 30 % HP |
+| Runebinder | Precise, runes orbiting | **Rune Chain** (every 4 s, cycles Fire AoE 40 within 1.5 / Frost slow 30 % within 1 / Star 80 Astral): the orbiting rune for the next step glows; triangle fire burst, diamond ice spray with a frost decal, circle-star astral bolt | Rune Storm: a faster orbit; True Name: the Star bolt splits in two |
+| Gravecutter | Patient, then sudden | **Final Cut** (every 8 s, leap within 4 tiles, 200 %, execute below 15 %, a kill resets it): scythe wind-up, leap with a bone-white trail, black-red crescent, a bone-white flash and blood flecks on an execute; a reset shows a 2-frame ready flash on the scythe | Reaping Arc: a double crescent on 2 targets; Soul Toll: a cyan soul rising to the hero on each kill |
+| Stormwright | Arms raised, sparks in the hair | **Chain Storm** (every 14 s, 3 s channel, 6 pulses, chains to 5 enemies): a lightning crown above the hero for the channel, a jagged 1-2 px bolt per pulse branching at each jump, impact sparks; Charged Air afterwards gives 4 s of sparks on the hands | Thunderhead: 7 jumps; Static Field: a blue slow ring under each target |
+
+### 12.3 Legend signatures (GDD 8.10)
+
+| Legend | Signature | Presentation |
+|---|---|---|
+| Valen the Bright | **Sunrise:** once per match, brings back all fallen allied heroes at 30 % HP | 16-frame raised-shield pose; a sun disc rises behind Valen; a gold column at each returning hero |
+| Sable, the Pale Queen | **Grave Call:** every 45 s, raises 1 Boneling beside her | 12-frame gesture with bone tablets; cracked-ground decal and the Boneling rise |
+| Captain Rook | **Pay Day:** 50 % more gold from enemy hero takedowns | On a takedown, a coin flip in Rook's hand and a gold +gold popup |
+| Borr Ashfist | **Mountain's Wrath:** below 30 % HP, a fire nova deals 60 within 3 tiles, once per life | 16-frame roar, ground cracks, a magma nova 96×48 px |
+
+### 12.4 Relics and temperaments
+
+Relics with visible effects use shared components: Ember Fang (burn ticks), Thorn Mail (reflect spark), Dawnstar Locket (shield), Lucky Coin (a coin at the return), Moon Shield Edict (block flash). Every temperament blunder shows its 9×9 icon over the hero (GDD 6.4).
+
+---
+
+## 13. VFX standards
+
+### 13.1 Component library
+
+Effects are built from reusable components, tinted by a family ramp:
+
+| Component | Frames | Size | Used by |
+|---|---|---|---|
+| hit spark (per attack type) | 2-4 | 5×5 to 9×9 | Every attack (blade, pierce, arcane, siege, astral) |
+| projectile | loop 2 | 8×3 to 12×3 | Arrows, bolts, harpoons, arcane bolts |
+| impact | 4-6 | 8-24 px | Skill and siege hits |
+| area ring | 6 | data radius (10.3) | Cleaves, splashes, taunts, novas |
+| cleave arc | 4 | radius × 16 | Melee splash (Ironjaw, Skullsplitter, Colossus, Golem) |
+| aoe burst | 5 | radius × 16 | Ranged splash (Hedge Mage, Ash Shaman, Flame Seer, Banshee) |
+| death burst | 6 | radius × 16 | Rotbelly, Bone Colossus, Lava Golem |
+| heal pulse | 6 | 12×12 | Healers, Sun Altar |
+| shield | loop 4 | sprite outline + 1 px | Shields, Moon Shield |
+| leap trail | 4 | path | Shadow Leap, Final Cut |
+| chain beam | 2 per jump | 1-2 px line | Chain Storm, storm harpoons |
+| channel loop | loop 4 | 16×10 above the head | Chain Storm |
+| rune cycle | loop 6 | 3 orbiting glyphs | Rune Chain |
+| status icon | loop 2-4 | 7×7 | 13.4 |
+| raise | 6 | 16×8 decal + rise | Boneyard, Lich, Grave Call |
+| revive column | 8 | 12×40 | Rebirth, Sunrise |
+| resource popup | 8 | text plus icon | Bounties, Soul Toll, Pay Day |
+| siege boulder, siege slam | 6 | 16-32 px | Trebuchet, Ram, Stitch Giant, War Mammoth |
+| ground decal | 1 (fades in 4) | up to 48×24 | Cracks, scorch, frost, briar |
+
+### 13.2 From data to components
+
+| Data type (`data/README.md`) | Component |
+|---|---|
+| damage | impact |
+| dot (bleed, burn, poison) | DoT ticks and status icon |
+| heal | heal pulse |
+| shield | shield |
+| stun, slow, taunt, mark | status icon (taunt also a line to the taunter) |
+| leap | leap trail |
+| execute | execute impact |
+| reset_cooldown | ready flash |
+| channel | channel loop |
+| cycle | rune cycle |
+| revive, fallen_ally_hero | revive column |
+| raise | raise |
+| aura | aura ring (only while it affects someone) |
+| buff, debuff | buff flash, debuff icon |
+| gain | resource popup |
+| enemies_in_radius, allies_in_radius | area ring |
+| chain | chain beam |
+| nearest_enemy_hero | target line |
+| modifier, modify_skill, heal_scaling | none (a variant of an existing effect) |
+
+### 13.3 Families
+
+Every effect belongs to one family in `palette_vfx.json` (ramp, motif, priority). The launch set has 33 families: 20 faction and shared families, 11 class families, plus Wrathfall and Breach. **No generic explosion:** each family has its own impact shape (sun star, bone fan, coin burst, magma crack, spectral wisp). Sheet 12 shows the faction families with the unit specials that trigger them.
+
+### 13.4 Status indicators
+
+7×7 icons above the health bar, at most 3 per unit (4 on heroes), in a fixed order: crowd control (stun, taunt), damage over time (Rot, bleed, burn, poison), buffs (shield, mark, Banner, Cheer, Iron Chant). Ramps and shapes are in `palette_vfx.json` `status_indicators`.
+
+### 13.5 Timing
+
+- Start: on the sim event (or the wind-up for predicted attacks, 11.3). End: a clear last frame (a fade by dither or frame thinning, never alpha).
+- Lifetimes: hit sparks 2-4 frames; impacts 4-6; signature effects at most 1.2 s; persistent effects (auras, Rot, shields) only while the state lasts.
+- Area effects use the data radius exactly (10.3).
+
+### 13.6 Opacity rule and exceptions
+
+In-world effects are opaque palette pixels. The exceptions are the screen-space overlays in 4.6. Glow is drawn with the ramp (bright core, darker edge), never with additive blending, which would leave the palette.
+
+---
+
+## 14. Building standards
+
+### 14.1 What every faction defines
+
+Primary and secondary material, roof, windows, doors, foundations, banners, emblems, motifs, lighting, damage character:
+
+| | Sunmarch | Marrowkin | Goldbanner | Brimhorn |
+|---|---|---|---|---|
+| Primary | Pale dressed stone | Cold crypt stone | Timber frame | Rough basalt blocks |
+| Secondary | Gilded bronze fittings | Bone lattice, ribs | Canvas pavilions | Blackened iron bands, spikes |
+| Roof | Navy slate, tall pitched, spires | Flat mausoleum cornices, broken slate | Striped crimson and cream canvas | Hide over stone, horned gables |
+| Windows | Tall arched, warm light | Narrow slits, cyan glow | Shuttered squares, lamplight | Forge mouths, orange glow |
+| Doors | Square with a sun lintel | Pointed arch | Tent flaps, wide yard gates | Low, iron-bound |
+| Foundations | Plinths, steps | Cracked plinths, tomb slabs | Stakes, crates | Raw rock, magma seams |
+| Banners | Tall narrow ivory with a gold sun | Tattered burgundy shrouds | Company pennants, striped | Hide standards with horns |
+| Motif | Sun disc, lantern cage | Skull keystone, ribcage | Coin, seal, stripes | Ram horn, totem |
+| Damage | Clean breaks, fallen masonry | Crumbling, bones spill out | Torn canvas, splintered timber | Cracks glow, magma leaks |
+
+Sheet 13 shows each faction's full set as blockouts.
+
+### 14.2 Silhouette by function
+
+Inside a faction, each building kind has its own hook, and a Tier 2 building adds one visible element:
+
+| Kind | Hook |
+|---|---|
+| Infantry barracks | A wide hall with weapon racks; Tier 2 adds a banner tower |
+| Archer barracks | A long hall with target butts; Tier 2 adds a gallery |
+| Caster barracks | A small sanctuary (chapel, crypt, tent, ash tent); Tier 2 adds a spire or brazier |
+| Siege workshop | A yard with the engine's arm or head showing over the wall |
+| Tower | Tall and narrow, with its attack origin at the top |
+| Sanctum | An open-air monument (altar, standing stone, paymaster's table, totem) |
+| Shrine | The tallest structure after the Keep |
+| Elite Hall | A walled compound with its Elite's sign (stable, roost, pit) |
+| Mint | A small treasury with a coin sign |
+
+### 14.3 Footprint and art
+
+The socket is the footprint (2×2, 3×3, Keep 4×4). Art may rise above the socket and overhang it by up to half a tile to the sides; Y-sorting by the socket's bottom edge keeps units correct in front of and behind it. Attack origins (towers, Keep) are in the specs.
+
+### 14.4 Proportions
+
+Buildings are compressed in height about 2× compared to characters: a barracks is 2.1 H, a tower 2.9 H, the Shrine 3.8 H, the Keep 6 H. Doors stay 1.1-1.3 H tall, so a door always fits a soldier.
+
+### 14.5 States
+
+Construct (scaffold over the lower half), 100 %, 50 % (cracks, a missing roof section, smoke), 25 % (holes, fire, falling debris), destroyed (rubble) for towers, the Gate and the Keep. Barracks keep the GDD's three damage states plus construction (GDD 13.3); a destroyed barracks state is drawn only if Raze targeting is built (GDD 3.1, [DESIGN]). Damage is physical, never a colour change. Fire and smoke are pooled effect loops on top, at priority 5 (23.3).
+
+### 14.6 The Gate
+
+The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north tower, portcullis, south tower) in a 48×112 canvas, so units walk between them. The portcullis animates for Hold and Release (4 frames each). A destroyed Gate stays down (GDD 3.9).
+
+### 14.7 The Keep
+
+128×128, 6 H tall. Idle loop of flags and lights; a 6-frame attack (the Astral shot leaves from the top, attack origin (64, 26)); a Breach loop while the Breach lasts (wards shattered, outline flashing).
+
+---
+
+## 15. Siege standards
+
+| Engine | Faction | Body | Motion | Attack | Impact |
+|---|---|---|---|---|---|
+| Trebuchet | Sunmarch | Wheeled counterweight frame 2.6 H, arm to 3.2 H, 2 crew | Slow roll (1.2 tiles/s), wheels turn | 8 frames: arm swing, sling release on frame 5 | Boulder arc with its own shadow, `siege_boulder` dust and rubble |
+| Ram | Goldbanner | Roofed ram 48×28 px, crew legs below | Crew legs cycle, the roof sways 1 px | 8 frames: the ram head swings back and strikes | `siege_slam`, structure shakes 1 px |
+| Stitch Giant | Marrowkin | Stitched giant 2.2 H with a tombstone maul | Heavy lurch | Overhead maul slam | `siege_slam` plus bone shards |
+| War Mammoth | Brimhorn | Mammoth 2.4 H, howdah with 2 riders | Heavy four-leg walk; trunk swing | Tusk thrust and stomp | `siege_slam` plus `quake` ring |
+
+Rules:
+- Siege reads as siege: wood, iron, crew or a creature hauling a weapon, never a troop with a bigger sword.
+- "Targets structures first" (Trebuchet) needs no visual; the impact on a structure always shows the structure's own debris colour.
+- Siege engines do not flinch: their hit is a 1 px shake and a 2-frame flash.
+- Siege units are 2 Supply (GDD 3.6); their visual weight is the reason, not the cause.
+
+---
+
+## 16. Environment standards
+
+### 16.1 The Conclave arena
+
+| Zone | Where | Ground |
+|---|---|---|
+| Path | Lane centre, 4 tiles deep | Packed earth: umber #895654 with #61393B and khaki pebbles |
+| Verge | Between path and base edges | Trampled turf and dust: olive #5C5D41 |
+| Banner ring | Tiles 26-34, on the path | Worn stone circle: #6B74B2 slabs, bone sand in the joints |
+| Faction base | Tiles −6 to 10 and the mirror | Sunmarch flagstones, Marrowkin crypt stone, Goldbanner trampled straw, Brimhorn basalt with ember cracks |
+| Stands | Top and bottom screen edges, under the UI strips | Static crowd silhouettes, Conclave banners; never over the playfield |
+
+### 16.2 Tiles
+
+16×16 tiles, 3 variants per ground plus edges and corners (a 16-tile edge set per pair of grounds). Detail is placed on purpose (2.4). Sheet 14 shows the zones and a lane strip.
+
+### 16.3 Value bands
+
+The ground is the quietest thing on screen:
+- Ground mid tones stay between 0.08 and 0.15 relative luminance (path #895654 0.13, verge #5C5D41 0.10).
+- The unit outline keeps 2.5:1 contrast or more against every ground mid tone (path 2.9:1, verge 2.55:1).
+- Unit top planes use the light end of their ramps (0.5-1.0 luminance), so bodies separate from the ground by value as well as by outline.
+- No saturated colour on the ground except faction accents in the bases (Brimhorn ember cracks).
+
+### 16.4 Props
+
+About 20 at launch (GDD 13.4): braziers, Conclave banners, weapon racks, rubble, broken carts, faction markers. At most one prop per 3 tiles on the verge; none on the path. Props never hide a unit's feet.
+
+### 16.5 Battle debris
+
+Decals for scorch, cracks, frost and blood: at most 64 per lane, the oldest fading first (4-frame dither). Blood is small, dark (#721C2F) and fades in 10 s.
+
+### 16.6 Shadows
+
+Each unit and building has a solid ground ellipse in the zone's shadow colour (path #61393B, verge #353F23, Sunmarch #293268, Marrowkin #3C2C68, Goldbanner #353F23, Brimhorn #3F1F3C). It is a separate sprite under the unit, so it Y-sorts with the ground and stays palette-pure. Hovering units keep the ellipse on the ground.
+
+### 16.7 Atmosphere
+
+No fog or haze over the lane. Ambient dust motes, embers in the Brimhorn base and spectral wisps in the Marrowkin base are priority 5 and drop first under load.
+
+---
+
+## 17. UI standards
+
+### 17.1 Principles
+
+- The UI belongs to the same world: dark navy panels, 1 px frames, gold for focus and value, restrained medieval ornament (corner rivets, a single rule line), never mobile-style gloss or bevels.
+- Readability first: the smallest text is 12 px at 1280×800 (GDD 12.2); body text meets 4.5:1 contrast (checked in `palette_ui.json`).
+- Desktop first with full gamepad support: every screen has a focus order, and the focus ring is the gold token.
+
+### 17.2 Rendering
+
+UI frames, icons and portraits are pixel art drawn at 1× and scaled by the world's integer factor (×3 at 1080p, ×2 on the Deck). Text renders at native resolution with a licensed pixel font (none chosen yet; requirements in `palette_ui.json`).
+
+### 17.3 Match HUD layout (sheet 15)
+
+| Region | Content |
+|---|---|
+| Top strip | Minimap: the whole lane, unit dots, Gate and Keep HP, the Banner |
+| Top centre | Banner points both sides, the timer, Siege Bell and Final Charge state |
+| Top left | Gold, Favor, Supply |
+| Bottom left | Hero portraits (2-3), HP, return timer, buyout price |
+| Bottom centre | Build bar, Captain's Horns, Crowd Boons, Wrathfall |
+| Bottom right | Selection: building or unit inspection |
+| Side strip | Combat log, collapsible |
+
+On the Deck the 640×400 view gives the battlefield the extra 40 rows; the HUD keeps its 640×360 positions anchored to the top and bottom edges.
+
+### 17.4 Screens
+
+Main menu, company management, recruitment and market, hero roster, hero portraits, skill tree, relics, Edicts draft, faction selection, match HUD, building selection, unit inspection, combat log, victory and defeat, settings, codex, campaign season map. Each screen uses the same panel kit (9-slice frame, header bar, list row, card, button states: normal, hover, focus, pressed, disabled) and the rarity colours (common frost white, rare sky blue, mythic magenta).
+
+### 17.5 Icons and portraits
+
+Icons 16×16 (HUD, status) and 32×32 (menus, skill tree). One silhouette per icon, outline #12173D, at most 6 colours. Portraits 64×64 in the match HUD and 96×96 in the roster; heroes are factionless, so portraits use guild colours and the class colour.
+
+### 17.6 Accessibility
+
+Colour-vision team option (4.4); a setting to reduce screen shake and flashes; HP bars also show segment ticks; team identity never relies on colour alone.
+
+---
+
+## 18. Godot integration
+
+### 18.1 Verified project settings (`project.godot`)
+
+Godot 4.7.2, GL Compatibility renderer; viewport 640×360; stretch mode `viewport`; scale mode `integer`; window override 1920×1080; default canvas texture filter 0 (nearest). These are right and stay.
+
+### 18.2 What the view must add
+
+- The Deck's 640×400 logical view: set the viewport height at startup from the screen aspect (GDD 12.2). Not built yet.
+- The view layer itself: `view/` does not exist. Rendering reads the sim state and never writes to it (core/README.md).
+
+### 18.3 The team shader (proposed, prototype in Phase 3)
+
+```glsl
+shader_type canvas_item;
+// palette_lut.png: row 0 master, row 1 team A, row 2 team B (filter nearest, no mipmaps)
+uniform sampler2D team_lut : filter_nearest;
+uniform int team = 1;
+uniform float flash = 0.0; // hit flash, 0 or 1
+
+void fragment() {
+    vec4 c = texture(TEXTURE, UV);
+    int a = int(round(c.a * 255.0));
+    if (a >= 252 && a <= 254) {
+        c = vec4(texelFetch(team_lut, ivec2(a - 252, team), 0).rgb, 1.0);
+    }
+    COLOR = vec4(mix(c.rgb, vec3(1.0), flash), c.a);
+}
+```
+
+Import every sprite as **Lossless**, mipmaps off, filter nearest. Any VRAM compression destroys the alpha code. The art lab proved that the code survives Godot's default 2D import (`compress/mode=0`, `mipmaps/generate=false`) and mirroring (Appendix C). Still to prove: atlas packing. When the view is built, set the texture import default `detect_3d/compress_to = 0` so a texture is never switched to VRAM compression.
+
+### 18.4 Scene structure
+
+- `Lane` (Node2D, `y_sort_enabled`) → one `UnitView` per unit: a Node2D at the sim position plus depth slot, holding the shadow, the `AnimatedSprite2D` offset by −anchor, the team ring and status icons. Enemy units: `UnitView.scale.x = -1`.
+- `SpriteFrames` resources are built by a script from the manifests (one per unit), never by hand.
+- Structures: a `StructureView` per socket with its states as frames.
+- VFX: pooled `AnimatedSprite2D` instances per family; projectiles pooled; `CPUParticles2D` only for small ambient effects (the Compatibility renderer), with per-type caps.
+
+### 18.5 Atlases
+
+One atlas per faction plus a guild atlas (heroes) and a shared VFX atlas (GDD 12.6). Trim transparent borders in the atlas, keep the anchor in the manifest.
+
+### 18.6 Validation resolutions
+
+| Screen | Logical view | Scale |
+|---|---|---|
+| 640×360 | 640×360 | ×1 (art review) |
+| 1280×720 | 640×360 | ×2 |
+| 1920×1080 | 640×360 | ×3 |
+| 1280×800 (Deck) | 640×400 | ×2 |
+| 2560×1440 | 640×360 | ×4 |
+
+No fractional scaling anywhere. Other sizes take the largest integer scale and a border (GDD 12.2).
+
+### 18.7 Determinism
+
+No art, effect or animation changes damage, cooldowns, stats, movement, order, seeds or results. The view has its own random source (or hashes of unit ids) and never calls `core/rng.gd`.
+
+---
+
+## 19. Asset naming conventions
+
+### 19.1 Folders (adapted from GDD 13.5 and 14.4)
+
+```
+assets/
+  palettes/                 master, faction, VFX, UI palettes and exports
+  manifests/                art_specs.json, manifest_schema.json
+  units/<faction>/<id>/     troops, Tier 2, siege, Elites (GDD 13.5); category is in the manifest
+  heroes/<class>/
+  legends/<id>/
+  buildings/<faction>/<id>/ Keep, Gate, Mint and banner per faction; conclave_banner under buildings/conclave/
+  vfx/<family>/<effect>/
+  projectiles/<id>/
+  environment/<zone>/       props, decals
+  tilesets/<zone>/
+  icons/<kind>/
+  portraits/<id>/
+  ui/<kit>/
+docs/art/reference_sheets/  reference sheets (Godot ignores docs/)
+```
+
+No separate `characters/`, `elites/` or `siege/` folders: they would duplicate `units/`. Future factions live under the same folders with their faction id once approved; concepts stay in `docs/art/`.
+
+### 19.2 Names
+
+- IDs are the `data/` IDs (`snake_case`): `squire`, `bone_colossus`, `lantern_tower`. Tier 2 buildings use the snake case of their `up.name` (`knight_hall`).
+- Asset ID: `<category>.<faction>.<id>` (`unit.sunmarch.squire`, `hero.guild.ironwall`, `vfx.execution.final_cut`).
+- Files: one horizontal strip per animation, frames left to right, east-facing: `idle.png`, `walk.png`, `attack.png`, `hit.png`, `death.png`, `cast.png`, `signature.png`, `rise.png`, `deploy.png`; structures `construct.png`, `full.png`, `d50.png`, `d25.png`, `destroyed.png`.
+- Sources: `<id>.aseprite` next to the strips, with layers `body`, `team`, `fx`.
+
+---
+
+## 20. Asset manifests
+
+- `art_specs.json` holds the spec for every launch entity: body type, height, visible size, canvas, anchor, footprint, profile (animation list, frames, fps), VFX families, silhouette notes. It is the plan.
+- Each produced asset gets a `manifest.json` in its folder (`manifest_schema.json`): asset ID, name, faction, category, canvas, visible bounds, world size, footprint, anchor, palette and exceptions, colour count, team slot, animations (frames, fps, loop, impact and release frames, stride), VFX references, files, source and generator (PixelLab character and skeleton IDs, generation IDs, prompt file), review status, review log, integration status.
+- `build_register.py` writes `ASSET_REGISTER.md` from the specs and the manifests. A status comes only from a manifest's `review_status`; an image without a manifest shows as unreviewed.
+
+---
+
+## 21. Generation workflow
+
+### 21.1 Tools
+
+PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters and skeletons, low top-down view. **PixelLab MCP was not connected in this session**, so no tool schema was inspected and nothing was generated. Before Phase 3: connect it, read its current tool schemas, confirm frame limits per canvas size and the commercial terms (GDD 14.1 risks).
+
+### 21.2 Pipeline per asset
+
+1. **Brief:** the spec row from `art_specs.json`, the faction palette, the silhouette hook, and the reference sheets' blockout as the size guide.
+2. **Master character:** one approved east-facing still at 1× in its canvas. Save the PixelLab character ID and skeleton.
+3. **Animations:** always from the saved character and skeleton; never regenerate the character from scratch.
+4. **Cleanup** in Aseprite: quantize to the faction palette (`check_sprites.py --fix` proposes), fix the outline, remove orphans, align feet to the floor row and the anchor, paint the `team` layer.
+5. **Check:** `check_sprites.py` (22.1).
+6. **Manifest:** fill `manifest.json`; status `cleaned` or `animated`.
+7. **Import** and in-game review at 1× on PC and on the Deck by the owner (GDD 13.5 #6); status `reviewed`, then `integrated`, then `tested`.
+
+### 21.3 Never assume
+
+No generator reliably keeps exact size, anatomy, identity, pixel density, palette or alignment. Every output is checked against the spec; GDD 14.1 records a competitor that returned 72×72 with 576 colours for a 64×64 request.
+
+### 21.4 Canvases above 64 px
+
+GDD 13.2: PixelLab's Pro animation gives 16 frames at 32 and 64 px but 4 frames above 64 px. So:
+- Large Elites (Lava Golem, Bone Colossus, Wyvern Rider) stay at 64×64 and use forward attacks that fit the canvas.
+- The Trebuchet and War Mammoth (96×96): PixelLab key poses (4), in-betweens by hand; the Trebuchet's arm can be drawn as separate pre-rotated parts composed into frames.
+- The Keep, Shrine and Gate are images with small animated parts (flags, fire, portcullis).
+
+### 21.5 Image generation for concepts
+
+General image models may make mood and concept images only. They never ship and are never traced pixel for pixel. The three concept PNGs in the repository root are this kind of image.
+
+### 21.6 Review gates
+
+Every batch: the blockout comparison (same scale, side by side), the readability tests (2.7), the checks (22.1), and the owner's review at 1× on PC and Deck. A batch with one failed golden-standard rule goes back as a batch.
+
+---
+
+## 22. Quality assurance
+
+### 22.1 Automated (`tools/art/check_sprites.py`)
+
+| Check | Rule |
+|---|---|
+| Canvas | Matches the manifest and the spec |
+| Palette | Every opaque pixel is a master colour (or an alpha team code) |
+| Faction palette | Colours outside the faction palette are listed as exceptions |
+| Colour count | Within the tier budget (2.6) |
+| Alpha | Only 0, 255 and the team codes 252-254 |
+| Orphans | At most 6 per troop frame (2.4) |
+| Floor row | Grounded frames touch the floor row; nothing below it except death frames |
+| Drift | Visible bounds move at most 1 px between consecutive loop frames |
+| Bounds | Visible bounds fit the spec body ±2 px |
+
+### 22.2 Manual
+
+Readability tests (2.7), mirroring (11.6), animation timing against the sim (11.3), VFX readability in a full Final Charge II battle, the base and Keep at Breach, Steam Deck at 1280×800.
+
+### 22.3 Phase 8 matrix
+
+Dimensions, scale, pixel integrity, palette, animation consistency, VFX readability, character identity, building footprints, enemy-side mirroring, performance, Deck readability: each signed off per faction in the register.
+
+---
+
+## 23. Performance standards
+
+### 23.1 Targets (GDD 12.5, 12.6)
+
+60 fps on the Steam Deck with 360 units (Final Charge II, Bonelings on both sides); 30 fps battery mode; Compatibility renderer; one texture atlas per faction; pooled projectiles; no per-unit lights; particle caps per effect type. The sim runs at 20 Hz regardless.
+
+### 23.2 Budgets
+
+| Item | Budget |
+|---|---|
+| Unit texture memory, all launch units and heroes | About 21 MB as full canvases, about 8 MB with transparent borders trimmed in the atlas (estimate from art_specs.json: 46 characters, 1,706 frames, uncompressed RGBA) |
+| Draw calls | One per atlas per layer with batching; structures, units and VFX on separate canvas layers |
+| Overdraw | Giants and siege are at most 12 Supply-weighted units per side on screen in normal play; their art is opaque, not translucent |
+| Particles | Ambient 64 per base, weather none |
+
+### 23.3 Effect priority and degradation
+
+| Priority | Effects | Cap on screen | Under load |
+|---|---|---|---|
+| 1 | Hero signatures, Legend signatures, Wrathfall | Unlimited (at most 6 heroes) | Never reduced |
+| 2 | Elite abilities, Sanctum and Shrine triggers, Breach, Quake Totem | 8 | Never reduced |
+| 3 | Siege impacts, death bursts | 12 | Debris chunks halved |
+| 4 | Unit combat: hit sparks, projectiles, cleave arcs, heals | 48 | Hit sparks shortened to 2 frames, then every other one skipped |
+| 5 | Ambient: embers, motes, fire on damaged buildings, coin glints | 24 | Dropped first |
+
+"Under load" means more than the cap, or a frame over 14 ms on the Deck. Profile before adding any system not listed here.
+
+---
+
+## 24. Expansion faction guidelines
+
+1. **Mechanic first:** a faction exists because it breaks a rule (GDD 7.8). Its art must show that rule on the battlefield (decoys, briars, tides, formations).
+2. **Distinct on three axes:** silhouette key, value key and principal hues. Check it against all 20 factions in 5.3 before any sprite is drawn.
+3. **Palette:** 3-5 principal colours from the master palette, ramps from the master, entries in `palette_factions.json`, a VFX family in `palette_vfx.json`. `build_palettes.py` must pass.
+4. **Architecture grammar:** fill the table in 14.1 for the faction.
+5. **Scale:** every unit gets a body type and height from 8.3; new body types (serpent, orb, vortex) get a range and a rig note.
+6. **Eleven deliverables** (6.7) tracked in the register; concepts stay in `docs/art/` until the faction is approved.
+7. **Cultural care:** factions drawn from real cultures use historically informed construction and materials, avoid caricature and franchise imagery, and get a cultural review.
+8. **Approval:** no future faction enters the launch game without the owner's approval (GDD 16.2).
+
+---
+
+## Appendix A. Reference sheets
+
+All in `docs/art/reference_sheets/`, rebuilt by `make_reference_sheets.py`. Figures are **scale blockouts** generated from the specs: they prove size, canvas, anchor, palette and silhouette language. They are not final art.
+
+| # | Sheet | Contents |
+|---|---|---|
+| 01 | Master palette | 64 colours with index, HEX, name, family; all ramps |
+| 02 | Launch factions | Principal colours, material ramps, silhouette and architecture notes, the full roster at 2× |
+| 03 | Roadmap factions | Eight concept cards with the GDD mechanic and the art it needs |
+| 04 | Proposed factions | Six concept cards (proposals) |
+| 05 | Additional factions | Sandveil and Beastclans |
+| 06 | Master character scale | Every launch unit, hero, Legend and key Sunmarch structure on one ground line with a wu ruler and H lines |
+| 07 | Infantry comparison | All infantry at 4× on the pixel grid |
+| 08 | Elite and giant comparison | Elites, giants and heroes against one Squire at 3× |
+| 09 | Siege and building scale | Siege and structures against a Squire; the proposed base layout at 1× and 2× |
+| 10 | Animation reference | Frame counts and timing per profile, anchors, sim sync, mirroring |
+| 11 | Hero ability VFX | Each class's families, signature and Ascended text, derived components and a footprint mock |
+| 12 | Faction VFX | Families, ramps and the data specials that trigger them |
+| 13 | Building architecture | Each faction's structure set and the damage states |
+| 14 | Environment and tileset | Ground zones, a lane strip, value bands |
+| 15 | UI and HUD | HUD layout at 640×360 and 640×400, tokens, 9-slice frame |
+
+Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing across factions (the final designs must differ, 14.1); the hero blockouts show proportions, not class costumes.
+
+## Appendix B. Decisions needed from the owner
+
+| # | Decision | Recommendation | Status |
+|---|---|---|---|
+| 1 | Hero height: replace GDD 13.2's "~38 px, 2× troop" with 1.03-1.15 H (Legends to 1.25 H), keeping the 64×64 canvas | Yes (8.5-8.6) | Approved 2026-10-31, GDD 13.2 |
+| 2 | New canvases: Elites 48, large Elites and siege 64, Trebuchet and War Mammoth 96, Pikeman 48, barracks 48, tower 32×64, Shrine 64×80, Elite Hall 64, Keep 128, Gate 48×112 (GDD 13.2) | Yes (8.4, 9) | Approved, GDD 13.2 |
+| 3 | Base layout: 6 view-only tiles behind the Keep; the grid in 10.2 | Yes; it changes no sim position | Approved, GDD 3.1 |
+| 4 | Troop hit reactions as a shader instead of 3 drawn frames (11.7 A) | Yes | Approved, GDD 13.3; specs updated (22 animations saved) |
+| 5 | The team slot as an alpha-coded mask instead of a colour-keyed palette swap (4.4) | Prototype in Phase 3, then decide | Approved for the prototype, GDD 13.1; result in Appendix C |
+| 6 | Brimhorn are human war-clans (not orcs or dwarves) | Yes (6.4) | Approved, GDD 7.5 |
+| 7 | Mark the reference pack's faction palettes and the concept images as superseded mood references | Yes (1.4, 4.7) | Approved, GDD 13.5 |
+| 8 | Proposed faction priority (6.7) | A: Tideborn, Deepforge, Primal Conclave, Jade Shogunate | Approved, GDD 7.8 (as proposals) |
+| 9 | Connect PixelLab MCP before Phase 3 | Required for the golden sample | Open: not connected on 2026-10-31. Only you can connect it |
+
+## Appendix C. Phase 3 status (golden sample)
+
+**Started 2026-10-31.** The rendering pipeline is proven in Godot with stand-ins. The golden sprites themselves wait on PixelLab (Appendix B #9).
+
+### C.1 The golden sample (GDD 16.3)
+
+| Slot | Asset | Why this one |
+|---|---|---|
+| Sunmarch infantry | Squire | The reference human (H) |
+| Marrowkin small creature | Boneling | Smallest body, raised-unit rise |
+| Goldbanner hero | Captain Rook (Legend, Galeblade) | Heroes have no faction; Rook is Goldbanner's Legend |
+| Brimhorn heavy | Skullsplitter | Tier 2 on the Ironjaw skeleton, horns, cleave |
+| Large golem | Bone Colossus | 2.8 H, front anchor |
+| Siege engine | War Mammoth | 96×96, front anchor, PixelLab large-canvas workflow |
+| Building | Squire Hall | Socket, damage states, team banners |
+
+### C.2 Built
+
+| File | Role |
+|---|---|
+| `view/shaders/team_slot.gdshader` | The production team shader (4.4, 18.3) |
+| `tests/art_lab/art_lab.gd` | Renders the sample the way the view will: a node at the sim position, the sprite offset by its anchor, the enemy mirrored by a parent scale of −1, a Y-sorted lane, the team shader. Captures 640×360 with imported textures, 640×360 with raw PNGs, and 640×400 (Deck) |
+| `tests/art_lab/lab_layout.json`, `tests/art_lab/fixtures/` | Placements at sim melee range and the stand-in sprites (blockouts with team codes), written by `tools/art/make_art_lab.py` |
+| `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel |
+
+```bash
+python tools/art/make_art_lab.py
+```
+
+```bash
+godot --headless --path . --import
+```
+
+```bash
+godot --path . --script res://tests/art_lab/art_lab.gd
+```
+
+```bash
+python tools/art/verify_art_lab.py
+```
+
+### C.3 Results (Godot 4.7.2, Compatibility renderer, OpenGL 3.3)
+
+| Check | Result |
+|---|---|
+| 640×360 frame, imported textures | Pixel-identical to the independent composite; every pixel a master palette colour |
+| 640×360 frame, raw PNG textures | Pixel-identical; identical to the imported frame, so the team alpha code survives import |
+| 640×400 Deck frame (`content_scale_size`) | Pixel-identical; the 40 extra rows show more battlefield |
+| Team swap | Team A and team B ramps both present (369 and 228 pixels); a composite with the teams swapped does not match, so the check can fail |
+| Mirroring around the anchor, Y-sort, nearest filtering | Covered by the pixel match |
+| ×2 and ×3 previews | Written by nearest-neighbour upscaling of the logical frame. This is not a capture of the scaled window |
+
+**Appendix B #5 (team slot):** the alpha-coded mask works in the prototype. Recommendation: adopt it, subject to the atlas test.
+
+### C.4 Found and fixed
+
+1. **Front anchors were missing** for the Bone Colossus, Lava Golem and Dawn Lancer: in the lab, the enemy Squire stood inside the Colossus. Fixed in `art_specs.json`, and the rule is now checked automatically (10.4).
+2. **The Boneling stand-in had no team slot.** Every body plan now carries one (skeletons as a waist rag).
+3. **The Sellsword stand-in went over the troop colour budget** (16 of 14) once the team slot was shaded. The budget stays; the stand-in uses fewer materials.
+4. **Troops at 0.8 tiles overlap by 1-3 px.** Accepted (10.4).
+
+### C.5 Not done yet
+
+- The golden sprites and their animations: PixelLab is not connected.
+- Three hero ability presentations, projectiles, impacts and status effects (Phase 4).
+- The atlas test, the hero ground ring and nameplate, shadows at `draw_cx`.
+- A look at 1× on the Steam Deck hardware, and a capture of the scaled window on PC.

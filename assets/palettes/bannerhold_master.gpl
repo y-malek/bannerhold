@@ -1,0 +1,68 @@
+GIMP Palette
+Name: Bannerhold Master (BLK-NX64)
+Columns: 8
+#
+  0   0   0	00 void_black
+ 18  23  61	01 night_navy
+ 41  50 104	02 deep_indigo
+ 70  75 140	03 slate_indigo
+107 116 178	04 steel_blue
+144 158 221	05 pale_steel
+193 217 242	06 frost_white
+255 255 255	07 pure_white
+162 147 196	08 lavender_grey
+123 106 165	09 dusk_violet
+ 83  66 127	10 shadow_violet
+ 60  44 104	11 deep_violet
+ 67  30 102	12 royal_purple_dark
+ 93  47 140	13 royal_purple
+133  76 191	14 amethyst
+180 131 239	15 lilac_glow
+140 255 155	16 mint_glow
+ 66 188 127	17 jade
+ 34 137 110	18 pine_teal
+ 20 102  91	19 deep_pine
+ 15  74  76	20 abyss_teal
+ 10  42  51	21 abyss_black
+ 29  26  89	22 midnight_blue
+ 50  45 137	23 ultramarine
+ 53  74 178	24 royal_blue
+ 62 131 209	25 azure
+ 80 185 235	26 sky_blue
+140 218 255	27 ice_blue
+ 83 161 173	28 sea_glass
+ 59 118 143	29 harbor_blue
+ 33  82 107	30 deep_harbor
+ 22  55  85	31 storm_navy
+  0 135 130	32 deep_cyan
+  0 170 165	33 teal_cyan
+ 39 211 203	34 spectral_cyan
+120 250 230	35 spirit_glow
+205 197 153	36 bone_cream
+152 143 100	37 old_bone
+ 92  93  65	38 olive_drab
+ 53  63  35	39 forest_shadow
+145 155  69	40 moss
+175 211 112	41 lime_moss
+255 224 145	42 sun_gold
+255 170 110	43 amber
+255 105  90	44 flame
+178  60  64	45 brick_red
+255 102 117	46 rose_red
+221  55  69	47 crimson
+165  38  57	48 blood_red
+114  28  47	49 oxblood
+178  46 105	50 deep_magenta
+229  66 134	51 magenta
+255 110 175	52 hot_pink
+255 165 213	53 blossom
+255 211 173	54 peach
+204 129 122	55 clay
+137  86  84	56 umber
+ 97  57  59	57 dark_umber
+ 63  31  60	58 plum_black
+114  51  82	59 wine
+153  76 105	60 mauve
+195 114 137	61 dusty_rose
+242 159 170	62 rose_pink
+255 204 208	63 pale_rose
