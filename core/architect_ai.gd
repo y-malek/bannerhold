@@ -10,6 +10,8 @@ const STYLES := {
 	"balanced": [1000, 900, 150000, 800, 180000, 900, 100000, 600],
 	"rush": [1000, 1100, 100000, 1000, 140000, 500, 160000, 0],
 	"greed": [900, 800, 200000, 700, 220000, 700, 120000, 1300],
+	# tests only (not in STYLE_ORDER): balanced timings with greed's Mint weight
+	"eco": [1000, 900, 150000, 800, 180000, 900, 100000, 1300],
 }
 const STYLE_ORDER := ["balanced", "rush", "greed"]
 
@@ -184,7 +186,7 @@ func _planned(s, enemy, t: int) -> void:
 		cands.append([w / (1 + nw), m.heroes.side_cost(s, "workshop_cost", f["workshop"]["cost"]), "workshop", null])
 	if tiles_free and t >= sc_t and s.sanctum == null:
 		cands.append([sc_w, f["sanctum"]["cost"], "sanctum", null])
-	if tiles_free and eco_w > 0 and t >= d.mint_unlock and s.mints < m.heroes.side_int(s, "mint_max", d.mint_max):
+	if (tiles_free or not d.mint_uses_tile) and eco_w > 0 and t >= d.mint_unlock and s.mints < m.heroes.side_int(s, "mint_max", d.mint_max):
 		cands.append([eco_w / (1 + s.mints), d.mint_cost, "mint", null])
 	if t >= d.armory_unlock:
 		for k in d.armory_tracks:

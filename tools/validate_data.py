@@ -471,7 +471,8 @@ def check_skills(D):
         if s["rarity"] not in rarity_of_slot.get(s["slot"], set()):
             R.error(f"skills.{s['id']}", f"rarity '{s['rarity']}' does not fit slot '{s['slot']}'")
 
-    want = D["heroes"]["progression"].get("pool_rarity_counts", {"common": 6, "rare": 3, "mythic": 1})
+    prog = D["heroes"]["progression"]
+    want = prog["pool_rarity_counts"]  # rarity -> [min, max] skills in each class pool
     for cid, cls in classes.items():
         own = of_class.get(cid, [])
         slots = {}
@@ -483,8 +484,9 @@ def check_skills(D):
                 R.error(w, f"needs {n} {slot} skill(s), has {len(slots.get(slot, []))}")
         pool = slots.get("pool", [])
         counts = {r: sum(1 for s in pool if s["rarity"] == r) for r in want}
-        if counts != want:
-            R.error(w, f"pool rarity counts {counts}, expected {want}")
+        if len(pool) != prog["pool_size"] or any(not lo <= counts[r] <= hi for r, (lo, hi) in want.items()):
+            R.error(w, f"pool of {len(pool)} with rarity counts {counts}, expected {prog['pool_size']} "
+                    f"within {want}")
         sig = slots.get("signature", [{}])[0].get("id")
         for a in slots.get("ascended", []):
             if a.get("evolves") != sig:
@@ -576,7 +578,7 @@ def check_heroes(D):
     # Skill picks: every offer must have a full set of choices.
     cap, every = prog["level_cap"], prog["skill_pick_every_levels"]
     picks = cap // every
-    pool_size = sum(H["progression"].get("pool_rarity_counts", {"common": 6, "rare": 3, "mythic": 1}).values())
+    pool_size = prog["pool_size"]
     left_at_last = pool_size - (picks - 1)
     if left_at_last < prog["offers_per_pick"]:
         R.error("heroes.progression", f"{picks} picks from a pool of {pool_size}: the last pick has only "

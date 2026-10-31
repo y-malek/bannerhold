@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "notes": "Each season the Conclave applies 2 rules. Each rule patches balance.json values for that season only. Simulate a rule before you ship it.",
+  "version": "0.1.1",
+  "notes": "Each season the Conclave applies 2 rules. Each rule patches balance.json values for that season only. Simulate a rule before you ship it. v0.1.1 (GDD v2.6): Brittle Gates (Gates -20% HP) replaces Brittle Keeps, which changed no match.",
   "rules_per_season": 2,
   "rules": {
     "tower_tithe": {
@@ -53,15 +53,15 @@
       ],
       "text": "Gates +25% HP."
     },
-    "brittle_keeps": {
-      "name": "Brittle Keeps",
+    "brittle_gates": {
+      "name": "Brittle Gates",
       "patches": [
         {
-          "path": "match.keep.hp",
-          "mult": 0.85
+          "path": "match.gate.hp",
+          "mult": 0.8
         }
       ],
-      "text": "Keeps −15% HP."
+      "text": "Gates −20% HP."
     },
     "pricey_returns": {
       "name": "Pricey Returns",

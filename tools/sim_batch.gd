@@ -56,9 +56,10 @@ func _batch(opts: Dictionary) -> void:
 			continue
 		var setup: Dictionary = jobs[ji]
 		var rules: Array = setup.get("conclave", [])
-		var key := ",".join(PackedStringArray(rules))
+		var patches: Array = setup.get("balance_patches", [])
+		var key := ",".join(PackedStringArray(rules)) + "|" + JSON.stringify(patches)
 		if not defs_cache.has(key):
-			defs_cache[key] = Defs.new(rules)
+			defs_cache[key] = Defs.new(rules, patches)
 		setup["defs"] = defs_cache[key]
 		var mt := Match.new(setup)
 		var r: Dictionary = mt.run()

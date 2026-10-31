@@ -78,5 +78,15 @@
     "win": 0.556,
     "se": 0.031,
     "median_s": 436.2
+  },
+  "ascended:soul_toll@seed121000": {
+    "n": 500,
+    "ends": {
+      "keep": 477,
+      "banner": 23
+    },
+    "win": 0.56,
+    "se": 0.022,
+    "median_s": 397.35
   }
 }

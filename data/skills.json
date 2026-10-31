@@ -1,6 +1,6 @@
 {
-  "version": "0.2.1",
-  "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them.",
+  "version": "0.2.2",
+  "notes": "Hero skills. Effect, trigger, target and condition types are defined in data/README.md. All values are [DESIGN] until the Godot simulation tests them. v0.2.2 (GDD v2.6): flat +10% stat Commons are Rare; Mountain's Wrath 75 -> 60.",
   "rarity_budget": {
     "common": "about +5% hero power",
     "rare": "about +10% hero power",
@@ -141,7 +141,7 @@
       "name": "Thick Hide",
       "class": "ironwall",
       "slot": "pool",
-      "rarity": "common",
+      "rarity": "rare",
       "trigger": {
         "type": "passive"
       },
@@ -454,7 +454,7 @@
       "name": "Blessed Plate",
       "class": "brightshield",
       "slot": "pool",
-      "rarity": "common",
+      "rarity": "rare",
       "trigger": {
         "type": "passive"
       },
@@ -774,7 +774,7 @@
       "name": "Quick Fangs",
       "class": "nightfang",
       "slot": "pool",
-      "rarity": "common",
+      "rarity": "rare",
       "trigger": {
         "type": "passive"
       },
@@ -1404,7 +1404,7 @@
       "name": "Bright Hands",
       "class": "lightmender",
       "slot": "pool",
-      "rarity": "common",
+      "rarity": "rare",
       "trigger": {
         "type": "passive"
       },
@@ -2105,7 +2105,7 @@
       "name": "Hardened",
       "class": "gravecutter",
       "slot": "pool",
-      "rarity": "common",
+      "rarity": "rare",
       "trigger": {
         "type": "passive"
       },
@@ -2658,11 +2658,11 @@
         {
           "type": "damage",
           "atk": "astral",
-          "amount": 75
+          "amount": 60
         }
       ],
       "legend": "borr_ashfist",
-      "text": "The first time Borr drops below 30% HP each life, a fire nova deals 75 Astral to enemies within 3 tiles."
+      "text": "The first time Borr drops below 30% HP each life, a fire nova deals 60 Astral to enemies within 3 tiles."
     }
   ]
 }

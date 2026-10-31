@@ -1,0 +1,243 @@
+{
+  "mint_no_tile": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.432,
+        "se": 0.025
+      },
+      "greed vs rush": {
+        "win": 0.278,
+        "se": 0.022
+      },
+      "rush vs balanced": {
+        "win": 0.55,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.355,
+      "balanced": 0.509,
+      "rush": 0.636
+    },
+    "greed_mints": 1.93,
+    "median_s": 437.6,
+    "n": 1200
+  },
+  "mint_untaxed": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.38,
+        "se": 0.024
+      },
+      "greed vs rush": {
+        "win": 0.307,
+        "se": 0.023
+      },
+      "rush vs balanced": {
+        "win": 0.565,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.344,
+      "balanced": 0.527,
+      "rush": 0.629
+    },
+    "greed_mints": 1.36,
+    "median_s": 436.70000000000005,
+    "n": 1200
+  },
+  "mint_90s": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.412,
+        "se": 0.025
+      },
+      "greed vs rush": {
+        "win": 0.245,
+        "se": 0.022
+      },
+      "rush vs balanced": {
+        "win": 0.625,
+        "se": 0.024
+      }
+    },
+    "styles": {
+      "greed": 0.329,
+      "balanced": 0.481,
+      "rush": 0.69
+    },
+    "greed_mints": 1.62,
+    "median_s": 435.65,
+    "n": 1200
+  },
+  "mint_max3": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.37,
+        "se": 0.024
+      },
+      "greed vs rush": {
+        "win": 0.255,
+        "se": 0.022
+      },
+      "rush vs balanced": {
+        "win": 0.578,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.312,
+      "balanced": 0.526,
+      "rush": 0.661
+    },
+    "greed_mints": 1.57,
+    "median_s": 435.35,
+    "n": 1200
+  },
+  "base/eco": {
+    "pairs": {
+      "eco vs balanced": {
+        "win": 0.487,
+        "se": 0.025
+      },
+      "eco vs rush": {
+        "win": 0.35,
+        "se": 0.024
+      },
+      "eco vs greed": {
+        "win": 0.63,
+        "se": 0.024
+      }
+    },
+    "styles": {
+      "eco": 0.489,
+      "balanced": 0.512,
+      "rush": 0.65,
+      "greed": 0.37
+    },
+    "mints": 1.29,
+    "median_s": 439.9,
+    "n": 1200
+  },
+  "mint_all": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.448,
+        "se": 0.025
+      },
+      "greed vs rush": {
+        "win": 0.35,
+        "se": 0.024
+      },
+      "rush vs balanced": {
+        "win": 0.545,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.399,
+      "balanced": 0.504,
+      "rush": 0.598
+    },
+    "mints": 1.95,
+    "median_s": 441.85,
+    "n": 1200
+  },
+  "home35": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.378,
+        "se": 0.024
+      },
+      "greed vs rush": {
+        "win": 0.247,
+        "se": 0.022
+      },
+      "rush vs balanced": {
+        "win": 0.613,
+        "se": 0.024
+      }
+    },
+    "styles": {
+      "greed": 0.312,
+      "balanced": 0.505,
+      "rush": 0.682
+    },
+    "mints": 1.38,
+    "median_s": 450.2,
+    "n": 1200
+  },
+  "mint_free": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.45,
+        "se": 0.025
+      },
+      "greed vs rush": {
+        "win": 0.312,
+        "se": 0.023
+      },
+      "rush vs balanced": {
+        "win": 0.537,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.381,
+      "balanced": 0.506,
+      "rush": 0.613
+    },
+    "mints": 1.93,
+    "median_s": 439.7,
+    "n": 1200
+  },
+  "mint_free@seed126000": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.398,
+        "se": 0.024
+      },
+      "greed vs rush": {
+        "win": 0.335,
+        "se": 0.024
+      },
+      "rush vs balanced": {
+        "win": 0.588,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.366,
+      "balanced": 0.507,
+      "rush": 0.626
+    },
+    "mints": 1.93,
+    "median_s": 438.45,
+    "n": 1200
+  },
+  "base": {
+    "pairs": {
+      "greed vs balanced": {
+        "win": 0.372,
+        "se": 0.024
+      },
+      "greed vs rush": {
+        "win": 0.253,
+        "se": 0.022
+      },
+      "rush vs balanced": {
+        "win": 0.57,
+        "se": 0.025
+      }
+    },
+    "styles": {
+      "greed": 0.312,
+      "balanced": 0.529,
+      "rush": 0.659
+    },
+    "mints": 1.36,
+    "median_s": 435.25,
+    "n": 1200
+  }
+}

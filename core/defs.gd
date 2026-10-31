@@ -82,6 +82,8 @@ var armory_tracks := {}        # name -> per_level (milli)
 var mint_cost := 0
 var mint_max := 0
 var mint_unlock := 0
+var mint_uses_tile := true
+var mint_taxed := true
 var elite_unlock := 0
 
 # heroes (match rules)
@@ -113,30 +115,38 @@ static func load_json(name: String) -> Dictionary:
 
 
 ## rules: Conclave rule ids to apply to balance.json for this match.
-func _init(rules: Array = []) -> void:
+## patches: tuning runs only (tools/experiments.py), same format as Conclave rule patches,
+## applied to balance.json after the rules.
+func _init(rules: Array = [], patches: Array = []) -> void:
 	conclave_rules = rules.duplicate()
 	raw = load_json("balance").duplicate(true)
 	for name in CONTENT_FILES:
 		content[name] = load_json(name)
 	for rid in rules:
 		_apply_rule(rid)
+	for p in patches:
+		_apply_patch(p)
 	_compile()
 
 
 func _apply_rule(rid: String) -> void:
 	var rule: Dictionary = content["conclave_rules"]["rules"][rid]
 	for p in rule["patches"]:
-		var parts: PackedStringArray = String(p["path"]).split(".")
-		var obj: Dictionary = raw
-		for i in parts.size() - 1:
-			obj = obj[parts[i]]
-		var key := parts[parts.size() - 1]
-		if p.has("set"):
-			obj[key] = p["set"]
-		elif p.has("add"):
-			obj[key] = obj[key] + p["add"]
-		else:
-			obj[key] = obj[key] * p["mult"]
+		_apply_patch(p)
+
+
+func _apply_patch(p: Dictionary) -> void:
+	var parts: PackedStringArray = String(p["path"]).split(".")
+	var obj: Dictionary = raw
+	for i in parts.size() - 1:
+		obj = obj[parts[i]]
+	var key := parts[parts.size() - 1]
+	if p.has("set"):
+		obj[key] = p["set"]
+	elif p.has("add"):
+		obj[key] = obj[key] + p["add"]
+	else:
+		obj[key] = obj[key] * p["mult"]
 
 
 func _compile() -> void:
@@ -237,6 +247,8 @@ func _compile() -> void:
 	mint_cost = fx(e["mint"]["cost"])
 	mint_max = int(e["mint"]["max"])
 	mint_unlock = fx(e["mint"]["unlock_s"])
+	mint_uses_tile = bool(e["mint"].get("uses_build_tile", true))
+	mint_taxed = bool(e["mint"].get("taxed", true))
 	elite_unlock = fx(e["elite_hall"]["unlock_s"])
 
 	var h: Dictionary = raw["heroes"]

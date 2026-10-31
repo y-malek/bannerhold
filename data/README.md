@@ -201,7 +201,7 @@ A condition is `{"stat", "op", "value"}`. `op` is one of `<`, `<=`, `==`, `>=`, 
 ## What the validator checks
 
 - Unique IDs; every reference resolves (classes, skills, Legends, Boss Citadels, factions, units, temperaments, elite slots).
-- Each class has 1 signature, 2 Ascended skills that evolve it, 1 passive, and a pool of 6 common, 3 rare and 1 mythic. `heroes.json` lists the same skills as `skills.json`.
+- Each class has 1 signature, 2 Ascended skills that evolve it, 1 passive, and a pool of `pool_size` (10) skills whose rarity counts fall within `progression.pool_rarity_counts` ([min, max]: 5–6 common, 3–4 rare, exactly 1 mythic). `heroes.json` lists the same skills as `skills.json`.
 - Types and keys match the vocabulary above.
 - `modify_skill` paths exist and keep the value type.
 - Every number in a `text` field is in the data.

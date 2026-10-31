@@ -1,6 +1,6 @@
 {
-  "version": "0.2.1",
-  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 4 other classes from Godot core tests (GDD 15.6); Runebinder's v2.5 raise was replaced by a kit change (GDD 15.4 #3).",
+  "version": "0.2.2",
+  "notes": "Hero classes, stats, progression and Legends. Values are [DESIGN] except the level 10 stats of ironwall and nightfang, which match the simulation stand-ins in balance.json. Lightmender matched its stand-in until v2.4; v2.5 raised it and 4 other classes from Godot core tests (GDD 15.6); Runebinder's v2.5 raise was replaced by a kit change (GDD 15.4 #3). v0.2.2 (GDD v2.6): pools allow 5-6 Common and 3-4 Rare (pool_size, pool_rarity_counts ranges); no Legend home House bonus.",
   "stat_formulas": {
     "max_hp": "10 * VIT",
     "damage_mult": "MGT / 100",
@@ -49,10 +49,20 @@
     "skill_pick_every_levels": 4,
     "picks_per_career": 7,
     "offers_per_pick": 3,
+    "pool_size": 10,
     "pool_rarity_counts": {
-      "common": 6,
-      "rare": 3,
-      "mythic": 1
+      "common": [
+        5,
+        6
+      ],
+      "rare": [
+        3,
+        4
+      ],
+      "mythic": [
+        1,
+        1
+      ]
     },
     "offer_rules": [
       "Offers not chosen go back to the pool.",
@@ -597,7 +607,7 @@
   },
   "legend_rules": {
     "birth_stat_bonus": 0.0,
-    "home_house_bonus": 0.03,
+    "home_house_bonus": 0.0,
     "temperament_fixed": true,
     "unlock": "beat the Legend's Boss Citadel"
   }
