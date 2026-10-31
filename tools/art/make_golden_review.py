@@ -23,7 +23,7 @@ import make_reference_sheets as M  # noqa: E402
 
 OUT = os.path.join(A.DOCS_ART, "golden_sample")
 S = 4
-PATH = A.hex_rgb("#895654")
+PATH = A.hex_rgb("#755C5D")
 INK = A.hex_rgb("#FFFFFF")
 
 
@@ -58,7 +58,7 @@ def main():
     cw = max(im.width for _, ims in cells for im in ims)
     rh = [max(im.height for im in ims) * S + 28 for _, ims in cells]
     width = 8 + 4 * (cw * S + cw + 12)
-    sheet = Image.new("RGBA", (width, sum(rh) + 8), A.hex_rgb("#12173D") + (255,))
+    sheet = Image.new("RGBA", (width, sum(rh) + 8), A.hex_rgb("#101E39") + (255,))
     d = ImageDraw.Draw(sheet)
     y = 8
     for (e, ims), h in zip(cells, rh):

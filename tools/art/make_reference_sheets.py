@@ -161,7 +161,7 @@ def place(s, img, x, base, anchor, Z, box=True):
 
 def swatches(s, x, y, hexes, size=14, gap=2):
     for i, h in enumerate(hexes):
-        s.rect((x + i * (size + gap), y, x + i * (size + gap) + size - 1, y + size - 1), fill=h, outline="slate_indigo")
+        s.rect((x + i * (size + gap), y, x + i * (size + gap) + size - 1, y + size - 1), fill=h, outline="gunmetal")
     return len(hexes) * (size + gap)
 
 
@@ -205,12 +205,12 @@ def sheet_01():
 
 
 def faction_card(s, x, y, w, fid, f, figures=None, extra=None):
-    s.rect((x, y, x + w - 1, y + 10), fill="deep_indigo")
+    s.rect((x, y, x + w - 1, y + 10), fill="iron")
     s.text((x + 8, y + 16), A_title(fid), 16, "sun_gold")
     s.text((x + w - 8, y + 18), f["status"].upper(), 10, "lavender_grey", "ra")
     yy = y + 42
     for p in f["principal"]:
-        s.rect((x + 8, yy, x + 24, yy + 12), fill=p["hex"], outline="slate_indigo")
+        s.rect((x + 8, yy, x + 24, yy + 12), fill=p["hex"], outline="gunmetal")
         s.text((x + 30, yy), f"{p['hex']}  {p['role']}", 10, "frost_white")
         yy += 16
     yy += 4
@@ -264,7 +264,7 @@ def sheet_02():
             place(s, img, xx, b, e["anchor"], Z, box=False)
             s.text((xx, b + 6), uid, 9, "lavender_grey")
             xx += wz + 6
-        s.line([(x, base), (x + cw - 24, base)], "slate_indigo")
+        s.line([(x, base), (x + cw - 24, base)], "gunmetal")
     s.save("02_launch_factions.png")
 
 
@@ -341,7 +341,7 @@ def scale_rows(groups, Z, title, subtitle, fname, extra_bottom=0):
         s.text((16, y + 4), label, 13, "sun_gold")
         ruler(s, 120, base, top, Z)
         h_lines(s, 132, W - 60, base, Z, max(1, top // A.HUMAN_H_PX))
-        s.line([(132, base), (W - 60, base)], "slate_indigo")
+        s.line([(132, base), (W - 60, base)], "gunmetal")
         x = 140
         for img, e in imgs:
             anchor = e.get("anchor", [e["canvas"][0] // 2, e["canvas"][1] - 3])
@@ -383,7 +383,7 @@ def sheet_07():
         base = 110 + 40 * Z + row * (40 * Z + 120)
         ruler(s, 40, base, 40, Z)
         h_lines(s, 52, W - 70, base, Z, 1)
-        s.line([(52, base), (W - 70, base)], "slate_indigo")
+        s.line([(52, base), (W - 70, base)], "gunmetal")
         x = 60
         for e in chunk:
             img = render(e)
@@ -418,9 +418,9 @@ def base_layout(s, x0, y0, Z, fid="sunmarch"):
     s.rect((x0, y0, x0 + int(16 * T), y0 + int(view_h * T)), fill="olive_drab")
     path_top = y0 + int(9.25 * T)
     s.rect((x0, path_top, x0 + int(16 * T), path_top + 4 * T), fill="dark_umber")
-    s.rect((x0, y0, x0 + int(16 * T), y0 + int(1.5 * T)), fill="deep_indigo")
+    s.rect((x0, y0, x0 + int(16 * T), y0 + int(1.5 * T)), fill="iron")
     s.text((x0 + 6, y0 + 4), "minimap strip (UI)", 10, "frost_white")
-    s.rect((x0, y0 + int(20.5 * T), x0 + int(16 * T), y0 + int(view_h * T)), fill="deep_indigo")
+    s.rect((x0, y0 + int(20.5 * T), x0 + int(16 * T), y0 + int(view_h * T)), fill="iron")
     s.text((x0 + 6, y0 + int(20.6 * T)), "hero and build bar (UI)", 10, "frost_white")
     for k in range(0, 17):
         X = x0 + k * T
@@ -534,7 +534,7 @@ def sheet_10():
         yy = y2 + 26 + k * 40
         s.text((16, yy + 2), nm, 11, "frost_white")
         x0 = 120
-        s.rect((x0, yy, x0 + int(interval * 200), yy + 14), outline="slate_indigo")
+        s.rect((x0, yy, x0 + int(interval * 200), yy + 14), outline="gunmetal")
         fl = 1000 / fps / 5
         for f in range(frames):
             s.rect((x0 + int(f * fl), yy + 2, x0 + int((f + 1) * fl) - 2, yy + 12), fill="crimson" if f == impact else "azure")
@@ -557,7 +557,7 @@ def sheet_11():
     rows = R.skill_rows(SKILLS, HEROES)
     for n, (cid, c) in enumerate(HEROES["classes"].items()):
         x, y = (n % cols) * cw + 8, 64 + (n // cols) * 412
-        s.rect((x, y, x + cw - 16, y + 400), outline="slate_indigo")
+        s.rect((x, y, x + cw - 16, y + 400), outline="gunmetal")
         s.text((x + 8, y + 8), f"{A_title(cid)}  ({c['role']})", 15, "sun_gold")
         fam_ids = ENTS[cid].get("vfx", [])
         yy = y + 34
@@ -606,11 +606,11 @@ def sheet_11():
             for k in range(5):
                 s.text((cx + 118 + k * 6, cy - 50 - (k % 2) * 8), "+", 12, "mint_glow")
         elif cid == "runebinder":
-            for k, col in enumerate(("#FF695A", "#8CDAFF", "#B483EF")):
+            for k, col in enumerate(("#E76C00", "#7ECFF6", "#BB7BE0")):
                 s.d.regular_polygon((cx + 40 + k * 44, cy - 46, 12), 3 + k, fill=None, outline=A.hex_rgb(col), width=2)
-            ring(s, cx + 160, cy, 24, "#FF695A", Z)
+            ring(s, cx + 160, cy, 24, "#E76C00", Z)
         elif cid == "gravecutter":
-            s.d.arc((cx - 10, cy - 80, cx + 90, cy + 30), 210, 330, fill=A.hex_rgb("#5C5D41"), width=2)
+            s.d.arc((cx - 10, cy - 80, cx + 90, cy + 30), 210, 330, fill=A.hex_rgb("#716854"), width=2)
             s.d.arc((cx + 70, cy - 60, cx + 150, cy + 10), 240, 360, fill=A.hex_rgb(fam0[2]), width=4)
             s.text((cx + 150, cy - 70), "execute <15%", 10, "bone_cream")
         elif cid == "stormwright":
@@ -680,7 +680,7 @@ def sheet_13():
         mine = [x for x in STRUCTS if x["faction"] == fid and x["kind"] != "overlay"]
         base = y + 125 * Z + 4
         x = 250
-        s.line([(250, base), (W - 20, base)], "slate_indigo")
+        s.line([(250, base), (W - 20, base)], "gunmetal")
         for st in mine:
             img = render_structure(st)
             if x + img.width * Z > W - 20:
@@ -701,7 +701,7 @@ def sheet_13():
             for yy in range(im.height):
                 for xx in range(im.width):
                     if p[xx, yy][3] and (yy < im.height // 2 or (xx + yy) % 4 == 0):
-                        p[xx, yy] = (0, 0, 0, 0) if yy < im.height // 2 else A.hex_rgb("#895654") + (255,)
+                        p[xx, yy] = (0, 0, 0, 0) if yy < im.height // 2 else A.hex_rgb("#755C5D") + (255,)
         else:
             im = B.damage_state(img, lvl - 1)
         place(s, im, x, base, [im.width // 2, im.height - 3], 3, box=False)
@@ -713,10 +713,10 @@ def sheet_13():
 def tile(kind, seed):
     import random
     r = random.Random(seed)
-    zones = {"path": ["#61393B", "#895654", "#988F64"], "verge": ["#353F23", "#5C5D41", "#988F64"],
-             "sunmarch": ["#293268", "#464B8C", "#6B74B2"], "marrowkin": ["#3C2C68", "#53427F", "#7B6AA5"],
-             "goldbanner": ["#353F23", "#5C5D41", "#988F64"], "brimhorn": ["#3F1F3C", "#61393B", "#B23C40"],
-             "ring": ["#464B8C", "#6B74B2", "#CDC599"]}
+    zones = {"path": ["#583A2F", "#755C5D", "#A7A084"], "verge": ["#3C471B", "#716854", "#A7A084"],
+             "sunmarch": ["#252B34", "#4E535B", "#7B7E85"], "marrowkin": ["#302355", "#534D6F", "#746B91"],
+             "goldbanner": ["#3C471B", "#716854", "#A7A084"], "brimhorn": ["#311E22", "#583A2F", "#9B443C"],
+             "ring": ["#4E535B", "#7B7E85", "#CCC7AA"]}
     d, m, l = (A.hex_rgb(h) + (255,) for h in zones[kind])
     im = Image.new("RGBA", (16, 16), m)
     p = im.load()
@@ -746,7 +746,7 @@ def tile(kind, seed):
     if kind == "brimhorn":
         x, y = r.randrange(5, 11), 0
         while y < 16:
-            p[x, y] = A.hex_rgb("#FFAA6E") + (255,)
+            p[x, y] = A.hex_rgb("#EFA323") + (255,)
             if y % 3 == 2:
                 x = max(1, min(14, x + r.choice((-1, 1))))
             y += 1
@@ -785,17 +785,17 @@ def sheet_14():
     # value band chart
     vy = yy + 20 + 16 * 8 * 3 + 20
     s.text((16, vy), "VALUE BANDS (WCAG relative luminance). Units must sit above or below the ground band, and the outline must contrast with the ground.", 12, "sun_gold")
-    bands = [("ground path", ["#61393B", "#895654", "#988F64"]), ("ground verge", ["#353F23", "#5C5D41", "#988F64"]),
-             ("outline", ["#12173D"]), ("unit lights", ["#FFFFFF", "#C1D9F2", "#CDC599", "#FFE091", "#FFD3AD"])]
+    bands = [("ground path", ["#583A2F", "#755C5D", "#A7A084"]), ("ground verge", ["#3C471B", "#716854", "#A7A084"]),
+             ("outline", ["#101E39"]), ("unit lights", ["#FFFFFF", "#DDDEE1", "#CCC7AA", "#FAC053", "#F0C8AB"])]
     bx = 16
     for name, hexes in bands:
         s.text((bx, vy + 22), name, 11, "frost_white")
         for j, h in enumerate(hexes):
-            s.rect((bx + j * 26, vy + 40, bx + j * 26 + 22, vy + 62), fill=h, outline="slate_indigo")
+            s.rect((bx + j * 26, vy + 40, bx + j * 26 + 22, vy + 62), fill=h, outline="gunmetal")
             s.text((bx + j * 26, vy + 66), f"{A.luminance(h):.2f}", 9, "lavender_grey")
         bx += max(len(hexes) * 26, 110) + 40
-    wrap(s, 1000, vy + 20, f"Outline #12173D on the verge mid #5C5D41: {A.contrast('#12173D', '#5C5D41'):.2f}:1; on the path mid #895654: "
-         f"{A.contrast('#12173D', '#895654'):.2f}:1. Rule: ground mid tones stay between 0.08 and 0.15 luminance so the outline keeps 2.5:1 or more (ART_BIBLE.md 16.3). Props: at most 1 per 3 tiles on the verge, none on the path.", 900, 11)
+    wrap(s, 1000, vy + 20, f"Outline #101E39 on the verge mid #716854: {A.contrast('#101E39', '#716854'):.2f}:1; on the path mid #755C5D: "
+         f"{A.contrast('#101E39', '#755C5D'):.2f}:1. Rule: ground mid tones stay between 0.08 and 0.15 luminance so the outline keeps 2.5:1 or more (ART_BIBLE.md 16.3). Props: at most 1 per 3 tiles on the verge, none on the path.", 900, 11)
     s.save("14_environment_tileset.png")
 
 
@@ -807,7 +807,7 @@ def sheet_15():
     t = UI["tokens"]
 
     def hud(x0, y0, w, h, Z, label):
-        s.rect((x0, y0, x0 + w * Z, y0 + h * Z), fill="olive_drab", outline="slate_indigo")
+        s.rect((x0, y0, x0 + w * Z, y0 + h * Z), fill="olive_drab", outline="gunmetal")
         s.rect((x0, y0 + int(h * 0.42) * Z, x0 + w * Z, y0 + int(h * 0.42 + 64) * Z), fill="dark_umber")
         s.rect((x0, y0, x0 + w * Z, y0 + 24 * Z), fill=t["panel_bg"], outline=t["panel_border"])
         s.text((x0 + 6, y0 + 4), "MINIMAP STRIP: lane 0-60, unit dots, Gates, Keeps, Banner", 10, "frost_white")
@@ -831,7 +831,7 @@ def sheet_15():
     s.text((x, y), "UI TOKENS (palette_ui.json)", 13, "sun_gold")
     y += 22
     for k, (name, h) in enumerate(t.items()):
-        s.rect((x, y, x + 14, y + 12), fill=h, outline="slate_indigo")
+        s.rect((x, y, x + 14, y + 12), fill=h, outline="gunmetal")
         s.text((x + 20, y), f"{name}  {h}", 10, "frost_white")
         y += 15
         if y > 900:

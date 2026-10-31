@@ -56,7 +56,7 @@ def oklab(rgb):
 def faction_allowed(fid, eid):
     fac = A.load_json(A.PALETTES, "palette_factions.json")
     _, _, master = A.master()
-    out = {"#12173D"} | set(fac["teams"]["a"]["ramp"])
+    out = {"#101E39"} | set(fac["teams"]["a"]["ramp"])
     if fid in fac["factions"]:
         f = fac["factions"][fid]
         out |= {p["hex"] for p in f["principal"]}

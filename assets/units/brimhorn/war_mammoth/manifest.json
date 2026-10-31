@@ -61,6 +61,12 @@
    "by": "Claude (PixelLab MCP)",
    "stage": "generated",
    "notes": "Golden master still, east-facing, palette-locked to the brimhorn subset of BLK-NX64. Visible 60x51 px; team slot 9.2 % of pixels (target 8-15 %); 171 orphan pixels and 113 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
   }
  ],
  "integration_status": "none"

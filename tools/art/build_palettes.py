@@ -2,8 +2,9 @@
 """Check the palette files and build the palette exports.
 
 It checks:
-- palette_master.json has 64 unique colours, in index order, and every ramp uses them
+- palette_master.json has 256 unique colours, in index order, and every ramp uses them
 - palette_factions.json, palette_vfx.json and palette_ui.json use only master colours
+- no faction or VFX colour is one of the six signal colours, which are kept for UI and gameplay signals
 - every VFX family a faction names exists in palette_vfx.json
 - UI text pairs meet their contrast minimum (body 4.5, large 3.0)
 
@@ -11,7 +12,7 @@ It writes (assets/palettes/):
 - palette_reference.png   the master palette sheet (swatches, names, ramps)
 - bannerhold_master.gpl   GIMP / Aseprite / LibreSprite palette
 - bannerhold_master.hex   Lospec / PixelLab palette
-- palette_lut.png         64x3 lookup texture for the team and palette shaders
+- palette_lut.png         256x3 lookup texture for the team and palette shaders
                           (row 0 master, row 1 team A, row 2 team B)
 
 Usage:
@@ -26,6 +27,7 @@ from PIL import Image  # noqa: E402
 
 import artlib as A  # noqa: E402
 
+MASTER_SIZE = 256    # guildhall-256 (ART_BIBLE.md 4.1)
 MIN_CONTRAST = {"body": 4.5, "large": 3.0, "decorative": 0.0}
 
 
@@ -45,8 +47,8 @@ def walk_hex(o, out, path=""):
 def check():
     errors = []
     colors, hexset, ramps = A.master()
-    if len(colors) != 64 or len(hexset) != 64:
-        errors.append(f"master: expected 64 unique colours, found {len(colors)} entries / {len(hexset)} unique")
+    if len(colors) != MASTER_SIZE or len(hexset) != MASTER_SIZE:
+        errors.append(f"master: expected {MASTER_SIZE} unique colours, found {len(colors)} entries / {len(hexset)} unique")
     for i, c in enumerate(colors):
         if c["index"] != i:
             errors.append(f"master: colour {c['name']} has index {c['index']}, expected {i}")
@@ -66,6 +68,14 @@ def check():
         for path, h in found:
             if h not in hexset:
                 errors.append(f"{fname}: {path} = {h} is not in the master palette")
+
+    signal = {c["hex"].upper() for c in colors if c["family"] == "signal"}
+    for fname in ("palette_factions.json", "palette_vfx.json"):
+        found = []
+        walk_hex(files[fname], found)
+        for path, h in found:
+            if h in signal:
+                errors.append(f"{fname}: {path} = {h} is a signal colour (UI and gameplay signals only)")
 
     fac = files["palette_factions.json"]
     vfx = files["palette_vfx.json"]["families"]
@@ -95,15 +105,15 @@ def check():
 def write_exports():
     colors, _, ramps = A.master()
     with open(os.path.join(A.PALETTES, "bannerhold_master.gpl"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("GIMP Palette\nName: Bannerhold Master (BLK-NX64)\nColumns: 8\n#\n")
+        f.write("GIMP Palette\nName: Bannerhold Master (guildhall-256)\nColumns: 16\n#\n")
         for c in colors:
             r, g, b = A.hex_rgb(c["hex"])
-            f.write(f"{r:3d} {g:3d} {b:3d}\t{c['index']:02d} {c['name']}\n")
+            f.write(f"{r:3d} {g:3d} {b:3d}\t{c['index']:03d} {c['name']}\n")
     with open(os.path.join(A.PALETTES, "bannerhold_master.hex"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(c["hex"][1:].lower() for c in colors) + "\n")
 
     # Shader LUT: row 0 the master palette, rows 1-2 the team ramps in slots 0-2.
-    lut = Image.new("RGBA", (64, 3), (0, 0, 0, 255))
+    lut = Image.new("RGBA", (len(colors), 3), (0, 0, 0, 255))
     fac = A.load_json(A.PALETTES, "palette_factions.json")
     for c in colors:
         lut.putpixel((c["index"], 0), A.hex_rgb(c["hex"]) + (255,))
@@ -112,30 +122,31 @@ def write_exports():
             lut.putpixel((i, row), A.hex_rgb(h) + (255,))
     lut.save(os.path.join(A.PALETTES, "palette_lut.png"))
 
-    # Reference sheet: 8 swatches per row in palette order, then the ramps.
-    sw, sh, pad = 116, 64, 12
+    # Reference sheet: 16 swatches per row in palette order, then the ramps.
+    sw, sh, pad, cols = 116, 64, 12, 16
     ramp_rows = len(ramps)
-    W = pad + 8 * (sw + 6) + pad
-    H = 70 + 8 * (sh + 6) + 40 + ramp_rows * 22 + 24
+    rows = -(-len(colors) // cols)
+    W = pad + cols * (sw + 6) + pad
+    H = 70 + rows * (sh + 6) + 40 + ramp_rows * 22 + 24
     s = A.Sheet(W, H)
-    s.title("BANNERHOLD MASTER PALETTE  (BLK-NX64, 64 colours)",
+    s.title(f"BANNERHOLD MASTER PALETTE  (guildhall-256, {len(colors)} colours)",
             "Source of truth: assets/palettes/palette_master.json. Index, name and HEX. Ramps run dark to light.")
     for c in colors:
         i = c["index"]
-        x, y = pad + (i % 8) * (sw + 6), 70 + (i // 8) * (sh + 6)
-        s.rect((x, y, x + sw - 1, y + sh - 1), fill=c["hex"], outline="slate_indigo")
+        x, y = pad + (i % cols) * (sw + 6), 70 + (i // cols) * (sh + 6)
+        s.rect((x, y, x + sw - 1, y + sh - 1), fill=c["hex"], outline="gunmetal")
         ink = "night_navy" if A.luminance(c["hex"]) > 0.35 else "pure_white"
-        s.text((x + 5, y + 4), f"{i:02d}  {c['hex']}", 11, ink)
+        s.text((x + 5, y + 4), f"{i:03d}  {c['hex']}", 11, ink)
         s.text((x + 5, y + 20), c["name"], 11, ink)
         s.text((x + 5, y + 44), c["family"], 10, ink)
-    y = 70 + 8 * (sh + 6) + 16
+    y = 70 + rows * (sh + 6) + 16
     s.text((pad, y), "MATERIAL AND EFFECT RAMPS", 14, "sun_gold")
     y += 24
     for name, r in ramps.items():
         s.text((pad, y + 3), name, 11, "frost_white")
         for j, h in enumerate(r):
             x = pad + 130 + j * 40
-            s.rect((x, y, x + 37, y + 17), fill=h, outline="slate_indigo")
+            s.rect((x, y, x + 37, y + 17), fill=h, outline="gunmetal")
         s.text((pad + 130 + 6 * 40 + 8, y + 3), "  ".join(r), 10, "lavender_grey")
         y += 22
     s.im.save(os.path.join(A.PALETTES, "palette_reference.png"), optimize=True)
@@ -149,7 +160,7 @@ def main():
         print(f"\n{len(errors)} error(s):")
         print("\n".join("  ERROR " + e for e in errors))
         sys.exit(1)
-    print("\nPalettes OK: 64 master colours; every faction, VFX and UI colour is in the master palette.")
+    print(f"\nPalettes OK: {MASTER_SIZE} master colours; every faction, VFX and UI colour is in the master palette.")
     if "--check" not in sys.argv:
         write_exports()
         print("Wrote palette_reference.png, bannerhold_master.gpl, bannerhold_master.hex, palette_lut.png")

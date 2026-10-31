@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 import artlib as A
 
-OUTLINE = A.hex_rgb("#12173D")
+OUTLINE = A.hex_rgb("#101E39")
 
 
 class Fig:
@@ -460,7 +460,7 @@ def damage_state(img, level, seed=7):
         for y in range(cy - rad, cy + rad + 1):
             for x in range(cx - rad, cx + rad + 1):
                 if 0 <= x < w and 0 <= y < h and p[x, y][3]:
-                    p[x, y] = A.hex_rgb("#12173D") + (255,) if (x + y) % 3 else (0, 0, 0, 0)
+                    p[x, y] = A.hex_rgb("#101E39") + (255,) if (x + y) % 3 else (0, 0, 0, 0)
     if level == 3:
         for y in range(h // 2):
             for x in range(w):

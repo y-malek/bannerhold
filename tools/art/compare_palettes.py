@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Compare a candidate master palette with BLK-NX64 (ART_BIBLE.md Appendix B #14).
+"""Compare a candidate palette with the master palette (ART_BIBLE.md 4.1).
+
+It chose guildhall-256 over BLK-NX64 (Appendix B #14; the result is docs/art/proposals/guildhall-256/review.png).
 
 Reads a .hex palette (one RRGGBB per line, the PixelLab and Lospec format) and prints, next to the
 master palette's figures: near-neutral colours, the closest pair, the ramps (runs of rising OKLab
@@ -11,7 +13,7 @@ Writes review.png next to the .hex file: both palettes as swatches, and each raw
 snapped copies at 5x on the lane path colour.
 
 Usage:
-    python tools/art/compare_palettes.py docs/art/proposals/guildhall-256/guildhall-256.hex
+    python tools/art/compare_palettes.py path/to/candidate.hex
 """
 import glob
 import math
@@ -27,7 +29,7 @@ from check_sprites import oklab  # noqa: E402
 NEUTRAL_C = 0.02     # OKLab chroma below which a colour reads as grey
 S = 5
 SW = 20              # swatch size
-PATH = A.hex_rgb("#895654")
+PATH = A.hex_rgb("#755C5D")
 INK = A.hex_rgb("#FFFFFF")
 
 
@@ -92,7 +94,7 @@ def main():
     cand = load_hex(path)
     colors, allowed, _ = A.master()
     blk = [A.hex_rgb(c["hex"]) for c in colors]
-    lb = describe("BLK-NX64", blk)
+    lb = describe("master", blk)
     lc = describe(name, cand)
 
     print(f"Where today's outline and team colours land in {name}:")
@@ -112,7 +114,7 @@ def main():
         asset = os.path.basename(os.path.dirname(os.path.dirname(p)))
         line = f"  {asset:14s}"
         snapped = [im]
-        for label, pal, lab in (("BLK-NX64", blk, lb), (name, cand, lc)):
+        for label, pal, lab in (("master", blk, lb), (name, cand, lc)):
             s, e = snap(im, pal, lab)
             n = len({q for q in s.getdata() if q[3]})
             line += f" | {label} {sum(e) / len(e):.3f} / {e[int(len(e) * 0.95)]:.3f}, {n} colours"
@@ -127,16 +129,16 @@ def main():
     rows_h = sum(max(im.height for im in ims) * S + 30 for _, ims in rows)
     sheet = Image.new("RGBA", (width, 60 + swatch_h + rows_h + 40), A.rgb("night_navy") + (255,))
     d = ImageDraw.Draw(sheet)
-    d.text((16, 12), f"BLK-NX64 vs {name} (ART_BIBLE.md Appendix B #14)", fill=INK, font=A.font(18))
+    d.text((16, 12), f"master palette vs {name}", fill=INK, font=A.font(18))
     y = 48
-    for label, pal in (("BLK-NX64", blk), (name, cand)):
+    for label, pal in (("master", blk), (name, cand)):
         d.text((16, y), f"{label}: {len(pal)} colours, file order", fill=INK, font=A.font(13))
         y += 22
         for i, c in enumerate(pal):
             x, yy = 16 + (i % cols) * SW, y + (i // cols) * SW
             d.rectangle([x, yy, x + SW - 2, yy + SW - 2], fill=c + (255,))
         y += math.ceil(len(pal) / cols) * SW + 14
-    labels = ["raw PixelLab v3", "snapped to BLK-NX64", f"snapped to {name}"]
+    labels = ["raw PixelLab v3", "snapped to the master", f"snapped to {name}"]
     for asset, ims in rows:
         h = max(im.height for im in ims) * S
         for k, im in enumerate(ims):

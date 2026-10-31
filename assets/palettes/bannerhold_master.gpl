@@ -1,68 +1,260 @@
 GIMP Palette
-Name: Bannerhold Master (BLK-NX64)
-Columns: 8
+Name: Bannerhold Master (guildhall-256)
+Columns: 16
 #
-  0   0   0	00 void_black
- 18  23  61	01 night_navy
- 41  50 104	02 deep_indigo
- 70  75 140	03 slate_indigo
-107 116 178	04 steel_blue
-144 158 221	05 pale_steel
-193 217 242	06 frost_white
-255 255 255	07 pure_white
-162 147 196	08 lavender_grey
-123 106 165	09 dusk_violet
- 83  66 127	10 shadow_violet
- 60  44 104	11 deep_violet
- 67  30 102	12 royal_purple_dark
- 93  47 140	13 royal_purple
-133  76 191	14 amethyst
-180 131 239	15 lilac_glow
-140 255 155	16 mint_glow
- 66 188 127	17 jade
- 34 137 110	18 pine_teal
- 20 102  91	19 deep_pine
- 15  74  76	20 abyss_teal
- 10  42  51	21 abyss_black
- 29  26  89	22 midnight_blue
- 50  45 137	23 ultramarine
- 53  74 178	24 royal_blue
- 62 131 209	25 azure
- 80 185 235	26 sky_blue
-140 218 255	27 ice_blue
- 83 161 173	28 sea_glass
- 59 118 143	29 harbor_blue
- 33  82 107	30 deep_harbor
- 22  55  85	31 storm_navy
-  0 135 130	32 deep_cyan
-  0 170 165	33 teal_cyan
- 39 211 203	34 spectral_cyan
-120 250 230	35 spirit_glow
-205 197 153	36 bone_cream
-152 143 100	37 old_bone
- 92  93  65	38 olive_drab
- 53  63  35	39 forest_shadow
-145 155  69	40 moss
-175 211 112	41 lime_moss
-255 224 145	42 sun_gold
-255 170 110	43 amber
-255 105  90	44 flame
-178  60  64	45 brick_red
-255 102 117	46 rose_red
-221  55  69	47 crimson
-165  38  57	48 blood_red
-114  28  47	49 oxblood
-178  46 105	50 deep_magenta
-229  66 134	51 magenta
-255 110 175	52 hot_pink
-255 165 213	53 blossom
-255 211 173	54 peach
-204 129 122	55 clay
-137  86  84	56 umber
- 97  57  59	57 dark_umber
- 63  31  60	58 plum_black
-114  51  82	59 wine
-153  76 105	60 mauve
-195 114 137	61 dusty_rose
-242 159 170	62 rose_pink
-255 204 208	63 pale_rose
+ 29   1   2	000 tint_0
+ 19   9   0	001 tint_1
+  0  16   3	002 tint_2
+ 26   1  20	003 tint_3
+  0   0   0	004 void_black
+ 19  24  34	005 grey_1
+ 37  43  52	006 iron
+ 57  62  71	007 grey_3
+ 78  83  91	008 gunmetal
+100 104 112	009 grey_5
+123 126 133	010 steel_grey
+146 149 155	011 grey_7
+170 173 178	012 pale_steel
+195 197 201	013 grey_9
+221 222 225	014 frost_white
+255 255 255	015 pure_white
+ 49  30  34	016 plum_black
+ 71  49  53	017 rose_grey_1
+ 94  70  73	018 rose_grey_2
+117  92  93	019 umber
+142 114 115	020 rose_grey_4
+167 138 138	021 rose_grey_5
+192 163 161	022 rose_grey_6
+218 188 185	023 rose_grey_7
+ 16  30  57	024 night_navy
+ 32  52  83	025 slate_1
+ 50  76 109	026 slate_2
+ 70 101 135	027 slate_3
+ 93 127 160	028 slate_4
+118 153 184	029 slate_5
+146 180 207	030 slate_6
+176 207 229	031 slate_7
+  0  21  27	032 teal_grey_0
+  0  36  44	033 teal_grey_1
+  4  52  62	034 storm_navy
+ 24  68  77	035 deep_harbor
+ 41  84  93	036 teal_grey_4
+ 59 101 109	037 harbor_blue
+ 77 118 126	038 teal_grey_6
+ 96 136 142	039 sea_glass
+ 43  67  57	040 sage_0
+ 58  86  73	041 sage_1
+ 75 105  90	042 sage_2
+ 92 124 108	043 sage_3
+111 144 126	044 sage_4
+132 164 145	045 sage_5
+153 184 166	046 sage_6
+175 204 186	047 sage_7
+ 82  23  11	048 terracotta_0
+109  43  22	049 terracotta_1
+136  64  37	050 terracotta_2
+161  88  55	051 terracotta_3
+184 114  78	052 terracotta_4
+205 142 104	053 clay
+224 170 135	054 terracotta_6
+240 200 171	055 peach
+ 82  46  13	056 amber_brown_0
+111  64  17	057 amber_brown_1
+138  86  28	058 amber_brown_2
+163 109  45	059 amber_brown_3
+187 135  69	060 amber_brown_4
+208 161  98	061 amber_brown_5
+228 189 131	062 amber_brown_6
+247 218 170	063 amber_brown_7
+ 41  20  15	064 brown_0
+ 64  38  30	065 brown_1
+ 88  58  47	066 dark_umber
+112  79  65	067 brown_3
+137 101  85	068 brown_4
+162 125 105	069 brown_5
+187 149 127	070 brown_6
+124  21   0	071 orange_0
+146  38   0	072 orange_1
+167  55   0	073 orange_2
+188  72   0	074 orange_3
+209  90   0	075 orange_4
+231 108   0	076 flame
+251 127   0	077 orange_6
+255 157  79	078 orange_7
+255 186 129	079 orange_8
+ 41   5  32	080 plum_0
+ 64  11  47	081 plum_1
+ 86  21  62	082 plum_2
+107  35  75	083 wine
+127  53  88	084 plum_4
+143  73 101	085 plum_5
+ 65  17  22	086 coral_0
+ 96  30  33	087 coral_1
+126  48  46	088 coral_2
+155  68  60	089 brick_red
+182  92  77	090 coral_4
+207 119  98	091 coral_5
+233 121 112	092 rose_red
+245 135 115	093 coral_7
+254 152 123	094 coral_8
+255 173 141	095 coral_9
+ 66  39   0	096 ochre_0
+ 92  58   0	097 ochre_1
+117  80  15	098 ochre_2
+140 103  38	099 ochre_3
+163 128  61	100 ochre_4
+186 154  86	101 ochre_5
+208 180 114	102 ochre_6
+231 207 144	103 ochre_7
+113 104  84	104 olive_drab
+131 122  99	105 khaki_1
+149 141 115	106 khaki_2
+167 160 132	107 old_bone
+186 179 151	108 khaki_4
+204 199 170	109 bone_cream
+223 220 191	110 khaki_6
+242 240 214	111 khaki_7
+177  89   1	112 orange_gold_0
+199 112   0	113 orange_gold_1
+221 136   0	114 orange_gold_2
+239 163  35	115 amber
+250 192  83	116 sun_gold
+ 97  78   0	117 olive_yellow_0
+118  96   0	118 olive_yellow_1
+139 116   0	119 olive_yellow_2
+161 136   0	120 olive_yellow_3
+182 157   0	121 olive_yellow_4
+200 179  60	122 olive_yellow_5
+217 201 104	123 olive_yellow_6
+220 189   0	124 yellow_0
+234 210   0	125 yellow_1
+246 231  66	126 yellow_2
+250 250 187	127 yellow_3
+ 57   0  15	128 crimson_0
+ 84   0  23	129 crimson_1
+112   0  30	130 oxblood
+142   0  36	131 crimson_3
+173   0  39	132 blood_red
+196  37  49	133 crimson_5
+214  70  66	134 crimson
+227 101  88	135 crimson_7
+164  77 110	136 mauve
+188  87 122	137 pink_1
+209 100 133	138 dusty_rose
+228 115 145	139 pink_3
+244 134 158	140 rose_pink
+255 155 172	141 pink_5
+255 183 191	142 pink_6
+255 209 211	143 pale_rose
+ 18  25   4	144 olive_0
+ 38  47  13	145 olive_1
+ 60  71  27	146 forest_shadow
+ 84  96  43	147 olive_3
+110 121  63	148 olive_4
+137 148  87	149 moss
+166 175 113	150 lime_moss
+195 202 142	151 olive_7
+ 23  67  29	152 green_0
+ 33  92  31	153 green_1
+ 52 116  35	154 green_2
+ 78 141  43	155 green_3
+107 165  59	156 green_4
+139 189  82	157 green_5
+172 212 112	158 green_6
+206 235 149	159 green_7
+  0  33  22	160 abyss_black
+  0  56  37	161 abyss_teal
+  0  80  50	162 emerald_2
+  0 106  60	163 deep_pine
+ 39 130  73	164 pine_teal
+ 75 154  90	165 emerald_5
+110 178 109	166 emerald_6
+145 201 133	167 emerald_7
+  0  84  76	168 teal_green_0
+  0 105  92	169 teal_green_1
+  0 126 107	170 teal_green_2
+ 34 148 121	171 teal_green_3
+ 71 167 136	172 jade
+105 186 153	173 teal_green_5
+139 205 171	174 mint_glow
+174 223 193	175 teal_green_7
+  0 133 137	176 deep_cyan
+  0 150 151	177 cyan_1
+  0 168 165	178 teal_cyan
+  0 185 179	179 cyan_3
+  0 203 192	180 spectral_cyan
+ 56 220 204	181 cyan_5
+104 234 216	182 spirit_glow
+146 248 228	183 cyan_7
+  0 116 146	184 sky_0
+  0 137 167	185 sky_1
+  0 159 188	186 sky_2
+ 47 181 204	187 sky_3
+ 88 201 218	188 sky_4
+127 220 231	189 sky_5
+168 238 244	190 sky_6
+214 254 255	191 sky_7
+ 17  87 133	192 azure_0
+  3 106 161	193 azure_1
+  1 126 185	194 azure_2
+ 25 147 206	195 azure_3
+ 56 167 223	196 azure_4
+ 89 188 236	197 sky_blue
+126 207 246	198 ice_blue
+167 225 252	199 azure_7
+ 21  28  83	200 midnight_blue
+ 30  46 119	201 ultramarine
+ 37  67 153	202 royal_blue
+ 45  91 184	203 blue_3
+ 55 116 212	204 azure
+ 71 142 236	205 blue_5
+ 93 169 255	206 blue_6
+137 195 255	207 blue_7
+ 15   4  32	208 indigo_0
+ 31  18  58	209 indigo_1
+ 48  35  85	210 deep_violet
+ 65  54 112	211 indigo_3
+ 82  75 139	212 indigo_4
+ 99  97 165	213 indigo_5
+117 120 189	214 indigo_6
+136 144 212	215 indigo_7
+ 48  17  74	216 purple_0
+ 75  30 111	217 royal_purple_dark
+104  47 145	218 royal_purple
+133  69 176	219 amethyst
+161  94 202	220 purple_4
+187 123 224	221 lilac_glow
+212 155 242	222 purple_6
+234 189 254	223 purple_7
+ 83  77 111	224 shadow_violet
+116 107 145	225 dusk_violet
+151 138 178	226 lavender_grey
+187 172 210	227 lavender_3
+223 208 240	228 lavender_4
+ 54  31  56	229 mauve_0
+ 83  50  82	230 mauve_1
+112  72 107	231 mauve_2
+141  97 132	232 mauve_3
+168 124 156	233 mauve_4
+194 153 180	234 mauve_5
+102  19  89	235 magenta_0
+155  30 128	236 deep_magenta
+203  64 160	237 magenta
+240 112 187	238 hot_pink
+255 174 212	239 blossom
+ 88 117   0	240 lime_0
+117 146   0	241 lime_1
+149 176   0	242 lime_2
+183 206   0	243 lime_3
+219 235  72	244 lime_4
+126 108 217	245 periwinkle_0
+134 131 235	246 periwinkle_1
+143 155 251	247 periwinkle_2
+158 179 255	248 periwinkle_3
+178 202 255	249 periwinkle_4
+255  45  45	250 signal_0
+255 255   0	251 signal_1
+ 34 224  64	252 signal_2
+  0 229 255	253 signal_3
+ 32  96 255	254 signal_4
+255  48 208	255 signal_5
