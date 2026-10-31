@@ -67,6 +67,12 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. The magenta plume and rapier lunge are the clearest hero read in the frame. Team slot 2.2 %: teams A and B look the same at 1x. Hand pass: sash and coat lining as the team slot. Not the owner's review."
   }
  ],
  "integration_status": "none"

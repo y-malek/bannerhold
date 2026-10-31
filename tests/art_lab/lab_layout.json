@@ -143,7 +143,7 @@
    ]
   },
   "squire_hall": {
-   "file": "res://tests/art_lab/fixtures/squire_hall.png",
+   "file": "res://assets/buildings/sunmarch/squire_hall/master.png",
    "anchor": [
     24,
     45

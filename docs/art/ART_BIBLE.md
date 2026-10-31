@@ -1,9 +1,9 @@
 # Bannerhold Art Bible
 
-**Version:** 1.2
+**Version:** 1.3
 **Date:** 2026-10-31
-**Covers:** GDD v2.10, `data/` as of commit `3de16a2` (no data changes)
-**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; six of the seven golden master stills are generated and wait for the owner's review (C.6). The Squire Hall and all animations wait on more PixelLab generations (Appendix B #13). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). The palette change (#14) is approved and applied: guildhall-256 is the master palette (4.1, GDD v2.10). #15-#18 are still proposals.
+**Covers:** GDD v2.11, `data/` as of commit `3de16a2` (no data changes)
+**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; all seven golden master stills are generated, and Claude reviewed them at 1× on PC and Deck captures (C.7); the owner's review is still to come. All animations wait on a paid PixelLab plan: the trial is spent (Appendix B #13). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). #14 (the palette), #16 (the effects layer) and #18 (pixelfx) are approved (GDD v2.10, v2.11); #15 and #17 are still proposals.
 
 This is the central visual-production reference for Bannerhold. The GDD stays the design reference; `data/` stays the source of truth for numbers. When this document and the GDD disagree, the disagreement is listed in [AUDIT.md](AUDIT.md) and in Appendix B until the owner decides.
 
@@ -157,7 +157,7 @@ Per-sprite budgets (outline and team slot included) live in `palette_factions.js
 
 The palette is **guildhall-256** (256 colours), supplied by the owner and approved as the master palette on 2026-10-31 (Appendix B #14; `docs/art/proposals/guildhall-256/guildhall-256.hex`). `palette_master.json` lists its colours in file order (index 0-255) with a name, family and roles.
 
-**Source:** [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson, on the Lospec Palette List, made for his SNES-style MMO. Its 256 colours and their order match `guildhall-256.hex` exactly (checked 2026-10-31). **Licence:** none is stated on the palette's page, and Lospec has no site-wide licence; each author sets their own terms. The exported palette files carry the credit. Recommendation: credit Eric Johnson in the game's credits, and ask him for written permission before release if a licence must be certain (Appendix B #14 e, AUDIT R14).
+**Source:** [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson, on the Lospec Palette List, made for his SNES-style MMO. Its 256 colours and their order match `guildhall-256.hex` exactly (checked 2026-10-31). **Licence:** none is stated on the palette's page, and Lospec has no site-wide licence; each author sets their own terms. The exported palette files carry the credit. **Decided (Youssef, 2026-10-31, GDD v2.11):** the game uses the palette and credits Eric Johnson in its credits (Appendix B #14 e, AUDIT R14).
 
 It replaced BLK-NX64 (64 colours), the first master palette. Every BLK-NX64 colour moved to a guildhall-256 colour by its main role (steel to the grey ramp, bone to khaki, team colours to the new team ramps) and keeps its name, except `deep_indigo`, `slate_indigo` and `steel_blue`, now `iron`, `gunmetal` and `steel_grey`. The 36 named ramps were redrawn on the new palette, and `palette_migration.json` keeps the map for older art and documents. guildhall-256 replaces every earlier palette (4.7).
 
@@ -214,6 +214,7 @@ No colour outside the master palette may ship. Allowed exceptions, all outside t
 | UI text anti-aliasing at native resolution | Text renders at native resolution (GDD 12.2) |
 | Screen-space overlays at 50 % alpha of a palette colour: pause dim, Breach edge tint, Final Charge vignette | Full-screen state signals |
 | Team-mask alpha codes 252-254 | Replaced by palette colours in the shader before display |
+| The effects layer (13.6): alpha fades, additive light and particles. Each effect's colour sheet stays on its family ramp; only its light and its fades leave the palette on screen | Light and soft fades make effects read; the sprites under them stay palette art. Approved 2026-10-31 (Appendix B #16, GDD v2.11) |
 
 A new exception needs an entry here and the owner's approval.
 
@@ -766,15 +767,20 @@ Every effect belongs to one family in `palette_vfx.json` (ramp, motif, priority)
 
 ### 13.5 Timing
 
-- Start: on the sim event (or the wind-up for predicted attacks, 11.3). End: a clear last frame (a fade by dither or frame thinning, never alpha).
+- Start: on the sim event (or the wind-up for predicted attacks, 11.3). End: a clear last frame. On the effects layer the end may be an alpha fade (13.6); on a sprite or a body shader, a fade by dither or frame thinning.
 - Lifetimes: hit sparks 2-4 frames; impacts 4-6; signature effects at most 1.2 s; persistent effects (auras, Rot, shields) only while the state lasts.
 - Area effects use the data radius exactly (10.3).
 
-### 13.6 Opacity rule and exceptions
+### 13.6 The effects layer
 
-In-world effects are opaque palette pixels. The exceptions are the screen-space overlays in 4.6. Glow is drawn with the ramp (bright core, darker edge), never with additive blending, which would leave the palette.
+**Approved 2026-10-31** (Appendix B #16 and #18, GDD v2.11; decided by Claude at the owner's request). Until then in-world effects were opaque palette pixels with glow drawn from the ramp.
 
-**Proposed (Appendix B #16, #18):** effects on their own layer at screen resolution may use alpha fades, additive light and particles, with their colour still from the family ramp; sprites stay opaque palette art. Effects would be authored with pixelfx and exported as a colour sheet plus a light sheet.
+- **Sprites stay opaque.** Unit and building sprites are palette art with 1-bit alpha and the team codes (22.1). Effects drawn on a body (frozen, poisoned, blessed) are shaders, like the troop hit (11.7 A), not baked sheets.
+- **Effects get their own layer.** In-world effects draw on their own canvas layer above the lane, where they may use alpha fades, additive light and particles. Each effect is two sheets: a colour sheet on its family ramp (`palette_vfx.json`), checked like a sprite, and an additive light sheet. Only the light and the fades leave the palette on screen (4.6).
+- **Limits.** The caps and degradation in 23.3 stay. Troop-level effects (priority 4) get light on the impact frame only, with no light pools. 2D lights only on priority 1-3 effects and on the Keep and Shrine, never per unit (GDD 12.6). No generic explosion (13.3).
+- **Resolution.** The layer uses the art's 640×360 grid like everything else. If Appendix B #15 (native-resolution rendering) is approved, it draws at the screen's resolution.
+- **Gate.** Overdraw and frame time with 360 units are profiled on the Deck before the 23.3 caps are final for translucent effects (AUDIT R11).
+- **Authoring.** pixelfx, under the rules in 21.1.
 
 ---
 
@@ -990,6 +996,8 @@ One atlas per faction plus a guild atlas (heroes) and a shared VFX atlas (GDD 12
 
 No fractional scaling anywhere. Other sizes take the largest integer scale and a border (GDD 12.2).
 
+Checked on screen (C.3): the art lab's `--screen` captures show the 1920×1080 screen is the 640×360 frame at exactly ×3, and a 1280×800 window the 640×400 frame at exactly ×2, every art pixel a whole block. On Windows that holds in **exclusive** fullscreen only. Godot's borderless fullscreen (`WINDOW_MODE_FULLSCREEN`) showed the frame 2 px low and cut its last 2 screen rows (Appendix B #20).
+
 ### 18.7 Determinism
 
 No art, effect or animation changes damage, cooldowns, stats, movement, order, seeds or results. The view has its own random source (or hashes of unit ids) and never calls `core/rng.gd`.
@@ -1050,9 +1058,18 @@ PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters a
 | Costs: v3 character 2 generations up to 88 px (8 directions, no palette); Pro Flash image 5 up to 96 px; making a Pro Flash image an animatable character later bills only its rotations (1 at 48 px); v3 animation `ceil(w·h·frames / 65536)` per direction | A golden master costs 5; turning it into a character and animating one direction costs about 1 per animation at 64 px |
 | Custom animation (v3 mode) takes 4-16 frames with w·h·frames ≤ 8·256·256, so 16 frames fit up to about 180 px | GDD 13.2's "4 frames above 64 px" no longer holds for the current tools (Appendix B #12) |
 | `create_character` v3 without a reference draws humanoids only; quadruped templates are bear, cat, dog, horse, lion (no elephant) | The War Mammoth was made as a Pro Flash image; it can become an object (`create_object_pro_flash` from `source_image_id`, free for one direction) and use `animate_object` |
-| Trial plan: 40 generations, one job at a time. The daily bonus did not cover Pro Flash | Not enough for the golden sample's animations (Appendix B #13) |
+| Trial plan: 40 generations, one job at a time. The daily bonus did not cover Pro Flash | Not enough for the golden sample's animations (Appendix B #13). The last 2 went on the Squire Hall with `create_image_pixflux` (1 each: init image and forced palette, no style reference), so the trial is spent |
+| Paid plans (PixelLab's help agent, 2026-10-31): Apprentice $12 a month for 2,000 generations, Artisan $24 for 5,000, Architect $50 for 10,000; `vfx_workbench` is free for subscribers | The four-faction alpha (GDD v2.11) needs about 2,500 generations before retries, about 6,200 at the GDD's ×2.5: one Architect month, or Apprentice months paced with the cleanup. More than half is buildings and their damage states |
 
-Not checked: the commercial terms (GDD 14.1 risks). Only the owner can accept them.
+Commercial use: PixelLab's help agent says generated images may be used commercially; the stated restriction is that outputs may not train a competing model. The owner should still read the Terms of Service (GDD 14.1 risks).
+
+**Effects toolkit (Appendix B #18, approved 2026-10-31):** [pixelfx](https://github.com/patch-gg/pixelfx) (MIT), pinned at `a841596`, is the offline tool for effect families. Per effect it exports a palette colour sheet, an additive light sheet (13.6) and JSON with fps, pivot and hit timing. Rules:
+- **Scale:** effects are re-authored at Bannerhold's scale. The library draws for a 24×38 character and its everyday hit spark is 136×80; ours are 5×5 to 9×9 (13.1). Sheets are never rescaled (2.1).
+- **Colour:** every colour comes from the family ramp in `palette_vfx.json`. The vendored copy's built-in ramps are replaced, and the exporter fails any colour pixel off the palette.
+- **Shape:** floor rings at 2:1 (10.3), not the library's flatter default. No generic explosion (13.3): its effects are technique references, and each family keeps its own shape.
+- **Bodies:** effects drawn on a body (frozen, poisoned, blessed) become shaders (13.6).
+- **What we don't use:** the library's stock character and acting (our characters are PixelLab sprites). Its hit timings inform Appendix B #17.
+- **Shipping:** Node is a dev tool only, and the game ships no JavaScript. The vendored copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover (AUDIT R13).
 
 ### 21.2 Pipeline per asset
 
@@ -1194,16 +1211,18 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 11 | Skullsplitter: the cleaver held forward is 30 px wide, more than the 32×32 canvas allows with the feet on the anchor (the feet sit 4 px behind it, and the helm's top row is clipped) | Keep 32×32 and redraw the idle with the cleaver upright or on the shoulder; give the attack a 48×48 canvas only if the swing needs it (as the Pikeman) | Proposed |
 | 12 | GDD 13.2: "PixelLab Pro text animation gives 4 frames at 65-128 px", so the Trebuchet and War Mammoth get hand in-betweens | Test v3 animation (16 frames fit at 96 px, 21.1) on the War Mammoth before planning hand in-betweens; GDD edit only after the test | Proposed |
 | 13 | PixelLab plan: the trial's 40 generations are spent (38 used: 8 on v3 calibration and style references, 30 on the six masters) | A paid plan before the rest of the golden sample. Estimate for one direction: Squire Hall 5 plus its damage states about 15, re-rolls of Boneling, Skullsplitter and Colossus 15, rotations about 6, animations about 40 (32 clips, the Mammoth's at 2 each); about 80 without retries, about 200 at GDD 14.1's ×2.5 | Open: your decision |
-| 14 | Master palette: replace BLK-NX64 with guildhall-256 (256 colours, `docs/art/proposals/guildhall-256/`) | Yes, with conditions. It has what BLK-NX64 lacks: 11 near-neutral colours (BLK-NX64 has 2), muted ramps for stone, slate, parchment and leather, and 32 hue-shifted ramps of 5 or more steps. Raw PixelLab v3 output snaps to it with much less error (mean OKLab ΔE: Squire 0.068 → 0.025, Skullsplitter 0.054 → 0.040, Boneling 0.030 → 0.013; `tools/art/compare_palettes.py`), so steel stays grey and skin stays skin. Conditions: (a) faction subsets and the per-sprite budgets (2.6) stay: the palette is the range, the subset is what an artist uses; (b) animation frames snap to their master frame's colours, not to all 256, so a colour near a boundary cannot flip between frames; (c) the six pure colours at the end of the file (#FF2D2D #FFFF00 #22E040 #00E5FF #2060FF #FF30D0), the most saturated in it, are kept for UI and gameplay signals; (d) outline #12173D → #101E39 (nearest, ΔE 0.025); team ramps re-picked and confirmed in the team test (2.7), starting from the nearest colours: A #1E2E77 #3774D4 #7ECFF6, B #70001E #D64642 #E97970, colour-vision B #755C5D #FFAD8D #F7DAAA; (e) the file's source and licence are recorded (4.1). Then the palette files, LUT and sheets are rebuilt, the six masters are recoloured ramp by ramp or regenerated (their steel is BLK-NX64's violet), #10 closes, and GDD 0.9 #7, 13.1 and 13.5 change (AUDIT D24) | Approved and applied 2026-10-31 (GDD v2.10): palette files, LUT, sheets, art lab and the six masters converted; (e) source recorded (Guildhall 256 by Eric Johnson, Lospec); no licence stated, so credit him and ask for permission before release (4.1); team ramps still to test at 1× |
+| 14 | Master palette: replace BLK-NX64 with guildhall-256 (256 colours, `docs/art/proposals/guildhall-256/`) | Yes, with conditions. It has what BLK-NX64 lacks: 11 near-neutral colours (BLK-NX64 has 2), muted ramps for stone, slate, parchment and leather, and 32 hue-shifted ramps of 5 or more steps. Raw PixelLab v3 output snaps to it with much less error (mean OKLab ΔE: Squire 0.068 → 0.025, Skullsplitter 0.054 → 0.040, Boneling 0.030 → 0.013; `tools/art/compare_palettes.py`), so steel stays grey and skin stays skin. Conditions: (a) faction subsets and the per-sprite budgets (2.6) stay: the palette is the range, the subset is what an artist uses; (b) animation frames snap to their master frame's colours, not to all 256, so a colour near a boundary cannot flip between frames; (c) the six pure colours at the end of the file (#FF2D2D #FFFF00 #22E040 #00E5FF #2060FF #FF30D0), the most saturated in it, are kept for UI and gameplay signals; (d) outline #12173D → #101E39 (nearest, ΔE 0.025); team ramps re-picked and confirmed in the team test (2.7), starting from the nearest colours: A #1E2E77 #3774D4 #7ECFF6, B #70001E #D64642 #E97970, colour-vision B #755C5D #FFAD8D #F7DAAA; (e) the file's source and licence are recorded (4.1). Then the palette files, LUT and sheets are rebuilt, the six masters are recoloured ramp by ramp or regenerated (their steel is BLK-NX64's violet), #10 closes, and GDD 0.9 #7, 13.1 and 13.5 change (AUDIT D24) | Approved and applied 2026-10-31 (GDD v2.10): palette files, LUT, sheets, art lab and the six masters converted; (e) source recorded (Guildhall 256 by Eric Johnson, Lospec); no licence stated, so credit him and ask for permission before release (4.1); team ramps still to test at 1×. Credit decided 2026-10-31 (Youssef, GDD v2.11): the game uses the palette and credits Eric Johnson |
 | 15 | Rendering: draw the world at the screen's resolution with the art kept on the 640×360 grid: stretch mode `canvas_items`, scale mode `integer` (art pixels stay whole: ×3 at 1080p, ×2 on the Deck), transforms snapped to screen pixels (`rendering/2d/snap/snap_2d_transforms_to_pixel`) | Yes, after an art-lab test. Units, projectiles and the camera move by screen pixels (a third of an art pixel at 1080p) instead of 3-pixel steps; 2.1 does not change (no runtime scaling or rotation of art). Cost: neighbouring sprites no longer share one pixel grid. Test: captures at 1920×1080 and 1280×800 in motion, beside today's `viewport` mode; `verify_art_lab.py` gains the native-resolution captures. GDD 12.2 changes (AUDIT D25) | Proposed |
-| 16 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer at screen resolution; unit and building sprites stay opaque palette art (13.6) | Yes. An effect's colour still comes from its family ramp; only its light and its fades leave the palette on screen, as a new exception in 4.6. Limits: the caps in 23.3 stay; troop-level effects (priority 4) get light on the impact frame only, with no light pools; 2D lights only on priority 1-3 effects and on the Keep and Shrine, never per unit (GDD 12.6). Overdraw and frame time with 360 units are profiled on the Deck before the rule is final (AUDIT R11) | Proposed |
+| 16 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer at screen resolution; unit and building sprites stay opaque palette art (13.6) | Yes. An effect's colour still comes from its family ramp; only its light and its fades leave the palette on screen, as a new exception in 4.6. Limits: the caps in 23.3 stay; troop-level effects (priority 4) get light on the impact frame only, with no light pools; 2D lights only on priority 1-3 effects and on the Keep and Shrine, never per unit (GDD 12.6). Overdraw and frame time with 360 units are profiled on the Deck before the rule is final (AUDIT R11) | Approved 2026-10-31 (decided by Claude at the owner's request; GDD v2.11): 4.6, 13.6. The Deck profile still gates the caps |
 | 17 | Animation feel: attack smears, drawn squash frames on heavy impacts, and a view-only hit-stop of 2-3 frames (0.03-0.1 s) on contact | Yes. The sim never pauses (it is deterministic at 20 Hz): the view holds the attacker's and target's frames and catches up inside the 20 % of the attack interval that 11.3 leaves free. Squash is drawn, not a runtime scale (2.1). Screen shake stays Wrathfall only (1.3) | Proposed |
-| 18 | Effects toolkit: author the VFX families with pixelfx (github.com/patch-gg/pixelfx, MIT, pinned at `a841596`) as an offline tool that exports, per effect, a palette colour sheet, an additive light sheet (#16) and JSON with fps, pivot and hit timing | Yes, adapted. The probe (`tools/art/probe_pixelfx.mjs`, results in `docs/art/proposals/pixelfx/`) gave three effects guildhall-256 ramps: the hit spark kept every colour pixel on the palette (914 px, 0 off; its look is in the light buffer, 13,673 px); the torch did not (20,460 of 30,022 off: built-in wood and iron colours and the library's own fire and smoke ramps), nor the heal (11,182 of 21,702 off: its stock character). Rules: (a) effects are re-authored at Bannerhold's scale: the library draws for a 24×38 character and its everyday hit spark is 136×80, ours 5×5 to 9×9 (13.1); sheets are never rescaled (2.1); (b) every colour comes from the family ramp in `palette_vfx.json`: the vendored copy's built-in ramps are replaced and the exporter fails any colour pixel off the palette; (c) floor rings at 2:1 (10.3), not the library's flatter default; (d) effects drawn on a body (frozen, poisoned, blessed) become shaders, like the troop hit (11.7), not baked sheets; (e) the library's stock character and acting are not used (our characters are PixelLab sprites); its hit timings inform #17; (f) no generic explosion (13.3): its effects are technique references, each family keeps its own shape; (g) Node is a dev tool only and the game ships no JavaScript; the copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover. Its Claude Code skill (`skills/pixelfx`) can also be installed as a plugin | Proposed |
+| 18 | Effects toolkit: author the VFX families with pixelfx (github.com/patch-gg/pixelfx, MIT, pinned at `a841596`) as an offline tool that exports, per effect, a palette colour sheet, an additive light sheet (#16) and JSON with fps, pivot and hit timing | Yes, adapted. The probe (`tools/art/probe_pixelfx.mjs`, results in `docs/art/proposals/pixelfx/`) gave three effects guildhall-256 ramps: the hit spark kept every colour pixel on the palette (914 px, 0 off; its look is in the light buffer, 13,673 px); the torch did not (20,460 of 30,022 off: built-in wood and iron colours and the library's own fire and smoke ramps), nor the heal (11,182 of 21,702 off: its stock character). Rules: (a) effects are re-authored at Bannerhold's scale: the library draws for a 24×38 character and its everyday hit spark is 136×80, ours 5×5 to 9×9 (13.1); sheets are never rescaled (2.1); (b) every colour comes from the family ramp in `palette_vfx.json`: the vendored copy's built-in ramps are replaced and the exporter fails any colour pixel off the palette; (c) floor rings at 2:1 (10.3), not the library's flatter default; (d) effects drawn on a body (frozen, poisoned, blessed) become shaders, like the troop hit (11.7), not baked sheets; (e) the library's stock character and acting are not used (our characters are PixelLab sprites); its hit timings inform #17; (f) no generic explosion (13.3): its effects are technique references, each family keeps its own shape; (g) Node is a dev tool only and the game ships no JavaScript; the copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover. Its Claude Code skill (`skills/pixelfx`) can also be installed as a plugin | Approved 2026-10-31 (decided by Claude at the owner's request; GDD v2.11): 21.1 |
 | 19 | Raise the minimum canvas from 32 to 64 px (art redrawn at twice the detail) | No. On the 640×360 view the camera would show 20 of the 60 lane tiles instead of 40 (GDD 12.3). With a 1280×720 view instead, 1080p scales ×1.5 (not a whole number); the 1,640 character frames hold about 4× the pixels to clean (5.3M → 21.1M canvas pixels per direction); PixelLab animation costs about 2.4× (283 → 684 generations per direction, from its cost formula); and the Trebuchet and War Mammoth (192 px) and the Keep (256 px) reach PixelLab's 256 px limit. #15-#17 give a smoother, more modern look for less | Not taken: you chose #14-#18 on 2026-10-31 |
+| 20 | Fullscreen on Windows: exclusive (`WINDOW_MODE_EXCLUSIVE_FULLSCREEN`), not Godot's borderless fullscreen (18.6) | Yes. Measured in the art lab (C.3, C.4): borderless fullscreen showed the 1920×1080 frame 2 px low with its last 2 screen rows cut; exclusive fullscreen is exact. Linux and the Deck are not affected by this Windows behaviour, but the Deck still needs its own check on hardware | Proposed |
+| 21 | Team slot on the body as well as on forward-held gear (4.4): every troop's slot includes a tabard, sash or back piece, not only a shield face or a weapon pennant | Yes. In the art lab's melee pair at 0.8 tiles the team B Squire's shield covers the team A Squire's shield, its only team pixels, so team A shows no team colour in the clinch (C.7). The same happens where the War Mammoth's tusks cross a Squire | Proposed |
 
 ## Appendix C. Phase 3 status (golden sample)
 
-**Started 2026-10-31.** The rendering pipeline is proven in Godot, first with stand-ins, then with six generated master stills (C.6). The Squire Hall and the animations wait on PixelLab generations (Appendix B #13).
+**Started 2026-10-31.** The rendering pipeline is proven in Godot, first with stand-ins, then with the seven generated master stills (C.6), and on screen at ×3 and ×2 (C.3). Claude reviewed the masters at 1× (C.7). The animations wait on a paid PixelLab plan (Appendix B #13).
 
 ### C.1 The golden sample (GDD 16.3)
 
@@ -1224,7 +1243,8 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | `view/shaders/team_slot.gdshader` | The production team shader (4.4, 18.3) |
 | `tests/art_lab/art_lab.gd` | Renders the sample the way the view will: a node at the sim position, the sprite offset by its anchor, the enemy mirrored by a parent scale of −1, a Y-sorted lane, the team shader. Captures 640×360 with imported textures, 640×360 with raw PNGs, and 640×400 (Deck) |
 | `tests/art_lab/lab_layout.json`, `tests/art_lab/fixtures/` | Placements at sim melee range and the stand-in sprites (blockouts with team codes), written by `tools/art/make_art_lab.py` |
-| `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel |
+| `tests/art_lab/art_lab.gd -- --screen` | Also captures the window from the screen as a player sees it: exclusive fullscreen 1920×1080 (×3) and a borderless 1280×800 window (×2, the Deck) |
+| `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel; checks that each screen capture is its frame at exactly ×3 or ×2 |
 | `tools/art/import_pixellab.py` | Raw PixelLab sprite → first-pass frame on the spec canvas: palette snap, colour budget, outline, team codes, feet on the anchor; reports what the hand pass must fix |
 | `tools/art/make_golden_review.py` | `docs/art/golden_sample/review_masters.png` (blockout, team A, team B, silhouette at 1× and 4×) and a copy of the art lab frame |
 | `assets/units/…`, `assets/legends/captain_rook/` | The six masters: `master.png`, `manifest.json`, `prompt.md`, and `source/` (raw PixelLab output and style reference, ignored by Godot) |
@@ -1242,6 +1262,10 @@ godot --path . --script res://tests/art_lab/art_lab.gd
 ```
 
 ```bash
+godot --path . --script res://tests/art_lab/art_lab.gd -- --screen
+```
+
+```bash
 python tools/art/verify_art_lab.py
 ```
 
@@ -1255,7 +1279,9 @@ python tools/art/verify_art_lab.py
 | Team swap | Team A and team B ramps both present (369 and 228 pixels); a composite with the teams swapped does not match, so the check can fail |
 | Mirroring around the anchor, Y-sort, nearest filtering | Covered by the pixel match |
 | ×2 and ×3 previews | Written by nearest-neighbour upscaling of the logical frame. This is not a capture of the scaled window |
+| Screen captures (`--screen`, 2026-10-31) | The 1920×1080 screen in exclusive fullscreen is the 640×360 frame at exactly ×3, and the 1280×800 borderless window is the 640×400 frame at exactly ×2: all 2.07M and 1.02M screen pixels checked. Monitor 1920×1080, NVIDIA RTX 4060 Laptop, OpenGL 3.3 |
 | Rerun with the six generated masters (Squire Hall still a stand-in) | All three captures pixel-identical to the composite, every pixel a master colour, team code intact after import |
+| Rerun with all seven masters | The same, and both screen captures exact |
 
 **Appendix B #5 (team slot):** the alpha-coded mask works in the prototype. Recommendation: adopt it, subject to the atlas test.
 
@@ -1265,15 +1291,18 @@ python tools/art/verify_art_lab.py
 2. **The Boneling stand-in had no team slot.** Every body plan now carries one (skeletons as a waist rag).
 3. **The Sellsword stand-in went over the troop colour budget** (16 of 14) once the team slot was shaded. The budget stays; the stand-in uses fewer materials.
 4. **Troops at 0.8 tiles overlap by 1-3 px.** Accepted (10.4).
+5. **Borderless fullscreen on Windows is 2 px off.** With `WINDOW_MODE_FULLSCREEN` the screen showed the ×3 frame 2 px low, with 2 black rows on top and its last 2 rows cut (60,126 pixels differed; shifted back by 2 rows, 0 differ). Godot reported the window as 1920×1080 at (0, 0), so the shift happens after Godot, in how Windows shows a borderless fullscreen window. Exclusive fullscreen is exact, and the lab uses it (Appendix B #20).
+6. **Windows 11 rounds a framed window's corners.** 36 pixels in the 1280×800 window's bottom corners differed. The Deck capture uses a borderless window, as the Deck shows the game without a frame.
 
 ### C.5 Not done yet
 
-- The Squire Hall master, every animation, and the PixelLab characters and skeletons built from the masters (Appendix B #13).
-- The hand pass on the six masters (C.6) and the owner's review at 1×.
+- Every animation, and the PixelLab characters and skeletons built from the masters (Appendix B #13: the trial is spent).
+- The hand pass on the seven masters (C.6, C.7), the re-rolls of the Boneling and the Squire Hall, and the owner's review at 1×.
 - Three hero ability presentations, projectiles, impacts and status effects (Phase 4).
 - The atlas test, the hero ground ring and nameplate, shadows at `draw_cx`.
-- A look at 1× on the Steam Deck hardware, and a capture of the scaled window on PC.
-- The team test (2.7) for the guildhall-256 team ramps, and your decision on Guildhall 256's credit and permission: no licence is stated (4.1, Appendix B #14).
+- A look at 1× on the Steam Deck hardware. The 1280×800 capture is exact, but it does not show the Deck's 7-inch panel (C.7).
+- The team test (2.7) on the Deck hardware. On the captures the two ramps tell the teams apart wherever the slot is big enough; 6 of the 7 masters have a slot below the 8 % target (C.7).
+- The crowd test (2.7): it needs animations and groups of 12.
 
 ### C.6 Golden master stills (2026-10-31, status `generated`)
 
@@ -1287,6 +1316,24 @@ East-facing stills, generated palette-locked to each faction's subset of BLK-NX6
 | Skullsplitter | 32×32 → 32×32 | 30×29 (19×29) | 12 (16) | 6.7 %, the sash | 52 orphans | Mixed: the ember-edged cleaver reads; the curled ram horns (its hook) did not survive, and the shoulder plate reads as a face. The cleaver is too wide for the canvas (Appendix B #11). The v3 reference in `source/style_reference.png` has the better horns |
 | Bone Colossus | 56×60 → 64×64 | 53×52 (40×58) | 11 (18) | 5.2 %, the hanging cloth | OK | Strong: fused ribcage, small skull, fists forward. 6 px short of 2.8 H (it is 2.55 H, inside the golem range). Re-roll 64 px high, or accept and update the spec |
 | War Mammoth | 64×52 → 96×96 | 60×51 (62×50) | 11 (16) | 9.2 %, the banner | OK | Strong: howdah with two horned riders, banner, long tusks, tusk tips on the front anchor (`--front-x 76`). Tusks are ivory with ember tips, not iron caps; check the banner emblem mirrored |
-| Squire Hall | | | | | | Not generated: the trial ran out (Appendix B #13). The lab still uses its blockout |
+| Squire Hall | 48×48 → 48×48 | 38×43 (46×44) | 20 (20) | 1.0 %, one banner: fails the team test | OK | Mixed. Generated later the same day directly in guildhall-256 with `create_image_pixflux` (the trial's last 2 generations; init image: the blockout at strength 60; forced palette: the sunmarch subset), facing the camera like every building. Ivory stone, a navy slate roof and a blue sun banner read as Sunmarch. But it reads as a chapel (a pointed central gable), not the infantry hall with weapon racks of 14.2; the weapon rack reads as a window; it is 8 px narrower than the spec; and it has one banner. It is the only master not drawn against the Squire as a style reference. The second candidate (strength 110) copied the blockout's flat walls and is rejected. Re-roll with Pro Flash and the Squire as style reference; until then it is the lab's stand-in |
 
 Every master also uses the outline colour for inner lines (33-214 px each), where 2.2 asks for the darkest colour of the local ramp: a hand-pass item. Each folder's `prompt.md` records the exact call; `manifest.json` records the PixelLab image and job IDs.
+
+### C.7 Review at 1× on PC and Deck (Claude, 2026-10-31)
+
+**Method.** The art lab with all seven masters, captured from the screen (C.3): exclusive fullscreen at 1920×1080 (×3, the PC) and a 1280×800 window (×2, the Deck). Both were checked pixel-exact against the logical frame and viewed at native screen pixels, with the readability tests (2.7), the checks (22.1) and the team slot share (4.4, target 8-15 %). Not covered: the crowd test (it needs animations), the Deck's own panel, and the owner's review (21.6), which this does not replace. Every status stays `generated` until the hand pass.
+
+**The Deck is the harder screen.** An art pixel is 2 screen pixels on the Deck's 7-inch 1280×800 panel (0.24 mm) and 3 on a 24-inch 1080p monitor (0.83 mm). With the Deck held at about 35 cm and a monitor at about 60 cm, the Deck shows the art at about half the size, so small details (a 1 % banner, a 7-pixel team patch) are lost there first.
+
+| Asset | Silhouette | Squint at 1× | Team, A beside B | Verdict |
+|---|---|---|---|---|
+| Squire | Pass: kettle hat, kite shield | Pass on both | Pass alone (5.7 %, the shield face). **Fails in the melee pair:** the team B Squire's shield covers team A's, so team A shows no team colour in the clinch (Appendix B #21) | Keep. Hand pass: a team stripe on the surcoat; 57 orphans (limit 6) |
+| Boneling | Weak: a hunched blob with a blade | Fails: green-teal, not bone, on both screens | Fails (1.5 %) | Re-roll on the `bone` ramp with the waist rag as the team slot |
+| Captain Rook | Pass: plume, rapier lunge | Pass: the magenta plume is the clearest hero read in the frame | Fails (2.2 %): A and B look the same | Keep. Hand pass: sash and coat lining as the team slot |
+| Skullsplitter | Pass: the cleaver; the horns are lost | Pass on PC; on the Deck a dark body with an orange cleaver, still distinct from the Squire | Pass (6.7 %, the sash) | Keep. Hand pass: horns, the shoulder plate that reads as a face, 52 orphans; canvas width (Appendix B #11) |
+| Bone Colossus | Pass | Pass: the strongest read in the frame | Pass (5.2 %, 85 px of cloth) | Keep. Decide its height: 2.55 H against 2.8 H (re-roll or update the spec) |
+| War Mammoth | Pass | Pass | Pass (9.2 %, in target) | Keep. The front anchor works: its tusk tips reach the Squire it faces, and they cover that Squire's shield (Appendix B #21) |
+| Squire Hall | Fails 14.2: reads as a chapel | Pass as a Sunmarch building | Fails (1.0 %): on the Deck the two halls' banners cannot be told apart | Stand-in. Re-roll with Pro Flash (C.6) |
+
+Every master keeps its outline on the path and the verge (the ground test; the faction base grounds are not made yet). The team ramps themselves work: blue and red are told apart at once wherever the slot covers about 5 % or more. What fails is the slot's share: only the War Mammoth reaches the 8 % target.
