@@ -6,18 +6,33 @@ proportions, canvas fit and anchors. It is not production art and never ships.
 Shapes are drawn without anti-aliasing into a material-index image, shaded with the
 mirror-safe light rule (light on top planes, shade underneath; no left/right bias,
 ART_BIBLE.md 2.5) and outlined with the universal outline colour.
+
+Body plans are written in plan pixels (artlib.PLAN_PX_PER_WU, sixteenths of a tile) around the
+figure's anchor; Fig maps every coordinate to the spec's density, so one plan draws at any
+density. Shading lines, single-pixel accents and the outline stay 1 px.
 """
+import math
+
 from PIL import Image, ImageDraw
 
 import artlib as A
 
 OUTLINE = A.hex_rgb("#101E39")
+K = A.PX_PER_WU / A.PLAN_PX_PER_WU     # canvas px per plan px
+
+
+def steps(a, b, step):
+    """range() for plan coordinates, which are fractional when K is not a whole number."""
+    while a < b:
+        yield a
+        a += step
 
 
 class Fig:
     def __init__(self, cw, ch, anchor, ramps):
         self.cw, self.ch = cw, ch
         self.ax, self.ay = anchor
+        self.k = K
         self.ramps = ramps                     # material -> [dark, mid, light] hex
         self.mats = list(ramps)
         self.im = Image.new("L", (cw, ch), 0)
@@ -26,17 +41,32 @@ class Fig:
     def v(self, mat, tone=1):
         return 1 + self.mats.index(mat) * 3 + tone
 
+    def _edge(self, v, o):
+        """A pixel edge in plan px -> canvas px, scaled around the anchor coordinate o."""
+        return round(o + (v - o) * self.k)
+
+    def _pt(self, x, y):
+        """A pixel in plan px -> the canvas pixel under its scaled centre."""
+        return (math.floor(self.ax + (x + 0.5 - self.ax) * self.k),
+                math.floor(self.ay + (y + 0.5 - self.ay) * self.k))
+
+    def _box(self, x0, y0, x1, y1):
+        """An inclusive plan-px box -> an inclusive canvas box."""
+        x0, x1 = sorted((x0, x1))
+        y0, y1 = sorted((y0, y1))
+        X0, Y0 = self._edge(x0, self.ax), self._edge(y0, self.ay)
+        X1, Y1 = self._edge(x1 + 1, self.ax) - 1, self._edge(y1 + 1, self.ay) - 1
+        return X0, Y0, max(X0, X1), max(Y0, Y1)
+
     def rect(self, x0, y0, x1, y1, mat, shade=True):
-        x0, x1 = sorted((round(x0), round(x1)))
-        y0, y1 = sorted((round(y0), round(y1)))
+        x0, y0, x1, y1 = self._box(x0, y0, x1, y1)
         self.d.rectangle((x0, y0, x1, y1), fill=self.v(mat))
         if shade and y1 - y0 >= 2:
             self.d.line((x0, y0, x1, y0), fill=self.v(mat, 2))
             self.d.line((x0, y1, x1, y1), fill=self.v(mat, 0))
 
     def ell(self, x0, y0, x1, y1, mat, shade=True):
-        x0, x1 = sorted((round(x0), round(x1)))
-        y0, y1 = sorted((round(y0), round(y1)))
+        x0, y0, x1, y1 = self._box(x0, y0, x1, y1)
         self.d.ellipse((x0, y0, x1, y1), fill=self.v(mat, 0 if shade else 1))
         if shade:
             if y1 - y0 >= 2:
@@ -46,13 +76,13 @@ class Fig:
                 self.d.ellipse((x0 + 1, y0, x1 - 1, y0 + h), fill=self.v(mat, 2))
 
     def poly(self, pts, mat, tone=1):
-        self.d.polygon([(round(x), round(y)) for x, y in pts], fill=self.v(mat, tone))
+        self.d.polygon([self._pt(x, y) for x, y in pts], fill=self.v(mat, tone))
 
     def line(self, pts, mat, tone=1, width=1):
-        self.d.line([(round(x), round(y)) for x, y in pts], fill=self.v(mat, tone), width=width)
+        self.d.line([self._pt(x, y) for x, y in pts], fill=self.v(mat, tone), width=max(1, int(width * self.k)))
 
     def px(self, x, y, mat, tone=1):
-        x, y = round(x), round(y)
+        x, y = self._pt(x, y)
         if 0 <= x < self.cw and 0 <= y < self.ch:
             self.im.putpixel((x, y), self.v(mat, tone))
 
@@ -110,7 +140,8 @@ def faction_ramps(fid):
 # ------------------------------------------------------------------ body plans
 
 def humanoid(f, s, w, kit):
-    """East-facing humanoid. s = stature px (feet to crown), w = body width px."""
+    """East-facing humanoid. s = stature px (feet to crown), w = body width px; kit lengths are plan px."""
+    s, w = s / f.k, w / f.k
     ax, gy = f.ax, f.ay - kit.get("hover", 0)
     m = kit.get("mats", {})
     body, cloth, skin, metal = m.get("body", "steel_cool"), m.get("cloth", "team"), m.get("skin", "skin_light"), m.get("metal", "steel_cool")
@@ -141,7 +172,7 @@ def humanoid(f, s, w, kit):
     if kit.get("belly"):
         f.ell(ax - tw // 2 - 2, torso_y + tl // 3, ax + tw // 2 + 3, torso_y + tl + 3, kit["belly"])
     if kit.get("skeleton"):
-        for yy in range(torso_y + 2, torso_y + tl, 2):
+        for yy in steps(torso_y + 2, torso_y + tl, 2):
             f.line([(ax - tw // 2 + 1, yy), (ax + tw // 2 - 1, yy)], "bone", 0)
         # skeletons carry their team slot as a rag sash at the waist
         f.rect(ax - tw // 2, torso_y + tl - 1, ax + tw // 2, torso_y + tl + 1, "team")
@@ -235,7 +266,7 @@ def humanoid(f, s, w, kit):
         for i, c in enumerate(kit["orbit"]):
             f.rect(fx + 4 + i * 3, arm_y - 2 - (i % 2) * 2, fx + 5 + i * 3, arm_y - 1 - (i % 2) * 2, c)
     if kit.get("hem_fade"):
-        for x in range(ax - sw // 2 - 1, ax + sw // 2 + 2, 2):
+        for x in steps(ax - sw // 2 - 1, ax + sw // 2 + 2, 2):
             f.px(x, gy, kit.get("robe_mat", cloth), 0)
 
 
@@ -289,6 +320,7 @@ def wyvern(f, kit):
 
 
 def golem(f, h, w, kit):
+    h, w = h / f.k, w / f.k
     ax, gy = f.ax, f.ay
     m = kit["mats"]
     core = m["core"]
@@ -303,22 +335,23 @@ def golem(f, h, w, kit):
     f.rect(ax + w // 2 - 2, gy - leg + 5, ax + w // 2 + 6, gy - leg + 12, core)
     f.rect(ax - w // 2 - 3, gy - h + 9, ax - w // 2 + 3, gy - leg + 4, core)
     if kit.get("glow"):
-        for y in range(gy - h + 12, gy - leg, 5):
+        for y in steps(gy - h + 12, gy - leg, 5):
             f.line([(ax - w // 2 + 4, y), (ax + w // 2 - 5, y + 2)], kit["glow"], 2)
     if kit.get("ribs"):
-        for y in range(gy - h + 11, gy - leg, 3):
+        for y in steps(gy - h + 11, gy - leg, 3):
             f.line([(ax - w // 2 + 4, y), (ax + w // 2 - 4, y)], "bone", 0)
     f.rect(ax - 2, gy - h + 9, ax + 2, gy - leg, "team", shade=False) if kit.get("team_strip", True) else None
 
 
 def stitch_giant(f, h, w, kit):
+    h, w = h / f.k, w / f.k
     ax, gy = f.ax, f.ay
     m = kit["mats"]
     f.rect(ax - 9, gy - 14, ax - 3, gy - 1, m["flesh"])
     f.rect(ax + 3, gy - 14, ax + 9, gy - 1, m["flesh"])
     f.ell(ax - w // 2, gy - h + 6, ax + w // 2, gy - 11, m["flesh"])
     f.rect(ax + 2, gy - h, ax + 8, gy - h + 6, m["flesh"])
-    for y in range(gy - h + 12, gy - 14, 6):
+    for y in steps(gy - h + 12, gy - 14, 6):
         f.line([(ax - 8, y), (ax + 6, y + 3)], "bone", 0)
     f.line([(ax + w // 2 - 2, gy - h + 14), (ax + w // 2 + 6, gy - 6)], "leather_wood", 0, 2)
     f.rect(ax + w // 2 + 2, gy - 12, ax + w // 2 + 10, gy - 2, "stone_crypt")
@@ -357,7 +390,7 @@ def ram(f, kit):
 def building(f, kind, body, fid, ramps):
     """A faction-dressed structure blockout. body = [w, h] visible px."""
     ax, gy = f.ax, f.ay
-    w, h = body
+    w, h = (v / f.k for v in body)
     stone = "stone" if "stone" in ramps else ("leather" if "leather" in ramps else "stone_pale")
     roof = "roof" if "roof" in ramps else stone
     trim = "trim" if "trim" in ramps else "gold_warm"
@@ -368,7 +401,7 @@ def building(f, kind, body, fid, ramps):
         f.rect(x0, wall_top, x1, gy - 1, stone)
         if style == "tent":
             f.poly([(x0 - 1, wall_top + 1), (ax, gy - h), (x1 + 1, wall_top + 1)], "cloth_red" if "cloth_red" in ramps else roof)
-            for sx in range(x0 + 2, x1, 6):
+            for sx in steps(x0 + 2, x1, 6):
                 f.line([(sx, wall_top), (ax, gy - h + 2)], "cloth_cream" if "cloth_cream" in ramps else trim, 1)
         elif style == "crypt":
             # flat mausoleum: heavy cornice, pointed arch door, bone spikes at the corners
@@ -407,7 +440,7 @@ def building(f, kind, body, fid, ramps):
     elif kind == "tower":
         f.rect(x0 + 2, gy - h + 10, x1 - 2, gy - 1, stone)
         f.rect(x0, gy - h + 4, x1, gy - h + 12, stone)
-        for bx in range(x0, x1, 4):
+        for bx in steps(x0, x1, 4):
             f.rect(bx, gy - h, bx + 1, gy - h + 4, stone)
         f.rect(ax - 1, gy - h + 16, ax, gy - h + 22, "night" if "night" in f.mats else roof, shade=False)
         f.rect(x0 + 4, gy - h + 6, x0 + 6, gy - h + 8, "team", shade=False)
@@ -423,10 +456,10 @@ def building(f, kind, body, fid, ramps):
         f.rect(x0 + 6, gy - round(h * 0.55), x1 - 6, gy - 1, stone)
         for tx in (x0, x1 - 22):
             f.rect(tx, gy - round(h * 0.7), tx + 22, gy - 1, stone)
-            for bx in range(tx, tx + 22, 5):
+            for bx in steps(tx, tx + 22, 5):
                 f.rect(bx, gy - round(h * 0.7) - 4, bx + 2, gy - round(h * 0.7), stone)
         f.rect(ax - 16, gy - h + 8, ax + 15, gy - round(h * 0.5), stone)
-        for bx in range(ax - 16, ax + 15, 5):
+        for bx in steps(ax - 16, ax + 15, 5):
             f.rect(bx, gy - h + 3, bx + 2, gy - h + 8, stone)
         f.poly([(ax - 18, gy - h + 9), (ax, gy - h - 8), (ax + 17, gy - h + 9)], roof) if style == "spire" else None
         f.rect(ax - 7, gy - 20, ax + 6, gy - 1, "leather_wood")
@@ -434,7 +467,7 @@ def building(f, kind, body, fid, ramps):
     elif kind == "gate":
         f.rect(x0, gy - h, x0 + 12, gy - h + 40, stone)
         f.rect(x0 + 6, gy - h + 34, x1 - 6, gy - 30, stone, shade=False)
-        for yy in range(gy - h + 40, gy - 30, 4):
+        for yy in steps(gy - h + 40, gy - 30, 4):
             f.line([(x0 + 8, yy), (x1 - 8, yy)], "leather_wood", 0)
         f.rect(x1 - 12, gy - 44, x1, gy - 1, stone)
         f.rect(x1 - 9, gy - 40, x1 - 3, gy - 36, "team", shade=False)
@@ -445,7 +478,7 @@ def building(f, kind, body, fid, ramps):
 
 
 def damage_state(img, level, seed=7):
-    """Cut cracks and missing chunks into a structure blockout (state preview only)."""
+    """Cut cracks and missing chunks into a structure blockout (state preview only); holes scale with the density."""
     if level <= 0:
         return img
     out = img.copy()
@@ -453,10 +486,10 @@ def damage_state(img, level, seed=7):
     w, h = out.size
     import random
     r = random.Random(seed)
-    holes = {1: 3, 2: 7, 3: 14}[level]
+    holes = round({1: 3, 2: 7, 3: 14}[level] * K * K)
     for _ in range(holes):
         cx, cy = r.randrange(w), r.randrange(h // 3, h)
-        rad = r.choice((1, 2, 2, 3))
+        rad = round(r.choice((1, 2, 2, 3)) * K)
         for y in range(cy - rad, cy + rad + 1):
             for x in range(cx - rad, cx + rad + 1):
                 if 0 <= x < w and 0 <= y < h and p[x, y][3]:

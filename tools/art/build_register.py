@@ -138,7 +138,7 @@ def expand_structures(specs, bal):
                 add(fid, snake(line["up"]["name"]), line["up"]["name"], "barracks_t2", "barracks", unit=line["up"]["unit"])
             if "oath" in line:
                 out.append({"id": f"veteran_contract_{line['id']}", "name": f"Veteran Contract ({title(line['id'])})",
-                            "faction": fid, "cat": "structure", "kind": "overlay", "canvas": [48, 48], "footprint": [2, 2],
+                            "faction": fid, "cat": "structure", "kind": "overlay", "canvas": prof["barracks"]["canvas"], "footprint": [2, 2],
                             "states": ["overlay"], "anims": {}, "h": None, "body": None,
                             "notes": "palette and banner overlay on the barracks and its troops (GDD 13.3)"})
         add(fid, f["workshop"]["id"], title(f["workshop"]["id"]), "workshop", unit=f["workshop"]["unit"])
@@ -200,8 +200,9 @@ def check(specs, bal, heroes, ents, structs, vfx):
         if e["anchor"] == [cw // 2, ch - 3] and bw > cw:
             errors.append(f"{i}: body width {bw} px is wider than the canvas {cw}")
         if bt != "machine":
+            # headgear, hover or wings may add up to 0.6 H above the body height; 0.1 H below is rounding
             extra = bh - e["h"] * A.HUMAN_H_PX
-            if extra < -2 or extra > 12:
+            if extra < -0.1 * A.HUMAN_H_PX or extra > 0.6 * A.HUMAN_H_PX:
                 warns.append(f"{i}: body {bh} px vs height {e['h']} H = {e['h'] * A.HUMAN_H_PX:.0f} px ({extra:+.0f} px of headgear, hover or wings)")
         for fam in e.get("vfx", []):
             if fam not in vfx:
@@ -395,7 +396,7 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
     w("| Asset group | Contents | Source of the list | Status |")
     w("|---|---|---|---|")
     shared = [
-        ("Lane tilesets", "Conclave arena path, verges, Banner ring, 4 faction base grounds (16×16 tiles, 3 variants each + edges)", "GDD 3.1, 13.4; ART_BIBLE.md 16"),
+        ("Lane tilesets", f"Conclave arena path, verges, Banner ring, 4 faction base grounds ({A.PX_PER_WU}×{A.PX_PER_WU} tiles, 3 variants each + edges)", "GDD 3.1, 13.4; ART_BIBLE.md 16"),
         ("Environment props", "about 20: stands, braziers, banners, rubble, debris, crowd silhouettes", "GDD 13.4"),
         ("Projectiles", "arrow, bolt, light arrow, spectral arrow, ember harpoon, storm harpoon, arcane bolt (3 tints), boulder, Keep astral shot, tower bolts (4)", "data: every unit and tower with range above 2 tiles"),
         ("Hit sparks", "blade, pierce, arcane, siege, astral", "data: damage_matrix attack types"),

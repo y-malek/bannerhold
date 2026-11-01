@@ -11,7 +11,8 @@ and applies PixelLab's cost rules (from PixelLab's help agent, 2026-11-01; check
 - vfx_workbench and pixelart_workbench are free for subscribers; create_map is free
 
 Assumptions (ART_BIBLE.md 11, 13, 14, 16, 17, 21; GDD 13, v2.12):
-- pixel density 1.5 (24 px per tile, the v2.12 spec) unless --density says otherwise; one direction (east), mirrored
+- the spec's pixel density (art_specs.json: 24 px per tile, 1.5 times the old 16) unless --density says otherwise, as a
+  multiple of 16 px per tile; one direction (east), mirrored
 - humanoids become characters (rotations billed); machines and the War Mammoth stay one-direction objects
 - the builder (GDD 3.7) is added; every structure gets a destroyed state (GDD v2.12)
 - an animation with fewer than 4 or an odd number of frames is generated at the next allowed count and cut down
@@ -77,7 +78,9 @@ def count(name, key):
 
 
 def estimate(d):
-    """Rows of (group, item, how many, tool, generations); generations are before retries."""
+    """Rows of (group, item, how many, tool, generations); generations are before retries.
+    d: pixel density as a multiple of 16 px per tile; the fixed sizes below are at 16 px per tile."""
+    scale = d * A.PLAN_PX_PER_WU / A.PX_PER_WU     # spec canvases -> canvases at density d
     specs, bal, _heroes, skills, _vfx = R.load()
     ents = list(R.expand_entities(specs).values()) + [BUILDER]
     structs = R.expand_structures(specs, bal)
@@ -85,7 +88,7 @@ def estimate(d):
 
     groups = {}
     for e in ents:
-        w, h = scaled(e["canvas"], d)
+        w, h = scaled(e["canvas"], scale)
         g = groups.setdefault({"hero": "Hero classes", "legend": "Legends", "builder": "The builder"}.get(
             e["profile"], "Troops, siege, Elites"), [0, 0, 0])
         g[0] += 1
@@ -98,7 +101,7 @@ def estimate(d):
 
     n_states = n_loops = gens = 0
     for st in structs:
-        w, h = scaled(st["canvas"], d)
+        w, h = scaled(st["canvas"], scale)
         if st["kind"] == "overlay":
             gens += image_cost(max(w, h))
             continue
@@ -140,8 +143,9 @@ def estimate(d):
 
 def report(d):
     rows = estimate(d)
-    tile = round(16 * d)
-    print(f"\n## Every launch asset at {tile} px per tile (troop canvas {round(32 * d)} px)\n")
+    tile = round(A.PLAN_PX_PER_WU * d)
+    troop = A.load_json(A.MANIFESTS, "art_specs.json")["profiles"]["troop"]["canvas"][0]
+    print(f"\n## Every launch asset at {tile} px per tile (troop canvas {round(troop * tile / A.PX_PER_WU)} px)\n")
     print("| Group | Asset | How many | Tool | Generations |")
     print("|---|---|---|---|---:|")
     totals = {}
@@ -165,7 +169,7 @@ def report(d):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    d = float(sys.argv[sys.argv.index("--density") + 1]) if "--density" in sys.argv else 1.5
+    d = float(sys.argv[sys.argv.index("--density") + 1]) if "--density" in sys.argv else A.PX_PER_WU / A.PLAN_PX_PER_WU
     report(d)
 
 

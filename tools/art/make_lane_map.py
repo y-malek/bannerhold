@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import artlib as A  # noqa: E402
 
 OUT = os.path.join(A.DOCS_ART, "proposals", "owner-brief-2026-11-01", "lane_map.png")
-T = 24            # px per tile in the schematic
-VIEW_H = 22.5     # tiles in a 360 px (or 540 px) high view
+T = A.PX_PER_WU                  # px per tile in the schematic: the spec's density
+VIEW_H = A.VIEW[1] / T           # tiles in the view's height (22.5)
 BEHIND = 6        # view-only tiles behind each Keep
 PATH_TOP = 9.25
 
@@ -111,7 +111,7 @@ def main():
         "Castle Fight rules (GDD v2.12): the builder is the only unit you control and stays in its premises; every unit can destroy every building in a base; "
         "the Keep is the only win. So the sockets get simulation positions (GDD 3.1, 17 #9).",
         "Two plots per side (above and below the road) also fit a later 2v2 (GDD 16.2): one plot per player. "
-        "1 tile = 24 px (48 px minimum detail, GDD v2.12); the layout in tiles did not change.",
+        f"1 tile = {T} px (48 px minimum detail, GDD v2.12); the layout in tiles did not change.",
     ]
     y = Y(VIEW_H) + 50
     for line in notes:
