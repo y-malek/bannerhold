@@ -13,7 +13,7 @@
 
 ## 1. What PixelLab has to make
 
-`python tools/art/estimate_pixellab.py` counts the assets from `art_specs.json` and `data/`, at 24 px per tile (the 48 px minimum, GDD v2.12), with PixelLab's cost rules of 2026-11-01 and the GDD's ×2.5 for retries.
+`python tools/art/estimate_pixellab.py` counts the assets from `art_specs.json` and `data/`, at 24 px per tile (the 48 px minimum, GDD v2.12), with PixelLab's cost rules of 2026-11-01 and the GDD's ×2.5 for retries. The shared assets come from `art_specs.json` `shared_assets`. Every asset's brief (tool, generation size, palette, colour budget, style reference, prompt and cost per step) is `docs/art/PIXELLAB_PLAN.md`; its total, 4,298 before retries, is a little under this estimate because it prices each master at its generation size, not the spec canvas.
 
 | Group | What | Before retries | With retries |
 |---|---|---:|---:|

@@ -12,7 +12,7 @@ A 2D pixel-art lane-siege game for desktop PC (a Steam Deck port comes later), b
 | `data/` | Every number and every skill, relic, Edict, contract and career rule. `data/README.md` explains the format. |
 | `core/` | The match simulation (GDScript). `core/README.md` explains the rules it follows. |
 | `results/TEST_REPORT.md` | Every balance and content test, with numbers. |
-| `docs/art/ART_BIBLE.md` | The art standard: palette, scale, animation, VFX, buildings, UI, pipeline. `docs/art/ASSET_REGISTER.md` tracks every asset. |
+| `docs/art/ART_BIBLE.md` | The art standard: palette, scale, animation, VFX, buildings, UI, pipeline. `docs/art/ASSET_REGISTER.md` tracks every asset; `docs/art/PIXELLAB_PLAN.md` is each asset's PixelLab brief (size, palette, prompt, cost). |
 | `docs/BUDGET.md` | Cost to launch, PixelLab generations, Steam price and revenue estimate. |
 
 ## Requirements

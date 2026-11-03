@@ -80,6 +80,12 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-03",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Owner concept added: source/concept_spritecook.png (SpriteCook, 74x74, 1,358 colours, off the palette; ART_BIBLE.md 21.1, 21.5). It is the first style reference for the regeneration at 24 px per tile (prompt.md, PIXELLAB_PLAN.md): design only, never shipped or traced. Status unchanged."
   }
  ],
  "integration_status": "none"
