@@ -26,6 +26,7 @@
   58,
   93
  ],
+ "px_per_wu": 16,
  "palette": "brimhorn",
  "palette_exceptions": [],
  "unique_colors": 11,
@@ -55,6 +56,7 @@
   "prompt_file": "prompt.md"
  },
  "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 144x144 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -73,6 +75,12 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. Team slot 9.2 %, the only master in the 8-15 % target. Front anchor works; its tusks cover the shield of the Squire it faces (Appendix B #21). Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 144x144 canvas; the still is kept as it is (16 px per tile, 96x96), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
   }
  ],
  "integration_status": "none"

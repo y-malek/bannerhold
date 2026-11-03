@@ -14,7 +14,7 @@ Assumptions (ART_BIBLE.md 11, 13, 14, 16, 17, 21; GDD 13, v2.12):
 - the spec's pixel density (art_specs.json: 24 px per tile, 1.5 times the old 16) unless --density says otherwise, as a
   multiple of 16 px per tile; one direction (east), mirrored
 - humanoids become characters (rotations billed); machines and the War Mammoth stay one-direction objects
-- the builder (GDD 3.7) is added; every structure gets a destroyed state (GDD v2.12)
+- the builder (GDD 3.7) and a destroyed state on every structure (GDD v2.12) come from art_specs.json
 - an animation with fewer than 4 or an odd number of frames is generated at the next allowed count and cut down
 - each structure: one image, one edit per further state, one animation per loop
 - effects are made in vfx_workbench (free); small, exact pieces can be drawn in code with claude-pxl instead (free)
@@ -37,8 +37,6 @@ RETRIES = 2.5
 OBJECTS = {"trebuchet", "ram", "war_mammoth"}
 MAX_AREA_FRAMES = 524_288
 PLANS = [("Apprentice", 12, 99, 2_000), ("Artisan", 24, 220, 5_000), ("Architect", 50, 500, 10_000)]
-BUILDER = {"id": "builder", "profile": "builder", "canvas": [32, 32],
-           "anims": {"idle": [4, 5], "walk": [6, 10], "build": [6, 10]}}
 
 
 def image_cost(longest):
@@ -82,7 +80,7 @@ def estimate(d):
     d: pixel density as a multiple of 16 px per tile; the fixed sizes below are at 16 px per tile."""
     scale = d * A.PLAN_PX_PER_WU / A.PX_PER_WU     # spec canvases -> canvases at density d
     specs, bal, _heroes, skills, _vfx = R.load()
-    ents = list(R.expand_entities(specs).values()) + [BUILDER]
+    ents = list(R.expand_entities(specs).values())
     structs = R.expand_structures(specs, bal)
     rows = []
 
@@ -105,9 +103,8 @@ def estimate(d):
         if st["kind"] == "overlay":
             gens += image_cost(max(w, h))
             continue
-        states = set(st["states"]) | ({"destroyed"} if st["kind"] != "banner" else set())
-        gens += image_cost(max(w, h)) * len(states)
-        n_states += len(states)
+        gens += image_cost(max(w, h)) * len(st["states"])
+        n_states += len(st["states"])
         for n in frame_counts(st["anims"]):
             gens += anim_cost(w, h, n)
             n_loops += 1

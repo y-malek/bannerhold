@@ -26,6 +26,7 @@
   24,
   45
  ],
+ "px_per_wu": 16,
  "palette": "sunmarch",
  "palette_exceptions": [],
  "unique_colors": 20,
@@ -53,6 +54,7 @@
   "prompt_file": "prompt.md"
  },
  "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 72x72 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -65,6 +67,12 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Stand-in. Reads as a Sunmarch building but as a chapel, not the infantry hall of ART_BIBLE.md 14.2; team slot 1.0 %: on the Deck the two halls cannot be told apart. Re-roll with Pro Flash and the Squire as style reference. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 72x72 canvas; the still is kept as it is (16 px per tile, 48x48), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
   }
  ],
  "integration_status": "none"
