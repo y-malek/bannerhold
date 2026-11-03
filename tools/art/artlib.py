@@ -14,13 +14,24 @@ DOCS_ART = os.path.join(ROOT, "docs", "art")
 SHEETS = os.path.join(DOCS_ART, "reference_sheets")
 DATA = os.path.join(ROOT, "data")
 
-PX_PER_WU = 16       # 1 world unit = 1 lane tile = 16 px at 1x (ART_BIBLE.md 8.1)
-HUMAN_H_PX = 20      # reference human infantry height H, feet to crown
-
 
 def load_json(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
         return json.load(f)
+
+
+# The pixel density comes from art_specs.json "world" (ART_BIBLE.md 8.1); no tool hard-codes it.
+WORLD = load_json(MANIFESTS, "art_specs.json")["world"]
+PX_PER_WU = WORLD["px_per_wu"]           # 1 world unit = 1 lane tile, in px at 1x
+HUMAN_H_PX = WORLD["human_h_px"]         # reference human infantry height H, feet to crown
+VIEW = tuple(WORLD["logical_view_px"])   # the logical view at 1x (ART_BIBLE.md 3, 18.6)
+# Blockout body plans and sheet layouts are written in plan pixels: sixteenths of a tile, the density they were
+# drawn at (ART_BIBLE.md v1.3). plan_px() turns a plan length into pixels at the spec's density.
+PLAN_PX_PER_WU = 16
+
+
+def plan_px(n):
+    return round(n * PX_PER_WU / PLAN_PX_PER_WU)
 
 
 def hex_rgb(h):
@@ -92,6 +103,11 @@ class Sheet:
         """Paste a 1x RGBA image with nearest-neighbour integer scaling."""
         big = img.resize((img.width * scale, img.height * scale), Image.NEAREST)
         self.im.paste(big, xy, big)
+
+    def fit(self, h):
+        """Cut the sheet to height h: a layout that grows with the density is drawn on a tall canvas first."""
+        self.im = self.im.crop((0, 0, self.im.width, h))
+        self.d = ImageDraw.Draw(self.im)
 
     def save(self, name):
         os.makedirs(SHEETS, exist_ok=True)

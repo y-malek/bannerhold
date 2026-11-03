@@ -1,8 +1,8 @@
 # Bannerhold
 
-A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You are the Architect of a mercenary guild: build barracks, place towers, send heroes, and break the enemy Keep in under 10 minutes. A PvE guild career wraps the matches.
+A 2D pixel-art lane-siege game for desktop PC (a Steam Deck port comes later), built in Godot 4.7.2. You are the Architect of a mercenary guild, played by Castle Fight's rules: your builder, the only unit you control, builds barracks and towers inside your base; troops and heroes fight on their own; you win by breaking the enemy Keep. A PvE guild career wraps the matches.
 
-**Status:** design document v2.11, data files, a deterministic match simulation, and the Art Bible with palettes, art specs, reference sheets and seven golden master stills (no animations or game view yet).
+**Status:** design document v2.12 (Castle Fight match rules with a builder, desktop only, art at 24 px per tile; the simulation still plays the v2.11 rules), data files, a deterministic match simulation, and the Art Bible with palettes, art specs, reference sheets and seven golden master stills (no animations or game view yet).
 
 ## Start here
 
@@ -13,6 +13,7 @@ A 2D pixel-art lane-siege game for PC and Steam Deck, built in Godot 4.7.2. You 
 | `core/` | The match simulation (GDScript). `core/README.md` explains the rules it follows. |
 | `results/TEST_REPORT.md` | Every balance and content test, with numbers. |
 | `docs/art/ART_BIBLE.md` | The art standard: palette, scale, animation, VFX, buildings, UI, pipeline. `docs/art/ASSET_REGISTER.md` tracks every asset. |
+| `docs/BUDGET.md` | Cost to launch, PixelLab generations, Steam price and revenue estimate. |
 
 ## Requirements
 

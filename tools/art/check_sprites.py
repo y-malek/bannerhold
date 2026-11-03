@@ -16,6 +16,9 @@ It checks, per strip:
 - visible bounds drift of at most 1 px between consecutive frames of loops
 - visible bounds (outline included) within 2 px of the spec body + 2
 
+A folder whose manifest was drawn at another pixel density than the spec's (px_per_wu) is not checked: it is
+reported as to regenerate when the manifest says so ("regenerate"), and fails otherwise (ART_BIBLE.md 2.1).
+
 Usage:
     python tools/art/check_sprites.py assets/units/sunmarch/squire
     python tools/art/check_sprites.py path/to/attack.png --id squire
@@ -37,7 +40,7 @@ LOOPS = {"idle", "walk", "idle_loop"}
 UNGROUNDED = {"death", "rise", "signature", "legend_signature", "cast", "deploy"}
 HOVER = {"ghost_archer", "lich", "banshee", "sun_seraph", "wyvern_rider", "sable_pale_queen"}
 TIER_BUDGET = {"troop_t1": "troop", "troop_t2": "tier2", "elite": "elite", "siege": "siege", "hero": "hero", "legend": "legend",
-               "structure": "structure"}
+               "builder": "troop", "structure": "structure"}
 
 
 def oklab(rgb):
@@ -186,6 +189,14 @@ def main():
         man = os.path.join(p, "manifest.json") if os.path.isdir(p) else None
         if man and os.path.isfile(man):
             m = A.load_json(man)
+            if R.to_regenerate(m):
+                if m.get("regenerate"):
+                    print(f"  REGEN {p}: made at {m.get('px_per_wu')} px per tile, the spec is {A.PX_PER_WU}; not checked "
+                          f"(regenerate {m['regenerate']})")
+                else:
+                    print(f"  ERROR {p}: manifest at {m.get('px_per_wu', '?')} px per tile, the spec at {A.PX_PER_WU}, and no 'regenerate'")
+                    total += 1
+                continue
             spec = dict(spec or {}, canvas=m["canvas"], anchor=m["anchor"], faction=m.get("faction"), cat=m.get("category"), id=eid)
         if not spec:
             print(f"{p}: no manifest and no spec for id '{eid}' (use --id)")

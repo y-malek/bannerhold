@@ -2,13 +2,11 @@
 ## Needs a window (not --headless):
 ##   godot --path . --script res://tests/art_lab/art_lab.gd
 ## Then: python tools/art/verify_art_lab.py
-## Captures (out/art_lab/): imported textures at 640x360, raw PNG textures at 640x360,
-## imported textures at the Deck's 640x400.
+## Captures (out/art_lab/), at the logical view in lab_layout.json (960x540 since ART_BIBLE.md v1.4):
+## imported textures and raw PNG textures.
 ## With -- --screen it also captures the scaled window from the screen, as a player sees it:
-## exclusive fullscreen 1920x1080 (x3) and a borderless 1280x800 window (x2, the Deck). Exclusive,
-## because Windows' borderless fullscreen shows the frame 2 px low and cuts its last 2 rows; borderless,
-## because Windows 11 rounds a framed window's corners. Needs a 1920x1080 monitor and the window
-## unobstructed:
+## exclusive fullscreen 1920x1080 (x2). Exclusive, because Windows' borderless fullscreen shows the
+## frame 2 px low and cuts its last 2 rows. Needs a 1920x1080 monitor and the window unobstructed:
 ##   godot --path . --script res://tests/art_lab/art_lab.gd -- --screen
 extends SceneTree
 
@@ -23,11 +21,14 @@ var _layout: Dictionary
 var _scene: Node2D
 var _frame := 0
 var _screen := false
+var _tag := ""
 
 
 func _initialize() -> void:
 	_layout = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 	_screen = "--screen" in OS.get_cmdline_user_args()
+	_tag = "%dx%d" % [_layout["view"][0], _layout["view"][1]]
+	root.content_scale_size = Vector2i(_layout["view"][0], _layout["view"][1])
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	RenderingServer.set_default_clear_color(Color.html(_layout["clear"]))
 	_build(false, _layout["ground"])
@@ -36,30 +37,16 @@ func _initialize() -> void:
 func _process(_delta: float) -> bool:
 	_frame += 1
 	if _frame == 6:
-		_capture("lab_imported_640x360")
+		_capture("lab_imported_" + _tag)
 		_build(true, _layout["ground"])
 	elif _frame == 12:
-		_capture("lab_raw_640x360")
-		root.content_scale_size = Vector2i(640, 400)
-		DisplayServer.window_set_size(Vector2i(1280, 800))
-		_build(false, _layout["ground_deck"])
-	elif _frame == 20:
-		_capture("lab_imported_640x400")
+		_capture("lab_raw_" + _tag)
 		if not _screen:
 			return true
-		root.content_scale_size = Vector2i(640, 360)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 		_build(false, _layout["ground"])
-	elif _frame == 20 + SETTLE:
+	elif _frame == 12 + SETTLE:
 		_capture_screen("screen_pc")
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
-		root.content_scale_size = Vector2i(640, 400)
-		DisplayServer.window_set_size(Vector2i(1280, 800))
-		DisplayServer.window_set_position(Vector2i(80, 80))
-		_build(false, _layout["ground_deck"])
-	elif _frame == 20 + 2 * SETTLE:
-		_capture_screen("screen_deck")
 		return true
 	return false
 
@@ -114,7 +101,7 @@ func _capture(name: String) -> void:
 	print("captured ", name, " ", img.get_width(), "x", img.get_height())
 
 
-# The window's client area as the monitor shows it, after the integer stretch (not the 640-wide viewport).
+# The window's client area as the monitor shows it, after the integer stretch (not the logical viewport).
 func _capture_screen(name: String) -> void:
 	var screen := DisplayServer.window_get_current_screen()
 	var shot := DisplayServer.screen_get_image(screen)

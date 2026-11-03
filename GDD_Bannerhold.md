@@ -1,10 +1,10 @@
 # Bannerhold: Game Design Document
 
-**Version:** 2.11
-**Date:** 2026-10-31
+**Version:** 2.12
+**Date:** 2026-11-01
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10); v2.11 alpha scope, price, palette credit and the effects layer (0.11)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10); v2.11 alpha scope, price, palette credit and the effects layer (0.11); v2.12 Castle Fight match rules with a builder, desktop only, 48 px art detail, price $9.50 (0.12; the core does not have the new rules yet)
 
 **Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
@@ -17,7 +17,7 @@
 - **Sections 1–2:** what the game is.
 - **Sections 3–8:** the match, the economy, combat, factions, and heroes.
 - **Section 9:** the guild career (PvE campaign) and the unlocks.
-- **Sections 10–12:** the opponent AI, multiplayer-ready code, and the PC and Steam Deck targets.
+- **Sections 10–12:** the opponent AI, multiplayer-ready code, and the desktop PC target (the Steam Deck is a later port).
 - **Sections 13–14:** art, tools, and pipeline.
 - **Section 15:** simulation results.
 - **Sections 16–19:** scope, open decisions, the name reference, and the change log.
@@ -173,19 +173,34 @@ Decisions (Youssef): #1-#3. Youssef left Art Bible Appendix B #16 and #18 to Cla
 | 4 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer. Unit and building sprites stay opaque palette art, and an effect's colour still comes from its family ramp (13.1; Art Bible 4.6, 13.6) | Light and soft fades make hits, heals and spells read at a glance, and opaque dithered fades cannot do that; the sprites keep the pixel look. The effect caps stay; the overdraw with 360 units is profiled on the Deck before the caps are final |
 | 5 | Effects are authored offline with pixelfx (MIT, pinned), redrawn at Bannerhold's scale in the family ramps. It exports a colour sheet, a light sheet and the hit timing per effect; the game ships no JavaScript (14.1; Art Bible 21.1) | A free toolkit for the 33 launch effect families. In the probe, its hit spark kept every colour pixel on the palette; its torch and heal used their own colours, which the Art Bible's rules replace |
 
+### 0.12 Changes in v2.12 (Castle Fight rules, desktop, art detail)
+
+Decisions (Youssef, 2026-11-01): #1-#8. Where a decision left a detail open, the GDD sets a default and lists it in section 17 (#6-#10). **The Godot core and `data/` do not have these rules yet:** they still play v2.11 (Banner win, Verdict, Gate Hold, barracks that troops ignore, no builder). The balance results in section 15 were measured on those rules and must be measured again once the core plays v2.12.
+
+| # | Change | Why |
+|---|---|---|
+| 1 | **The builder.** The Architect is a unit on the field: the builder. It is the only unit the player controls. It never leaves its own Keep premises (the base, tiles −6 to 10, behind its Gate line). It builds every building and repairs (3.7) | Castle Fight's rules: one builder, everything else automatic |
+| 2 | **No unit commands.** Troops, siege, Elites and heroes act on their own. Gate Hold and Release, Captain's Horns and the per-line and per-hero priority rules are removed (3.7, 3.10, 8.3, 10). The match is strategy, composition and economy | "The builder is the only controllable unit" |
+| 3 | **Everything in a base can be destroyed.** Every unit can attack the towers, barracks, workshops, Sanctum, Mints, Shrine and Elite Hall the player built, as well as the Gate and the Keep (3.1, 3.8) | Was: troops ignored barracks; only siege and Raze heroes targeted them |
+| 4 | **One way to win: destroy the enemy Keep.** The Banner win (100 points) and the Verdict at 10:00 are removed. The Banner stays as the centre objective for Favor and damage. From 10:00, overtime raises structure damage until a Keep falls (3.2, 3.3, 3.5) | "A player only wins by overwhelming the enemy and destroying their main Keep" |
+| 5 | **Desktop only at launch:** Windows and Linux PCs with mouse and keyboard. The Steam Deck (and gamepad play) is a port after launch (1.4, 12, 16) | Owner decision |
+| 6 | **Art detail: 48 px minimum, 256 px maximum.** Units and buildings are drawn on canvases from 48 px (the smallest troop) to at most 256 px (the largest asset, the Keep, is 192). This is detail per pixel, not a zoom: the camera still shows 40 lane tiles and every entity keeps its size in tiles; each is drawn at 24 px per tile instead of 16 (2.25× the pixels). The logical view becomes 960×540: ×2 on 1080p, ×4 on 4K (12.2, 13.2; Art Bible v1.4) | Owner decision. With the Deck dropped, 960×540 scales by a whole number on the main desktop screens; PixelLab generations for the whole game rise about 5 % (4,092 → 4,308 before retries; `tools/art/estimate_pixellab.py`) |
+| 7 | **Price: $9.50, $5.70 at launch** (exactly Steam's 40 % launch-discount cap). Closes 17 #1 | Owner decision |
+| 8 | **Budget scope:** the budget covers the art and the game only (`docs/BUDGET.md`); audio is not budgeted for now (14.3) | Owner decision |
+
 ---
 
 ## 1. Vision
 
 ### 1.1 Pitch
 
-*Bannerhold* is a single-lane siege auto-battler with a mercenary guild career. You never control a unit. You choose:
-- what to build,
-- when to hold your Gate,
+*Bannerhold* is a single-lane siege auto-battler with a mercenary guild career, played by Castle Fight's rules. The only unit you control is your builder, and it never leaves your base. You choose:
+- what your builder builds, and where,
+- how you spend your economy (barracks, upgrades, Mints, towers, repairs),
 - when to pay gold to bring a fallen hero back,
 - which heroes to train across seasons.
 
-You win by breaking the enemy Keep. Every match ends in 10 minutes or less.
+Everything else fights on its own. You win only by overwhelming the enemy and destroying their Keep. Most matches end in 5½ to 8 minutes; from 10:00, overtime pushes every match to a Keep kill.
 
 ### 1.2 Premise
 
@@ -200,16 +215,16 @@ In the realm of **Valewyn**, the Twelve Sovereign Houses outlawed open war. They
 
 | Pillar | Meaning | Test |
 |---|---|---|
-| **Command, not control** | All agency is in building, timing, and roster choices. No unit piloting. | A player can explain a win in terms of decisions. |
-| **Break the Keep** | The Keep is the goal. The Banner and the Verdict are backups. | Keep kills end 95% of matches [SIM]. |
-| **Ten-minute sieges** | A hard cap of 10:00. Most matches end at 5½–8 minutes. | Median 7:10; 90% end by 8:09 [SIM]. |
+| **Build, don't command** | All agency is in building, economy, composition and roster choices. The builder is the only unit you control; no unit piloting. | A player can explain a win in terms of decisions. |
+| **Break the Keep** | Destroying the enemy Keep is the only way to win (v2.12). | Every match ends with a Keep destroyed. |
+| **Ten-minute sieges** | Most matches end at 5½–8 minutes; from 10:00, overtime raises structure damage until a Keep falls. | Median 7:10; 90% end by 8:09 [SIM] (v2.11 rules; to re-measure on v2.12). |
 | **A guild that remembers** | Heroes level, scar, retire, and hold grudges across seasons. | Players name their heroes and remember their stories. |
 | **Read and counter** | Armor types and factions counter each other. Scouting shows what is coming. | The strongest pairing is 70/30 [SIM]. |
 
 ### 1.4 Platform, audience, mode
 
-- **Platforms:** PC (Windows and Linux on Steam) and **Steam Deck** (target: Deck Verified). See section 12.
-- **Controls:** mouse and keyboard, full gamepad support, and touchscreen on the Deck.
+- **Platforms:** desktop PC (Windows and Linux on Steam). The Steam Deck is a port after launch (v2.12). See section 12.
+- **Controls:** mouse and keyboard. Gamepad support comes with the Deck port.
 - **Mode at launch:** single-player PvE career, plus custom matches vs AI.
 - **Multiplayer:** after launch, in three steps: Ghost Guilds, then co-op, then PvP (section 11).
 - **Audience:** players of Castle Fight, Legion TD 2, Mechabellum, and Eslabong, and management-sim players who like auto-battlers.
@@ -224,10 +239,10 @@ CAREER LOOP (minutes to hours)
       → MATCH → results (gold, Renown, XP, Favor, injuries, grudges, unlocks)
       → manage (market, wages, facilities, rest) → next node
 
-MATCH LOOP (≤ 10 minutes)
-  Draft edict → Muster (build) → waves meet → heroes deploy
-      → fight for the Banner → hold / release the Gate → upgrade, siege, Armory, Elite Hall
-      → break the Gate → Breach → break the Keep (or the Verdict at 10:00)
+MATCH LOOP (about 10 minutes)
+  Draft edict → Muster (your builder builds) → waves meet → heroes deploy
+      → fight for the Banner → upgrade, siege, Armory, Elite Hall, repair
+      → break the Gate → Breach → tear down the base → break the Keep (the only win)
 ```
 
 **Links between the loops:**
@@ -243,7 +258,7 @@ MATCH LOOP (≤ 10 minutes)
 
 ### 3.1 Arena layout
 
-The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirrored.
+The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirrored. The map follows Castle Fight's layout: one road between the two Keeps, fenced build plots on both sides of the road in each base, a neutral middle with the Banner as its landmark (`docs/art/proposals/owner-brief-2026-11-01/lane_map.png`).
 
 | Position (tiles from own end) | Element |
 |---|---|
@@ -257,9 +272,10 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 | 34–50 | Enemy field |
 
 - Units walk the center path.
-- Barracks sit beside the path, so troops do not attack them.
-- Only Siege units, and heroes set to the Raze priority, target barracks [DESIGN].
-- **On screen** (v2.9): 1 tile = 16 px; the path is 4 tiles deep. The view draws 6 more tiles of base behind the Keep (tiles −6 to 0) for the Shrine and Elite Hall sockets. Build tiles, Mints, the Shrine and the Elite Hall have no simulation position, so this is view-only (layout: `docs/art/ART_BIBLE.md` 10.2, sheet 09).
+- **Keep premises** (v2.12): each base, from 6 tiles behind the Keep (tile −6) to its Gate line (tile 10), with the build plots above and below the path. The builder stays inside its own premises (3.7).
+- **Every structure can be destroyed** (v2.12) [DESIGN]: barracks, workshops, the Sanctum, Mints, the Shrine, the Elite Hall and towers, as well as the Gate and the Keep. Any unit attacks them. Units fight enemy units first; with no enemy unit in reach they attack the nearest enemy structure in reach, and inside the enemy premises they leave the path to reach a building. Siege units target structures first. Was: troops ignored barracks; only siege and Raze heroes targeted them.
+- **On screen** (v2.9; v2.12 detail): 1 tile = 24 px; the path is 4 tiles deep. The view draws 6 more tiles of base behind the Keep (tiles −6 to 0) for the Shrine and Elite Hall sockets (layout: `docs/art/ART_BIBLE.md` 10.2, sheet 09).
+- **Building positions** [DESIGN]: since units now attack buildings, each build socket, Mint socket, the Shrine and the Elite Hall get a simulation position (the socket's tile column and its distance from the path). Until the core has them, only the Keep, towers, spawn point and Gate have positions (`balance.json` match).
 
 ### 3.2 Match timeline
 
@@ -276,7 +292,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 | 8:00 | **Siege Bell II** (×1.6). **Muster Bell** ends. Breach needs 9 Supply. | [SIM] |
 | 8:45 | **Final Charge II:** +50% damage, +50% spawn speed, cap +30. | [SIM] |
 | 9:00 | **Siege Bell III** (×2.0). | [SIM] |
-| 10:00 | **Verdict.** | [SIM] |
+| 10:00 | **Overtime** (v2.12; was the Verdict): structures take ×2.5 damage, and +0.5 more every minute after (×3.0 at 11:00, ×3.5 at 12:00) until a Keep falls. | [DESIGN] |
 
 **Why the late phases exist:**
 - The early game allows comebacks through the Gate, Home Ground, and the Muster Bell.
@@ -285,13 +301,9 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 
 ### 3.3 Victory conditions
 
-| Condition | Rule | Share of sim matches (Godot core, 20 Hz) |
-|---|---|---|
-| **Keep** (main goal) | Destroy the enemy Keep. | **95.1%** |
-| **Banner** | Reach 100 Banner Points. | 4.9% |
-| **Verdict at 10:00** | The higher Keep wins if Keep HP differs by more than 5 points. Otherwise more Banner Points wins. Otherwise it is a draw. | 0% |
+**One condition (v2.12): destroy the enemy Keep.** Nothing else ends a match: no points win, no time win, no draw. Overtime (3.2) makes sure a Keep falls.
 
-The Python model gave 72% / 19% / 9%. On the Godot core the Banner and the Verdict almost never end a match (15.0, 15.4 #2).
+**Removed in v2.12:** the Banner win (100 Banner Points, 4.9% of sim matches on the Godot core) and the Verdict at 10:00 (the higher Keep, then more Banner Points, then a draw; 0%). Keep kills already ended 95.1% of v2.11 matches (15.0, 15.4 #2). The core still plays the v2.11 conditions until it is updated (0.12).
 
 ### 3.4 Breach
 
@@ -303,15 +315,14 @@ The Python model gave 72% / 19% / 9%. On the Godot core the Banner and the Verdi
 ### 3.5 The Banner and Banner Points
 
 Every 5 s, the side with more **Supply** inside the Banner ring holds the Banner. The holder gets:
-- **1 Banner Point**,
 - **2 Favor**,
 - **+15% damage for all its units** until the next check.
 
-**Other points:** destroying an enemy tower or the Gate gives **3 Banner Points**.
+**v2.12:** Banner Points are removed with the Banner win (3.3), including the 3 points for an enemy tower or the Gate. The Banner stays the centre objective: it feeds Favor (section 5) and pushes stalled fronts.
 
 **Why the damage bonus:** without it, equal armies stalled at midfield and 22% of matches went to the Verdict. The bonus alone cut that to 13.5%. Together with the earlier Final Charge, Verdicts fell to 9% [SIM] (Python model).
 
-The HUD shows both point totals at all times.
+The HUD shows who holds the Banner at all times.
 
 ### 3.6 Supply and the unit cap
 
@@ -326,28 +337,35 @@ The HUD shows both point totals at all times.
 - **At the cap:** a barracks pauses its timer.
 - **Why Supply:** counting heads let cheap swarms win the Banner too easily [SIM].
 
-### 3.7 What the player does (the Architect)
+### 3.7 What the player does (the builder)
 
-The Architect is the player's role. It is a portrait and a cursor, not a walking unit.
+**The builder is the Architect on the field** (v2.12; it was a portrait and a cursor). It is the only unit the player controls, as in Castle Fight.
+
+| Builder rule | | Source |
+|---|---|---|
+| **Where** | It starts beside its Keep and never leaves its Keep premises (3.1): it cannot pass its own Gate line, even when the Gate is down. | [DESIGN] |
+| **Moving** | Right-click to move. Speed 4 tiles/s, so it crosses its base in about 4 s. It walks the path and the build plots. | [DESIGN] |
+| **Safe** | It cannot attack, and enemy units and effects cannot target it. | [DESIGN] (17 #6) |
+| **One job at a time** | It builds or repairs one structure at a time; orders can be queued (Shift). | [DESIGN] |
 
 | Action | Rule | Source |
 |---|---|---|
-| **Build** | Click a free build tile. It takes 5 s to build. The first spawn comes after half a spawn interval. | [SIM] |
-| **Upgrade** | Tier 1 → Tier 2, or a Contract for Goldbanner. It takes effect on the next spawn. | [SIM] |
+| **Build** | Order the builder to a free build tile. It walks there and builds for 5 s. The first spawn comes after half a spawn interval. Every building is built this way: barracks, workshops, the Sanctum, towers, Mints, the Shrine and the Elite Hall. | [SIM] for the 5 s; walking [DESIGN] |
+| **Repair** | The builder stands at a damaged structure: 1 gold per 20 HP, up to 50 HP/s, one structure at a time. | [DESIGN] |
+| **Upgrade** | Tier 1 → Tier 2, or a Contract for Goldbanner, bought from the building (the builder need not walk there). It takes effect on the next spawn. | [SIM] |
 | **Elite Hall** | 1 per match, in its own socket, from 1:30. Choose which unlocked Elite before the match. | [SIM] |
 | **Sell** | 50% refund, only if the building took no damage in the last 5 s. | [DESIGN] |
-| **Hold / Release Gate** | Hold keeps your units behind your Gate. Release sends them out. | [SIM] |
-| **Sync** | Link barracks so they release together as one wave. | [DESIGN] |
-| **Repair** | 1 gold per 20 HP, up to 50 HP/s on one structure. | [DESIGN] |
+| **Sync** | Link barracks so their spawn timers fire together as one wave. | [DESIGN] |
 | **Hero buyout** | Pay to bring a fallen hero back now (8.3). | [SIM] |
 | **Wrathfall** | Once per match, from 3:00 (3.11). | [SIM] |
 | **Crowd Boons** | Spend Favor (section 5). | [SIM] for Roaring Cheer |
-| **Captain's Horns** | 3 per match, from 1:00, with a 30 s shared cooldown (3.10). | [DESIGN] |
-| **Priority rules** | Set target priority and stand-off distance per barracks line and per hero. | [DESIGN] |
+
+**Removed in v2.12 (no unit commands):** Hold / Release Gate ([SIM] in v2.11: your units now always march), Captain's Horns (3.10) and the priority rules per barracks line and per hero. Wrathfall, Crowd Boons, the hero buyout, Edicts and the Armory stay: they spend resources and command no unit (17 #8).
 
 ### 3.8 Barracks, spawns, and the Elite Hall
 
-- **Spawn intervals:** each barracks spawns its unit on a fixed interval: 16–22 s for troops, 24–30 s for Elites, 30–32 s for siege.
+- **Spawn intervals:** each barracks spawns its unit on a fixed interval: 16–22 s for troops, 24–30 s for Elites, 30–32 s for siege. Spawned units march at once and act on their own (v2.12).
+- **A destroyed building** (v2.12) stops spawning and paying its income; its socket can be built again. Barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall get HP and an armor type in `balance.json` when the core gets the v2.12 rules [DESIGN] (17 #9).
 - **Muster Bell:** when 4 or more enemy units stand within 8 tiles outside your Gate, your barracks spawn 25% faster. It ends at 8:00 [SIM].
 - **Build limits:**
   - 14 build tiles hold barracks, Siege Workshops (max 2) and the Sanctum (max 1).
@@ -363,15 +381,9 @@ The Architect is the player's role. It is a portrait and a cursor, not a walking
 - **Home Ground:** your units within 2 tiles in front of your Gate take 25% less damage, until 7:00 [SIM].
 - **Frontage:** at most 6 melee units per side can strike at one time. The lane is wide but not unlimited. Ranged units have no limit [SIM].
 
-### 3.10 Captain's Horns [DESIGN]
+### 3.10 Captain's Horns (removed in v2.12)
 
-You get 3 Horns per match. They share a 30 s cooldown and unlock at 1:00.
-
-| Horn | Effect |
-|---|---|
-| **Retreat Horn** | All units move back toward your Gate with +20% move speed for 8 s. |
-| **Charge Horn** | Releases a held Gate. Your units get +10% attack speed for 10 s. |
-| **Focus Horn** | All ranged units and heroes attack the target you choose for 10 s. |
+The three Horns (Retreat, Charge, Focus) moved, released or aimed units. Under the v2.12 rules the builder is the only unit the player controls, so they are removed. They were [DESIGN] and never built in the core.
 
 ### 3.11 Wrathfall
 
@@ -522,7 +534,7 @@ damage = base damage
 
 - **Decision tick:** heroes make one combat decision per second.
 - **Variance:** each hero's blunder chance varies by ±15% of its value, rolled at birth.
-- **Behavior:** blunders follow a pattern for each temperament (8.7), so players can learn them and counter them with priority rules.
+- **Behavior:** blunders follow a pattern for each temperament (8.7), so players can learn them and counter them with their roster, temperament and build choices (v2.12: the priority rules are removed).
 - **Visibility:** every blunder shows an icon above the hero and one line in the combat log.
 - **Replays:** all randomness comes from one seeded generator per match, so a match replays exactly.
 
@@ -805,6 +817,7 @@ Three pool examples per class are shown. All 116 skills, with exact numbers, are
 **Basic rules:**
 - **Cap:** 2 heroes per match. Goldbanner gets 3; the third needs the Paymaster.
 - **Deploy:** free at 0:45, from any barracks.
+- **No commands** (v2.12): heroes fight on their own, like every unit except the builder. Their class kit decides how they play (8.1 lane positions); the per-hero priority rules and the Raze priority are removed (3.7).
 - **Free return:** a fallen hero comes back for free after 45 s, plus 15 s for each earlier death in this match.
 - **Kill reward:** 25 gold and 10 Favor for the killer.
 - **Retreat [DESIGN]:** below 25% HP a hero falls back behind its front line for up to 10 s. After 2 s without damage it regains 3% max HP per second, and it returns at 50% HP. The Frenzied blunder cancels a retreat. Measured effect in 15.5.
@@ -914,7 +927,7 @@ Before a match, each side drafts 1 of 3 random Edicts. Each aims for a net value
 | **Moon Shield** | Heroes block one hit over 15% max HP per life | Heroes −2% damage |
 | **Stone Gate** | Gate +25% HP | Towers +20% cost |
 | **Open Field** | +1 build tile | No towers |
-| **High Banner** | +1 extra Banner Point every 3rd held tick | Breach needs +2 Supply |
+| **High Banner** | +1 extra Banner Point every 3rd held tick (v2.12: Banner Points are removed, so this needs a new effect; 17 #10) | Breach needs +2 Supply |
 | **Crowd Darling** | Favor gain +30% | Wrathfall unlocks at 3:30 |
 
 ### 8.10 Legends (named heroes) [DESIGN]
@@ -1038,10 +1051,12 @@ All four factions and their base units are open from the start. Progression unlo
 | **Heroes** | Deploy at 0:45. Free return when ready. Buyout when the free return is 15 s or more away and gold allows. |
 | **Shrine and Boons** | Build the Shrine at 100 Favor. Roaring Cheer when 10 or more enemies are near the front. |
 | **Wrathfall** | Cast at the densest enemy cluster when it holds 8 or more units. |
-| **Gate Hold** | Hold when 6 or more enemies are within 8 tiles of the Gate and fewer allies are outside. Release at 1.3× the pressure, after 30 s, or if the Gate falls. |
+| **Builder** (v2.12) | The AI has a builder under the same rules (3.7): it walks to each planned build, and repairs the most damaged structure when it has nothing to build and gold to spare [DESIGN]. |
 | **Towers** | Build when 3 or more enemies are near the Gate. |
 | **Planned build** | Utility scores per action: barracks per line, upgrades after a style time, siege (double weight when stalled at the enemy Gate), Sanctum, Mint, Armory, Elite Hall. Save for the top action; after 12 s, take the best affordable one. |
 | **Style** | Rush (upgrades from 1:40, siege from 2:20, no Mints), balanced (Sanctum from 1:40, upgrades from 2:30, siege from 3:00, some Mints) or economy-first (Mints first from 2:30, upgrades from 1:40; v2.7, 15.4 #5), plus ±30% random line weights per match |
+
+**Removed in v2.12:** the Gate Hold layer (hold when 6 or more enemies were within 8 tiles of the Gate; the core still has it until it is updated).
 
 **Difficulty levers:**
 - decision interval (2 s → 0.5 s)
@@ -1071,7 +1086,7 @@ Build these rules into the first prototype:
 - reproducible bugs,
 - Ghost Guilds (async), then co-op, then PvP with normalized heroes.
 
-**Deck benefit:** a deterministic simulation can save at any tick. That makes Deck suspend and resume safe (12.5).
+**Save anywhere:** a deterministic simulation can save at any tick. That makes pausing, quitting mid-match and the later Deck port's suspend and resume safe (12.5).
 
 ---
 
@@ -1085,72 +1100,72 @@ All six rules are built into `core/` and tested by `tests/run_tests.gd` (30 test
 - No Godot physics, nodes or signals in the core.
 - A checksum every simulated second. A replay with the AI off gives the same checksum at every second, in stand-in and full hero modes.
 
-Not built yet: Captain's Horns, Repair, Sell, Sync, priority rules, rendering, input.
+Not built yet: Repair, Sell, Sync, rendering, input. **v2.12 rules not built yet:** the builder unit (movement, build and repair orders, the premises limit), positions, HP and targeting for every building, the Keep as the only victory condition, overtime, and removing the Banner win, the Verdict and Gate Hold. Captain's Horns and the priority rules were never built and are now removed.
 
 ---
 
-## 12. Platforms: PC and Steam Deck
+## 12. Platform: desktop PC
+
+v2.12: the launch is desktop only. The Steam Deck is a port after launch (12.5).
 
 ### 12.1 Targets
 
 | Platform | Target |
 |---|---|
-| PC | Windows and Linux (native Godot export) on Steam. 1080p is the main target (about half of Steam users); 1440p and 4K supported. |
-| Steam Deck | **Deck Verified.** 1280×800 native, 60 fps target, with a 30 fps battery mode. Ship the native Linux build and test the Windows build under Proton too. |
+| PC | Windows and Linux (native Godot export) on Steam, mouse and keyboard. 1080p is the main target (about half of Steam users); 1440p and 4K supported. |
+| Steam Deck | After launch, with gamepad support (12.5). |
 
 ### 12.2 Resolution and scaling
 
-Pixel art stays crisp only at whole-number scale factors. The game renders the world at a small **logical resolution** and scales it by an integer:
+Pixel art stays crisp only at whole-number scale factors. The game renders the world at a **logical resolution** of 960×540 (v2.12; 640×360 before, when art was drawn at 16 px per tile) and scales it by an integer:
 
 | Screen | Logical world view | Scale |
 |---|---|---|
-| 1920×1080 | 640×360 | ×3 |
-| 2560×1440 | 640×360 | ×4 |
-| 3840×2160 | 640×360 | ×6 |
-| Steam Deck 1280×800 | 640×400 (the extra 40 rows show more of the battlefield) | ×2 |
-| Other sizes | Largest integer scale that fits; the rest becomes a border | – |
+| 1920×1080 | 960×540 | ×2 |
+| 2560×1440 | 1280×720 (the wider view shows more of the lane) | ×2 |
+| 3840×2160 | 960×540 | ×4 |
+| 1920×1200, 2560×1600 | 960×600, 1280×800 (extra rows) | ×2 |
+| Smaller screens (1366×768, 1600×900) | The screen's own size | ×1 |
+| Other sizes | Largest integer scale that fits; the view widens to fill the screen, never narrower than 960×540 | – |
 
 - **UI layer:** the UI renders separately at native resolution, so text is always sharp.
-- **Text size:** the smallest text is **12 px at 1280×800**. Valve's minimum is 9 px; it recommends 12 px.
+- **Text size:** the smallest text is **14 px at 1920×1080** [DESIGN] (was 12 px at 1280×800 for the Deck).
 
 ### 12.3 Camera
 
 - **View:** the view shows 40 of the 60 lane tiles: your base, the Banner, and part of the enemy field.
 - **Minimap:** a strip across the top shows the whole lane with unit dots, Gate and Keep health, and the Banner.
-- **Snap views:** **Home** (your base) and **Front** (the Banner and the enemy Gate), on the bumpers or the Q/E keys.
+- **Snap views:** **Home** (your base and your builder) and **Front** (the Banner and the enemy Gate), on the Q/E keys.
 - **Follow mode** (optional): the camera tracks your frontline.
 
-### 12.4 Controls
+### 12.4 Controls (mouse and keyboard)
 
-| Input | Gamepad / Deck | Mouse and keyboard |
-|---|---|---|
-| Select build tile | D-pad (tiles snap) or left stick cursor | Mouse |
-| Build or confirm | A | Left click |
-| Cancel or back | B | Right click / Esc |
-| Hold / Release Gate | X | Space |
-| Captain's Horns (radial menu) | Y (hold) | 1 / 2 / 3 |
-| Crowd Boons (radial menu) | RT (hold) | 4 / 5 / 6 |
-| Wrathfall | LT (aim), then A | W, then click |
-| Camera snap Home / Front | LB / RB | Q / E |
-| Camera pan | Right stick | Edge scroll / arrow keys |
-| Codex overlay | View button | Tab |
-| Pause | Menu button | Esc |
-| Touch | Tap to select, drag to pan | – |
+| Input | Action |
+|---|---|
+| Left click | Select the builder, a building or a unit (units can be inspected, not commanded) |
+| Right click | Move the builder (inside its premises) |
+| Build hotkeys, then left click on a socket | The builder walks there and builds; Shift queues |
+| R, then left click on a structure | The builder repairs it |
+| Esc | Cancel or back; pause |
+| 4 / 5 / 6 | Crowd Boons |
+| W, then click | Wrathfall |
+| Q / E | Camera snap Home / Front |
+| Edge scroll / arrow keys | Camera pan |
+| Tab | Codex overlay |
 
-### 12.5 Deck Verified checklist
+Removed in v2.12: Hold / Release Gate (Space) and Captain's Horns (1 / 2 / 3).
 
-- [ ] The default controller configuration reaches all content without a keyboard or mouse.
-- [ ] On-screen glyphs match the active input device (Deck, Xbox, or keyboard).
-- [ ] The smallest text is 12 px or more at 1280×800.
-- [ ] It defaults to 1280×800 and also supports 1280×720.
-- [ ] It runs at a playable frame rate in the default settings. Target: 60 fps with 360 units in the match (12.6).
-- [ ] There is no separate launcher.
-- [ ] Hero naming uses the Steam on-screen keyboard.
-- [ ] Suspend and resume work mid-match. The game auto-saves the simulation state each pause.
+### 12.5 Later: Steam Deck port
+
+Kept for the port, not for launch:
+- Gamepad and touch controls, with on-screen glyphs that match the active device.
+- The Deck Verified checklist: the default controller configuration reaches all content; the smallest text is 9 px or more at 1280×800 (Valve recommends 12 px); 1280×800 and 1280×720; a playable frame rate by default; no separate launcher; the Steam on-screen keyboard for hero names; suspend and resume mid-match.
+- Scaling: 1280×800 does not take 960×540 by a whole number. Options for the port: ×1 with a 1280×800 view (units about a quarter smaller than on a 1080p monitor's ×2), or 960×600 at ×4/3 with a sharp-bilinear filter (`docs/art/proposals/owner-brief-2026-11-01/` section 1).
 
 ### 12.6 Performance budget [DESIGN]
 
 - **Renderer:** Godot's Compatibility renderer. The game is 2D-only, so it does not need Vulkan features.
+- **Minimum spec:** to set during the alpha; the starting point is a laptop with integrated graphics from about 2018, at 60 fps at 1080p.
 - **Unit load:** worst case is 90 Supply per side during Final Charge II. That is about 180 troops for most matches, and up to 360 when both sides field Bonelings (Supply 0.5).
 - **Draw costs:** one texture atlas per faction, pooled projectiles, no per-unit lights.
 - **Effects:** particle caps per effect type.
@@ -1164,7 +1179,8 @@ Pixel art stays crisp only at whole-number scale factors. The game renders the w
 
 The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary.
 
-- **Look:** pixel art, low top-down view, horizontal lane. The lane is the Conclave arena floor: neutral packed earth, each base dressed by its House.
+- **Look:** pixel art, low top-down view, horizontal lane. The lane is the Conclave arena floor: neutral packed earth, each base dressed by its House, laid out like Castle Fight's map (fenced build plots beside the road, the Banner as the centre landmark; v2.12).
+- **Detail** (v2.12): units and buildings on canvases from 48 px to at most 256 px, drawn at 24 px per tile (13.2).
 - **Facing:** every unit faces east. The engine mirrors sprites for the enemy side, with a parent node scaled −1 at the sprite's anchor.
 - **Light:** from the top and slightly toward the camera, with no left/right bias, so mirrored sprites keep the same light.
 - **Team colors:** every sprite has a team slot (tabard, sash, plume, shield face, banners) that a shader recolours, so one sprite serves both teams. The slot is marked with alpha codes 252–254; the technique is prototyped in milestone 3 before it is final (v2.9).
@@ -1172,38 +1188,38 @@ The full standard is `docs/art/ART_BIBLE.md` (v2.9). This section is its summary
 - **Palette:** guildhall-256, 256 colours (`assets/palettes/palette_master.json`; BLK-NX64 until v2.10). It is [Guildhall 256](https://lospec.com/palette-list/guildhall-256) by Eric Johnson (Lospec). No licence is stated; the game uses it and credits him in its credits (v2.11; Art Bible 4.1).
 - **Effects:** on their own canvas layer, effects may use alpha fades, additive light and particles, with colours from their family ramp; units and buildings stay opaque palette art (v2.11; Art Bible 13.6).
 
-### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale)
+### 13.2 Sizes (changed in v2.1 for integer scaling, in v2.9 for scale, in v2.12 for detail)
 
-1 tile = 16 px. Troop height H = 20 px. **The canvas does not set an entity's size:** each entity's height, visible size, canvas, anchor and footprint are in `assets/manifests/art_specs.json`.
+**v2.12: art detail is 48 px minimum, 256 px maximum.** Units and buildings are drawn on canvases from 48 px (the smallest troop) up to at most 256 px; the largest asset, the Keep, is 192. This is detail per pixel, not a zoom: the camera still shows 40 lane tiles and every entity keeps its size in tiles and in H. Only the pixel density changes: **1 tile = 24 px** (was 16) and troop height **H = 30 px** (was 20), so each sprite has 2.25× the pixels. **The canvas does not set an entity's size:** each entity's height, visible size, canvas, anchor and footprint are in `assets/manifests/art_specs.json` (still at 16 px per tile until its migration; Art Bible 8.8).
 
 | Asset | Canvas | Visible size |
 |---|---|---|
-| Troops and Tier 2 | 32×32 (Pikeman 48×48 for its reach; Rotbelly 48×48) | 15–27 px tall (Boneling 0.75 H, humans 1.0 H, heavies up to 1.3 H) |
-| Humanoid Elites and cavalry | 48×48 | 26–34 px |
-| Large Elites (Lava Golem, Bone Colossus, Wyvern Rider) | 64×64 | 38–56 px (golems 2.6–2.8 H) |
-| Siege: Ram, Stitch Giant | 64×64 | Ram 48×28, Stitch Giant 44 px tall |
-| Siege: Trebuchet, War Mammoth | 96×96 | Trebuchet 52 px (arm to 64), Mammoth 60×48 |
-| Heroes and Legends | 64×64 | 21–23 px (1.03–1.15 H); Legends up to 25 px (v2.9; was about 38 px) |
-| Barracks, workshops, Sanctums, Mints | 48×48 | 40–46 px, 2×2-tile socket |
-| Towers | 32×64 | 28×58, 2×2-tile socket |
-| Shrine | 64×80 | 60×76, 3×3-tile socket |
-| Elite Hall | 64×64 | 60×60, 3×3-tile socket |
-| Keep | 128×128 | 112×120 (6 H), 4×4 tiles |
-| Gate | 48×112, three Y-sorted pieces | Spans the 4-tile path |
-| Banner | 32×64 | 20×60 |
-| Lane tiles | 16×16 | – |
-| Icons | 16×16 and 32×32 | – |
-| Portraits | 64×64 (match), 96×96 (roster) | – |
+| Troops and Tier 2 | 48×48 (Pikeman 72×72 for its reach; Rotbelly 72×72) | 23–41 px tall (Boneling 0.75 H, humans 1.0 H, heavies up to 1.3 H) |
+| The builder | 48×48 | About 30 px (1.0 H) |
+| Humanoid Elites and cavalry | 72×72 | 39–51 px |
+| Large Elites (Lava Golem, Bone Colossus, Wyvern Rider) | 96×96 | 57–84 px (golems 2.6–2.8 H) |
+| Siege: Ram, Stitch Giant | 96×96 | Ram 72×42, Stitch Giant 66 px tall |
+| Siege: Trebuchet, War Mammoth | 144×144 | Trebuchet 78 px (arm to 96), Mammoth 90×72 |
+| Heroes and Legends | 96×96 | 32–35 px (1.03–1.15 H); Legends up to 38 px |
+| Barracks, workshops, Sanctums, Mints | 72×72 | 60–69 px, 2×2-tile socket |
+| Towers | 48×96 | 42×87, 2×2-tile socket |
+| Shrine | 96×120 | 90×114, 3×3-tile socket |
+| Elite Hall | 96×96 | 90×90, 3×3-tile socket |
+| Keep | 192×192 | 168×180 (6 H), 4×4 tiles |
+| Gate | 72×168, three Y-sorted pieces | Spans the 4-tile path |
+| Banner | 48×96 | 30×90 |
+| Lane tiles | 24×24 | – |
+| Icons | 24×24 and 48×48 | – |
+| Portraits | 96×96 (match), 144×144 (roster) | – |
 
-**Why smaller than v2.0 (64/128):**
-- At a 640×360 logical view, these sizes scale ×3 on 1080p and ×2 on the Deck, with no blur.
-- PixelLab's Pro text animation gives **16 frames** at 32 and 64 px, but only 4 frames at 65–128 px. So the large Elites stay at 64×64; only the Trebuchet and War Mammoth use 96×96, with hand-drawn in-betweens.
+Tiles, projectiles, hit sparks, status icons and decals are smaller than 48 px by nature; the 48 px minimum is for units and buildings.
 
-**The trade-off:** less detail per unit than an HD spec.
+**Why 24 px per tile (v2.12):**
+- **Detail:** a 48 px troop canvas holds the trim, faces and gear a 32 px one cannot; PixelLab's weakest golden masters were its smallest generations (Art Bible C.6).
+- **Whole-number scaling on desktop:** 960×540 scales ×2 on 1080p and ×4 on 4K. v2.2 dropped an HD option because 1280×720 scales ×1.5 on 1080p; 960×540 does not have that problem. The Deck, which does not take 960×540 by a whole number, is now a later port (12.5).
+- **Cost:** PixelLab generations for the whole game rise about 5 % (4,092 → 4,308 before retries; `tools/art/estimate_pixellab.py`), because PixelLab bills by size band. The hand pass has 2.25× the pixels to clean.
 
-**Decided (v2.2): keep 32/64.** The HD option (logical 1280×720 with 64/128 sprites) is dropped. It would scale ×1.5 on 1080p, where about half of Steam users play, and it costs about 2–3× more to generate and clean.
-
-**Changed (v2.9): heroes are human-sized, and large units, siege and buildings get canvases that fit their real size.** The 32/64 base and the 640×360 view stay.
+**History.** v2.0 used 64/128 sprites; v2.1 moved to 32/64 at 640×360 for integer scaling on 1080p and the Deck; v2.2 kept 32/64 and dropped the HD option (1280×720, ×1.5 on 1080p); v2.9 made heroes human-sized and gave large units, siege and buildings canvases that fit their real size; v2.12 raised the detail to 24 px per tile (Art Bible Appendix B #19, #22).
 
 ### 13.3 Animations
 
@@ -1217,7 +1233,8 @@ Frame counts and rates per profile are in `assets/manifests/art_specs.json`; rul
 | Hero | Idle 6, walk 8, attack 8, hit 4, death 8, cast 8, signature 12, deploy 6 |
 | Legend | As a hero, plus a 16-frame Legend signature |
 | Veteran Contract | Palette and banner overlay only |
-| Structures | A construction state and 3 damage states (100%, 50%, 25%); towers, the Gate and the Keep also have a destroyed state |
+| The builder (v2.12) | Idle 4, walk 6, build 6 (a loop, also used for repair). No attack, hit or death: it cannot be targeted |
+| Structures | A construction state and 3 damage states (100%, 50%, 25%), and a destroyed state for every structure (v2.12: units destroy everything in a base; was towers, the Gate and the Keep only) |
 
 ### 13.4 Launch asset count (estimate)
 
@@ -1226,9 +1243,10 @@ Frame counts and rates per profile are in `assets/manifests/art_specs.json`; rul
 | Group | Count |
 |---|---|
 | Troops, siege, and Elites | 34 types → 151 animations |
+| The builder (v2.12) | 1 guild character → 3 animations (17 #6) |
 | Hero classes | 8 → 64 animations |
 | Legends | 4 → 36 animations |
-| Structures | 63 (incl. Keep, Gate and Mint per faction, the Banner and 4 Contract overlays) with 4–5 states each |
+| Structures | 63 (incl. Keep, Gate and Mint per faction, the Banner and 4 Contract overlays) with 4–5 states each, a destroyed state on every one (v2.12) |
 | Lane tilesets and props | 4 base grounds plus the arena path, verge and Banner ring; about 20 props |
 | Icons | About 140 |
 | Portraits and crests | About 30 |
@@ -1241,7 +1259,7 @@ Frame counts and rates per profile are in `assets/manifests/art_specs.json`; rul
 3. Canvases from `art_specs.json`; the outline under the feet on the same pixel row (canvas height − 4) in every frame.
 4. Save every PixelLab character ID and skeleton. Always animate from the saved character.
 5. Store files as `assets/units/<faction>/<unit>/<anim>.png` plus a JSON manifest (`assets/manifests/manifest_schema.json`). A script builds Godot `SpriteFrames`.
-6. **Human review gate:** Youssef reviews every batch in the game at 1× (on the Deck too) before import.
+6. **Human review gate:** Youssef reviews every batch in the game at 1080p (×2) before import (v2.12: desktop only; the Deck review returns with the port).
 ---
 
 ## 14. Tools and pipeline
@@ -1266,7 +1284,9 @@ v2.0 compared PixelLab and SpriteCook in detail. The decision stands.
 | Plan | Tier 3 ($50) for 1 month, or Tier 2 ($24) for 2 months | About 4 months of Archmage ($70) |
 | Total | **About $50** | **About $276** |
 
-**Pixel size:** the smaller 32/64 spec suits PixelLab well. Pro animations at these sizes give 16 frames.
+**v2.12 estimate** (24 px per tile, every asset the game needs: characters and animations, every building state, tiles, props, VFX, icons and items, portraits, the UI kit and backgrounds; `tools/art/estimate_pixellab.py`, PixelLab's cost bands of 2026-11-01): about 4,300 generations before retries, **about 10,800 with the ×2.5 retries**. The $99-a-year Apprentice plan (24,000) covers it 2.2 times; monthly it is 6 months at $12. Effects cost nothing while subscribed (`vfx_workbench`). Costs and plans: `docs/BUDGET.md`.
+
+**Pixel size:** PixelLab's custom v3 animation takes 4–16 frames up to 524,288 canvas pixels × frames, so every unit canvas of the v2.12 spec (at most 144 px) gets its full frame count, and the 192 px Keep up to 14 frames.
 
 **Effects:** [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, pinned at `a841596`), an offline tool that exports each effect as a colour sheet, a light sheet and its timing. Effects are redrawn at Bannerhold's scale in their family ramps (v2.11; Art Bible 21.1, Appendix B #18).
 
@@ -1286,11 +1306,11 @@ v2.0 compared PixelLab and SpriteCook in detail. The decision stands.
 - **Screenshots:** a debug script saves the game view as PNG. This needs a windowed run.
 - **Balance runs:** `python3 tools/batch.py table --mode full --tick 100` starts one headless Godot process per CPU core (`tools/sim_batch.gd`). Sweeps run at 10 Hz; results at 10 Hz and 20 Hz agree within sampling noise (15.0).
 - **Speed:** about 3.6 s of CPU for one full-mode match at 20 Hz, 1.8 s at 10 Hz, 0.15 s for an arena skirmish. Four cores run about 1,000 full matches in 30 minutes at 10 Hz.
-- **Deck testing:** build the Linux export and run it on the Deck through Steam (Steamworks dev build or Deck Dev Kit tools).
+- **Deck testing:** with the Deck port (12.5): build the Linux export and run it on the Deck through Steam (Steamworks dev build or Deck Dev Kit tools).
 
 ### 14.3 Audio
 
-Audio is outside the single art subscription.
+**Not budgeted for now** (v2.12): the budget covers the art and the game only (`docs/BUDGET.md`). Audio is outside the single art subscription.
 - **ElevenLabs** is connected to your account. It makes sound effects and music; paid plans include commercial rights.
 - **Free option:** Claude can script retro sound effects with an sfxr-style generator.
 
@@ -1333,7 +1353,8 @@ bannerhold/
 **Method:**
 - **Reference:** the Godot core (`core/`) in full hero mode. Each faction fields its default heroes at level 10 (signature, passive and Rank 2; no pool picks, no relics; Steady temperament). AI vs AI, fixed seeds, sides alternate.
 - **Tick rate:** sweeps run at 10 Hz; the reference results run at 20 Hz, the game's rate. The two agree within sampling noise (15.0).
-- **Not modeled yet:** lane width and flanking paths, Captain's Horns, Repair, Sync, selling, priority rules.
+- **Not modeled yet:** lane width and flanking paths, Repair, Sync, selling.
+- **Rules measured (v2.12 note):** every result in this section was measured on the v2.11 rules: Banner win and Verdict, Gate Hold, troops that ignore barracks, no builder. The v2.12 rules (0.12) change the economy (buildings can be destroyed and rebuilt), the endings (Keep only, overtime) and the defence (no Gate Hold). The faction rates, match lengths and content tests must be measured again once the core plays v2.12.
 - **Result files:** `results/` (summaries) and `results/TEST_REPORT.md` (every content test). `sim/results*.json` are the old Python results.
 
 **Sampling error:** ±1.6 points for an overall faction rate (1,000 matches), ±5 points for one pairing (100 matches), ±2.9 points for one pairing or one content test (300 matches), ±2.2 points for one pairing at 500 matches. From v0.4.1 the reference baseline runs 300 matches per pairing (`tools/experiments.py baseline --tick 50 --runs 300`): at 100, a perfectly even pairing still lands outside 40–60 one time in 20.
@@ -1458,14 +1479,14 @@ In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fi
 | # | Issue | Evidence | Status or next step |
 |---|---|---|---|
 | 1 | **4 of 6 pairings were outside 40–60** | v2.5: Marrowkin vs Goldbanner 69/31, Sunmarch vs Brimhorn 66/34, Sunmarch vs Goldbanner 39/61, Sunmarch vs Marrowkin 38/62 (±5, 20 Hz). Factions 46.0–57.0% | Fixed in `balance.json` v0.4.1 with per-unit matchup levers (7.7). On seeds not used for tuning (3,000 + 3,000 matches): every pairing 43–57%, every faction 47–53% (15.2). Least even: Sunmarch vs Marrowkin, 55% (±1.8). Brimhorn's harpoons now deal Arcane (open decision 17 #3) |
-| 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. |
+| 2 | **The Banner and the Verdict almost never end a match** | Keep 95%, Banner 5%, Verdict 0% | Closed (Youssef): keep the Banner win at 100 points. The Keep is the main win. **Superseded in v2.12:** the Keep is the only win; the Banner win and the Verdict are removed (3.3) |
 | 3 | **Stat boosts are a weak lever for some classes** | To reach about 50% as a second hero, Gravecutter needed ×1.75 power and Runebinder ×2.3. Damage, cooldown and targeting changes to their kits did nothing (Runebinder with +43% damage dealt: still 34%). Runebinder ended v2.5 at 43% (±2.9) | **Runebinder fixed with a kit change** (diagnosis below): its damage hit the enemy front line, not the Light ranged troops that deal most of a side's damage. Runic Focus now aims it at Light enemies, Rune Chain casts every 4 s, and the stat raise is gone: **48.0%** (±2.9, new seeds). Gravecutter keeps its ×1.75 raise (below): in v2.6 a Final Cut that leaps to its target (range +3 or +5) was worth 0 to +6 points over two seed sets, not enough to replace the raise. Gravecutter needs a redesign, not a kit tweak. **Gravecutter fixed in v2.8 with a kit change** (15.6): Final Cut leaps to the lowest-HP enemy within 4 tiles and strikes it for 200%, and the ×1.75 raise is gone: 49.6% as a second hero on three new seed sets (±1.4), 53.7% in the class test (±2.9) |
 | 4 | **Career rivals trailed the player by 2–7 levels** | Level-gap curve (15.5) | Fixed in data: rival levels 6 / 15 / 20 / 25 / 29 (9.1); levels alone now give 46–54% (v0.4.2: 46–55%). Check with real XP when the career is built |
 | 5 | **Economy-first play was weak** | v2.6, fixed AI styles in mirror matches: economy-first 31%, balanced 53%, rush 66%; economy-first vs rush 25% (Goldbanner mirrors 5%). Faction table styles: rush 59%, balanced 52%, economy-first 38% | **Fixed in v2.7** (diagnosis below). Rush won on earlier upgrades (about 4 points) and on never building Mints (4–6); siege and Sanctum timing did nothing. Economy-first lost on its AI (upgrades at 3:20; at 1:40: +12 against rush) and on the Mint's build tile (no tile: +4 more; an untaxed, cheaper or 9% Mint: nothing). Mints now have their own sockets, the economy-first AI upgrades from 1:40, and Goldbanner Contracts (125 gold) and the Storm Harpooner (36) offset the faction side effects (7.7 item 5). Seeds not used for tuning: economy-first vs balanced 55.2%, vs rush 44.8%, rush vs balanced 50.7% (±2.5); five seed sets: 50.0 / 42.9 / 55.2%. Faction table in range (15.2) |
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | **Closed in v2.6: accepted; Brittle Keeps replaced.** `tools/experiments.py breach`, 500 matches per cell: with Breach Keep damage ×2.5, ×2.0 or ×1.6, a −15% Keep changes 0% of winners; the side that breaches first wins 99.8%; the Keep falls 10–12 s after the first Breach. A Breach at 9 Supply changes nothing either (median 440 s). The lane fight decides the match before the Breach, so a weaker Breach cannot make Keep HP count. The Conclave rule Brittle Keeps did nothing and is now **Brittle Gates: Gates −20% HP**, the mirror of Heavy Gates (+25%): median 428 s vs 440 s; Brimhorn −5 points on the same seeds (within the ±9 Conclave tolerance, 15.5) |
 | 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | **Closed in v2.6 (Youssef): moved to Rare.** Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart. Pools are now 10 skills with 1 Mythic and 5–6 Common (8.2). Arena (frozen troops, #13): the 5 skills test +7.6% to +15.4%, the 2 relics +8.7% to +13.3% (Rare budget 10%); only Stag Heart on Lightmender is under budget (+3.2%) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
-| 9 | **Not built yet** | Captain's Horns, Repair, Sell, Sync, priority rules, the career | Build with the vertical slice |
+| 9 | **Not built yet** | Repair, Sell, Sync, the career; the v2.12 rules (the builder, destructible buildings, Keep-only victory, overtime). Captain's Horns and the priority rules are removed (v2.12) | The v2.12 rules first (milestone 2b), the rest with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero. v0.4.2 (v2.7), same 4,000 seeds: +1.0 (±0.8), median 423 s |
 | 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target. **v2.7 (v0.4.2 data): Rook rose above the target again; fixed in v2.7 with WRD Strong instead of MGT Strong (8.10; diagnosis below).** Seeds 86000: +11.6 / +10.8 / +16.0 / +12.4, each within 0.8 standard errors of v2.6 on the same seeds. Three more sets (125000, 210000, 220000; 400 each, ±2.5): Valen +13.0 / +9.8 / +15.2, Sable +10.5 / +13.0 / +4.7, Rook +15.5 / +13.0 / +13.7, Borr +9.5 / +14.5 / +10.8. Pooled (1,450 matches each, ±1.3): Valen +12.5, Sable +9.6, **Rook +14.4**, Borr +11.7. Rook read +13 to +16 on every set; on the two sets also run in v2.6 it rose by +3.2 (86000) and +5.5 (125000). The cause was not Pay Day (worth about 1.5 points on both the v2.6 and the v2.7 rules): v2.7 evened the AI styles, so Rook's stat edge now decides Goldbanner mirrors that the style used to decide. **After the fix:** Rook +8.4 / +10.3 / +10.5 / +9.0 on the same four sets (+9.7 pooled, ±1.3); on the five sets not used for choosing (210000–250000, 2,000 matches) **+9.4 (±1.1)**. The other three Legends are unchanged (same data, identical rows). Valen is at the top of the target |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change. v0.4.2 (v2.7), same seeds: +4.0 / +5.0, still even. **v2.8** (new Final Cut; Reaping Arc strikes 2 targets for 125% each): Soul Toll +5.9, Reaping Arc +5.7 (seeds 87000 and 121000, 750 matches each, ±1.8); arena +17.7% / +19.2%. Even |
@@ -1767,11 +1788,14 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 - 8 hero classes (4 to unlock), 4 Legends, 8 temperaments, 12 relics, 12 edicts, about 100 skills
 - PvE career: 5 seasons, branching season maps, 10 node types, 5 rival personalities
 - Custom match vs AI with 4–5 rule presets
-- PC (Windows and Linux) and Steam Deck
+- Castle Fight match rules: one builder per side, everything else automatic, destructible bases, the Keep as the only win (v2.12)
+- Desktop PC (Windows and Linux), mouse and keyboard (v2.12)
 
 ### 16.2 Not in the launch version
 
 - All multiplayer (section 11)
+- The Steam Deck port and gamepad support (12.5; v2.12)
+- Audio is not budgeted yet (14.3; v2.12)
 - Steam Workshop hero export
 - 8v8 and 2v2 formats
 - The 8 roadmap factions and 12 roadmap classes
@@ -1782,10 +1806,11 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 |---|---|---|
 | 1 | Data and docs | `data/*.json` holds every number; the GDD matches it |
 | 2 | Deterministic core | Headless Godot matches match `sim/` within ±5 points; replays pass checksum tests. **Done in v2.4** (15.0): the port matches `sim/` at the same 2 Hz step; replays pass. |
-| 3 | Art bake-off | The golden sample passes review at 1× on PC and on the Deck: one Sunmarch infantry unit, one Marrowkin small creature, one Goldbanner hero, one Brimhorn heavy unit, one large golem, one siege engine, one building, with complete animations and three hero ability presentations (v2.9; `docs/art/ART_BIBLE.md` 8.8) |
-| 4 | Vertical slice (the alpha) | 4 factions (v2.11; was 2), 4 heroes, full match UI, controller support. 5–10 outside players test it. |
+| 2b | Castle Fight rules (v2.12) | The core plays the v2.12 rules (0.12, 11.1): the builder, building positions and HP, the Keep as the only win, overtime; Gate Hold, the Banner win and the Verdict removed. The balance is measured again (section 15) |
+| 3 | Art bake-off | The golden sample, drawn at 24 px per tile (v2.12), passes review at 1080p on PC: one Sunmarch infantry unit, one Marrowkin small creature, one Goldbanner hero, one Brimhorn heavy unit, one large golem, one siege engine, one building, with complete animations and three hero ability presentations (v2.9; `docs/art/ART_BIBLE.md` 8.8) |
+| 4 | Vertical slice (the alpha) | 4 factions (v2.11; was 2), 4 heroes, the builder, full match UI, mouse and keyboard (v2.12: controller support moves to the Deck port). 5–10 outside players test it. |
 | 5 | Career slice | One season map, market, fatigue, rivals, unlocks |
-| 6 | Content complete | 4 factions, 5 seasons, Deck Verified checklist passed, Steam page, demo |
+| 6 | Content complete | 4 factions, 5 seasons, minimum-spec desktop at 60 fps (12.6), Steam page, demo (v2.12: the Deck Verified checklist moves to the port) |
 | 7 | Launch, then Ghost Guilds | – |
 
 ---
@@ -1794,9 +1819,16 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 
 | # | Question | Default |
 |---|---|---|
-| 1 | How to reach the $5 launch price. Steam caps a launch discount at 40% for 7–14 days, set up before release, so $9 can go no lower than $5.40. Options: $8.99 with 40% off ($5.39); $5 as the price at release, raised to $9 later (no discount for 30 days after a raise); or Early Access at $5 and $9 at full release | $8.99 with the 40% launch discount ($5.39) |
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
 | 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
+| 6 | The builder (v2.12): can enemies kill it, and does each House get its own? In Castle Fight the builder stays out of the fighting; a killable builder would make a Breach also stop the loser's building | It cannot be targeted; one guild builder in neutral guild materials and the team colour, like the heroes (3.7, 13.4) |
+| 7 | Overtime (v2.12): what makes a Keep fall after 10:00 now that the Verdict is gone | Structures take ×2.5 damage at 10:00, +0.5 every minute after (3.2); tuned in the core |
+| 8 | Player powers that command no unit (v2.12): Wrathfall, Crowd Boons, the hero buyout, Edicts and the Armory. Castle Fight has none of them; keep them or cut them for a stricter Castle Fight match | Keep them: they spend gold or Favor and leave all unit behaviour automatic (3.7) |
+| 9 | Building HP and armor (v2.12): barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall can now be destroyed but have no HP in `balance.json` | Fortified armor; HP scaled from each building's price (towers are the reference), tuned with the v2.12 balance runs (3.8) |
+| 10 | Content built on Banner Points (v2.12): the High Banner Edict (+1 point every 3rd held tick) and the Banner Bearer contract ("earn 60 or more Banner Points", `contracts.json`) | High Banner: +1 Favor every 3rd held tick. Banner Bearer: hold the Banner for 60 checks (5 minutes), the same count as 60 points |
+
+**Closed in v2.12 (Youssef):** the price (was #1): $9.50, $5.70 at launch, exactly Steam's 40% launch-discount cap. Castle Fight match rules with a builder, desktop only, 48 px art detail, budget for the art and the game only (0.12).
+
 **Closed in v2.11 (Youssef):** the business model and price (was #1): premium, no microtransactions, $9 with $5 at launch; the alpha has all 4 factions; Guildhall 256 is used with credit to Eric Johnson (0.11). **Decided by Claude at Youssef's request:** Art Bible Appendix B #16 (effects layer) and #18 (pixelfx), both approved with their conditions (0.11).
 
 **Closed in v2.10 (Youssef):** the master palette is guildhall-256 (Art Bible Appendix B #14; 0.10).
@@ -1885,7 +1917,21 @@ Unit and building renames per faction are in the section 7 tables. The data file
 
 ## 19. Change log
 
-### 19.0 v2.10 → v2.11
+### 19.0 v2.11 → v2.12
+
+| Change | Why |
+|---|---|
+| The builder: the Architect is a unit, the only one the player controls; it stays in its Keep premises, builds every building and repairs (0.12, 3.7) | Owner decision: Castle Fight's rules |
+| No unit commands: Gate Hold and Release, Captain's Horns and the priority rules removed; heroes fight on their own (3.7, 3.10, 8.3, 10) | Owner decision: the builder is the only controllable unit |
+| Every unit can destroy every structure in a base, not only siege (3.1, 3.8) | Owner decision |
+| The Keep is the only victory condition; the Banner win, Banner Points and the Verdict removed; overtime from 10:00 (3.2, 3.3, 3.5) | Owner decision. Overtime numbers are a default (17 #7) |
+| Desktop only at launch; the Steam Deck and gamepad become a port (1.4, 12, 16) | Owner decision |
+| Art detail 48 px minimum, 256 px maximum: 24 px per tile, H 30 px, view 960×540 (12.2, 13.2) | Owner decision: detail per pixel, not a zoom |
+| Price $9.50, $5.70 at launch; 17 #1 closed (0.12) | Owner decision; exactly Steam's 40% cap |
+| Budget covers the art and the game; audio not budgeted (14.3, `docs/BUDGET.md`) | Owner decision |
+| New open decisions 17 #6-#10 (builder, overtime, player powers, building HP, content built on Banner Points) | Defaults set where the decisions left a detail open |
+
+### 19.1 v2.10 → v2.11
 
 | Change | Why |
 |---|---|
@@ -1895,14 +1941,14 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Effects layer with alpha fades, additive light and particles; sprites stay opaque (0.11, 13.1) | Art Bible Appendix B #16, decided by Claude at the owner's request |
 | pixelfx is the offline effects toolkit (0.11, 14.1) | Art Bible Appendix B #18, decided by Claude at the owner's request |
 
-### 19.1 v2.9 → v2.10
+### 19.2 v2.9 → v2.10
 
 | Change | Why |
 |---|---|
 | Master palette guildhall-256 instead of BLK-NX64; outline #101E39; new team ramps (0.10, 13.1, 13.5) | BLK-NX64 has no neutral grey, so generated art could not be snapped to it |
 | Palette files, LUT, reference sheets, art lab and the six golden masters converted (`assets/palettes/palette_migration.json` keeps the colour map) | One palette everywhere |
 
-### 19.2 v2.8 → v2.9
+### 19.3 v2.8 → v2.9
 
 | Change | Why |
 |---|---|
@@ -1914,7 +1960,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Brimhorn are human (7.5); proposed expansion factions listed as proposals (7.8) | Faction distinctness |
 | Milestone 3 is the 7-asset golden sample (16.3) | Tests every scale tier |
 
-### 19.3 v2.7 → v2.8
+### 19.4 v2.7 → v2.8
 
 | Change | Why |
 |---|---|
@@ -1924,7 +1970,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `kit_sweep` rows `gravecutter:v28_*` (seeds 300000+); the older Gravecutter rows restore the v2.7 kit and raise explicitly; the report's kit table explains the new rows | Kit screens; the older rows keep their meaning on the new data |
 | Re-run: class test, arena items and calibration, Soul Toll and Reaping Arc in full matches (both seed sets); 15.4 #3 and #12, 15.6 and decision 17 #5 updated | Every test with a Gravecutter in it |
 
-### 19.4 v2.6 → v2.7
+### 19.5 v2.6 → v2.7
 
 | Change | Why |
 |---|---|
@@ -1940,7 +1986,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `legend_kit` rows with `rules` (both AI styles fixed from the seed, on the current or the v2.6 rules); `legend_kit --seed0` adds "@seedN" to row names | The Rook diagnosis (15.4 #11) |
 | Elites table at the reference settings, paired with the same seeds without Elites, on two new seed sets: new `experiments.py elites` (`results/experiments/elites.json`; in `run_all_tests.sh` and `report.py`). 7.6, 15.2 and 15.6 updated; 15.4 #15 closed without a data change | 15.4 #15: at 10 Hz and 100 matches per pairing, a 5-point Elite effect was within 2 standard errors of 0. Tested and dropped: Sunmarch Elite units ×1.15 / ×1.30, and both Sunmarch Halls 40 gold cheaper (it held on the seeds it was chosen on, not on new ones) |
 
-### 19.5 v2.5 → v2.6
+### 19.6 v2.5 → v2.6
 
 | Change | Why |
 |---|---|
@@ -1953,7 +1999,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Swift Hourglass in 8.8 corrected to +7% (the data value since v2.5) | Table did not match the data |
 | Tools: `balance_patches`, Mint flags, test-only `eco` AI style, `economy` and `breach` experiments, `--seed0` for the match item tests (`core/README.md`) | Needed for the tests above |
 
-### 19.6 v2.4 → v2.5
+### 19.7 v2.4 → v2.5
 
 | Change | Why |
 |---|---|
@@ -1967,7 +2013,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Tools: `class_sweep`, `kit_sweep`, `legend_sweep`, `legend_kit` experiments; `tools/class_buff.py`; `tools/compare_v24.py`; tuning keys in hero specs (`core/README.md`) | Needed to tune classes and Legends |
 | After v2.5: Runebinder kit change (Runic Focus aims at Light enemies, Rune Chain every 4 s, Rune Storm −0.7 s, Rune Ward 3.5 s) and its stat raise removed (`heroes.json`, `skills.json` v0.2.1; 8.2). Runtime rule: marks from the same hero and skill refresh. `tools/diag.py --second` breaks a hero's damage down | Diagnosis in 15.4 #3 |
 
-### 19.7 v2.3 → v2.4
+### 19.8 v2.3 → v2.4
 
 | Change | Why |
 |---|---|
@@ -1978,7 +2024,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Hero retreat rule added (8.3); runtime rules documented in `data/README.md` | The Frenzied blunder needs a retreat to cancel; trigger loops needed a rule |
 | New open decisions 2–5 (17) | Findings that need Youssef's call |
 
-### 19.8 v2.2 → v2.3
+### 19.9 v2.2 → v2.3
 
 | Change | Why |
 |---|---|
@@ -1995,7 +2041,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Galeblade HST 115 → 105 | Keeps listed cooldowns true at level 10 |
 | No match-rule or faction changes | Section 15 results still apply (`balance.json` v0.3.1 gives the same sim results as v0.3.0) |
 
-### 19.9 v2.1 → v2.2
+### 19.10 v2.1 → v2.2
 
 | Change | Why |
 |---|---|
@@ -2004,7 +2050,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Unlock thresholds confirmed (200 / 500 Renown; 3 / 8 wins) | Decision (Youssef) |
 | No rule or number changes | Balance results in section 15 still apply |
 
-### 19.10 v2.0 → v2.1
+### 19.11 v2.0 → v2.1
 
 | Change | Why |
 |---|---|
@@ -2018,7 +2064,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Every name changed | Decision 5 |
 | Rot, Rotbelly burst 40, Brimhorn cleave and Quake damage, Ghost Archer Arcane, Sunmarch heals −30% | Measured matchup fixes (7.7) |
 
-### 19.11 v1 → v2.0 (summary)
+### 19.12 v1 → v2.0 (summary)
 
 | Change | Why |
 |---|---|

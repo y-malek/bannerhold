@@ -167,7 +167,7 @@ def main():
                          "listed by check_sprites.py as exceptions to review")
     ap.add_argument("--fix-orphans", action="store_true", help="recolour lone pixels until at most 6 remain")
     ap.add_argument("--front-x", type=int, help="front anchor without draw_cx: the canvas x (pixel edge) of the frontmost "
-                                                "pixel, e.g. War Mammoth 76 = anchor 58 + 18 px of tusk (10.4)")
+                                                "pixel, e.g. the War Mammoth's anchor x plus its tusk length (10.4, art_specs.json notes)")
     ap.add_argument("--preview", help="write a review image (team A, team B, silhouette at 1x and 4x)")
     a = ap.parse_args()
 
@@ -203,7 +203,7 @@ def main():
     team_px = sum(1 for c in px.values() if c in team_ramp)
     interior_outline = sum(1 for k, c in px.items() if c == OUTLINE and all((k[0] + dx, k[1] + dy) in px for dx, dy in N4))
     report = {
-        "id": a.id, "out": a.out, "mirrored": a.mirror,
+        "id": a.id, "out": a.out, "mirrored": a.mirror, "px_per_wu": A.PX_PER_WU, "canvas": spec["canvas"],
         "visible_bounds": [min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1],
         "spec_visible": [spec["body"][0] + 2, spec["body"][1] + 2] if spec.get("body") else None,
         "unique_colors": len(set(px.values())), "budget": budget,

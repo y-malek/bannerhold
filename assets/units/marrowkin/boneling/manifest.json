@@ -26,6 +26,7 @@
   16,
   29
  ],
+ "px_per_wu": 16,
  "palette": "marrowkin",
  "palette_exceptions": [],
  "unique_colors": 11,
@@ -55,6 +56,7 @@
   "prompt_file": "prompt.md"
  },
  "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -73,6 +75,12 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Re-roll. Reads green-teal, not bone, on both screens; silhouette a hunched blob; team slot 1.5 % fails the team test. Re-roll on the bone ramp with the waist rag as the team slot. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
   }
  ],
  "integration_status": "none"

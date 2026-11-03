@@ -2,11 +2,15 @@
 """Check the art specs against the game data and write docs/art/ASSET_REGISTER.md.
 
 It checks:
-- every unit, hero class, Legend and structure in data/ has an art spec (assets/manifests/art_specs.json)
+- every unit, hero class, Legend and structure in data/ has an art spec (assets/manifests/art_specs.json); the
+  builder (GDD v2.12) is the one spec that data/ does not define yet
 - every spec has a body type, and its height (x H) is inside that type's range
 - the visible body fits the canvas above the 3-row floor margin, and the anchor is inside the canvas
 - melee units longer than twice their reach have a front anchor (ART_BIBLE.md 10.4)
 - every VFX family a spec names exists in assets/palettes/palette_vfx.json
+- every asset manifest states its pixel density (px_per_wu). An asset made at another density than the spec's is
+  reported as to regenerate when its manifest says so ("regenerate"), and fails otherwise: art is generated again,
+  never scaled (ART_BIBLE.md 2.1). At the spec's density, a canvas or anchor that differs from the spec is a warning
 
 It derives, from the data files:
 - the VFX components each hero skill needs, from its effect, trigger and target types (data/skills.json)
@@ -77,13 +81,25 @@ def asset_dir(e):
     return os.path.join("assets", "units", e["faction"], e["id"])
 
 
+def manifest(e):
+    """The asset's manifest.json, or None."""
+    p = os.path.join(A.ROOT, asset_dir(e), "manifest.json")
+    return A.load_json(p) if os.path.isfile(p) else None
+
+
+def to_regenerate(m):
+    """A manifest made at another pixel density than the spec's: generated again, never scaled (ART_BIBLE.md 2.1)."""
+    return m is not None and m.get("px_per_wu") != A.PX_PER_WU
+
+
 def status_of(e):
     """Review status from the asset's manifest; never from the presence of images alone."""
     d = os.path.join(A.ROOT, asset_dir(e))
-    man = os.path.join(d, "manifest.json")
-    if os.path.isfile(man):
-        st = A.load_json(man).get("review_status", "not_started")
-        return LABEL.get(st, st)
+    m = manifest(e)
+    if m:
+        st = m.get("review_status", "not_started")
+        stale = f" ({m.get('px_per_wu', '?')} px per tile: to regenerate at {A.PX_PER_WU})" if to_regenerate(m) else ""
+        return LABEL.get(st, st) + stale
     if os.path.isdir(d) and any(f.lower().endswith(".png") for f in os.listdir(d)):
         return "Files without manifest (unreviewed)"
     return LABEL["not_started"]
@@ -138,7 +154,7 @@ def expand_structures(specs, bal):
                 add(fid, snake(line["up"]["name"]), line["up"]["name"], "barracks_t2", "barracks", unit=line["up"]["unit"])
             if "oath" in line:
                 out.append({"id": f"veteran_contract_{line['id']}", "name": f"Veteran Contract ({title(line['id'])})",
-                            "faction": fid, "cat": "structure", "kind": "overlay", "canvas": [48, 48], "footprint": [2, 2],
+                            "faction": fid, "cat": "structure", "kind": "overlay", "canvas": prof["barracks"]["canvas"], "footprint": [2, 2],
                             "states": ["overlay"], "anims": {}, "h": None, "body": None,
                             "notes": "palette and banner overlay on the barracks and its troops (GDD 13.3)"})
         add(fid, f["workshop"]["id"], title(f["workshop"]["id"]), "workshop", unit=f["workshop"]["unit"])
@@ -163,7 +179,7 @@ def expand_structures(specs, bal):
 
 
 def check(specs, bal, heroes, ents, structs, vfx):
-    errors, warns = [], []
+    errors, warns, regen = [], [], []
     margin = specs["world"]["floor_margin_rows"]
     want = set()
     for f in bal["factions"].values():
@@ -176,7 +192,8 @@ def check(specs, bal, heroes, ents, structs, vfx):
     for i in sorted(want - set(ents)):
         errors.append(f"{i}: in data/ but has no art spec")
     for i in sorted(set(ents) - want):
-        errors.append(f"{i}: art spec for an id that data/ does not define")
+        if ents[i]["cat"] != "builder":     # GDD v2.12 3.7: core/ and data/ still play v2.11
+            errors.append(f"{i}: art spec for an id that data/ does not define")
     for i, e in ents.items():
         bt = e["body_type"]
         if not bt:
@@ -200,8 +217,9 @@ def check(specs, bal, heroes, ents, structs, vfx):
         if e["anchor"] == [cw // 2, ch - 3] and bw > cw:
             errors.append(f"{i}: body width {bw} px is wider than the canvas {cw}")
         if bt != "machine":
+            # headgear, hover or wings may add up to 0.6 H above the body height; 0.1 H below is rounding
             extra = bh - e["h"] * A.HUMAN_H_PX
-            if extra < -2 or extra > 12:
+            if extra < -0.1 * A.HUMAN_H_PX or extra > 0.6 * A.HUMAN_H_PX:
                 warns.append(f"{i}: body {bh} px vs height {e['h']} H = {e['h'] * A.HUMAN_H_PX:.0f} px ({extra:+.0f} px of headgear, hover or wings)")
         for fam in e.get("vfx", []):
             if fam not in vfx:
@@ -211,7 +229,26 @@ def check(specs, bal, heroes, ents, structs, vfx):
             cw, ch = s["canvas"]
             if s["body"][1] > ch - margin or s["body"][0] > cw:
                 errors.append(f"{s['id']}: body {s['body']} does not fit the {cw}x{ch} canvas with the floor margin")
-    return errors, warns
+    for e in list(ents.values()) + structs:
+        m = manifest(e)
+        if m is None:
+            continue
+        cw, ch = e["canvas"]
+        if "px_per_wu" not in m:
+            errors.append(f"{e['id']}: manifest.json has no px_per_wu (the pixel density it was drawn at)")
+        elif to_regenerate(m):
+            if m.get("regenerate"):
+                regen.append(f"{e['id']}: made at {m['px_per_wu']} px per tile on {m['canvas'][0]}x{m['canvas'][1]}; "
+                             f"the spec is {A.PX_PER_WU} px per tile on {cw}x{ch}")
+            else:
+                errors.append(f"{e['id']}: manifest at {m['px_per_wu']} px per tile, the spec at {A.PX_PER_WU}: generate it again, "
+                              "or set 'regenerate' in its manifest (art is never scaled, ART_BIBLE.md 2.1)")
+        else:
+            anchor = e.get("anchor", [cw // 2, ch - 3])
+            if m["canvas"] != e["canvas"] or m["anchor"] != anchor:
+                warns.append(f"{e['id']}: manifest canvas {m['canvas']} and anchor {m['anchor']} differ from the spec's "
+                             f"{e['canvas']} and {anchor} (a review finding)")
+    return errors, warns, regen
 
 
 def skill_rows(skills, heroes):
@@ -291,7 +328,7 @@ def anim_str(anims):
     return ", ".join(f"{k} {v[0]}" for k, v in anims.items() if isinstance(v, list) and v[1] > 0)
 
 
-def write(specs, bal, heroes, skills, ents, structs, warns):
+def write(specs, bal, heroes, skills, ents, structs, warns, regen):
     L = []
     w = L.append
     w("# Bannerhold Asset Register")
@@ -310,6 +347,16 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
         w("**No game art exists in the repository yet.** Every launch asset below is *Not started*. "
           "The four concept PNGs in the repository root are mood images, not assets (ART_BIBLE.md 1.4).")
     w("")
+    w(f"**Pixel density:** {A.PX_PER_WU} px per tile, H = {A.HUMAN_H_PX} px, logical view {A.VIEW[0]}×{A.VIEW[1]} "
+      "(`art_specs.json` world; ART_BIBLE.md 8.1). Every size below is at that density.")
+    w("")
+    if regen:
+        w(f"**To regenerate at {A.PX_PER_WU} px per tile ({len(regen)}):** made at an earlier density, kept as identity and style "
+          "references, generated again and never upscaled (ART_BIBLE.md 2.1, 8.8; `regenerate` in each manifest).")
+        w("")
+        for x in regen:
+            w(f"- {x}")
+        w("")
 
     units = {i: e for i, e in ents.items() if e["cat"] not in ("hero", "legend")}
     n_anim = sum(len([a for a in e["anims"].values() if isinstance(a, list) and a[1] > 0]) for e in ents.values())
@@ -320,7 +367,7 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
     w("| Group | Assets | Animations | Frames (one direction) |")
     w("|---|---:|---:|---:|")
     for label, cats in (("Troops, Tier 2, siege and Elites", ("troop_t1", "troop_t2", "siege", "elite")),
-                        ("Hero classes", ("hero",)), ("Legends", ("legend",))):
+                        ("Hero classes", ("hero",)), ("Legends", ("legend",)), ("The builder (GDD v2.12)", ("builder",))):
         es = [e for e in ents.values() if e["cat"] in cats]
         w(f"| {label} | {len(es)} | {sum(len([a for a in e['anims'].values() if isinstance(a, list) and a[1] > 0]) for e in es)} | {sum(frames(e['anims']) for e in es)} |")
     w(f"| Structures (incl. Keep, Gate, Mint, Banner, Contract overlays) | {len(structs)} | {sum(len(s['anims']) for s in structs)} loops | {n_struct_states} state images |")
@@ -328,7 +375,7 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
     w("")
     w("GDD 13.4 estimated 34 troop types / 136 animations, 8 classes / 48, 4 Legends / 24 and 56 structures × 3 states. "
       "The register counts more because the Art Bible adds Elite and hero hit reactions, Elite and hero signature animations, the Boneling rise, "
-      "hero deploy, and construction and destroyed states (ART_BIBLE.md 11.1, 14.5). Troop hits are a shader (GDD v2.9), so they add no frames. ART_BIBLE.md 11.7 lists the cost-saving options.")
+      "hero deploy, the builder, and construction and destroyed states (ART_BIBLE.md 7.8, 11.1, 14.5). Troop hits are a shader (GDD v2.9), so they add no frames. ART_BIBLE.md 11.7 lists the cost-saving options.")
     w("")
 
     w("## 1. Launch units (troops, Tier 2, siege, Elites)")
@@ -347,6 +394,18 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
               f"{e['body'][0]}×{e['body'][1]} | {e['canvas'][0]}×{e['canvas'][1]} | {e['anchor'][0]},{e['anchor'][1]} | "
               f"{anim_str(e['anims'])} | {v} | {status_of(e)} |")
         w("")
+    w("### The builder (GDD v2.12)")
+    w("")
+    w("The only unit the player controls; it cannot attack or be targeted, so it has no attack, hit or death (ART_BIBLE.md 7.8). "
+      "One guild builder for every House. Not in `data/` yet: the simulation still plays v2.11.")
+    w("")
+    w("| ID | Faction | Body type | Height | Body px | Canvas | Anchor | Animations (frames) | Status |")
+    w("|---|---|---|---:|---|---|---|---|---|")
+    for i, e in ents.items():
+        if e["cat"] == "builder":
+            w(f"| `{i}` | {e['faction']} | {e['body_type']} | {e['h']:.2f} H | {e['body'][0]}×{e['body'][1]} | "
+              f"{e['canvas'][0]}×{e['canvas'][1]} | {e['anchor'][0]},{e['anchor'][1]} | {anim_str(e['anims'])} | {status_of(e)} |")
+    w("")
 
     w("## 2. Hero classes and Legends")
     w("")
@@ -395,7 +454,7 @@ def write(specs, bal, heroes, skills, ents, structs, warns):
     w("| Asset group | Contents | Source of the list | Status |")
     w("|---|---|---|---|")
     shared = [
-        ("Lane tilesets", "Conclave arena path, verges, Banner ring, 4 faction base grounds (16×16 tiles, 3 variants each + edges)", "GDD 3.1, 13.4; ART_BIBLE.md 16"),
+        ("Lane tilesets", f"Conclave arena path, verges, Banner ring, 4 faction base grounds ({A.PX_PER_WU}×{A.PX_PER_WU} tiles, 3 variants each + edges)", "GDD 3.1, 13.4; ART_BIBLE.md 16"),
         ("Environment props", "about 20: stands, braziers, banners, rubble, debris, crowd silhouettes", "GDD 13.4"),
         ("Projectiles", "arrow, bolt, light arrow, spectral arrow, ember harpoon, storm harpoon, arcane bolt (3 tints), boulder, Keep astral shot, tower bolts (4)", "data: every unit and tower with range above 2 tiles"),
         ("Hit sparks", "blade, pierce, arcane, siege, astral", "data: damage_matrix attack types"),
@@ -477,16 +536,19 @@ def main():
     specs, bal, heroes, skills, vfx = load()
     ents = expand_entities(specs)
     structs = expand_structures(specs, bal)
-    errors, warns = check(specs, bal, heroes, ents, structs, vfx)
+    errors, warns, regen = check(specs, bal, heroes, ents, structs, vfx)
     for x in warns:
         print("  WARN  " + x)
+    for x in regen:
+        print("  REGEN " + x)
     if errors:
         print("\n".join("  ERROR " + e for e in errors))
         sys.exit(1)
-    print(f"Specs OK: {len(ents)} characters, {len(structs)} structures, {len(skills)} skills cover data/.")
+    print(f"Specs OK at {A.PX_PER_WU} px per tile: {len(ents)} characters, {len(structs)} structures, {len(skills)} skills cover data/"
+          + (f"; {len(regen)} assets to regenerate." if regen else "."))
     if "--check" not in sys.argv:
         os.makedirs(A.DOCS_ART, exist_ok=True)
-        write(specs, bal, heroes, skills, ents, structs, warns)
+        write(specs, bal, heroes, skills, ents, structs, warns, regen)
         print("Wrote docs/art/ASSET_REGISTER.md")
 
 
