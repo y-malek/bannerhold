@@ -2,7 +2,8 @@
 ##
 ## It reads the match state and issues commands through match.command(), so
 ## its actions are logged and replays need no AI. It has its own random
-## generator, separate from the gameplay generator.
+## generator, separate from the gameplay generator. Since v2.12 it commands no
+## unit: it orders builds and repairs, and its builder walks to them (GDD 10).
 extends RefCounted
 
 #                     barracks  up    up_t    siege siege_t sanct sanct_t eco
@@ -16,6 +17,10 @@ const STYLES := {
 	"greed_v26": [900, 800, 200000, 700, 220000, 700, 120000, 1300],
 }
 const STYLE_ORDER := ["balanced", "rush", "greed"]
+# Repair when the builder has nothing queued, at least this much gold is left, and a structure
+# has lost at least REPAIR_MISSING per-mille of its HP (GDD 10, [DESIGN]).
+const REPAIR_GOLD := 200000
+const REPAIR_MISSING := 100
 
 var m                       # the match
 var idx := 0
@@ -86,40 +91,37 @@ func decide() -> void:
 				best_x = u.x
 		if best >= d.wrath["min_targets"]:
 			m.command(idx, "wrathfall", best_x)
-	# 4. Hold the Gate under pressure, release as one wave
-	var gx: int = d.gate_x
-	var pressure := 0
+	# 4. Reactive towers (the Gate Hold layer is gone since v2.12: units always march)
 	var intruders := 0
 	for u in enemy.units:
-		if u.alive:
-			var lx: int = s.local(u.x)
-			if lx < gx + 8000:
-				pressure += 1
-			if lx < gx + 4000:
-				intruders += 1
-	var outside := 0
-	var inside := 0
-	for u in s.units:
-		if u.alive:
-			if s.local(u.x) > gx:
-				outside += 1
-			else:
-				inside += 1
-	if not s.hold and s.gate.alive and pressure >= 6 and outside * 10 < pressure * 8:
-		m.command(idx, "hold", 1)
-	elif s.hold and (inside * 10 >= pressure * 13 or t - s.hold_since >= 30000 or not s.gate.alive):
-		m.command(idx, "hold", 0)
-	# 5. Reactive towers
-	var tw_alive := 0
-	for x in s.towers:
-		if x.alive:
-			tw_alive += 1
+		if u.alive and s.local(u.x) < d.gate_x + 4000:
+			intruders += 1
 	var tw_cost: int = m.heroes.side_cost(s, "tower_cost", s.f["tower"]["cost"])
-	if intruders >= 3 and tw_alive < m.heroes.side_int(s, "tower_slots", d.tower_slots) and s.gold >= tw_cost:
+	if intruders >= 3 and s.towers_taken() < m.heroes.side_int(s, "tower_slots", d.tower_slots) and s.gold >= tw_cost:
 		m.command(idx, "tower")
 		return
-	# 6. Planned action
-	_planned(s, enemy, t)
+	# 5. Planned action, else 6. a repair
+	if not _planned(s, enemy, t):
+		_repair(s)
+
+
+## Send an idle builder to the most damaged structure (largest share of HP lost).
+func _repair(s) -> void:
+	if s.job != null or not s.jobs.is_empty() or s.gold < REPAIR_GOLD:
+		return
+	var best = null
+	var worst := REPAIR_MISSING - 1
+	var cands: Array = [s.keep, s.gate] + s.blds
+	for tw in s.towers:
+		cands.append(tw)
+	for e in cands:
+		if e.alive and e.maxhp > 0:
+			var lost: int = 1000 - e.hp * 1000 / e.maxhp
+			if lost > worst:
+				worst = lost
+				best = e
+	if best != null:
+		m.command(idx, "repair", m.key_of(s, best))
 
 
 func _boons(s, enemy) -> void:
@@ -155,7 +157,8 @@ func _boons(s, enemy) -> void:
 			m.command(idx, "boon", "healing_hymn")
 
 
-func _planned(s, enemy, t: int) -> void:
+## Returns true if it issued a command.
+func _planned(s, enemy, t: int) -> bool:
 	var d = m.d
 	var f: Dictionary = s.f
 	var b_w: int = style[0]
@@ -166,21 +169,20 @@ func _planned(s, enemy, t: int) -> void:
 	var sc_w: int = style[5]
 	var sc_t: int = style[6]
 	var eco_w: int = style[7]
-	var tiles_free: bool = s.tiles_used() < m.heroes.side_int(s, "build_tiles", d.build_tiles)
+	var sock: int = m.free_socket(s)
+	var tiles_free: bool = sock >= 0
 	var cands := []   # [score, cost, type, arg]
 	var lines: Array = f["lines"]
 	for i in lines.size():
 		var line: Dictionary = lines[i]
-		var n := 0
+		var n: int = s.count_type("barracks", i)
 		var todo := -1
-		for bi in s.barracks.size():
-			var b: Dictionary = s.barracks[bi]
-			if b["line"] == i:
-				n += 1
-				if not b["up"] and todo < 0:
-					todo = bi
+		for b in s.barracks:
+			if b["line"] == i and not b["up"]:
+				todo = b["idx"]
+				break
 		if tiles_free:
-			cands.append([b_w * w_line[i] / 1000 / (1 + n), m.heroes.side_cost(s, "t1_barracks_cost", line["cost"]), "barracks", i])
+			cands.append([b_w * w_line[i] / 1000 / (1 + n), m.heroes.side_cost(s, "t1_barracks_cost", line["cost"]), "barracks", [i, sock]])
 		if t >= up_t and t >= d.upgrade_unlock and todo >= 0:
 			cands.append([up_w * w_line[i] / 1000 * 1100 / 1000, m.heroes.side_cost(s, "upgrade_cost", line["up_cost"]), "upgrade", todo])
 	var stalled := false
@@ -189,24 +191,25 @@ func _planned(s, enemy, t: int) -> void:
 			if u.alive and enemy.local(u.x) < d.gate_x + 3000:
 				stalled = true
 				break
-	var nw: int = s.workshops.size()
+	var nw: int = s.count_type("workshop")
 	if tiles_free and nw < 2 and (t >= sg_t or (stalled and t >= 90000)):
 		var w := sg_w * (2 if stalled and nw == 0 else 1)
 		cands.append([w / (1 + nw), m.heroes.side_cost(s, "workshop_cost", f["workshop"]["cost"]), "workshop", null])
-	if tiles_free and t >= sc_t and s.sanctum == null:
+	if tiles_free and t >= sc_t and s.count_type("sanctum") == 0:
 		cands.append([sc_w, f["sanctum"]["cost"], "sanctum", null])
-	if (tiles_free or not d.mint_uses_tile) and eco_w > 0 and t >= d.mint_unlock and s.mints < m.heroes.side_int(s, "mint_max", d.mint_max):
-		cands.append([eco_w / (1 + s.mints), d.mint_cost, "mint", null])
+	var nm: int = s.count_type("mint")
+	if (tiles_free or not d.mint_uses_tile) and eco_w > 0 and t >= d.mint_unlock and nm < m.heroes.side_int(s, "mint_max", d.mint_max):
+		cands.append([eco_w / (1 + nm), d.mint_cost, "mint", null])
 	if t >= d.armory_unlock:
 		for k in d.armory_tracks:
 			var lvl: int = s.armory[k]
 			if lvl < d.armory_costs.size():
 				var w := 900 if not tiles_free else 450
 				cands.append([w / (1 + lvl), d.armory_costs[lvl], "armory", k])
-	if s.elite != null and s.elite_hall == null and t >= d.elite_unlock:
+	if s.elite != null and s.elite_slot == null and t >= d.elite_unlock:
 		cands.append([b_w * 900 / 1000, s.elite["cost"], "elite", null])
 	if cands.is_empty():
-		return
+		return false
 	for c in cands:
 		c[0] = c[0] * rng.range_int(850, 1150) / 1000
 	cands.sort_custom(func(a, b): return a[0] > b[0])
@@ -214,13 +217,13 @@ func _planned(s, enemy, t: int) -> void:
 	if s.gold < pick[1]:
 		wait += 1
 		if wait < 12:
-			return
+			return false
 		pick = []
 		for c in cands:
 			if c[1] <= s.gold:
 				pick = c
 				break
 		if pick.is_empty():
-			return
+			return false
 	wait = 0
-	m.command(idx, pick[2], pick[3])
+	return m.command(idx, pick[2], pick[3])

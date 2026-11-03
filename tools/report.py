@@ -148,6 +148,7 @@ def main():
         L += ["## Conclave rules (both sides, full table)", "",
               "| Rule | Median s | p90 s | Keep | Banner | Verdict | Faction spread | Widest pair |", "|---|---|---|---|---|---|---|---|"]
         for k, v in cr.items():
+            # Banner and Verdict endings exist only in results measured before v2.12
             e = v["ends"]
             L.append(f"| {k} | {v['median_s']:.0f} | {v['p90_s']:.0f} | {pct(e.get('keep', 0))} | {pct(e.get('banner', 0))} | "
                      f"{pct(e.get('verdict', 0))} | {v['spread'] * 100:.0f} pts | {v['widest'][0]} {pct(v['widest'][1])} |")

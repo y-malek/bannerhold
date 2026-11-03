@@ -8,6 +8,7 @@ It checks:
 - numbers in each "text" field against the numbers in the data
 - hero stats against the simulation stand-ins in balance.json
 - Conclave rule patch paths
+- the base layout: sockets inside the Keep premises, off the path and not overlapping (GDD 3.1)
 - pacing targets (XP, Renown)
 - names in the GDD hero tables
 
@@ -65,7 +66,7 @@ EFFECTS = {
     "reflect": ({"ratio"}, {"when"}),
     "attack_type": ({"atk"}, {"when"}),
     "block_big_hit": ({"scope", "threshold_pct_max_hp", "per"}, set()),
-    "banner_bonus": ({"every_n_ticks", "extra_points"}, {"scope"}),
+    "banner_favor": ({"every_n_ticks", "favor"}, {"scope"}),
 }
 ONE_OF = {
     "modifier": {"add", "mult"},
@@ -147,11 +148,11 @@ ENUMS = {
     "contract_op": {"<", "<=", "==", ">=", ">"},
 }
 CONTRACT_STATS = {
-    "towers_built": "int", "vanguard_deaths": "int", "win_reason": {"keep", "banner", "verdict"},
-    "match_time_s": "num", "banner_points": "int", "wrathfall_used": "int", "buyouts": "int",
+    "towers_built": "int", "vanguard_deaths": "int", "win_reason": {"keep"},
+    "match_time_s": "num", "banner_checks": "int", "wrathfall_used": "int", "buyouts": "int",
     "gate_lost": "int", "hero_kills": "int", "armory_levels": "int", "elite_hall_built": "int",
     "faction": "faction", "keep_hp_pct_end": "frac", "mints_built": "int", "boons_used": "int",
-    "second_mint_s": "int",
+    "second_mint_s": "int", "buildings_lost": "int", "repaired_hp": "int",
 }
 TOL = 1e-6
 
@@ -786,9 +787,10 @@ def check_contracts(D):
 def contract_limits(B):
     """(lowest, highest) value a stat can reach under these rules."""
     m = B["economy"]["mint"]
+    stop = B["match"]["sim_stop_s"]
     return {"mints_built": (0, m["max"]), "towers_built": (0, B["economy"]["tower_slots"]),
-            "match_time_s": (0, B["match"]["length_s"]), "banner_points": (0, B["match"]["banner"]["win_points"]),
-            "second_mint_s": (m["unlock_s"], B["match"]["length_s"])}
+            "match_time_s": (0, stop), "banner_checks": (0, stop // B["economy"]["tick_s"]),
+            "second_mint_s": (m["unlock_s"], stop)}
 
 
 def feasible(c, lim):
@@ -800,6 +802,41 @@ def feasible(c, lim):
         if (op in (">=", "==") and v > hi) or (op == ">" and v >= hi) or (op in ("<=", "==") and v < lo) or (op == "<" and v <= lo):
             return False
     return True
+
+
+def check_layout(D):
+    """Building positions (GDD 3.1, ART_BIBLE 10.2): inside the premises, off the path, no overlaps."""
+    B = D["balance"]
+    m, e = B["match"], B["economy"]
+    lo, hi = m["premises"]
+    bl = m["buildings"]
+    w = "balance.match.buildings"
+    boxes = [(f"sockets[{i}]", p, bl["socket_tiles"] / 2) for i, p in enumerate(bl["sockets"])]
+    boxes += [(f"mint_sockets[{i}]", p, bl["socket_tiles"] / 2) for i, p in enumerate(bl["mint_sockets"])]
+    boxes += [("shrine", bl["shrine"], bl["large_socket_tiles"] / 2), ("elite_hall", bl["elite_hall"], bl["large_socket_tiles"] / 2)]
+    for name, (x, y), h in boxes:
+        if x - h < lo - TOL or x + h > hi + TOL:
+            R.error(f"{w}.{name}", f"footprint {x - h}..{x + h} leaves the Keep premises {lo}..{hi}")
+        if abs(y) < h - TOL:
+            R.error(f"{w}.{name}", "footprint covers the path (|y| below half its size)")
+    for i, (na, (xa, ya), ha) in enumerate(boxes):
+        for nb, (xb, yb), hb in boxes[i + 1:]:
+            if abs(xa - xb) < ha + hb - TOL and abs(ya - yb) < ha + hb - TOL:
+                R.error(w, f"{na} and {nb} overlap")
+    if len(bl["sockets"]) < e["build_tiles"]:
+        R.error(f"{w}.sockets", f"{len(bl['sockets'])} sockets for {e['build_tiles']} build tiles")
+    if not e["mint"].get("uses_build_tile", True) and len(bl["mint_sockets"]) < e["mint"]["max"]:
+        R.error(f"{w}.mint_sockets", f"fewer sockets than economy.mint.max ({e['mint']['max']})")
+    for x in m["tower_x"] + [m["keep_x"], m["spawn_x"], m["builder"]["start_x"]]:
+        if not lo <= x <= hi:
+            R.error("balance.match", f"position {x} is outside the Keep premises {lo}..{hi}")
+    if m["premises"][1] != m["gate_x"]:
+        R.warn("balance.match.premises", "the premises should end at the Gate line (GDD 3.1)")
+    ot = m["overtime"]
+    if not (ot["structure_mult"] > 0 and ot["per_minute"] >= 0 and ot["start_s"] < m["sim_stop_s"]):
+        R.error("balance.match.overtime", "needs a positive multiplier and a start before sim_stop_s")
+    if bl["hp_per_gold"] <= 0 or bl["shrine_hp"] <= 0:
+        R.error(w, "building HP must be positive")
 
 
 def check_conclave(D):
@@ -975,7 +1012,7 @@ def check_balance_refs(D):
 def main():
     strict, quiet = "--strict" in sys.argv, "--quiet" in sys.argv
     D = load()
-    for step in (check_balance_refs, check_skills, check_heroes, check_items, check_contracts,
+    for step in (check_balance_refs, check_layout, check_skills, check_heroes, check_items, check_contracts,
                  check_conclave, check_career, check_gdd):
         step(D)
     lines = R.errors + R.warnings + ([] if quiet else R.infos)

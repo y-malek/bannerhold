@@ -9,9 +9,11 @@ const FX := 1000
 const DATA_DIR := "res://data/"
 const CONTENT_FILES := ["skills", "heroes", "temperaments", "relics", "edicts", "contracts", "conclave_rules", "career"]
 
-enum Kind { TROOP, SIEGE, HERO, TOWER, GATE, KEEP }
+## Structures are TOWER and above; BUILDING is every built socket that is not a tower (barracks, workshops,
+## the Sanctum, Mints, the Shrine, the Elite Hall).
+enum Kind { TROOP, SIEGE, HERO, TOWER, GATE, KEEP, BUILDING }
 const KIND_BY_NAME := {"troop": Kind.TROOP, "siege": Kind.SIEGE, "hero": Kind.HERO,
-		"tower": Kind.TOWER, "gate": Kind.GATE, "keep": Kind.KEEP}
+		"tower": Kind.TOWER, "gate": Kind.GATE, "keep": Kind.KEEP, "building": Kind.BUILDING}
 
 static var _file_cache := {}
 
@@ -26,7 +28,10 @@ var matrix: Array = []         # [atk][armor] per-mille
 var ward_k := 0
 
 # match
-var length_ms := 0
+var overtime_ms := 0           # overtime starts (structures take overtime_mult, + overtime_step per full minute)
+var overtime_mult := 0
+var overtime_step := 0
+var stop_ms := 0               # simulation safety stop (no rule; GDD 3.3 has no time win)
 var muster_ms := 0
 var lane := 0
 var mid := 0
@@ -34,6 +39,24 @@ var keep_x := 0
 var gate_x := 0
 var spawn_x := 0
 var tower_x: Array = []
+var premises_lo := 0           # Keep premises, local x (the builder stays inside)
+var premises_hi := 0
+var builder_speed := 0         # milli-tiles per second
+var build_ms := 0
+var builder_start := 0         # local x; the builder starts on the path
+var builder_reach := 0
+var repair_gold := 0           # per-mille gold per HP
+var repair_rate := 0           # milli-HP per second
+var bld_tpl: Dictionary        # building unit template (HP set per building)
+var bld_hp_per_gold := 0       # HP per gold (integer)
+var shrine_hp := 0
+var sockets: Array = []        # build tiles, [local x, y] milli-tiles
+var mint_sockets: Array = []
+var shrine_pos: Array = []
+var elite_pos: Array = []
+var socket_half := 0           # half the socket size (2 tiles) in milli-tiles
+var large_half := 0            # Shrine and Elite Hall (3 tiles)
+var bld_reach_x := 0           # the largest local x a building footprint reaches
 var siege_bell: Array = []     # [[ms, per-mille]]
 var keep_tpl: Dictionary
 var gate_tpl: Dictionary
@@ -49,10 +72,6 @@ var muster_until := 0
 var unit_cap := 0
 var final_charge: Array = []   # [{start, dmg, spawn, cap}]
 var banner_radius := 0
-var banner_points := 0
-var banner_win := 0
-var banner_structure_points := 0
-var banner_keep_margin := 0
 var banner_holder_bonus := 0
 var death_burst_max := 0
 var breach_supply := 0
@@ -62,7 +81,6 @@ var rot_heal_cut := 0
 var wrath := {}
 var favor := {}
 var boons := {}
-var horns := {}
 var stun_repeat_window := 0
 var stun_repeat_mult := 0
 var dodge_cap := 0
@@ -168,7 +186,11 @@ func _compile() -> void:
 	ward_k = fx(raw["ward_constant"])
 
 	var m: Dictionary = raw["match"]
-	length_ms = fx(m["length_s"])
+	var ot: Dictionary = m["overtime"]
+	overtime_ms = fx(ot["start_s"])
+	overtime_mult = fx(ot["structure_mult"])
+	overtime_step = fx(ot["per_minute"])
+	stop_ms = fx(m["sim_stop_s"])
 	muster_ms = fx(m["muster_s"])
 	lane = fx(m["lane_tiles"])
 	mid = lane / 2
@@ -177,6 +199,29 @@ func _compile() -> void:
 	spawn_x = fx(m["spawn_x"])
 	for v in m["tower_x"]:
 		tower_x.append(fx(v))
+	premises_lo = fx(m["premises"][0])
+	premises_hi = fx(m["premises"][1])
+	var bu: Dictionary = m["builder"]
+	builder_speed = fx(bu["speed"])
+	build_ms = fx(bu["build_s"])
+	builder_start = fx(bu["start_x"])
+	builder_reach = fx(bu["reach"])
+	var bl: Dictionary = m["buildings"]
+	bld_tpl = unit_template({"hp": 0, "armor": bl["armor"], "ward": bl["ward"], "atk": "blade", "dmg": 0, "cd": 99, "range": 0},
+			"building", "building")
+	bld_hp_per_gold = int(bl["hp_per_gold"])
+	shrine_hp = fx(bl["shrine_hp"])
+	socket_half = fx(bl["socket_tiles"]) / 2
+	large_half = fx(bl["large_socket_tiles"]) / 2
+	for p in bl["sockets"]:
+		sockets.append([fx(p[0]), fx(p[1])])
+	for p in bl["mint_sockets"]:
+		mint_sockets.append([fx(p[0]), fx(p[1])])
+	shrine_pos = [fx(bl["shrine"][0]), fx(bl["shrine"][1])]
+	elite_pos = [fx(bl["elite_hall"][0]), fx(bl["elite_hall"][1])]
+	for p in sockets + mint_sockets:
+		bld_reach_x = maxi(bld_reach_x, p[0] + socket_half)
+	bld_reach_x = maxi(bld_reach_x, maxi(shrine_pos[0], elite_pos[0]) + large_half)
 	for step in m["siege_bell"]:
 		siege_bell.append([fx(step[0]), fx(step[1])])
 	keep_tpl = unit_template(m["keep"], "keep", "keep")
@@ -197,10 +242,6 @@ func _compile() -> void:
 				"spawn": fx(st["spawn_mult"]), "cap": fx(st["cap_bonus"])})
 	var bn: Dictionary = m["banner"]
 	banner_radius = fx(bn["radius"])
-	banner_points = int(bn["points_per_tick"])
-	banner_win = int(bn["win_points"])
-	banner_structure_points = int(bn["structure_points"])
-	banner_keep_margin = fx(bn["keep_margin"])
 	banner_holder_bonus = fx(bn["holder_dmg_bonus"])
 	death_burst_max = int(m["death_burst_max_targets"])
 	breach_supply = fx(m["breach"]["supply"])
@@ -221,11 +262,6 @@ func _compile() -> void:
 		for k in spec:
 			c[k] = spec[k] if spec[k] is bool else fx(spec[k])
 		boons[b] = c
-	var hn: Dictionary = m["captains_horns"]
-	horns = {"count": int(hn["count"]), "unlock": fx(hn["unlock_s"]), "cooldown": fx(hn["shared_cooldown_s"]),
-			"retreat": {"move": fx(hn["horns"]["retreat_horn"]["move_speed_add"]), "duration": fx(hn["horns"]["retreat_horn"]["duration_s"])},
-			"charge": {"atk_speed": fx(hn["horns"]["charge_horn"]["attack_speed_add"]), "duration": fx(hn["horns"]["charge_horn"]["duration_s"])},
-			"focus": {"duration": fx(hn["horns"]["focus_horn"]["duration_s"])}}
 	stun_repeat_window = fx(m["stun_repeat"]["window_s"])
 	stun_repeat_mult = fx(m["stun_repeat"]["duration_mult"])
 	dodge_cap = fx(m["dodge_cap"])
@@ -253,6 +289,8 @@ func _compile() -> void:
 	mint_taxed = bool(e["mint"].get("taxed", true))
 	elite_unlock = fx(e["elite_hall"]["unlock_s"])
 	upgrade_unlock = fx(e.get("upgrade_unlock_s", 0))
+	repair_gold = fx(e["repair"]["gold_per_hp"])
+	repair_rate = fx(e["repair"]["max_hp_per_s"])
 
 	var h: Dictionary = raw["heroes"]
 	hero_unlock = fx(h["unlock_s"])

@@ -1,6 +1,6 @@
 # Bannerhold deterministic core
 
-The match simulation. It is plain GDScript (RefCounted objects, no nodes), so it runs the same in the game, in headless batch runs, and in tests. Rendering and UI (`view/`, not started) will read its state and never change it.
+The match simulation, with the GDD v2.12 (Castle Fight) rules. It is plain GDScript (RefCounted objects, no nodes), so it runs the same in the game, in headless batch runs, and in tests. Rendering and UI (`view/`, not started) will read its state and never change it.
 
 ## Rules (GDD section 11)
 
@@ -17,9 +17,9 @@ The match simulation. It is plain GDScript (RefCounted objects, no nodes), so it
 |---|---|
 | `defs.gd` | Loads `data/*.json`, applies Conclave rule patches, compiles `balance.json` to fixed point |
 | `rng.gd` | Gameplay random generator |
-| `unit.gd` | One unit, hero, tower, Gate or Keep (plain data) |
-| `side.gd` | One side: economy, buildings, units, heroes, stats for contracts |
-| `match.gd` | Match flow, commands, economy, spawning, combat, Banner, Breach, Verdict, checksums, arena mode |
+| `unit.gd` | One unit, hero, tower, Gate, Keep or building (plain data) |
+| `side.gd` | One side: economy, sockets and buildings, the builder, units, heroes, stats for contracts |
+| `match.gd` | Match flow, commands, the builder, buildings, economy, spawning, combat and targeting, Banner, Breach, overtime, checksums, arena mode |
 | `architect_ai.gd` | Opponent AI (GDD section 10); issues commands |
 | `heroes.gd` | Edicts, hero deployment, skill/effect runtime, temperaments, relics, retreat |
 | `hero_state.gd` | Builds one hero from `heroes.json`, `skills.json`, `temperaments.json`, `relics.json` |
@@ -42,21 +42,30 @@ Rules that exist only in full mode [DESIGN]:
 - **Damage over time** from the same source and kind refreshes instead of stacking. So does a **mark** from the same hero and skill.
 - **Healers keep heal reach:** a healing hero engages only within its heal range, so the front line stays in reach.
 
+## The v2.12 match rules (GDD 3.1–3.8)
+
+- **Victory:** only a destroyed Keep. From `match.overtime.start_s` (10:00) structures take ×2.5 damage, +0.5 at each full minute after. `match.sim_stop_s` (30:00) is a safety stop for the simulation (`reason` `"stopped"`, winner −1); it is not a rule.
+- **The builder:** one per side, not a unit (it is in `SideState`, not in `units`): untargetable, cannot attack. It starts on the path at `builder.start_x` and never leaves the premises (local x `premises[0]` to `premises[1]`). Jobs run one at a time, oldest first: walk (octile path, `builder.speed`) until within `builder.reach` of the footprint, then build for `build_s`, or repair (`economy.repair`) until full HP, out of gold or destroyed.
+- **Buildings:** a build command pays at once and reserves the socket (a site: no HP, income or spawns). The finished building is a `BUILDING` unit (towers stay `TOWER`) at its socket: x along the lane, y off the path, `half` its footprint. HP = gold invested × `hp_per_gold` (an upgrade adds its price); the Shrine has `shrine_hp`. A barracks' first spawn comes half an interval after it is finished (timers still wait for the Muster). A destroyed building stops spawning and paying and frees its socket.
+- **Targeting:** units fight units first (along the lane, as before), then the nearest enemy structure in reach; reach to a building is the octile distance to its footprint. Siege takes a structure first. Inside the enemy premises (past the enemy Gate line) a unit with nothing in reach walks to the nearer of the nearest enemy unit and the nearest structure, leaving the path for a building (siege: always the structure). Inside either premises an enemy unit behind a unit turns it back. Elsewhere units march along the path. `y` matters only for reaching buildings: unit-to-unit distances, skills, auras, towers and the Keep still measure along the lane.
+- **Banner:** every 5 s, the holder gets Favor and +15% damage and its `banner_checks` stat counts up; no points.
+
 ## Commands
 
 | Type | Argument | Notes |
 |---|---|---|
-| `barracks` | line index | Build a Tier 1 barracks |
-| `upgrade` | barracks index | Tier 2 upgrade or Goldbanner Contract |
-| `workshop`, `sanctum`, `mint`, `elite`, `tower` | – | Build |
+| `barracks` | line, or `[line, socket]` | Order a Tier 1 barracks (first free build tile if no socket is given) |
+| `upgrade` | socket | Tier 2 upgrade or Goldbanner Contract on a finished barracks (no builder needed) |
+| `workshop`, `sanctum`, `mint`, `tower` | – or socket / slot | Order the building (Mints use the Mint sockets unless `economy.mint.uses_build_tile`) |
+| `elite`, `shrine` | – | Order the Elite Hall (its own socket) or the Shrine (100 Favor, paid at the order) |
+| `repair` | structure key | `keep`, `gate`, `tower:<slot>`, `socket:<i>`, `mint:<i>`, `shrine`, `elite` |
+| `move` | `[x, y]` local milli-tiles | Walk the builder there (clamped to the premises) |
 | `armory` | track | Buy the next Armory level |
 | `buyout` | hero slot | Return a fallen hero now |
-| `shrine` | – | Raise the Shrine (100 Favor) |
 | `boon` | name | Crowd Boon |
 | `wrathfall` | x (milli-tiles) | Once per match |
-| `hold` | 1 or 0 | Hold or release the Gate |
 
-Not built yet: Captain's Horns, Repair, Sell, Sync, priority rules.
+Build, repair and move orders join the builder's queue; there is no unqueued (replace) order or cancel yet. Not built yet: Sell, Sync. Removed in v2.12: `hold` (Gate Hold), Captain's Horns, priority rules.
 
 ## Running
 

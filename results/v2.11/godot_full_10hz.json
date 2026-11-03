@@ -1,0 +1,48 @@
+{
+  "matches": 1000,
+  "duration_median_s": 445.0,
+  "duration_p10_s": 353.69999999999993,
+  "duration_p90_s": 502.8999999999999,
+  "end_reasons": {
+    "banner": 0.056,
+    "keep": 0.944
+  },
+  "mirror_side0_winrate": 0.482,
+  "pairs": {
+    "sunmarch vs marrowkin": {
+      "winrate_first": 0.47,
+      "median_s": 468.95
+    },
+    "sunmarch vs goldbanner": {
+      "winrate_first": 0.4,
+      "median_s": 460.75
+    },
+    "sunmarch vs brimhorn": {
+      "winrate_first": 0.5,
+      "median_s": 443.0
+    },
+    "marrowkin vs goldbanner": {
+      "winrate_first": 0.55,
+      "median_s": 451.9
+    },
+    "marrowkin vs brimhorn": {
+      "winrate_first": 0.53,
+      "median_s": 453.4
+    },
+    "goldbanner vs brimhorn": {
+      "winrate_first": 0.61,
+      "median_s": 429.85
+    }
+  },
+  "overall": {
+    "sunmarch": 0.457,
+    "marrowkin": 0.537,
+    "goldbanner": 0.553,
+    "brimhorn": 0.453
+  },
+  "style_winrate": {
+    "greed": 0.54,
+    "balanced": 0.43,
+    "rush": 0.525
+  }
+}

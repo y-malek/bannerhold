@@ -1,6 +1,6 @@
 {
-  "version": "0.1.1",
-  "notes": "Each season the Conclave applies 2 rules. Each rule patches balance.json values for that season only. Simulate a rule before you ship it. v0.1.1 (GDD v2.6): Brittle Gates (Gates -20% HP) replaces Brittle Keeps, which changed no match.",
+  "version": "0.2.0",
+  "notes": "Each season the Conclave applies 2 rules. Each rule patches balance.json values for that season only. Simulate a rule before you ship it. v0.1.1 (GDD v2.6): Brittle Gates (Gates -20% HP) replaces Brittle Keeps, which changed no match. v0.2.0 (GDD v2.12): Early Overtime (overtime at 9:00) replaces Short Banner, whose Banner win is gone.",
   "rules_per_season": 2,
   "rules": {
     "tower_tithe": {
@@ -93,15 +93,15 @@
       ],
       "text": "Base income +20%."
     },
-    "short_banner": {
-      "name": "Short Banner",
+    "early_overtime": {
+      "name": "Early Overtime",
       "patches": [
         {
-          "path": "match.banner.win_points",
-          "add": -20
+          "path": "match.overtime.start_s",
+          "add": -60
         }
       ],
-      "text": "The Banner wins at 80 points."
+      "text": "Overtime starts at 9:00."
     },
     "wide_lane": {
       "name": "Wide Lane",

@@ -4,9 +4,9 @@
 **Date:** 2026-11-01
 **Owner:** Youssef
 **Build team:** Claude Code with Godot MCP (code) and PixelLab MCP (art)
-**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10); v2.11 alpha scope, price, palette credit and the effects layer (0.11); v2.12 Castle Fight match rules with a builder, desktop only, 48 px art detail, price $9.50 (0.12; the core does not have the new rules yet)
+**Status:** Deterministic Godot core built (milestone 2); balance re-tuned on it; content tested in simulation; v2.5 fix batch applied and re-tested; v2.6 open balance issues worked through (0.6); v2.7 economy-first play fixed (0.7); v2.8 Gravecutter kit change (0.8); v2.9 art spec from the Art Bible (0.9); v2.10 master palette guildhall-256 (0.10); v2.11 alpha scope, price, palette credit and the effects layer (0.11); v2.12 Castle Fight match rules with a builder, desktop only, 48 px art detail, price $9.50 (0.12); the core plays the v2.12 rules (`balance.json` v0.5.0, 0.12) and section 15 is re-measured on them
 
-**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.4.2 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
+**Single source of truth for numbers:** the files in `data/` (`balance.json` v0.5.0 for match numbers, plus 8 content files; see `data/README.md`). The tables in this document copy those files. If they disagree, the data file wins.
 **Check:** `python3 tools/validate_data.py` checks the data files and the hero tables in section 8.
 **Simulation:** the Godot core (`core/`, see `core/README.md`) is the reference. `sim/` is the first Python model; it is kept for history (section 15.0).
 
@@ -175,7 +175,7 @@ Decisions (Youssef): #1-#3. Youssef left Art Bible Appendix B #16 and #18 to Cla
 
 ### 0.12 Changes in v2.12 (Castle Fight rules, desktop, art detail)
 
-Decisions (Youssef, 2026-11-01): #1-#8. Where a decision left a detail open, the GDD sets a default and lists it in section 17 (#6-#10). **The Godot core and `data/` do not have these rules yet:** they still play v2.11 (Banner win, Verdict, Gate Hold, barracks that troops ignore, no builder). The balance results in section 15 were measured on those rules and must be measured again once the core plays v2.12.
+Decisions (Youssef, 2026-11-01): #1-#8. Where a decision left a detail open, the GDD sets a default and lists it in section 17 (#6-#11). **The Godot core and `data/` play these rules since `balance.json` v0.5.0** (table below); section 15 reports the match lengths, faction rates, rhythm and contracts measured on them.
 
 | # | Change | Why |
 |---|---|---|
@@ -187,6 +187,21 @@ Decisions (Youssef, 2026-11-01): #1-#8. Where a decision left a detail open, the
 | 6 | **Art detail: 48 px minimum, 256 px maximum.** Units and buildings are drawn on canvases from 48 px (the smallest troop) to at most 256 px (the largest asset, the Keep, is 192). This is detail per pixel, not a zoom: the camera still shows 40 lane tiles and every entity keeps its size in tiles; each is drawn at 24 px per tile instead of 16 (2.25× the pixels). The logical view becomes 960×540: ×2 on 1080p, ×4 on 4K (12.2, 13.2; Art Bible v1.4) | Owner decision. With the Deck dropped, 960×540 scales by a whole number on the main desktop screens; PixelLab generations for the whole game rise about 5 % (4,092 → 4,308 before retries; `tools/art/estimate_pixellab.py`) |
 | 7 | **Price: $9.50, $5.70 at launch** (exactly Steam's 40 % launch-discount cap). Closes 17 #1 | Owner decision |
 | 8 | **Budget scope:** the budget covers the art and the game only (`docs/BUDGET.md`); audio is not budgeted for now (14.3) | Owner decision |
+
+**In the core and the data (`balance.json` v0.5.0, 2026-11-03; proposed by Claude, for Youssef's approval).** Each number is the section 17 default or a new detail the rules needed; none was tuned. Evidence: 15.1–15.3 and 15.4 #16.
+
+| # | Change in the data | Evidence |
+|---|---|---|
+| a | **Builder** (`match.builder`): 4 tiles/s, builds for 5 s, starts on the path at tile 3.5 beside the Keep, reaches a footprint from 0.5 tiles; stays in the premises, tiles −6 to 10 (`match.premises`). Repair uses the existing `economy.repair` (1 gold per 20 HP, 50 HP/s). The AI repairs when its builder is idle, it has 200 gold or more, and a structure has lost 10% of its HP or more (10) | Core tests: walk + 5 s to a barracks, one job at a time, the premises limit, 50 HP/s for 1 gold per 20 HP. **The one-at-a-time 5 s build is what moved faction balance** (15.4 #16) |
+| b | **Building positions** (`match.buildings`): the 14 build tiles, 2 Mint sockets, the Shrine and the Elite Hall at the cells of `docs/art/ART_BIBLE.md` 10.2, as [x, distance from the path]; build tiles listed safest first (nearest the Keep), plus the 2 empty cells as spares for Open Field's extra tile | The validator checks every footprint is in the premises, off the path, and overlaps none |
+| c | **Building HP and armor** (17 #9): Fortified, Ward 20 (as towers), 10 HP per gold invested (towers average 10.7); an upgrade adds its price; the Shrine 2,000 HP | At 5 / 10 / 15 HP per gold the median match is 6:48 / 7:09 / 7:24 and no winner changes on the same seeds (15.1) |
+| d | **Targeting:** units fight units first, then the nearest enemy structure within reach of its footprint; inside the enemy premises they walk to the nearer of the nearest enemy unit and building, leaving the path (siege: the structure); inside either premises an enemy unit behind them turns them back (defenders now turn on intruders) | Core tests: a troop leaves the path to hit a barracks; siege hits a building before the unit beside it |
+| e | **Victory and overtime** (`match.overtime`, 17 #7): the Keep only; ×2.5 structure damage from 10:00, +0.5 per full minute. `match.sim_stop_s` 30:00 is a simulation safety stop, not a rule. Removed: `length_s`, the Banner win and points (`banner.points_per_tick`, `win_points`, `structure_points`, `keep_margin`), the Verdict, Gate Hold, `captains_horns` | 100% of 5,000 measured matches ended with a Keep destroyed; 0–0.2% reached overtime; none reached the stop (15.1) |
+| f | **High Banner** (`edicts.json` v0.3.0): +1 Favor every 3rd Banner check held. **Banner Bearer** (`contracts.json` v0.3.0): hold the Banner for 60 checks (17 #10) | Banner Bearer is met in 10.6% of matches (60 points: 41.3%) (15.2) |
+| g | **Early Overtime** replaces the Conclave rule Short Banner: overtime starts at 9:00 (`conclave_rules.json` v0.2.0; 17 #11) | Not measured |
+| h | Smaller rule details: a destroyed tower stops paying its income (it kept paying before); a building pays and spawns from when it is finished, a barracks' first spawn half an interval later; the 2nd-Mint time (`second_mint_s`) is when both Mints stand | Core tests |
+
+**Open after v0.5.0:** faction balance (Marrowkin 31.9%, Sunmarch 61.2%, Brimhorn 60.4%; 15.4 #16) needs a re-tune whose lever is the owner's choice; the content tests (15.5, 15.6), the Elites at the reference settings and the Conclave rules are still on v2.11 results. Siege Breaker and Gate Crusher still name only the Gate, towers and the Keep (`target_kind`), so they do nothing against the new buildings. `career.json` rival personalities keep a `hold` bias that no code reads now that Gate Hold is gone.
 
 ---
 
@@ -200,7 +215,7 @@ Decisions (Youssef, 2026-11-01): #1-#8. Where a decision left a detail open, the
 - when to pay gold to bring a fallen hero back,
 - which heroes to train across seasons.
 
-Everything else fights on its own. You win only by overwhelming the enemy and destroying their Keep. Most matches end in 5½ to 8 minutes; from 10:00, overtime pushes every match to a Keep kill.
+Everything else fights on its own. You win only by overwhelming the enemy and destroying their Keep. Most matches end in 5½ to 8½ minutes; from 10:00, overtime pushes every match to a Keep kill.
 
 ### 1.2 Premise
 
@@ -217,7 +232,7 @@ In the realm of **Valewyn**, the Twelve Sovereign Houses outlawed open war. They
 |---|---|---|
 | **Build, don't command** | All agency is in building, economy, composition and roster choices. The builder is the only unit you control; no unit piloting. | A player can explain a win in terms of decisions. |
 | **Break the Keep** | Destroying the enemy Keep is the only way to win (v2.12). | Every match ends with a Keep destroyed. |
-| **Ten-minute sieges** | Most matches end at 5½–8 minutes; from 10:00, overtime raises structure damage until a Keep falls. | Median 7:10; 90% end by 8:09 [SIM] (v2.11 rules; to re-measure on v2.12). |
+| **Ten-minute sieges** | Most matches end at 5½–8½ minutes; from 10:00, overtime raises structure damage until a Keep falls. | Median 7:10; 90% end by 8:19; every match a Keep kill [SIM] (v2.12 rules, 15.1). |
 | **A guild that remembers** | Heroes level, scar, retire, and hold grudges across seasons. | Players name their heroes and remember their stories. |
 | **Read and counter** | Armor types and factions counter each other. Scouting shows what is coming. | The strongest pairing is 70/30 [SIM]. |
 
@@ -275,7 +290,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 - **Keep premises** (v2.12): each base, from 6 tiles behind the Keep (tile −6) to its Gate line (tile 10), with the build plots above and below the path. The builder stays inside its own premises (3.7).
 - **Every structure can be destroyed** (v2.12) [DESIGN]: barracks, workshops, the Sanctum, Mints, the Shrine, the Elite Hall and towers, as well as the Gate and the Keep. Any unit attacks them. Units fight enemy units first; with no enemy unit in reach they attack the nearest enemy structure in reach, and inside the enemy premises they leave the path to reach a building. Siege units target structures first. Was: troops ignored barracks; only siege and Raze heroes targeted them.
 - **On screen** (v2.9; v2.12 detail): 1 tile = 24 px; the path is 4 tiles deep. The view draws 6 more tiles of base behind the Keep (tiles −6 to 0) for the Shrine and Elite Hall sockets (layout: `docs/art/ART_BIBLE.md` 10.2, sheet 09).
-- **Building positions** [DESIGN]: since units now attack buildings, each build socket, Mint socket, the Shrine and the Elite Hall get a simulation position (the socket's tile column and its distance from the path). Until the core has them, only the Keep, towers, spawn point and Gate have positions (`balance.json` match).
+- **Building positions** [SIM]: each build socket, Mint socket, the Shrine and the Elite Hall has a simulation position: the socket's tile column and its distance from the path (`balance.json` `match.buildings`, the layout of `docs/art/ART_BIBLE.md` 10.2). A unit reaches a building when the building's footprint is within its range. Units leave the path only to reach buildings; between units, distances are still measured along the lane (15.4 #8).
 
 ### 3.2 Match timeline
 
@@ -292,7 +307,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 | 8:00 | **Siege Bell II** (×1.6). **Muster Bell** ends. Breach needs 9 Supply. | [SIM] |
 | 8:45 | **Final Charge II:** +50% damage, +50% spawn speed, cap +30. | [SIM] |
 | 9:00 | **Siege Bell III** (×2.0). | [SIM] |
-| 10:00 | **Overtime** (v2.12; was the Verdict): structures take ×2.5 damage, and +0.5 more every minute after (×3.0 at 11:00, ×3.5 at 12:00) until a Keep falls. | [DESIGN] |
+| 10:00 | **Overtime** (v2.12; was the Verdict): structures take ×2.5 damage, and +0.5 more every minute after (×3.0 at 11:00, ×3.5 at 12:00) until a Keep falls. | [SIM] (reached in 0–0.2% of matches, 15.1) |
 
 **Why the late phases exist:**
 - The early game allows comebacks through the Gate, Home Ground, and the Muster Bell.
@@ -303,7 +318,7 @@ The lane is 60 tiles long. Each side owns 10 tiles of base. The layout is mirror
 
 **One condition (v2.12): destroy the enemy Keep.** Nothing else ends a match: no points win, no time win, no draw. Overtime (3.2) makes sure a Keep falls.
 
-**Removed in v2.12:** the Banner win (100 Banner Points, 4.9% of sim matches on the Godot core) and the Verdict at 10:00 (the higher Keep, then more Banner Points, then a draw; 0%). Keep kills already ended 95.1% of v2.11 matches (15.0, 15.4 #2). The core still plays the v2.11 conditions until it is updated (0.12).
+**Removed in v2.12:** the Banner win (100 Banner Points, 4.9% of sim matches on the Godot core) and the Verdict at 10:00 (the higher Keep, then more Banner Points, then a draw; 0%). Keep kills already ended 95.1% of v2.11 matches (15.0, 15.4 #2). In the core every match now ends with a Keep destroyed (15.1). The simulation has a safety stop at 30:00 that is not a rule; no reference match reached it.
 
 ### 3.4 Breach
 
@@ -345,7 +360,7 @@ The HUD shows who holds the Banner at all times.
 |---|---|---|
 | **Where** | It starts beside its Keep and never leaves its Keep premises (3.1): it cannot pass its own Gate line, even when the Gate is down. | [DESIGN] |
 | **Moving** | Right-click to move. Speed 4 tiles/s, so it crosses its base in about 4 s. It walks the path and the build plots. | [DESIGN] |
-| **Safe** | It cannot attack, and enemy units and effects cannot target it. | [DESIGN] (17 #6) |
+| **Safe** | It cannot attack, and enemy units and effects cannot target it. | [SIM] (17 #6) |
 | **One job at a time** | It builds or repairs one structure at a time; orders can be queued (Shift). | [DESIGN] |
 
 | Action | Rule | Source |
@@ -365,7 +380,7 @@ The HUD shows who holds the Banner at all times.
 ### 3.8 Barracks, spawns, and the Elite Hall
 
 - **Spawn intervals:** each barracks spawns its unit on a fixed interval: 16–22 s for troops, 24–30 s for Elites, 30–32 s for siege. Spawned units march at once and act on their own (v2.12).
-- **A destroyed building** (v2.12) stops spawning and paying its income; its socket can be built again. Barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall get HP and an armor type in `balance.json` when the core gets the v2.12 rules [DESIGN] (17 #9).
+- **A destroyed building** (v2.12) stops spawning and paying its income; its socket can be built again. Barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall are Fortified (Ward 20) with 10 HP per gold invested (an upgrade adds its price; the Shrine 2,000 HP) (`balance.json` `match.buildings`) [SIM] (17 #9). A building pays income and spawns from the moment the builder finishes it.
 - **Muster Bell:** when 4 or more enemy units stand within 8 tiles outside your Gate, your barracks spawn 25% faster. It ends at 8:00 [SIM].
 - **Build limits:**
   - 14 build tiles hold barracks, Siege Workshops (max 2) and the Sanctum (max 1).
@@ -473,7 +488,7 @@ Unlocks at 3:00. Each track has 3 levels, which cost 250, 450, and 700 gold.
 
 **Favor → Renown:** after the match, every 12 Favor **earned** gives 1 **Renown** (rounded down). Favor counts whether you spent it or not, so a Crowd Boon costs no Renown.
 
-- **Sim data:** a side earns 282 Favor per match on average (winners 376, losers 189; 3,000 matches, Godot core, `balance.json` v0.4.2) [SIM]. That is about 23 Renown per match from Favor. The Python model gave 305.
+- **Sim data:** a side earns 236 Favor per match on average (winners 328, losers 143; 3,000 matches, Godot core, `balance.json` v0.5.0, the v2.12 rules; v0.4.2: 282) [SIM]. That is about 23 Renown per match from Favor. The Python model gave 305.
 - **Why not 1:1 for unspent Favor (v2.2):** it paid players to skip Boons, and it reached 200 Renown in 2–3 matches.
 
 ---
@@ -927,7 +942,7 @@ Before a match, each side drafts 1 of 3 random Edicts. Each aims for a net value
 | **Moon Shield** | Heroes block one hit over 15% max HP per life | Heroes −2% damage |
 | **Stone Gate** | Gate +25% HP | Towers +20% cost |
 | **Open Field** | +1 build tile | No towers |
-| **High Banner** | +1 extra Banner Point every 3rd held tick (v2.12: Banner Points are removed, so this needs a new effect; 17 #10) | Breach needs +2 Supply |
+| **High Banner** | +1 extra Favor every 3rd Banner check held (v2.12; was +1 Banner Point; 17 #10) | Breach needs +2 Supply |
 | **Crowd Darling** | Favor gain +30% | Wrathfall unlocks at 3:30 |
 
 ### 8.10 Legends (named heroes) [DESIGN]
@@ -1056,7 +1071,9 @@ All four factions and their base units are open from the start. Progression unlo
 | **Planned build** | Utility scores per action: barracks per line, upgrades after a style time, siege (double weight when stalled at the enemy Gate), Sanctum, Mint, Armory, Elite Hall. Save for the top action; after 12 s, take the best affordable one. |
 | **Style** | Rush (upgrades from 1:40, siege from 2:20, no Mints), balanced (Sanctum from 1:40, upgrades from 2:30, siege from 3:00, some Mints) or economy-first (Mints first from 2:30, upgrades from 1:40; v2.7, 15.4 #5), plus ±30% random line weights per match |
 
-**Removed in v2.12:** the Gate Hold layer (hold when 6 or more enemies were within 8 tiles of the Gate; the core still has it until it is updated).
+**Removed in v2.12:** the Gate Hold layer (hold when 6 or more enemies were within 8 tiles of the Gate).
+
+**Repairs** (core, [DESIGN]): when the builder has nothing queued, the AI has 200 gold or more and a structure has lost 10% of its HP or more, it repairs the structure that has lost the largest share. It fills build tiles safest first (`balance.json` socket order: the column nearest the Keep first).
 
 **Difficulty levers:**
 - decision interval (2 s → 0.5 s)
@@ -1100,7 +1117,9 @@ All six rules are built into `core/` and tested by `tests/run_tests.gd` (30 test
 - No Godot physics, nodes or signals in the core.
 - A checksum every simulated second. A replay with the AI off gives the same checksum at every second, in stand-in and full hero modes.
 
-Not built yet: Repair, Sell, Sync, rendering, input. **v2.12 rules not built yet:** the builder unit (movement, build and repair orders, the premises limit), positions, HP and targeting for every building, the Keep as the only victory condition, overtime, and removing the Banner win, the Verdict and Gate Hold. Captain's Horns and the priority rules were never built and are now removed.
+**v2.12 rules built** (`balance.json` v0.5.0; 52 tests): the builder (movement, build, repair and move orders as logged commands, the queue, the premises limit), positions, HP and targeting for every building, the Keep as the only victory condition, overtime, and the Banner win, the Verdict and Gate Hold removed. The builder's state is in the checksum, and replays with the AI off still match every second. Captain's Horns and the priority rules were never built and are now removed.
+
+Not built yet: Sell, Sync, unqueued (replace) build orders and cancelling a queued order, rendering, input.
 
 ---
 
@@ -1354,7 +1373,7 @@ bannerhold/
 - **Reference:** the Godot core (`core/`) in full hero mode. Each faction fields its default heroes at level 10 (signature, passive and Rank 2; no pool picks, no relics; Steady temperament). AI vs AI, fixed seeds, sides alternate.
 - **Tick rate:** sweeps run at 10 Hz; the reference results run at 20 Hz, the game's rate. The two agree within sampling noise (15.0).
 - **Not modeled yet:** lane width and flanking paths, Repair, Sync, selling.
-- **Rules measured (v2.12 note):** every result in this section was measured on the v2.11 rules: Banner win and Verdict, Gate Hold, troops that ignore barracks, no builder. The v2.12 rules (0.12) change the economy (buildings can be destroyed and rebuilt), the endings (Keep only, overtime) and the defence (no Gate Hold). The faction rates, match lengths and content tests must be measured again once the core plays v2.12.
+- **Rules measured (v2.12):** the match lengths (15.1), the faction rates (15.2), the match rhythm (15.3), the contracts and the Favor pace were measured again on the v2.12 rules (`balance.json` v0.5.0: the builder, destructible buildings, Keep-only victory, overtime, no Gate Hold); their v2.11 results are kept in the columns marked v0.4.2 and in `results/v2.11/`. Everything else in this section (15.0, 15.4 except #16, the content tests in 15.5 and 15.6, the Elites at the reference settings) is still on the v2.11 rules and must be measured again.
 - **Result files:** `results/` (summaries) and `results/TEST_REPORT.md` (every content test). `sim/results*.json` are the old Python results.
 
 **Sampling error:** ±1.6 points for an overall faction rate (1,000 matches), ±5 points for one pairing (100 matches), ±2.9 points for one pairing or one content test (300 matches), ±2.2 points for one pairing at 500 matches. From v0.4.1 the reference baseline runs 300 matches per pairing (`tools/experiments.py baseline --tick 50 --runs 300`): at 100, a perfectly even pairing still lands outside 40–60 one time in 20.
@@ -1393,40 +1412,47 @@ The first four columns use the 3 simulation stand-in heroes and the old target r
 
 ### 15.1 Match length and endings
 
-| Measure | Base (20 Hz, v0.4.2) | Base (20 Hz, v0.4.1) | Base (20 Hz, v2.5) | With Elites (10 Hz, v0.4.2) | Same seeds, no Elites (10 Hz, v0.4.2) |
-|---|---|---|---|---|---|
-| Median length | 7:22 | 7:13 | 7:10 | 7:32 | 7:25 |
-| 10th / 90th percentile | 5:49 / 8:16 | 5:35 / 8:12 | 5:28 / 8:09 | 5:50 / 8:22 | 5:53 / 8:22 |
-| **Keep destroyed** | 93.3% | 93.1% | 95.2% | 91.8% | 94.4% |
-| Banner (100 points) | 6.7% | 6.9% | 4.8% | 8.2% | 5.6% |
-| Verdict | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Draw | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Measure | **Base (20 Hz, v2.12)** | With Elites (10 Hz, v2.12) | Same seeds, no Elites (10 Hz, v2.12) | Base (20 Hz, v0.4.2) | Base (20 Hz, v0.4.1) | Base (20 Hz, v2.5) | With Elites (10 Hz, v0.4.2) | Same seeds, no Elites (10 Hz, v0.4.2) |
+|---|---|---|---|---|---|---|---|---|
+| Median length | **7:10** | 7:14 | 7:19 | 7:22 | 7:13 | 7:10 | 7:32 | 7:25 |
+| 10th / 90th percentile | **5:21 / 8:19** | 5:40 / 8:32 | 5:41 / 8:29 | 5:49 / 8:16 | 5:35 / 8:12 | 5:28 / 8:09 | 5:50 / 8:22 | 5:53 / 8:22 |
+| **Keep destroyed** | **100%** | 100% | 100% | 93.3% | 93.1% | 95.2% | 91.8% | 94.4% |
+| Reached overtime (10:00) | **0.0%** | 0.1% | 0.2% | – | – | – | – | – |
+| Buildings lost by the loser (mean) | **7.4** | 7.7 | 7.9 | – | – | – | – | – |
+| Banner (100 points; removed in v2.12) | – | – | – | 6.7% | 6.9% | 4.8% | 8.2% | 5.6% |
+| Verdict, draw (removed in v2.12) | – | – | – | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+
+**v2.12 (`balance.json` v0.5.0):** every match ends with a Keep destroyed, as 3.3 wants; none reached the 30:00 safety stop, and only 1 match in 500–1,000 reached overtime, so overtime is a backstop, not a phase (17 #7). The median is 12 s shorter than v2.11 and the spread wider (10th percentile 5:21, was 5:49): the side that breaks the Gate first now also tears down the buildings that pay and spawn for the loser (7.4 of them in a typical loss), so leads snowball (see the contracts below and 15.4 #16). Building HP sets the length but no winner: at 5 / 10 / 15 HP per gold the median is 6:48 / 7:09 / 7:24 on the same seeds (10 Hz, 500 matches each) and not one winner changes (`results/experiments/v212_rules.json`).
 
 The Elites table was last run on v2.4 (7:18, 5:35 / 8:13, Keep 95.0%). On the same seeds, Elites add about 7 s and 2.6 points of Banner wins.
 
 ### 15.2 Faction win rates
 
+**v2.12 rules (`balance.json` v0.5.0, 15.4 #16): faction balance broke.** The reference baseline (seeds from 90001, 3,000 matches, 20 Hz) gives Sunmarch 61.2% and Brimhorn 60.4%, Marrowkin 31.9%; 4 of 6 pairings are outside 40–60 and Marrowkin vs Brimhorn is 23/77. The 10 Hz table (seeds from 1001) agrees: 61.0 / 39.0 / 43.7 / 56.3% (with Elites 65.3 / 37.7 / 40.0 / 57.0%). No faction data changed; the cause is the builder (15.4 #16). Re-tuning the factions on the v2.12 core is the next balance step and needs the owner's choice of lever.
+
 **Economy fix (`balance.json` v0.4.2, 15.4 #5).** The Mint, AI and Contract changes touch every match, so the table was re-run. Both v0.4.2 columns use seeds that chose nothing: the reference baseline (300 matches per pairing, seeds from 90001) and a separate check (500 per pairing, seeds from 940001). Every faction is between 48% and 52%, every pairing between 45% and 55%.
 
 **Matchup fixes (`balance.json` v0.4.1, 7.7).** In v2.5, 4 of 6 pairings were outside 40–60. After the unit changes in 7.7, all 6 pairings were between 43% and 57% and every faction between 47% and 53%, on the reference baseline and on a separate check (500 per pairing, seeds from 900001).
 
-| Faction | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline | v0.4.1 new seeds | v2.5 | With Elites (10 Hz, v0.4.2) |
-|---|---|---|---|---|---|---|
-| Sunmarch | 51.4% | 49.5% | 47.0% | 49.7% | 47.7% | 40.3% |
-| Marrowkin | 48.0% | 51.1% | 48.6% | 47.8% | 57.0% | 55.7% |
-| Goldbanner Company | 48.4% | 50.9% | 52.8% | 50.5% | 49.3% | 53.0% |
-| Brimhorn Clans | 52.1% | 48.5% | 51.7% | 51.9% | 46.0% | 51.0% |
+| Faction | **v2.12 baseline** | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline | v0.4.1 new seeds | v2.5 | With Elites (10 Hz, v0.4.2) |
+|---|---|---|---|---|---|---|---|
+| Sunmarch | **61.2%** | 51.4% | 49.5% | 47.0% | 49.7% | 47.7% | 40.3% |
+| Marrowkin | **31.9%** | 48.0% | 51.1% | 48.6% | 47.8% | 57.0% | 55.7% |
+| Goldbanner Company | **46.4%** | 48.4% | 50.9% | 52.8% | 50.5% | 49.3% | 53.0% |
+| Brimhorn Clans | **60.4%** | 52.1% | 48.5% | 51.7% | 51.9% | 46.0% | 51.0% |
 
-| Pairing (first faction wins) | v0.4.2 baseline (300) | v0.4.2 new seeds (500) | v0.4.1 baseline (300) | v0.4.1 new seeds (500) | v2.5 (100) | With Elites (10 Hz, v0.4.2, 100) |
-|---|---|---|---|---|---|---|
-| Sunmarch vs Marrowkin | 54.0% | 46.8% | 52.7% | 56.6% | 38.0% | 43.0% |
-| Sunmarch vs Goldbanner | 53.0% | 51.6% | 45.0% | 47.8% | 39.0% | 35.0% |
-| Sunmarch vs Brimhorn | 47.3% | 50.0% | 43.3% | 44.8% | 66.0% | 43.0% |
-| Marrowkin vs Goldbanner | 53.0% | 50.6% | 49.7% | 51.4% | 69.0% | 55.0% |
-| Marrowkin vs Brimhorn | 45.0% | 49.4% | 48.7% | 48.6% | 40.0% | 55.0% |
-| Goldbanner vs Brimhorn | 51.3% | 55.0% | 53.0% | 50.8% | 56.0% | 49.0% |
+| Pairing (first faction wins) | **v2.12 baseline (300)** | v0.4.2 baseline (300) | v0.4.2 new seeds (500) | v0.4.1 baseline (300) | v0.4.1 new seeds (500) | v2.5 (100) | With Elites (10 Hz, v0.4.2, 100) |
+|---|---|---|---|---|---|---|---|
+| Sunmarch vs Marrowkin | **63.0%** | 54.0% | 46.8% | 52.7% | 56.6% | 38.0% | 43.0% |
+| Sunmarch vs Goldbanner | **64.7%** | 53.0% | 51.6% | 45.0% | 47.8% | 39.0% | 35.0% |
+| Sunmarch vs Brimhorn | **56.0%** | 47.3% | 50.0% | 43.3% | 44.8% | 66.0% | 43.0% |
+| Marrowkin vs Goldbanner | **35.7%** | 53.0% | 50.6% | 49.7% | 51.4% | 69.0% | 55.0% |
+| Marrowkin vs Brimhorn | **23.0%** | 45.0% | 49.4% | 48.7% | 48.6% | 40.0% | 55.0% |
+| Goldbanner vs Brimhorn | **39.7%** | 51.3% | 55.0% | 53.0% | 50.8% | 56.0% | 49.0% |
 
 All columns are 20 Hz except With Elites.
+
+- **Contracts and Favor on v2.12** (re-derived from the v2.12 baseline; v2.11 in brackets): losing the Gate now almost always loses the match. **Comeback** (win after losing your Gate) 3.2% of wins (39.5%); The Gate Holds 96.8% (60.5%); Iron Keep 71% (36%); Thin Walls 83% (48%). **Banner Bearer** (60 Banner checks held, 17 #10) 10.6% of matches (41.3% with 60 Banner Points). Crowd Pleaser 21.7% (37.9%), Mint Master 23.9% of wins (32.6%), Swift Siege 44% (31%). **Favor** 236 per match (282): winners 328, losers 143, about 27 Renown per Division IV match (31). Contract thresholds, Comeback's and Banner Bearer's most of all, need a new look once the factions are re-tuned (15.4 #16).
 
 - **Least even (v0.4.2, both seed sets together, ±1.8):** Goldbanner vs Brimhorn 53.6%, Marrowkin vs Brimhorn 47.8%. Sunmarch vs Brimhorn is now even (49.0%; v0.4.1 44%, which leaned Brimhorn as the roster intent in 7.1 says).
 - **Sampling (v0.4.1):** on the 100 seeds per pairing that gave the v2.5 numbers, v0.4.1 Sunmarch read 43.3% (±2.9). The 100-match baseline is too small to judge a faction against a 45% line, hence the 300-match reference (15, sampling error).
@@ -1448,31 +1474,31 @@ All columns are 20 Hz except With Elites.
 - **Per Elite** (the side that fields it, paired, ±1.8): Lancer Stable −4.5, Seraph Spire −2.0, Colossus Pit +3.3, Wailing Tomb +0.1, Errant Hall +0.1, Longbow Range +1.8, Lava Forge −0.8, Wyvern Roost +1.8. In Sunmarch mirrors with different Elites, the Lancer Stable side wins 43.6% (±2.9). At 10 Hz (seeds 1001+) Sunmarch's two were the other way round: Seraph Spire −9.0, Lancer Stable −1.4 (±4.3).
 - **Elite Halls** are built in 83–90% of matches at a median 5:19–5:45, Goldbanner's in 98% at 4:20. Elites add about 3 s to the median match.
 
-**Side bias:** mirror matches give side 0 50.1% (1,200 matches, v0.4.2; v0.4.1 50.2%).
+**Side bias:** mirror matches give side 0 49.3% (1,200 matches, v2.12; v0.4.2 50.1%; v0.4.1 50.2%).
 
 AI styles, as each side draws one at random in these tables (the fixed-style test is in 15.4 #5):
 
-| AI style | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline |
-|---|---|---|---|
-| balanced | 46.7% | 48.2% | 52.2% |
-| greed (economy-first) | 49.4% | 48.5% | 38.4% |
-| rush | 53.9% | 53.3% | 59.4% |
+| AI style | **v2.12 baseline** | v0.4.2 baseline | v0.4.2 new seeds | v0.4.1 baseline |
+|---|---|---|---|---|
+| balanced | **49.7%** | 46.7% | 48.2% | 52.2% |
+| greed (economy-first) | **45.1%** | 49.4% | 48.5% | 38.4% |
+| rush | **55.1%** | 53.9% | 53.3% | 59.4% |
 
 ### 15.3 Typical match rhythm (medians, first time either side does it, 10 Hz)
 
-| Event | v0.4.2 | v0.4.1 |
-|---|---|---|
-| First Tier 2 upgrade | 2:05 | 2:33 |
-| First Shrine | 3:19 | 3:16 |
-| First Wrathfall | 3:00 | 3:00 |
-| Build grid full | 4:29 (98% of matches) | 3:18 (100%) |
-| First Siege Workshop | 4:05 (96% of matches) | 3:55 (84%) |
-| First Armory level | 4:51 (99% of matches) | 4:25 (99%) |
-| First tower | 2:45 | 2:45 |
-| First Gate destroyed | 5:30 | 5:25 |
-| First Breach | 7:11 (98% of matches) | 6:50 (98%) |
+| Event | **v2.12** | v0.4.2 | v0.4.1 |
+|---|---|---|---|
+| First Tier 2 upgrade | **2:14** | 2:05 | 2:33 |
+| First Shrine | **3:10** | 3:19 | 3:16 |
+| First Wrathfall | **3:00** | 3:00 | 3:00 |
+| Build grid full | **4:33 (97%)** | 4:29 (98% of matches) | 3:18 (100%) |
+| First Siege Workshop | **4:00 (95%)** | 4:05 (96% of matches) | 3:55 (84%) |
+| First Armory level | **4:55 (98%)** | 4:51 (99% of matches) | 4:25 (99%) |
+| First tower | **2:45** | 2:45 | 2:45 |
+| First Gate destroyed | **5:52** | 5:30 | 5:25 |
+| First Breach | **6:24 (100%)** | 7:11 (98% of matches) | 6:50 (98%) |
 
-In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fill build tiles, so the grid fills about 70 s later.
+**v2.12:** times are when the order is given; the builder then needs its walk and 5 s. The first Tier 2 comes 9 s later than in v2.11 (an upgrade needs a finished barracks). The first Gate falls 22 s later, but the first Breach comes 47 s earlier, because attackers now stay inside the enemy Gate line to tear down buildings instead of only crossing it to the Keep. In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fill build tiles, so the grid fills about 70 s later.
 
 ### 15.4 Known issues and next steps (v2.5)
 
@@ -1486,12 +1512,13 @@ In v0.4.2 the economy-first AI upgrades as early as rush, and Mints no longer fi
 | 6 | **Keep HP barely matters** | Brittle Keeps (−15% HP) changed no winner (15.5) | **Closed in v2.6: accepted; Brittle Keeps replaced.** `tools/experiments.py breach`, 500 matches per cell: with Breach Keep damage ×2.5, ×2.0 or ×1.6, a −15% Keep changes 0% of winners; the side that breaches first wins 99.8%; the Keep falls 10–12 s after the first Breach. A Breach at 9 Supply changes nothing either (median 440 s). The lane fight decides the match before the Breach, so a weaker Breach cannot make Keep HP count. The Conclave rule Brittle Keeps did nothing and is now **Brittle Gates: Gates −20% HP**, the mirror of Heavy Gates (+25%): median 428 s vs 440 s; Brimhorn −5 points on the same seeds (within the ±9 Conclave tolerance, 15.5) |
 | 7 | **Flat +10% stat Commons** | Sunstone Ring +13%, Blessed Plate +11% (Common budget 5%) | **Closed in v2.6 (Youssef): moved to Rare.** Thick Hide, Blessed Plate, Hardened, Quick Fangs, Bright Hands, Sunstone Ring and Stag Heart. Pools are now 10 skills with 1 Mythic and 5–6 Common (8.2). Arena (frozen troops, #13): the 5 skills test +7.6% to +15.4%, the 2 relics +8.7% to +13.3% (Rare budget 10%); only Stag Heart on Lightmender is under budget (+3.2%) |
 | 8 | **The 1D model stacks units on one axis** | Area skills depend on how tightly units stack | Re-test area effects with lane width (2D) |
-| 9 | **Not built yet** | Repair, Sell, Sync, the career; the v2.12 rules (the builder, destructible buildings, Keep-only victory, overtime). Captain's Horns and the priority rules are removed (v2.12) | The v2.12 rules first (milestone 2b), the rest with the vertical slice |
+| 9 | **Not built yet** | Sell, Sync, the career. Captain's Horns and the priority rules are removed (v2.12) | **The v2.12 rules are built** (milestone 2b, `balance.json` v0.5.0; 11.1): the builder with Repair, destructible buildings, Keep-only victory, overtime. The rest with the vertical slice |
 | 10 | **Siege Breaker does nothing** | 0 points in full matches in v2.4 and v2.5, after a raise to +60% vs structures | Open. Code check (static, not measured): no bug; the +60% reaches every hit on a Gate, tower or Keep. A hero hits a structure only when no enemy unit is in its reach (0.9 for Galeblade), and Blade does ×0.5 to Fortified (Siege ×2.0), so the bonus touches a small share of a small number. Redesigned (Youssef): weapon hits on the Gate, towers and the Keep deal Siege damage (new `attack_type` effect, `data/README.md`), with −55% damage to them, so about ×1.8 per hit instead of +60%. Full matches: **+1.7 points** (±0.8, 4000 matches), median 409 s. Same seeds at ×2 (−50%): +2.2 (±0.8), 407 s. First 1000 seeds at ×4 (no cut): +6.0 (±1.6), 396 s. v2.5: −0.4 (±3.2), 415 s. By the 15.6 scale a Rare's 10% is about +1 point; +1.7 is within 1 SE of that and 2 SE above zero. v0.4.2 (v2.7), same 4,000 seeds: +1.0 (±0.8), median 423 s |
 | 11 | **Legends sit above their target** | +10 to +14 points at home (target +8 to +12; 15.6). With the faction levers (7.7) and the Runebinder kit: Valen +14, Sable +10, Rook +14, **Borr +19** (250 matches each, ±3.1) | **Fixed in v2.6 (Youssef: remove the home bonus if it balances).** The +3% home bonus is gone and Borr's Mountain's Wrath is 60 (was 75); details in 15.6. Final data: Valen +9.6, Sable +10.8, Rook +12.8, Borr +8.8 (seeds 86000, 250 each, ±3.1); new seeds 125000 (400 each, ±2.5): +12.0, +8.3, +10.0, +9.5. Pooled: Valen +11.1, Sable +9.3, Rook +11.1, Borr +8.2 (Borr over 1,050 matches): all in the +8 to +12 target. **v2.7 (v0.4.2 data): Rook rose above the target again; fixed in v2.7 with WRD Strong instead of MGT Strong (8.10; diagnosis below).** Seeds 86000: +11.6 / +10.8 / +16.0 / +12.4, each within 0.8 standard errors of v2.6 on the same seeds. Three more sets (125000, 210000, 220000; 400 each, ±2.5): Valen +13.0 / +9.8 / +15.2, Sable +10.5 / +13.0 / +4.7, Rook +15.5 / +13.0 / +13.7, Borr +9.5 / +14.5 / +10.8. Pooled (1,450 matches each, ±1.3): Valen +12.5, Sable +9.6, **Rook +14.4**, Borr +11.7. Rook read +13 to +16 on every set; on the two sets also run in v2.6 it rose by +3.2 (86000) and +5.5 (125000). The cause was not Pay Day (worth about 1.5 points on both the v2.6 and the v2.7 rules): v2.7 evened the AI styles, so Rook's stat edge now decides Goldbanner mirrors that the style used to decide. **After the fix:** Rook +8.4 / +10.3 / +10.5 / +9.0 on the same four sets (+9.7 pooled, ±1.3); on the five sets not used for choosing (210000–250000, 2,000 matches) **+9.4 (±1.1)**. The other three Legends are unchanged (same data, identical rows). Valen is at the top of the target |
 | 12 | **Gravecutter's Ascended pair is uneven in full matches** | Soul Toll +7, Reaping Arc −1 points (±3.2); equal in the arena (+12% / +10%) | **Closed in v2.6: even.** Second test on new seeds (121000, 500 matches each, ±2.2): Soul Toll +6.0, Reaping Arc +6.2. No change. v0.4.2 (v2.7), same seeds: +4.0 / +5.0, still even. **v2.8** (new Final Cut; Reaping Arc strikes 2 targets for 125% each): Soul Toll +5.9, Reaping Arc +5.7 (seeds 87000 and 121000, 750 matches each, ±1.8); arena +17.7% / +19.2%. Even |
 | 13 | **The arena benchmark moves with faction tuning** | The arena's troops come from the faction data. After the faction levers (Squire +5%), 4 Commons test too strong: Warm Glow +14.7%, Quick Challenge +17.7%, Blessed Plate +14.9%, Heavy Swing +13.3% (budget 5%). So does Swift Hourglass on Lightmender (+15.2%). All were in budget on v2.5 data. Skills: 72 in budget, 4 too strong (v2.5: 76, 0) | **Fixed in v2.6:** the arena's 5 troop types are frozen copies of their v2.5 stats (`tools/arena_units.json`; only the Squire differed), so faction tuning no longer moves the benchmark. Re-run (120 seeds): skills 76 in budget, 0 too strong, 3 too weak, 1 harmful (as in v2.5); relics 0 too strong (v0.4.1 data: 2). Warm Glow +9.5%, Quick Challenge +12.9%, Heavy Swing +12.5%, Swift Hourglass on Lightmender +9.8%: all in budget by the report's rule |
 | 14 | **Mint Master got easy** | "Win with 2 Mints built": 62% of wins in the v0.4.2 baseline (v0.4.1: 18%), since Mints no longer compete with barracks for build tiles (15.2) | **Fixed in v2.7 (Youssef: both Mints by 5:15).** Every balanced (94%) and economy-first (100%) win had 2 Mints and no rush win did, so the contract only meant "do not rush". New post-match stat `second_mint_s` (when the 2nd Mint was built; −1 if never) and the condition "Win with both Mints built by 5:15": **32.6% of wins** (±0.9; reference baseline, re-run with the stat: 0 of 3,000 matches changed). Economy-first wins meet it 79%, balanced 23%, rush 0. By faction 16–44% (Marrowkin lowest; Swift Siege 10–46%, Iron Keep 22–55%). Other deadlines: 5:00 28.5%, 5:30 39.5%, 3:00 1.9%. Rejected: 2 Mints and the Gate standing (35.7%; a third Gate contract), 2 Mints in under 7:30 (33.1%; overlaps Short Work and Swift Siege) |
+| 16 | **v2.12: the builder broke faction balance** | Reference baseline on v0.5.0 (3,000 matches, 20 Hz): Sunmarch 61.2%, Brimhorn 60.4%, Goldbanner 46.4%, Marrowkin 31.9%; Marrowkin vs Brimhorn 23.0% (15.2) | **Open (owner decision: the lever).** Diagnosis, one rule at a time on the same seeds (700001+, 10 Hz, 500 matches each; `results/experiments/v212_rules.json`; S / M / G / B): v0.5.0 54.7 / 38.0 / 42.0 / 65.3%. Building HP ×0.5, ×1.5 or ×10: no winner changes (only the length). A builder 10× faster: 55.3 / 38.0 / 39.3 / 67.3% (walking is not the cause). **Build time 1 s instead of 5 s: 63.3 / 56.0 / 35.3 / 45.3%; an instant builder: 59.3 / 58.7 / 34.0 / 48.0%.** The cause is the one-at-a-time 5 s build: before v2.12 every order was built at once, in parallel. A faction that fields its army from many cheap buildings (Marrowkin's 90-gold Bone Pits) spends the most builder time per gold and falls behind; Brimhorn's few dear buildings lose least. No single builder number fixes it (a short build brings Marrowkin back and drops Goldbanner to 34–35%). Options: re-tune faction power on the v2.12 core (`tools/autotune.py`, as in 15.0), change the build time, build time by price, or let the builder start the next site while one is building. Then re-run the content tests and contract thresholds |
 | 15 | **Sunmarch is weak with Elites** | Elites table (v0.4.2, 10 Hz, 100 matches per pairing): Sunmarch 40.3% (±2.8; v2.4 53.0%). Same seeds without Elites: 45.7%. Paired Elite effect: Sunmarch −5.3, Brimhorn +5.7 (±3.0); Seraph Spire −9.0 (±4.2) (15.2) | **Closed in v2.7: Sunmarch is at the 45% line, not at 40%; no data change.** Reference settings on two new seed sets (20 Hz, 300 per pairing, 6,000 matches with Elites and the same seeds without; 15.2): Sunmarch 45.1% with Elites (±1.2), 48.4% without. The 10 Hz seed set already had Sunmarch at 45.7% without Elites. The Elites do cost Sunmarch 3.3 points (±1.3), mostly through the Lancer Stable (−4.5 ±1.8; it loses Sunmarch mirrors to the Seraph Spire, 43.6% ±2.9). The Seraph Spire's −9.0 does not repeat at 20 Hz (−2.0 ±1.8). Levers tried, as Sunmarch's paired effect on seeds 500001+ (unchanged data −4.1): both Sunmarch Elite units' HP, damage and heal ×1.15 −2.7, ×1.30 −1.8; both Halls 40 gold cheaper (220 / 240) −0.7. The Hall cut did not hold on new seeds. Same matches with and without it: Sunmarch +3.4 (±1.0) on the seeds it was chosen on, −0.2 (±1.0) on 600001+ (20 Hz), +3.7 (±1.7) on 1001+ (10 Hz). Every Elite's table win rate (43.2–54.8%) is inside the 43–55% band (7.6), the Lancer Stable at the bottom. If it should rise, find out why it loses first (`tools/diag.py`): stats ×1.30 moved it only +1.7 |
 
 **#3 in detail: why Runebinder's damage did not win matches.** `tools/diag.py --second <class>` runs the class test's mirror matches and splits each hero's damage by target kind and armor, by source, by overkill, and by whether the target died later. v2.5 Runebinder (×2.3 power) against Nightfang, the other side's second hero; 400 matches (10 Hz, seeds 81000):
@@ -1822,10 +1849,11 @@ With the faction levers (7.7) and the Runebinder kit, same seeds: Ironwall 44.3%
 | 4 | Captain Rook's second Strong affinity: WRD (a warded skirmisher, +9.4) instead of MGT (a hard hitter, +14.4). The other measured single changes, MGT Normal (+7.1) and Steady instead of Challenger (+7.8), land just below the +8 to +12 target (15.4 #11) | WRD (v2.7) |
 | 5 | Gravecutter's kit: Final Cut hunts and strikes (leap to the lowest-HP enemy within 4 tiles, 200% strike) instead of the ×1.75 stat raise. The variants with a mark test 2 to 5 points higher if it should hit harder (15.6) | Hunt and strike (v2.8) |
 | 6 | The builder (v2.12): can enemies kill it, and does each House get its own? In Castle Fight the builder stays out of the fighting; a killable builder would make a Breach also stop the loser's building | It cannot be targeted; one guild builder in neutral guild materials and the team colour, like the heroes (3.7, 13.4) |
-| 7 | Overtime (v2.12): what makes a Keep fall after 10:00 now that the Verdict is gone | Structures take ×2.5 damage at 10:00, +0.5 every minute after (3.2); tuned in the core |
+| 7 | Overtime (v2.12): what makes a Keep fall after 10:00 now that the Verdict is gone | Structures take ×2.5 damage at 10:00, +0.5 every minute after (3.2). In the core (v0.5.0): 0–0.2% of matches reach it, so it is a backstop; no tuning needed yet (15.1) |
 | 8 | Player powers that command no unit (v2.12): Wrathfall, Crowd Boons, the hero buyout, Edicts and the Armory. Castle Fight has none of them; keep them or cut them for a stricter Castle Fight match | Keep them: they spend gold or Favor and leave all unit behaviour automatic (3.7) |
-| 9 | Building HP and armor (v2.12): barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall can now be destroyed but have no HP in `balance.json` | Fortified armor; HP scaled from each building's price (towers are the reference), tuned with the v2.12 balance runs (3.8) |
-| 10 | Content built on Banner Points (v2.12): the High Banner Edict (+1 point every 3rd held tick) and the Banner Bearer contract ("earn 60 or more Banner Points", `contracts.json`) | High Banner: +1 Favor every 3rd held tick. Banner Bearer: hold the Banner for 60 checks (5 minutes), the same count as 60 points |
+| 9 | Building HP and armor (v2.12): barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall can now be destroyed but have no HP in `balance.json` | Fortified armor; HP scaled from each building's price (towers are the reference). In the core (v0.5.0): Ward 20, 10 HP per gold, Shrine 2,000; HP sets the match length, not the winner (3.8, 15.1) |
+| 10 | Content built on Banner Points (v2.12): the High Banner Edict (+1 point every 3rd held tick) and the Banner Bearer contract ("earn 60 or more Banner Points", `contracts.json`) | High Banner: +1 Favor every 3rd held tick. Banner Bearer: hold the Banner for 60 checks (5 minutes), the same count as 60 points. In the data since `balance.json` v0.5.0 (`edicts.json` v0.3.0, `contracts.json` v0.3.0) |
+| 11 | The Conclave rule Short Banner ("the Banner wins at 80 points") lost its Banner win in v2.12 | **Early Overtime:** overtime starts at 9:00 (`conclave_rules.json` v0.2.0). It keeps the one rule that changed how matches end. Not yet measured with the other Conclave rules |
 
 **Closed in v2.12 (Youssef):** the price (was #1): $9.50, $5.70 at launch, exactly Steam's 40% launch-discount cap. Castle Fight match rules with a builder, desktop only, 48 px art detail, budget for the art and the game only (0.12).
 
@@ -1930,6 +1958,7 @@ Unit and building renames per faction are in the section 7 tables. The data file
 | Price $9.50, $5.70 at launch; 17 #1 closed (0.12) | Owner decision; exactly Steam's 40% cap |
 | Budget covers the art and the game; audio not budgeted (14.3, `docs/BUDGET.md`) | Owner decision |
 | New open decisions 17 #6-#10 (builder, overtime, player powers, building HP, content built on Banner Points) | Defaults set where the decisions left a detail open |
+| The core plays the v2.12 rules: `balance.json` v0.5.0, `edicts.json` v0.3.0, `contracts.json` v0.3.0, `conclave_rules.json` v0.2.0; Early Overtime replaces Short Banner (17 #11); 52 core tests; section 15 re-measured (0.12) | Faction balance broke on the builder's 5 s one-at-a-time build (15.4 #16); re-tune is open |
 
 ### 19.1 v2.10 → v2.11
 

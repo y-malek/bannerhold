@@ -1,10 +1,12 @@
-## One unit, hero, tower, Gate or Keep. Plain data; the match owns all logic.
+## One unit, hero, tower, Gate, Keep or building. Plain data; the match owns all logic.
 ## Units are ints in fixed point (see defs.gd).
 extends RefCounted
 
 var id := 0
 var side := 0
 var x := 0
+var y := 0                   # tiles off the path (- above, + below); units leave the path only to reach buildings
+var half := 0                # structures: half the footprint size (0 for the Keep, Gate and towers)
 var hp := 0
 var maxhp := 0
 var arm := 0
@@ -36,7 +38,7 @@ var alive := true
 var dmg_mult := 1000
 var cd_mult := 1000          # attack interval divisor (per-mille); >1000 = faster
 var name := ""
-var slot = null              # hero slot (Dictionary) for heroes
+var slot = null              # hero slot (Dictionary) for heroes; the building record for buildings
 var sim_skill := {}          # stand-in hero skill (balance.json heroes.types)
 var raised := false
 var supply := 1000
