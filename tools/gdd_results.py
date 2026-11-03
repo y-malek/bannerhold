@@ -48,8 +48,11 @@ def main():
     out.append(f"| Median length | {mmss(base['duration_median_s'])} | {col(el, lambda x: mmss(x['duration_median_s']))} |")
     out.append(f"| 10th / 90th percentile | {mmss(base['duration_p10_s'])} / {mmss(base['duration_p90_s'])} | "
                f"{col(el, lambda x: mmss(x['duration_p10_s']) + ' / ' + mmss(x['duration_p90_s']))} |")
-    for name, k in (("**Keep destroyed**", "keep"), ("Banner (100 points)", "banner"), ("Verdict", "verdict"), ("Draw", "draw")):
+    # v2.12: the Keep is the only win; "stopped" is the simulation's safety stop (balance.json match.sim_stop_s)
+    for name, k in (("**Keep destroyed**", "keep"), ("Stopped (30:00, no Keep fell)", "stopped")):
         out.append(f"| {name} | {pc(base['end_reasons'].get(k, 0))} | {col(el, lambda x: pc(x['end_reasons'].get(k, 0)))} |")
+    out.append(f"| Reached overtime (10:00) | {pc(base.get('overtime_share', 0))} | {col(el, lambda x: pc(x.get('overtime_share', 0)))} |")
+    out.append(f"| Buildings lost per match (loser) | {base.get('buildings_lost_loser', '–')} | {col(el, lambda x: x.get('buildings_lost_loser', '–'))} |")
     out += ["", "### 15.2 Faction win rates", "", "| Faction | Base (20 Hz) | With Elites (10 Hz) |", "|---|---|---|"]
     for f in FACS:
         out.append(f"| {NAMES[f]} | {pc(base['overall'][f])} | {col(el, lambda x: pc(x['overall'][f]))} |")

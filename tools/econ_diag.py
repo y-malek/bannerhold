@@ -24,7 +24,7 @@ EVENTS = ["upgrade", "sanctum", "mint", "workshop", "grid_full", "elite", "armor
 TIMES = [60, 90, 120, 150, 180, 240, 300, 360]
 GROUPS = {"barracks": "barracks", "upgrade": "upgrade", "workshop": "siege", "sanctum": "sanctum", "mint": "mint",
           "armory": "armory", "tower": "tower", "elite": "elite", "buyout": "buyout", "shrine": "", "boon": "",
-          "wrathfall": "", "hold": ""}
+          "wrathfall": "", "repair": "", "move": ""}
 
 
 def parse_style(s):
@@ -34,7 +34,7 @@ def parse_style(s):
 def costs(fk, builds, side, until_s):
     """Gold spent by category up to until_s, from the build log (buyouts are not priced: their cost varies)."""
     f = BAL["factions"][fk]
-    lines, out = [], {}
+    lines, out = {}, {}   # socket -> line (v2.12: barracks are [line, socket], upgrades name the socket)
     for t, sd, typ, arg in builds:
         if sd != side or t > until_s * 1000:
             continue
@@ -42,8 +42,10 @@ def costs(fk, builds, side, until_s):
         if not g:
             continue
         if typ == "barracks":
-            lines.append(int(arg))
-            c = f["lines"][int(arg)]["cost"]
+            line = int(arg[0]) if isinstance(arg, list) else int(arg)
+            if isinstance(arg, list):
+                lines[int(arg[1])] = line
+            c = f["lines"][line]["cost"]
         elif typ == "upgrade":
             ln = f["lines"][lines[int(arg)]]
             c = (ln.get("up") or ln.get("oath"))["cost"]

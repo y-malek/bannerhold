@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "notes": "Before a match, each side drafts 1 of 3 random Edicts. Target net value: 0 to +10 points. Not yet tested in the simulation.",
+  "version": "0.3.0",
+  "notes": "Before a match, each side drafts 1 of 3 random Edicts. Target net value: 0 to +10 points. Not yet tested in the simulation. v0.3.0 (GDD v2.12): High Banner gives 1 extra Favor every 3rd held Banner check (was 1 Banner Point; GDD 17 #10).",
   "draft": {
     "offered": 3,
     "picked": 1
@@ -249,9 +249,9 @@
       "name": "High Banner",
       "upside": [
         {
-          "type": "banner_bonus",
+          "type": "banner_favor",
           "every_n_ticks": 3,
-          "extra_points": 1,
+          "favor": 1,
           "scope": "side"
         }
       ],
@@ -263,7 +263,7 @@
           "scope": "rules"
         }
       ],
-      "text": "Every 3rd tick you hold the Banner gives 1 extra point. Your Breach needs 2 more Supply."
+      "text": "Every 3rd check you hold the Banner gives 1 extra Favor. Your Breach needs 2 more Supply."
     },
     "crowd_darling": {
       "name": "Crowd Darling",

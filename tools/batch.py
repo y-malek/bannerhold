@@ -139,6 +139,14 @@ def summarize(res):
     out = {"matches": len(res), "duration_median_s": statistics.median(durs), "duration_p10_s": q[0],
            "duration_p90_s": q[8], "end_reasons": {k: round(v / len(res), 3) for k, v in sorted(reasons.items())},
            "mirror_side0_winrate": round(s0w, 3), "pairs": {}, "overall": {}}
+    if "buildings_lost" in res[0].get("stats_a", {}):
+        # v2.12 rules: overtime from 10:00 (balance.json match.overtime), buildings that can be destroyed
+        ot = load("balance")["match"]["overtime"]["start_s"]
+        lost = [r[k]["buildings_lost"] for r in res for k in ("stats_a", "stats_b")]
+        loser = [r["stats_b" if r["winner"] == 0 else "stats_a"]["buildings_lost"] for r in res if r["winner"] >= 0]
+        out["overtime_share"] = round(sum(d >= ot for d in durs) / len(res), 3)
+        out["buildings_lost_mean"] = round(statistics.mean(lost), 2)
+        out["buildings_lost_loser"] = round(statistics.mean(loser), 2) if loser else 0
     facs = sorted({r["fa"] for r in res} | {r["fb"] for r in res}, key=FACTIONS.index)
     wins = {f: [0, 0] for f in facs}
     for i, fa in enumerate(facs):

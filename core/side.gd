@@ -1,4 +1,4 @@
-## One side's state in a match: economy, buildings, units, heroes, and match stats.
+## One side's state in a match: economy, buildings, the builder, units, heroes, and match stats.
 extends RefCounted
 
 const Unit = preload("res://core/unit.gd")
@@ -16,20 +16,34 @@ var gold := 0
 var gold_earned := 0
 var favor := 0
 var favor_earned := 0
-var barracks: Array = []     # {line, up, timer, invested, spawns}
-var workshops: Array = []    # {timer, invested}
-var sanctum = null           # {timer}
-var mints := 0
+# Built buildings (v2.12: a record joins these when the builder finishes it and leaves when it is destroyed).
+# A record: {type, place, idx, ent, done, cost} plus barracks {line, up, timer, invested, spawns},
+# workshop and Elite Hall {timer, invested}, Sanctum {timer}.
+var barracks: Array = []
+var workshops: Array = []
+var sanctum = null
+var mints := 0               # Mints standing
 var mints_use_tiles := true  # economy.mint.uses_build_tile
-var towers: Array[Unit] = []
-var shrine := false
+var towers: Array[Unit] = [] # every tower built, standing or not
+var shrine := false          # the Shrine stands
+# Sockets: null, or the record of the building ordered there (a site until it is built) until it is destroyed.
+var sockets: Array = []      # build tiles (balance.json match.buildings.sockets)
+var mint_slots: Array = []
+var tower_slots := {}        # slot index -> record
+var shrine_slot = null
+var elite_slot = null
+var blds: Array[Unit] = []   # standing buildings (not towers), the targets in the base
+# The builder (v2.12): untargetable, cannot attack, never leaves its Keep premises.
+var bx := 0                  # world x, milli-tiles
+var by := 0                  # tiles off the path, milli
+var job = null               # job in progress: {do: build | repair | move, ...}
+var jobs: Array = []         # queued jobs, oldest first
+var repaired := 0            # milli-HP the builder repaired
 var units: Array[Unit] = []
 var bones := 0
 var last_net := 0
 var wrath_used := false
 var free_respawns := 0
-var hold := false
-var hold_since := 0
 var armory := {}
 var breached := false
 var banner_held := false
@@ -38,7 +52,6 @@ var elite_hall = null        # {timer, invested}
 var rally_until := -1
 var boon_ready := {}         # boon name -> ms when usable again
 var chant_until := -1
-var points := 0
 var heroes: Array = []       # slots: {key, state, deaths, ready, ent, tpl, ...}
 var keep: Unit
 var gate: Unit
@@ -66,7 +79,8 @@ func _init(p_idx: int, p_fk: String, p_f: Dictionary, p_lane: int) -> void:
 	p_rage_per = p.get("per_missing", 0)
 	stats = {"towers_built": 0, "vanguard_deaths": 0, "buyouts": 0, "wrathfall_used": 0,
 			"gate_lost": 0, "hero_kills": 0, "armory_levels": 0, "elite_hall_built": 0,
-			"mints_built": 0, "second_mint_s": -1, "boons_used": 0, "hero_deaths": 0}  # second_mint_s: -1 = never
+			"mints_built": 0, "second_mint_s": -1, "boons_used": 0, "hero_deaths": 0,
+			"banner_checks": 0, "buildings_lost": 0, "repaired_hp": 0}  # second_mint_s: -1 = never
 
 
 func pos(local_x: int) -> int:
@@ -77,5 +91,28 @@ func local(x: int) -> int:
 	return x if idx == 0 else lane - x
 
 
+## Build tiles taken by buildings and by sites the builder has not finished.
 func tiles_used() -> int:
-	return barracks.size() + workshops.size() + (1 if sanctum != null else 0) + (mints if mints_use_tiles else 0)
+	var n := 0
+	for r in sockets:
+		if r != null:
+			n += 1
+	return n
+
+
+## Buildings of one type, built or ordered (barracks: of one line, or any line with -1).
+func count_type(type: String, line := -1) -> int:
+	var n := 0
+	for r in sockets:
+		if r != null and r["type"] == type and (line < 0 or r["line"] == line):
+			n += 1
+	if type == "mint":
+		for r in mint_slots:
+			if r != null:
+				n += 1
+	return n
+
+
+## Towers standing or ordered.
+func towers_taken() -> int:
+	return tower_slots.size()

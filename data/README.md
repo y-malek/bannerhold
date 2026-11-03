@@ -8,7 +8,7 @@ The Godot build loads these files. It does not hard-code any number that is in t
 
 | File | Contents | Status |
 |---|---|---|
-| `balance.json` | Match rules, economy, damage matrix, the 4 factions (units, lines, elites, towers, Sanctums, Shrines), simulation hero stand-ins, faction tuning | [SIM] tested in `sim/lane_sim.py` |
+| `balance.json` | Match rules (incl. the builder, the base layout and building HP, overtime), economy, damage matrix, the 4 factions (units, lines, elites, towers, Sanctums, Shrines), simulation hero stand-ins, faction tuning | [SIM] tested in `sim/lane_sim.py` |
 | `skills.json` | 116 hero skills: 8 classes × (1 signature, 2 Ascended, 1 passive, 10 pool) + 4 Legend skills | [DESIGN] |
 | `heroes.json` | Stat formulas, affinities, levels and XP, skill picks, roles, 8 classes, 4 Legends | [DESIGN], except the level 10 stats of Ironwall and Nightfang, which match the sim stand-ins. 4 classes raised in v2.5 from Godot core tests |
 | `temperaments.json` | 8 temperaments: blunder chance, bonus, blunder behavior, price | [DESIGN] |
@@ -124,7 +124,7 @@ The validator rejects any type or key that is not in these tables.
 | `supply_override` | `context` (`banner`/`breach`), `supply` | Hero counts as this much Supply |
 | `bounty_mult` | `kind`, `mult`, `scope` | Changes kill gold |
 | `block_big_hit` | `scope`, `threshold_pct_max_hp`, `per` | Blocks one large hit |
-| `banner_bonus` | `every_n_ticks`, `extra_points`, `scope`? | Extra Banner Points |
+| `banner_favor` | `every_n_ticks`, `favor`, `scope`? | Extra Favor every n-th Banner check held (v2.12; was `banner_bonus`, extra Banner Points) |
 | `modify_skill` | `skill`, `path`, `set` or `add` or `mult` | Changes another skill's data (below) |
 
 ### Conditions (`when`) and filters (`filter`)
@@ -196,9 +196,9 @@ Some rules make a contract impossible (for example, Mint Ban and Mint Master). T
 
 A condition is `{"stat", "op", "value"}`. `op` is one of `<`, `<=`, `==`, `>=`, `>`. The game records these stats after each match:
 
-`towers_built`, `vanguard_deaths`, `win_reason` (`keep`/`banner`/`verdict`), `match_time_s`, `banner_points`, `wrathfall_used`, `buyouts`, `gate_lost`, `hero_kills`, `armory_levels`, `elite_hall_built`, `faction` (a faction ID or `"sponsor"`), `keep_hp_pct_end`, `mints_built`, `second_mint_s`, `boons_used`.
+`towers_built`, `vanguard_deaths`, `win_reason` (`keep`; the only win since v2.12), `match_time_s`, `banner_checks` (5 s Banner checks held; replaces `banner_points`), `wrathfall_used`, `buyouts`, `gate_lost`, `hero_kills`, `armory_levels`, `elite_hall_built`, `faction` (a faction ID or `"sponsor"`), `keep_hp_pct_end`, `mints_built`, `second_mint_s`, `boons_used`, `buildings_lost`, `repaired_hp`.
 
-`second_mint_s` is the match time in whole seconds when the side built its 2nd Mint, and −1 if it never did. A contract that tests it must also require `mints_built >= 2`, so a side with no Mints cannot meet it; the validator checks this, and that the value is not below `economy.mint.unlock_s`.
+`second_mint_s` is the match time in whole seconds when the side's 2nd Mint was finished (both standing), and −1 if it never did. A contract that tests it must also require `mints_built >= 2`, so a side with no Mints cannot meet it; the validator checks this, and that the value is not below `economy.mint.unlock_s`.
 
 ## What the validator checks
 
@@ -213,5 +213,6 @@ A condition is `{"stat", "op", "value"}`. `op` is one of `<`, `<=`, `==`, `>=`, 
 - Odds and weights sum to 1. Every skill offer has 3 choices.
 - XP to level 30 and Renown unlock pace stay near their targets.
 - Conclave rule paths point to numbers. No patch makes a value negative.
+- The base layout (`balance.json` `match.buildings`): every socket footprint is inside the Keep premises, off the path, and overlaps no other; there are enough sockets for the build tiles and Mints.
 - Contracts can be met under the base rules.
 - Bold names in the GDD hero tables (sections 8.1–8.10) exist in the data, and the main data names appear in the GDD.

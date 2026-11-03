@@ -2,7 +2,9 @@
 ##
 ## Rules (GDD section 11): fixed tick, integer fixed-point math, one seeded
 ## generator, every player or AI action is a logged command, checksums.
-## The match logic is a port of sim/lane_sim.py, at 20 ticks per second.
+## The match logic is a port of sim/lane_sim.py, at 20 ticks per second, with
+## Castle Fight's rules from GDD v2.12: a builder per side, buildings that can be
+## destroyed, the Keep as the only win, overtime from 10:00.
 extends RefCounted
 
 const Defs = preload("res://core/defs.gd")
@@ -18,6 +20,7 @@ const HERO := Defs.Kind.HERO
 const TOWER := Defs.Kind.TOWER
 const GATE := Defs.Kind.GATE
 const KEEP := Defs.Kind.KEEP
+const BUILDING := Defs.Kind.BUILDING
 const P_SHIELDWALL := SideState.Passive.SHIELDWALL
 const P_BONE := SideState.Passive.BONE_HARVEST
 const P_FREE := SideState.Passive.FREE_COMPANIES
@@ -26,6 +29,8 @@ const OFF := 1 << 20          # keeps sort keys positive
 const BIG := 1 << 40
 const MELEE_RANGE := 2000
 const HEAL_RANGE := 5000
+const DIAG := 1414            # octile distance: a diagonal step costs 1.414
+const PLOT_Y := 8000          # the builder's |y| limit (the plots end 7.25 tiles from the path)
 
 
 ## Alive units of one side sorted by x (start-of-tick positions), with sort keys.
@@ -79,6 +84,8 @@ var builds: Array = []        # trace: [t, side, type, arg] of each command that
 var snaps: Array = []         # trace: see _snap()
 var _arena_total := [0, 0]
 var _arena_waves := 0
+var _structs: Array = [[], []]  # per side: standing Keep, Gate and towers (on the path), refreshed each tick
+var last_sd := 0                # distance to the structure nearest_structure() returned
 
 
 ## setup keys: seed, factions [a, b], elites [id or ""], ai [bool, bool], ai_seed, ai_styles,
@@ -118,6 +125,9 @@ func _init(p_setup: Dictionary) -> void:
 					s.elite = el
 		s.keep = _make(d.keep_tpl, i, s.pos(d.keep_x))
 		s.gate = _make(d.gate_tpl, i, s.pos(d.gate_x))
+		s.sockets.resize(d.sockets.size())
+		s.mint_slots.resize(d.mint_sockets.size())
+		s.bx = s.pos(d.builder_start)
 		sides.append(s)
 		heroes.setup_side(s, hero_specs[i])
 	var ai_on: Array = p_setup.get("ai", [true, true])
@@ -148,6 +158,16 @@ func dispose() -> void:
 			u.marks.clear()
 			u.dots.clear()
 		s.units.clear()
+		for arr in [s.sockets, s.mint_slots, s.tower_slots.values(), [s.shrine_slot, s.elite_slot]]:
+			for r in arr:
+				if r != null and r["ent"] != null:
+					r["ent"].slot = null
+					r["ent"] = null
+		for tw in s.towers:
+			tw.slot = null
+		s.blds.clear()
+		s.job = null
+		s.jobs.clear()
 	heroes.dispose()
 	ais = [null, null]
 
@@ -175,6 +195,8 @@ func step() -> void:
 	for st in d.siege_bell:
 		if t >= st[0]:
 			bell = st[1]
+	if t >= d.overtime_ms:
+		bell = d.overtime_mult + d.overtime_step * ((t - d.overtime_ms) / 60000)
 	fc_dmg = 0
 	for st in d.final_charge:
 		if t >= st["start"]:
@@ -192,6 +214,7 @@ func step() -> void:
 		for i in order:
 			if ais[i] != null:
 				ais[i].decide()
+	_builders()
 	if t >= next_aura:
 		next_aura += 1000
 		_auras()
@@ -204,8 +227,8 @@ func step() -> void:
 	_act()
 	if result == null:
 		_checks()
-	if result == null and t >= d.length_ms:
-		_verdict()
+	if result == null and t >= d.stop_ms:
+		finish(-1, "stopped")
 	if tick % (1000 / tick_ms) == 0:
 		checksums.append(checksum())
 
@@ -285,6 +308,7 @@ func _apply_queued() -> void:
 
 
 ## Apply one command now and log it. Returns false if the command is not legal now.
+## A build command pays at once and reserves its socket; the builder walks there and builds (GDD 3.7).
 func command(side_i: int, type: String, arg = null) -> bool:
 	log.append([tick, side_i, type, arg])
 	var ok := _command(side_i, type, arg)
@@ -294,7 +318,7 @@ func command(side_i: int, type: String, arg = null) -> bool:
 			builds.append([t, side_i, type, arg])
 		var s: SideState = sides[side_i]
 		var takes_tile: bool = type in ["barracks", "workshop", "sanctum"] or (type == "mint" and d.mint_uses_tile)
-		if takes_tile and s.tiles_used() >= heroes.side_int(s, "build_tiles", d.build_tiles):
+		if takes_tile and s.tiles_used() >= build_tiles(s):
 			_event(side_i, "grid_full")
 	return ok
 
@@ -304,41 +328,81 @@ func _event(side_i: int, name: String) -> void:
 		events[side_i][name] = t
 
 
+## Build tiles this side may use (an Edict can add one; the layout has spare cells).
+func build_tiles(s: SideState) -> int:
+	return mini(heroes.side_int(s, "build_tiles", d.build_tiles), s.sockets.size())
+
+
+## First free build tile, or `want` if it is free; -1 if none.
+func free_socket(s: SideState, want := -1) -> int:
+	var n := build_tiles(s)
+	if want >= 0:
+		return want if want < n and s.sockets[want] == null else -1
+	for i in n:
+		if s.sockets[i] == null:
+			return i
+	return -1
+
+
+func _free_mint_slot(s: SideState, want := -1) -> int:
+	if want >= 0:
+		return want if want < s.mint_slots.size() and s.mint_slots[want] == null else -1
+	for i in s.mint_slots.size():
+		if s.mint_slots[i] == null:
+			return i
+	return -1
+
+
+## The optional socket in a command argument: [line, socket] for barracks, a bare socket for the others.
+static func _arg_at(arg, i: int) -> int:
+	if arg is Array:
+		return int(arg[i]) if arg.size() > i else -1
+	return -1 if arg == null or i > 0 else int(arg)
+
+
 func _command(side_i: int, type: String, arg) -> bool:
 	var s: SideState = sides[side_i]
 	var f: Dictionary = s.f
-	var tiles_free: bool = s.tiles_used() < heroes.side_int(s, "build_tiles", d.build_tiles)
 	match type:
 		"barracks":
-			var line: Dictionary = f["lines"][int(arg)]
+			var line_i: int = int(arg[0]) if arg is Array else int(arg)
+			var line: Dictionary = f["lines"][line_i]
 			var cost: int = heroes.side_cost(s, "t1_barracks_cost", line["cost"])
-			if not tiles_free or not _pay(s, cost):
+			var si := free_socket(s, _arg_at(arg, 1))
+			if si < 0 or not _pay(s, cost):
 				return false
-			s.barracks.append({"line": int(arg), "up": false, "timer": 5000 + line["spawn"] / 2,
-					"invested": cost, "spawns": 0})
+			_place_order(s, {"type": "barracks", "line": line_i, "up": false, "timer": 0, "invested": cost, "spawns": 0}, "socket", si)
 		"upgrade":
-			var b: Dictionary = s.barracks[int(arg)]
+			var si := int(arg)
+			var b = s.sockets[si] if si >= 0 and si < s.sockets.size() else null
+			if b == null or b["type"] != "barracks" or not b["done"]:
+				return false
 			var cost: int = heroes.side_cost(s, "upgrade_cost", f["lines"][b["line"]]["up_cost"])
 			if b["up"] or t < d.upgrade_unlock or not _pay(s, cost):
 				return false
 			b["up"] = true
 			b["invested"] += cost
+			var e: Unit = b["ent"]
+			e.maxhp += cost * d.bld_hp_per_gold
+			e.hp += cost * d.bld_hp_per_gold
 		"workshop":
 			var cost: int = heroes.side_cost(s, "workshop_cost", f["workshop"]["cost"])
-			if not tiles_free or s.workshops.size() >= 2 or not _pay(s, cost):
+			var si := free_socket(s, _arg_at(arg, 0))
+			if si < 0 or s.count_type("workshop") >= 2 or not _pay(s, cost):
 				return false
-			s.workshops.append({"timer": 5000 + f["workshop"]["spawn"] / 2, "invested": cost})
+			_place_order(s, {"type": "workshop", "timer": 0, "invested": cost}, "socket", si)
 		"sanctum":
-			if not tiles_free or s.sanctum != null or not _pay(s, f["sanctum"]["cost"]):
+			var si := free_socket(s, _arg_at(arg, 0))
+			if si < 0 or s.count_type("sanctum") > 0 or not _pay(s, f["sanctum"]["cost"]):
 				return false
-			s.sanctum = {"timer": f["sanctum"].get("every_s", 1000)}
+			_place_order(s, {"type": "sanctum", "timer": f["sanctum"].get("every_s", 1000), "invested": f["sanctum"]["cost"]}, "socket", si)
 		"mint":
-			if (d.mint_uses_tile and not tiles_free) or t < d.mint_unlock or s.mints >= heroes.side_int(s, "mint_max", d.mint_max) or not _pay(s, d.mint_cost):
+			if t < d.mint_unlock or s.count_type("mint") >= heroes.side_int(s, "mint_max", d.mint_max):
 				return false
-			s.mints += 1
-			s.stats["mints_built"] += 1
-			if s.stats["mints_built"] == 2:
-				s.stats["second_mint_s"] = t / 1000
+			var si := free_socket(s, _arg_at(arg, 0)) if d.mint_uses_tile else _free_mint_slot(s, _arg_at(arg, 0))
+			if si < 0 or not _pay(s, d.mint_cost):
+				return false
+			_place_order(s, {"type": "mint", "invested": d.mint_cost}, "socket" if d.mint_uses_tile else "mint", si)
 		"armory":
 			var lvl: int = s.armory[arg]
 			if t < d.armory_unlock or lvl >= d.armory_costs.size() or not _pay(s, d.armory_costs[lvl]):
@@ -346,24 +410,20 @@ func _command(side_i: int, type: String, arg) -> bool:
 			s.armory[arg] = lvl + 1
 			s.stats["armory_levels"] += 1
 		"elite":
-			if s.elite == null or s.elite_hall != null or t < d.elite_unlock or not _pay(s, s.elite["cost"]):
+			if s.elite == null or s.elite_slot != null or t < d.elite_unlock or not _pay(s, s.elite["cost"]):
 				return false
-			s.elite_hall = {"timer": 5000 + s.elite["spawn"] / 2, "invested": s.elite["cost"]}
-			s.stats["elite_hall_built"] = 1
+			_place_order(s, {"type": "elite", "timer": 0, "invested": s.elite["cost"]}, "elite", 0)
 		"tower":
-			var tw: Dictionary = f["tower"]
-			var alive_n := 0
-			for x in s.towers:
-				if x.alive:
-					alive_n += 1
-			var slots: int = heroes.side_int(s, "tower_slots", d.tower_slots)
-			if alive_n >= slots or not _pay(s, heroes.side_cost(s, "tower_cost", tw["cost"])):
+			var cost: int = heroes.side_cost(s, "tower_cost", f["tower"]["cost"])
+			var want := _arg_at(arg, 0)
+			var slot := -1
+			for i in heroes.side_int(s, "tower_slots", d.tower_slots):
+				if not s.tower_slots.has(i) and (want < 0 or want == i):
+					slot = i
+					break
+			if slot < 0 or not _pay(s, cost):
 				return false
-			var slot := s.towers.size() % d.tower_x.size()
-			var e := _make(tw, side_i, s.pos(d.tower_x[slot]))
-			heroes.apply_structure_mods(s, e)
-			s.towers.append(e)
-			s.stats["towers_built"] += 1
+			_place_order(s, {"type": "tower", "invested": cost}, "tower", slot)
 		"buyout":
 			var h: Dictionary = s.heroes[int(arg)]
 			if h["state"] != "dead" or h["ready"] - t <= d.buyout_min_wait:
@@ -376,10 +436,10 @@ func _command(side_i: int, type: String, arg) -> bool:
 			s.stats["buyouts"] += 1
 			_deploy(s, h)
 		"shrine":
-			if s.shrine or s.favor < d.favor["shrine_cost"]:
+			if s.shrine_slot != null or s.favor < d.favor["shrine_cost"]:
 				return false
 			s.favor -= d.favor["shrine_cost"]
-			_raise_shrine(s)
+			_place_order(s, {"type": "shrine", "invested": 0}, "shrine", 0)
 		"boon":
 			return _boon(s, String(arg))
 		"wrathfall":
@@ -388,13 +448,14 @@ func _command(side_i: int, type: String, arg) -> bool:
 			s.wrath_used = true
 			s.stats["wrathfall_used"] = 1
 			_wrathfall(s, int(arg))
-		"hold":
-			var on := int(arg) == 1
-			if on and not s.gate.alive:
+		"repair":
+			var e: Unit = structure_by_key(s, String(arg))
+			if e == null or not e.alive or e.hp >= e.maxhp:
 				return false
-			s.hold = on
-			if on:
-				s.hold_since = t
+			s.jobs.append({"do": "repair", "key": String(arg)})
+		"move":
+			s.jobs.append({"do": "move", "x": clampi(int(arg[0]), d.premises_lo, d.premises_hi),
+					"y": clampi(int(arg[1]), -PLOT_Y, PLOT_Y)})
 		_:
 			push_error("unknown command %s" % type)
 			return false
@@ -406,6 +467,233 @@ func _pay(s: SideState, cost: int) -> bool:
 		return false
 	s.gold -= cost
 	return true
+
+
+# ------------------------------------------------------------------ buildings and the builder
+## Reserve a socket for a paid building and queue the builder's job.
+func _place_order(s: SideState, rec: Dictionary, place: String, idx: int) -> void:
+	rec["place"] = place
+	rec["idx"] = idx
+	rec["ent"] = null
+	rec["done"] = false
+	match place:
+		"socket":
+			s.sockets[idx] = rec
+		"mint":
+			s.mint_slots[idx] = rec
+		"tower":
+			s.tower_slots[idx] = rec
+		"shrine":
+			s.shrine_slot = rec
+		"elite":
+			s.elite_slot = rec
+	s.jobs.append({"do": "build", "rec": rec})
+
+
+## World x, y and half footprint of a record's socket.
+func rec_pos(s: SideState, rec: Dictionary) -> Vector3i:
+	var i: int = rec["idx"]
+	match String(rec["place"]):
+		"socket":
+			return Vector3i(s.pos(d.sockets[i][0]), d.sockets[i][1], d.socket_half)
+		"mint":
+			return Vector3i(s.pos(d.mint_sockets[i][0]), d.mint_sockets[i][1], d.socket_half)
+		"tower":
+			return Vector3i(s.pos(d.tower_x[i % d.tower_x.size()]), 0, 0)
+		"shrine":
+			return Vector3i(s.pos(d.shrine_pos[0]), d.shrine_pos[1], d.large_half)
+	return Vector3i(s.pos(d.elite_pos[0]), d.elite_pos[1], d.large_half)
+
+
+## The builder has finished a building: it stands, can be attacked, pays income and spawns.
+func _complete(s: SideState, rec: Dictionary) -> void:
+	rec["done"] = true
+	var type: String = rec["type"]
+	var p := rec_pos(s, rec)
+	if type == "tower":
+		var tw := _make(s.f["tower"], s.idx, p.x)
+		heroes.apply_structure_mods(s, tw)
+		tw.slot = rec
+		rec["ent"] = tw
+		s.towers.append(tw)
+		s.stats["towers_built"] += 1
+		return
+	var e := _make(d.bld_tpl, s.idx, p.x)
+	e.y = p.y
+	e.half = p.z
+	e.name = type
+	e.maxhp = d.shrine_hp if type == "shrine" else rec["invested"] * d.bld_hp_per_gold
+	e.hp = e.maxhp
+	e.slot = rec
+	rec["ent"] = e
+	s.blds.append(e)
+	match type:
+		"barracks":
+			rec["timer"] = s.f["lines"][rec["line"]]["spawn"] / 2
+			s.barracks.append(rec)
+		"workshop":
+			rec["timer"] = s.f["workshop"]["spawn"] / 2
+			s.workshops.append(rec)
+		"sanctum":
+			s.sanctum = rec
+		"mint":
+			s.mints += 1
+			s.stats["mints_built"] += 1
+			if s.mints == 2 and s.stats["second_mint_s"] < 0:
+				s.stats["second_mint_s"] = t / 1000
+		"elite":
+			rec["timer"] = s.elite["spawn"] / 2
+			s.elite_hall = rec
+			s.stats["elite_hall_built"] = 1
+		"shrine":
+			_raise_shrine(s)
+
+
+## A building was destroyed: it stops spawning and paying, and its socket is free again (GDD 3.8).
+func _lost(s: SideState, rec: Dictionary) -> void:
+	var e: Unit = rec["ent"]
+	_drop(s.blds, e)
+	e.slot = null
+	rec["ent"] = null
+	match String(rec["place"]):
+		"socket":
+			s.sockets[rec["idx"]] = null
+		"mint":
+			s.mint_slots[rec["idx"]] = null
+		"shrine":
+			s.shrine_slot = null
+		"elite":
+			s.elite_slot = null
+	match String(rec["type"]):
+		"barracks":
+			_drop(s.barracks, rec)
+		"workshop":
+			_drop(s.workshops, rec)
+		"sanctum":
+			s.sanctum = null
+		"mint":
+			s.mints -= 1
+		"elite":
+			s.elite_hall = null
+		"shrine":
+			s.shrine = false
+	s.stats["buildings_lost"] += 1
+
+
+## Remove x itself (not an equal value) from arr.
+static func _drop(arr: Array, x) -> void:
+	for i in arr.size():
+		if is_same(arr[i], x):
+			arr.remove_at(i)
+			return
+
+
+## A structure by key: keep, gate, tower:<slot>, socket:<i>, mint:<i>, shrine, elite. Null if nothing stands there.
+func structure_by_key(s: SideState, key: String) -> Unit:
+	if key == "keep":
+		return s.keep
+	if key == "gate":
+		return s.gate
+	var parts := key.split(":")
+	var i := int(parts[1]) if parts.size() > 1 else 0
+	var rec = null
+	match parts[0]:
+		"tower":
+			rec = s.tower_slots.get(i)
+		"socket":
+			rec = s.sockets[i] if i >= 0 and i < s.sockets.size() else null
+		"mint":
+			rec = s.mint_slots[i] if i >= 0 and i < s.mint_slots.size() else null
+		"shrine":
+			rec = s.shrine_slot
+		"elite":
+			rec = s.elite_slot
+	return null if rec == null else rec["ent"]
+
+
+## The key of a standing structure (the inverse of structure_by_key).
+func key_of(s: SideState, e: Unit) -> String:
+	if e == s.keep:
+		return "keep"
+	if e == s.gate:
+		return "gate"
+	var rec: Dictionary = e.slot
+	if rec["place"] == "shrine" or rec["place"] == "elite":
+		return rec["place"]
+	return "%s:%d" % [rec["place"], rec["idx"]]
+
+
+## The builders (GDD 3.7): one job at a time, oldest first. Jobs come only from logged
+## commands, so replays move the builder the same way.
+func _builders() -> void:
+	for s in sides:
+		if s.job == null:
+			if s.jobs.is_empty():
+				continue
+			s.job = s.jobs.pop_front()
+		var j: Dictionary = s.job
+		var step: int = d.builder_speed * tick_ms / 1000
+		match String(j["do"]):
+			"build":
+				if j.has("left"):
+					j["left"] -= tick_ms
+					if j["left"] <= 0:
+						_complete(s, j["rec"])
+						s.job = null
+				else:
+					var p := rec_pos(s, j["rec"])
+					if _walk_builder(s, p.x, p.y, p.z, step):
+						j["left"] = d.build_ms
+			"repair":
+				var e: Unit = structure_by_key(s, j["key"])
+				if e == null or not e.alive or e.hp >= e.maxhp or s.gold <= 0:
+					s.job = null
+				elif _walk_builder(s, e.x, e.y, e.half, step):
+					var amt := mini(d.repair_rate * tick_ms / 1000, e.maxhp - e.hp)
+					var cost := amt * d.repair_gold / 1000
+					if cost > s.gold:
+						cost = s.gold
+						amt = cost * 1000 / d.repair_gold
+					s.gold -= cost
+					e.hp += amt
+					s.repaired += amt
+			"move":
+				if _walk_builder(s, s.pos(j["x"]), j["y"], 0, step):
+					s.job = null
+
+
+## Walk the builder toward a footprint until it is within reach. Returns true once it is there.
+func _walk_builder(s: SideState, gx: int, gy: int, half: int, step: int) -> bool:
+	var tx := clampi(s.bx, gx - half, gx + half)
+	var ty := clampi(s.by, gy - half, gy + half)
+	var dist := oct(absi(tx - s.bx), absi(ty - s.by))
+	if dist <= d.builder_reach:
+		return true
+	var p := oct_toward(s.bx, s.by, tx, ty, mini(step, dist - d.builder_reach))
+	# It never leaves its Keep premises (GDD 3.1).
+	s.bx = s.pos(clampi(s.local(p.x), d.premises_lo, d.premises_hi))
+	s.by = clampi(p.y, -PLOT_Y, PLOT_Y)
+	return false
+
+
+## Octile distance: an integer stand-in for the straight line (within 8%).
+static func oct(ax: int, ay: int) -> int:
+	return maxi(ax, ay) + mini(ax, ay) * (DIAG - 1000) / 1000
+
+
+## One move from (px, py) toward (tx, ty) along an octile path, diagonal first; never past the target.
+static func oct_toward(px: int, py: int, tx: int, ty: int, step: int) -> Vector2i:
+	var dx := tx - px
+	var dy := ty - py
+	var ax := absi(dx)
+	var ay := absi(dy)
+	var diag := mini(ax, ay)
+	var dcost := diag * DIAG / 1000
+	if step <= dcost:
+		var k := step * 1000 / DIAG
+		return Vector2i(px + signi(dx) * k, py + signi(dy) * k)
+	step -= dcost
+	return Vector2i(px + signi(dx) * (diag + mini(ax - diag, step)), py + signi(dy) * (diag + mini(ay - diag, step)))
 
 
 # ------------------------------------------------------------------ heroes
@@ -639,7 +927,8 @@ func _econ_tick() -> void:
 		if s.sanctum != null:
 			untaxed += s.f["sanctum"]["cost"] * rates["sanctum"] / 1000
 		for tw in s.towers:
-			untaxed += s.f["tower"]["cost"] * rates["tower"] / 1000
+			if tw.alive:
+				untaxed += s.f["tower"]["cost"] * rates["tower"] / 1000
 		var mint_income: int = s.mints * d.mint_cost * rates["mint"] / 1000
 		var net := 0
 		if d.mint_taxed:
@@ -664,7 +953,7 @@ func _econ_tick() -> void:
 		s.gold += net
 		s.gold_earned += net
 		s.last_net = net
-	# The Banner: the side with more Supply near midfield holds it.
+	# The Banner: the side with more Supply near midfield holds it (Favor and damage; no points since v2.12).
 	var near := [0, 0]
 	for s in sides:
 		for u in s.units:
@@ -679,10 +968,8 @@ func _econ_tick() -> void:
 		s.banner_held = holder == s.idx
 	if holder >= 0:
 		var hs: SideState = sides[holder]
-		hs.points += d.banner_points + heroes.banner_bonus_points(hs)
-		gain_favor(hs, d.favor["control"])
-		if hs.points >= d.banner_win:
-			finish(holder, "banner")
+		hs.stats["banner_checks"] += 1
+		gain_favor(hs, d.favor["control"] + heroes.banner_bonus_favor(hs))
 
 
 func gain_favor(s: SideState, amount: int) -> void:
@@ -847,10 +1134,16 @@ func kill(ent: Unit, att: Unit = null, bounty := true) -> void:
 		heroes.on_hero_death(owner, h, ent)
 	elif ent.kind == TOWER or ent.kind == GATE:
 		gain_favor(enemy, d.favor["structure_kill"])
-		enemy.points += d.banner_structure_points
 		if ent.kind == GATE:
 			owner.stats["gate_lost"] = 1
 			_event(enemy.idx, "enemy_gate_down")
+		elif ent.slot != null:
+			owner.tower_slots.erase(ent.slot["idx"])
+			ent.slot["ent"] = null
+			ent.slot = null
+	elif ent.kind == BUILDING:
+		_lost(owner, ent.slot)
+		_event(enemy.idx, "enemy_building_down")
 	elif ent.kind == KEEP:
 		finish(1 - ent.side, "keep")
 	if att != null and att.hero != null:
@@ -931,6 +1224,7 @@ func heal_amount(tgt: Unit, amount: int) -> int:
 	return amount
 
 
+## Standing structures on the path: towers, the Gate, the Keep. Buildings are in SideState.blds.
 func structures(side_i: int) -> Array[Unit]:
 	var s: SideState = sides[side_i]
 	var out: Array[Unit] = []
@@ -1100,7 +1394,7 @@ func _act() -> void:
 	_order.append_array(views[0].units)
 	_order.append_array(views[1].units)
 	_shuffle_order()
-	var structs: Array = [structures(0), structures(1)]
+	_structs = [structures(0), structures(1)]
 	var full := hero_mode == "full"
 	for u in _order:
 		if not u.alive:
@@ -1111,7 +1405,7 @@ func _act() -> void:
 		var s: SideState = sides[u.side]
 		var fv: View = views[1 - u.side]
 		if u.hero != null and full:
-			heroes.act_hero(u, views, structs[1 - u.side])
+			heroes.act_hero(u, views)
 			continue
 		# Heal (support units and the Weaver stand-in)
 		var sk := u.sk_type
@@ -1131,14 +1425,8 @@ func _act() -> void:
 			u.t_raise -= tick_ms
 		var near: Unit = nearest(fv, u.x)
 		var nd := BIG if near == null else absi(near.x - u.x)
-		var snear: Unit = null
-		var snd := BIG
-		for st in structs[1 - u.side]:
-			if st.alive:
-				var dd: int = absi(st.x - u.x)
-				if dd < snd:
-					snear = st
-					snd = dd
+		var snear: Unit = nearest_structure(u)
+		var snd := last_sd
 		var target: Unit = null
 		if u.kind == SIEGE and snear != null and snd <= u.rng:
 			target = snear
@@ -1198,7 +1486,7 @@ func _act() -> void:
 			continue
 		if u.t_atk < 0:
 			u.t_atk = 0
-		move_unit(u, s, mini(nd, snd))
+		move_free(u, s, near, nd, snear, snd, u.rng)
 	_structures_act(views)
 	for s in sides:
 		var keep_list: Array[Unit] = []
@@ -1232,16 +1520,86 @@ func most_hurt(v: View, x: int, r: int) -> Unit:
 	return best
 
 
-## Move toward the enemy Keep, stopping at the edge of range.
-func move_unit(u: Unit, s: SideState, ahead: int) -> void:
-	var spd := u.spd
+## Nearest standing enemy structure by reach distance (octile, to the edge of its footprint); last_sd
+## holds that distance. A unit off the path measures path structures from where it stands. Buildings
+## are searched only where one could be nearer, or within a tile of reach, than the path structure found.
+func nearest_structure(u: Unit) -> Unit:
+	var best: Unit = null
+	var bd := BIG
+	var ux := u.x
+	var uy := u.y
+	var ay := absi(uy)
+	for st in _structs[1 - u.side]:
+		if st.alive:
+			var dd: int = absi(st.x - ux)
+			if ay != 0:
+				dd = maxi(dd, ay) + mini(dd, ay) * (DIAG - 1000) / 1000
+			if dd < bd:
+				best = st
+				bd = dd
+	var enemy: SideState = sides[1 - u.side]
+	var el := enemy.local(ux)
+	var lim := bd if el <= d.gate_x else mini(bd, u.rng + 1000)
+	if el - d.bld_reach_x < lim:
+		for st in enemy.blds:
+			var ex: int = absi(st.x - ux) - st.half
+			var ey: int = absi(st.y - uy) - st.half
+			if ex < 0:
+				ex = 0
+			if ey < 0:
+				ey = 0
+			var dd: int = maxi(ex, ey) + mini(ex, ey) * (DIAG - 1000) / 1000
+			if dd < bd and st.alive:
+				best = st
+				bd = dd
+	last_sd = bd
+	return best
+
+
+## Distance from u to a target: along the lane for units, to the footprint for structures.
+func reach_of(u: Unit, tgt: Unit) -> int:
+	if tgt.kind < TOWER:
+		return absi(tgt.x - u.x)
+	var ex := maxi(0, absi(tgt.x - u.x) - tgt.half)
+	var ey := maxi(0, absi(tgt.y - u.y) - tgt.half)
+	return oct(ex, ey)
+
+
+func _speed(u: Unit) -> int:
 	if u.slow_move > 0 and t < u.slow_until:
-		spd = spd * (1000 - u.slow_move) / 1000
-	var step := mini(spd * tick_ms / 1000, maxi(0, ahead - u.rng * 950 / 1000))
-	if s.hold:
-		var room := (d.gate_x - 500) - s.local(u.x)
-		if room < step:
-			step = maxi(0, room) if room > -10 else step
+		return u.spd * (1000 - u.slow_move) / 1000
+	return u.spd
+
+
+## Movement with nothing in reach (GDD 3.1, v2.12). Inside the enemy premises a unit walks to the nearer of
+## the nearest enemy unit and the nearest structure (siege: the structure), leaving the path for a building.
+## Inside either premises, an enemy unit behind it turns it back. Elsewhere it marches along the path.
+## stop: the reach it closes to (a healer hero's heal reach, else its range).
+func move_free(u: Unit, s: SideState, near: Unit, nd: int, snear: Unit, snd: int, stop: int) -> void:
+	var own_l := s.local(u.x)
+	var el: int = d.lane - own_l
+	if el <= d.gate_x and snear != null and (snd <= nd or u.kind == SIEGE):
+		approach(u, snear, stop)
+		return
+	if near != null and s.local(near.x) < own_l and (el <= d.gate_x or own_l <= d.gate_x):
+		u.x -= s.dir * mini(_speed(u) * tick_ms / 1000, maxi(0, nd - stop * 950 / 1000))
+		return
+	move_unit(u, s, mini(nd, snd) + (u.rng - stop))
+
+
+## Walk toward a structure until it is within stop (octile path, off the path if need be).
+func approach(u: Unit, st: Unit, stop: int) -> void:
+	var tx := clampi(u.x, st.x - st.half, st.x + st.half)
+	var ty := clampi(u.y, st.y - st.half, st.y + st.half)
+	var dist := oct(absi(tx - u.x), absi(ty - u.y))
+	var p := oct_toward(u.x, u.y, tx, ty, mini(_speed(u) * tick_ms / 1000, maxi(0, dist - stop * 950 / 1000)))
+	u.x = p.x
+	u.y = p.y
+
+
+## March toward the enemy Keep along the path, stopping at the edge of range.
+func move_unit(u: Unit, s: SideState, ahead: int) -> void:
+	var step := mini(_speed(u) * tick_ms / 1000, maxi(0, ahead - u.rng * 950 / 1000))
 	u.x += s.dir * step
 
 
@@ -1285,30 +1643,19 @@ func _checks() -> void:
 			_event(s.idx, "breach")
 
 
-func _verdict() -> void:
-	var a: SideState = sides[0]
-	var b: SideState = sides[1]
-	var ka: int = maxi(0, a.keep.hp) * 1000 / a.keep.maxhp
-	var kb: int = maxi(0, b.keep.hp) * 1000 / b.keep.maxhp
-	if absi(ka - kb) > d.banner_keep_margin:
-		finish(0 if ka > kb else 1, "verdict")
-	elif a.points != b.points:
-		finish(0 if a.points > b.points else 1, "verdict")
-	else:
-		finish(-1, "draw")
-
-
 func finish(winner: int, reason: String) -> void:
 	if result != null:
 		return
 	var a: SideState = sides[0]
 	var b: SideState = sides[1]
+	for s in sides:
+		s.stats["repaired_hp"] = s.repaired / 1000
 	result = {
 		"winner": winner, "reason": reason, "t": t, "fa": a.fk, "fb": b.fk,
 		"style_a": ais[0].style_name if ais[0] != null else "", "style_b": ais[1].style_name if ais[1] != null else "",
 		"keep_a": maxi(0, a.keep.hp) * 1000 / a.keep.maxhp, "keep_b": maxi(0, b.keep.hp) * 1000 / b.keep.maxhp,
 		"gold_a": a.gold_earned, "gold_b": b.gold_earned, "favor_a": a.favor_earned, "favor_b": b.favor_earned,
-		"points_a": a.points, "points_b": b.points, "stats_a": a.stats, "stats_b": b.stats,
+		"stats_a": a.stats, "stats_b": b.stats,
 		"heroes_a": heroes.report(a), "heroes_b": heroes.report(b),
 		"events_a": events[0], "events_b": events[1],
 		"checksum": checksum(),
@@ -1336,11 +1683,15 @@ func finish(winner: int, reason: String) -> void:
 func checksum() -> int:
 	var vals := PackedInt64Array([t, bell, _sh, rng.s0, rng.s1, rng.s2, rng.s3])
 	for s in sides:
-		vals.append_array([s.gold, s.favor, s.points, s.bones, s.keep.hp, s.gate.hp])
+		vals.append_array([s.gold, s.favor, s.bones, s.keep.hp, s.gate.hp, s.bx, s.by, s.jobs.size()])
+		if s.job != null:
+			vals.append(int(s.job.get("left", -1)))
 		for tw in s.towers:
 			vals.append(tw.hp)
+		for b in s.blds:
+			vals.append_array([b.id, b.hp])
 		for u in s.units:
-			vals.append_array([u.id, u.x, u.hp, u.t_atk])
+			vals.append_array([u.id, u.x, u.y, u.hp, u.t_atk])
 	const P := 2147483647
 	var h1 := 7
 	var h2 := 11

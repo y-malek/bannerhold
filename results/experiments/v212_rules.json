@@ -1,0 +1,171 @@
+{
+  "notes": "GDD 15.4 #16: v2.12 rule variants on the same seeds (700001+, 10 Hz, full mode, 50 matches per pairing, 500 each). hp_per_gold rows change only match.buildings.hp_per_gold; builder rows change match.builder (build_1s: build_s 1; builder_fast: speed 40; instant_builder: build_s 0.05 and speed 400) or hp_per_gold 100 (buildings_tough).",
+  "hp_per_gold": {
+    "5": {
+      "matches": 500,
+      "duration_median_s": 408.05,
+      "duration_p10_s": 314.5,
+      "duration_p90_s": 492.21999999999997,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "overtime_share": 0.002,
+      "buildings_lost_mean": 3.75,
+      "buildings_lost_loser": 7.51,
+      "overall": {
+        "sunmarch": 0.547,
+        "marrowkin": 0.38,
+        "goldbanner": 0.42,
+        "brimhorn": 0.653
+      },
+      "style_winrate": {
+        "greed": 0.429,
+        "rush": 0.548,
+        "balanced": 0.521
+      }
+    },
+    "10": {
+      "matches": 500,
+      "duration_median_s": 428.9,
+      "duration_p10_s": 329.67,
+      "duration_p90_s": 501.78999999999996,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "overtime_share": 0.002,
+      "buildings_lost_mean": 3.83,
+      "buildings_lost_loser": 7.65,
+      "overall": {
+        "sunmarch": 0.547,
+        "marrowkin": 0.38,
+        "goldbanner": 0.42,
+        "brimhorn": 0.653
+      },
+      "style_winrate": {
+        "greed": 0.429,
+        "rush": 0.548,
+        "balanced": 0.521
+      }
+    },
+    "15": {
+      "matches": 500,
+      "duration_median_s": 443.8,
+      "duration_p10_s": 342.78999999999996,
+      "duration_p90_s": 513.96,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "overtime_share": 0.002,
+      "buildings_lost_mean": 3.89,
+      "buildings_lost_loser": 7.77,
+      "overall": {
+        "sunmarch": 0.547,
+        "marrowkin": 0.38,
+        "goldbanner": 0.42,
+        "brimhorn": 0.653
+      },
+      "style_winrate": {
+        "greed": 0.429,
+        "rush": 0.548,
+        "balanced": 0.521
+      }
+    }
+  },
+  "builder": {
+    "default": {
+      "duration_median_s": 428.9,
+      "duration_p90_s": 501.78999999999996,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "buildings_lost_loser": 7.65,
+      "overall": {
+        "sunmarch": 0.547,
+        "marrowkin": 0.38,
+        "goldbanner": 0.42,
+        "brimhorn": 0.653
+      },
+      "style_winrate": {
+        "greed": 0.429,
+        "rush": 0.548,
+        "balanced": 0.521
+      }
+    },
+    "build_1s": {
+      "duration_median_s": 435.75,
+      "duration_p90_s": 505.78000000000003,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "buildings_lost_loser": 7.47,
+      "overall": {
+        "sunmarch": 0.633,
+        "marrowkin": 0.56,
+        "goldbanner": 0.353,
+        "brimhorn": 0.453
+      },
+      "style_winrate": {
+        "greed": 0.449,
+        "rush": 0.51,
+        "balanced": 0.541
+      }
+    },
+    "builder_fast": {
+      "duration_median_s": 446.3,
+      "duration_p90_s": 511.58000000000004,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "buildings_lost_loser": 8.18,
+      "overall": {
+        "sunmarch": 0.553,
+        "marrowkin": 0.38,
+        "goldbanner": 0.393,
+        "brimhorn": 0.673
+      },
+      "style_winrate": {
+        "greed": 0.465,
+        "rush": 0.514,
+        "balanced": 0.521
+      }
+    },
+    "instant_builder": {
+      "duration_median_s": 454.04999999999995,
+      "duration_p90_s": 514.76,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "buildings_lost_loser": 8.33,
+      "overall": {
+        "sunmarch": 0.593,
+        "marrowkin": 0.587,
+        "goldbanner": 0.34,
+        "brimhorn": 0.48
+      },
+      "style_winrate": {
+        "greed": 0.465,
+        "rush": 0.548,
+        "balanced": 0.485
+      }
+    },
+    "buildings_tough": {
+      "duration_median_s": 550.8,
+      "duration_p90_s": 615.15,
+      "end_reasons": {
+        "keep": 1.0
+      },
+      "buildings_lost_loser": 8.59,
+      "overall": {
+        "sunmarch": 0.547,
+        "marrowkin": 0.38,
+        "goldbanner": 0.42,
+        "brimhorn": 0.653
+      },
+      "style_winrate": {
+        "greed": 0.429,
+        "rush": 0.548,
+        "balanced": 0.521
+      }
+    }
+  }
+}

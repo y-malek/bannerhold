@@ -1,6 +1,6 @@
 {
-  "version": "0.2.1",
-  "notes": "Sponsor contracts. A sponsor is one of the launch Houses. Conditions are checked against post-match stats (see data/README.md).",
+  "version": "0.3.0",
+  "notes": "Sponsor contracts. A sponsor is one of the launch Houses. Conditions are checked against post-match stats (see data/README.md). v0.3.0 (GDD v2.12): Banner Bearer counts Banner checks held (60 checks, 5 minutes), not Banner Points (GDD 17 #10).",
   "sponsors": [
     "sunmarch",
     "marrowkin",
@@ -62,12 +62,12 @@
       "requires_win": false,
       "conditions": [
         {
-          "stat": "banner_points",
+          "stat": "banner_checks",
           "op": ">=",
           "value": 60
         }
       ],
-      "text": "Earn 60 or more Banner Points."
+      "text": "Hold the Banner for 60 checks."
     },
     "no_wrath": {
       "name": "Steady Hands",

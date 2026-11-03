@@ -842,8 +842,6 @@ def _contract_ok(c, r, side):
             have = r["reason"] if win else "loss"
         elif stat == "match_time_s":
             have = r["t"] / 1000
-        elif stat == "banner_points":
-            have = r["points_a" if side == 0 else "points_b"]
         elif stat == "keep_hp_pct_end":
             have = r["keep_a" if side == 0 else "keep_b"] / 1000
         elif stat == "faction":

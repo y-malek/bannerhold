@@ -10,7 +10,7 @@ const Unit = preload("res://core/unit.gd")
 const HeroState = preload("res://core/hero_state.gd")
 
 const COUNT_STATS := {"tower_slots": true, "mint_max": true, "build_tiles": true}
-const KIND_NAMES := ["troop", "siege", "hero", "tower", "gate", "keep"]
+const KIND_NAMES := ["troop", "siege", "hero", "tower", "gate", "keep", "building"]
 const HERO := Defs.Kind.HERO
 const TOWER := Defs.Kind.TOWER
 const MELEE := 2000
@@ -62,7 +62,7 @@ var d                         # Defs
 var side_mods := [{}, {}]     # stat -> {add, mult}
 var troop_mods := [[], []]    # [{stat, add, mult, filter, when}]
 var hero_mods := [[], []]
-var banner_extra := [null, null]
+var banner_extra := [null, null]  # High Banner: {every, favor}
 var banner_held_ticks := [0, 0]
 var block_big := [0, 0]       # per-mille of max HP, 0 = off
 var full := false
@@ -124,8 +124,8 @@ func apply_edicts() -> void:
 
 func _add_edict_effect(si: int, e: Dictionary) -> void:
 	match String(e["type"]):
-		"banner_bonus":
-			banner_extra[si] = {"every": int(e["every_n_ticks"]), "points": int(e["extra_points"])}
+		"banner_favor":
+			banner_extra[si] = {"every": int(e["every_n_ticks"]), "favor": Defs.fx(e["favor"])}
 		"block_big_hit":
 			block_big[si] = Defs.fx(e["threshold_pct_max_hp"])
 		"modifier":
@@ -174,12 +174,13 @@ func breach_need(attacker, need: int) -> int:
 	return side_cost(attacker, "breach_supply", need)
 
 
-func banner_bonus_points(s) -> int:
+## Extra Favor for holding the Banner this check (High Banner, v2.12; it gave Banner Points before).
+func banner_bonus_favor(s) -> int:
 	var bx = banner_extra[s.idx]
 	if bx == null:
 		return 0
 	banner_held_ticks[s.idx] += 1
-	return bx["points"] if banner_held_ticks[s.idx] % bx["every"] == 0 else 0
+	return bx["favor"] if banner_held_ticks[s.idx] % bx["every"] == 0 else 0
 
 
 func banner_supply(u) -> int:
@@ -612,7 +613,7 @@ func pre_act() -> void:
 
 
 # ------------------------------------------------------------------ hero action
-func act_hero(u, views: Array, structs: Array) -> void:
+func act_hero(u, views: Array) -> void:
 	var live = u.hero
 	var hs = live.hs
 	var s = m.sides[u.side]
@@ -648,13 +649,13 @@ func act_hero(u, views: Array, structs: Array) -> void:
 		live.overchase_left -= step
 		u.x += s.dir * step
 		return
-	var target = _pick_target(u, live, fv, structs)
+	var target = _pick_target(u, live, fv)
 	u.t_atk -= tick
 	# A healer engages only within its heal reach, so the front line stays in heal range.
 	var reach: int = u.rng
 	if hs.heal_reach > 0:
 		reach = mini(u.rng, hs.heal_reach + hs.base.get("heal_range", 0))
-	if target != null and absi(target.x - u.x) <= reach:
+	if target != null and m.reach_of(u, target) <= reach:
 		u.cur_target = target
 		live.cur_target = target
 		if u.t_atk <= 0:
@@ -667,17 +668,14 @@ func act_hero(u, views: Array, structs: Array) -> void:
 		u.t_atk = 0
 	if t < live.hold_until:
 		return
-	var ahead := 1 << 40
-	if target != null:
-		ahead = absi(target.x - u.x)
-	else:
-		var near = m.nearest(fv, u.x)
-		if near != null:
-			ahead = absi(near.x - u.x)
-		for st in structs:
-			if st.alive:
-				ahead = mini(ahead, absi(st.x - u.x))
-	m.move_unit(u, s, ahead + (u.rng - reach))
+	# target is a unit out of reach, or null. Chasing a unit in the field, structures do not stop the hero.
+	var near = target if target != null else m.nearest(fv, u.x)
+	var nd: int = 1 << 40 if near == null else absi(near.x - u.x)
+	var snear = m.nearest_structure(u)
+	var snd: int = m.last_sd
+	if target != null and d.lane - s.local(u.x) > d.gate_x:
+		snd = 1 << 40
+	m.move_free(u, s, near, nd, snear, snd, reach)
 
 
 func _attack_interval(u, target) -> int:
@@ -711,7 +709,7 @@ func _basic_attack(u, live, target) -> void:
 			_fire(u, rec, target)
 
 
-func _pick_target(u, live, fv, structs: Array):
+func _pick_target(u, live, fv):
 	var t: int = m.t
 	if u.taunted_by != null:
 		if t < u.taunt_until and u.taunted_by.alive:
@@ -734,13 +732,8 @@ func _pick_target(u, live, fv, structs: Array):
 	var near = m.nearest(fv, u.x)
 	if near != null and absi(near.x - u.x) <= u.rng:
 		return near
-	var snear = null
-	var snd := 1 << 40
-	for st in structs:
-		if st.alive and absi(st.x - u.x) < snd:
-			snear = st
-			snd = absi(st.x - u.x)
-	if snear != null and snd <= u.rng:
+	var snear = m.nearest_structure(u)
+	if snear != null and m.last_sd <= u.rng:
 		return snear
 	return near
 
@@ -791,9 +784,11 @@ func _retreat_move(u, s, own) -> void:
 			front = maxi(front, s.local(a.x))
 	var goal := maxi(d.gate_x, front - 4000)
 	var here: int = s.local(u.x)
+	var step: int = u.spd * m.tick_ms / 1000
 	if here > goal:
-		var step := mini(u.spd * m.tick_ms / 1000, here - goal)
-		u.x -= s.dir * step
+		u.x -= s.dir * mini(step, here - goal)
+	if u.y != 0:
+		u.y -= signi(u.y) * mini(step, absi(u.y))
 
 
 func _channel_tick(u, live) -> void:

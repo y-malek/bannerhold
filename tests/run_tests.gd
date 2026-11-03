@@ -1,4 +1,4 @@
-## Core tests: random generator, data loading, determinism, replays.
+## Core tests: random generator, data loading, determinism, replays, the v2.12 match rules.
 ##
 ##   godot --headless --path . --script res://tests/run_tests.gd
 ##
@@ -32,6 +32,12 @@ func _init() -> void:
 	test_arena()
 	test_tick_rates()
 	test_commands()
+	test_builder()
+	test_repair()
+	test_building_lost()
+	test_units_raze()
+	test_overtime()
+	test_keep_only()
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
 
@@ -66,14 +72,15 @@ func test_defs() -> void:
 	check(d.keep_tpl["hp"] == 4500000, "defs: Keep HP 4500 in fixed point", str(d.keep_tpl["hp"]))
 	check(d.ward_k == 100000, "defs: Ward constant 100")
 	check(d.matrix[d.atk_index["siege"]][d.armor_index["fortified"]] == 2000, "defs: Siege vs Fortified = 2.0")
-	check(d.banner_win == 100, "defs: Banner wins at 100 points")
+	check(d.overtime_ms == 600000 and d.overtime_mult == 2500, "defs: overtime x2.5 from 10:00")
+	check(d.sockets.size() == 16 and d.build_tiles == 14, "defs: 14 build tiles and 2 spare cells")
 	check(d.content["skills"]["skills"].size() == 116, "defs: 116 skills loaded")
 
 
 func test_conclave_patch() -> void:
-	var d := Defs.new(["heavy_gates", "short_banner"])
+	var d := Defs.new(["heavy_gates", "early_overtime"])
 	check(d.gate_tpl["hp"] == 3750000, "conclave: Heavy Gates sets Gate HP 3750", str(d.gate_tpl["hp"]))
-	check(d.banner_win == 80, "conclave: Short Banner sets the win at 80 points", str(d.banner_win))
+	check(d.overtime_ms == 540000, "conclave: Early Overtime starts overtime at 9:00", str(d.overtime_ms))
 	var base := Defs.new()
 	check(base.gate_tpl["hp"] == 3000000, "conclave: a patch does not leak into other matches")
 
@@ -147,7 +154,7 @@ func test_arena() -> void:
 
 func test_tick_rates() -> void:
 	var m := _run({"seed": 3, "factions": ["sunmarch", "brimhorn"], "tick_ms": 100})
-	check(m.result != null and m.t <= 600000, "tick rate: a 10 Hz match finishes", str(m.t))
+	check(m.result != null and m.result["reason"] == "keep", "tick rate: a 10 Hz match ends with a Keep destroyed", str(m.result))
 	m.dispose()
 
 
@@ -159,3 +166,122 @@ func test_commands() -> void:
 	check(not m.command(0, "wrathfall", 30000), "command: no Wrathfall before 3:00")
 	check(not m.command(0, "shrine"), "command: no Shrine without 100 Favor")
 	m.dispose()
+
+
+## Steps a match until cond(m) or max_ms of simulated time; returns the time it took (ms), -1 if never.
+func _until(m: Match, cond: Callable, max_ms: int) -> int:
+	var t0 := m.t
+	while m.t - t0 < max_ms:
+		if cond.call(m):
+			return m.t - t0
+		m.step()
+	return -1
+
+
+func test_builder() -> void:
+	var m := Match.new({"seed": 1, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	var s = m.sides[0]
+	check(s.local(s.bx) == 3500 and s.by == 0, "builder: starts on the path beside its Keep")
+	check(m.command(0, "barracks", 0) and m.command(0, "barracks", 1), "builder: two barracks ordered")
+	check(s.sockets[0] != null and s.barracks.is_empty() and s.blds.is_empty(), "builder: an order reserves the socket; nothing stands yet")
+	var first := _until(m, func(x): return x.sides[0].barracks.size() >= 1, 20000)
+	check(first >= 5000 and first <= 6500, "builder: walk plus 5 s to the first barracks", str(first))
+	var b: Dictionary = s.barracks[0]
+	check(b["ent"].hp == 1500000 and b["ent"].kind == Defs.Kind.BUILDING, "builder: a 150-gold barracks has 1500 HP", str(b["ent"].hp))
+	var second := _until(m, func(x): return x.sides[0].barracks.size() >= 2, 20000)
+	check(second >= 5000, "builder: one job at a time (second barracks %d ms later)" % second)
+	m.command(0, "move", [30000, 0])
+	_until(m, func(x): return x.sides[0].job == null and x.sides[0].jobs.is_empty(), 20000)
+	var bl: int = s.local(s.bx)
+	check(bl <= 10000 and bl >= 10000 - m.d.builder_reach, "builder: a move order stops at its Gate line (premises)", str(bl))
+	for u in m.sides[1].units:
+		check(false, "builder: not a unit")
+	m.dispose()
+
+
+func test_repair() -> void:
+	var m := Match.new({"seed": 2, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	var s = m.sides[0]
+	s.gate.hp -= 1000000
+	check(not m.command(0, "repair", "keep"), "repair: a structure at full HP cannot be repaired")
+	check(m.command(0, "repair", "gate"), "repair: order the builder to the damaged Gate")
+	var walk := _until(m, func(x): return x.sides[0].repaired > 0, 10000)
+	var gold0: int = s.gold
+	var hp0: int = s.gate.hp
+	for i in 20:
+		m.step()
+	var healed: int = s.gate.hp - hp0
+	check(healed == 50000, "repair: 50 HP per second", str(healed))
+	check(gold0 - s.gold == healed / 20, "repair: 1 gold per 20 HP", "%d gold for %d" % [gold0 - s.gold, healed])
+	_until(m, func(x): return x.sides[0].job == null, 30000)
+	check(s.gate.hp == s.gate.maxhp, "repair: stops at full HP (walk %d ms)" % walk)
+	m.dispose()
+
+
+func test_building_lost() -> void:
+	var m := Match.new({"seed": 3, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	var s = m.sides[0]
+	m.command(0, "barracks", [0, 5])
+	_until(m, func(x): return x.sides[0].barracks.size() == 1, 20000)
+	var e = s.barracks[0]["ent"]
+	m.kill(e)
+	check(s.barracks.is_empty() and s.sockets[5] == null and s.blds.is_empty(), "destroyed: the barracks stops spawning and frees its socket")
+	check(s.stats["buildings_lost"] == 1, "destroyed: counted in buildings_lost")
+	var before: int = s.gold
+	_until(m, func(x): return x.t % 5000 == 0, 6000)
+	m.step()
+	_until(m, func(x): return x.t % 5000 == 0, 6000)
+	check(s.gold - before <= 10000 * 2, "destroyed: no income from it (base income only)", str(s.gold - before))
+	check(m.command(0, "barracks", [0, 5]), "destroyed: its socket can be built again")
+	m.dispose()
+
+
+func test_units_raze() -> void:
+	var m := Match.new({"seed": 4, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	var b = m.sides[1]
+	m.command(1, "barracks", [0, 12])   # local (5.0, +4.0): off the path
+	_until(m, func(x): return x.sides[1].barracks.size() == 1, 20000)
+	var bld = b.barracks[0]["ent"]
+	m.kill(b.gate)
+	var a = m.sides[0]
+	m.spawn(a, "sun_knight", 1, 60000 - 7000)   # inside the enemy premises, past its Gate line
+	var knight = a.units[a.units.size() - 1]
+	_until(m, func(x): return bld.hp < bld.maxhp, 15000)
+	check(bld.hp < bld.maxhp, "raze: a troop attacks a building with no unit in reach")
+	check(knight.y > 0, "raze: a melee troop leaves the path to reach it", str(knight.y))
+	# siege targets structures first, even with an enemy unit in reach
+	var m2 := Match.new({"seed": 5, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	m2.command(1, "barracks", [0, 10])
+	_until(m2, func(x): return x.sides[1].barracks.size() == 1, 20000)
+	var bld2 = m2.sides[1].barracks[0]["ent"]
+	m2.kill(m2.sides[1].gate)
+	m2.spawn(m2.sides[0], "trebuchet", 1, 60000 - 9000)
+	m2.spawn(m2.sides[1], "boneling", 1, 9000)
+	_until(m2, func(x): return bld2.hp < bld2.maxhp, 20000)
+	check(bld2.hp < bld2.maxhp, "raze: siege hits the building before the unit next to it")
+	m.dispose()
+	m2.dispose()
+
+
+func test_overtime() -> void:
+	var m := Match.new({"seed": 6, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
+	var got := []
+	for at in [599950, 659950, 719950]:
+		m.t = at
+		m.step()
+		got.append(m.bell)
+	check(got == [2500, 3000, 3500], "overtime: structures x2.5 at 10:00, x3.0 at 11:00, x3.5 at 12:00", str(got))
+	m.dispose()
+
+
+func test_keep_only() -> void:
+	var ok := true
+	var reasons := []
+	for seed in [31, 32, 33]:
+		var m := _run({"seed": seed, "factions": ["goldbanner", "brimhorn"], "tick_ms": 100, "hero_mode": "full",
+				"heroes": [[{"class": "ironwall", "level": 10}, {"class": "nightfang", "level": 10}],
+						[{"class": "ironwall", "level": 10}, {"class": "lightmender", "level": 10}]]})
+		reasons.append(m.result["reason"])
+		ok = ok and m.result["reason"] == "keep" and m.result["winner"] >= 0 and not m.result.has("points_a")
+		m.dispose()
+	check(ok, "victory: full-mode matches end only by a Keep kill", str(reasons))
