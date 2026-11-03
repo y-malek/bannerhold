@@ -3,8 +3,9 @@
 
 One row per golden asset (tools/art/make_art_lab.py GOLDEN and BUILDING): the scale blockout, the master
 still for team A and team B, and its silhouette, all at 1x and 4x on the lane path colour; the blockout
-comparison of ART_BIBLE.md 21.6. An asset without a master.png shows its blockout and "not generated".
-When the art lab has run, its 640x360 capture is copied next to the sheet.
+comparison of ART_BIBLE.md 21.6. An asset without a master.png shows its blockout and "not generated"; a master
+drawn at another pixel density than the spec's is labelled with its density and "to regenerate".
+When the art lab has run, its capture at the logical view is copied next to the sheet.
 
 Usage:
     python tools/art/make_golden_review.py
@@ -63,7 +64,11 @@ def main():
     y = 8
     for (e, ims), h in zip(cells, rh):
         name = e.get("name") or e["id"]
-        d.text((8, y), f"{name}  ({e['cat']}, canvas {e['canvas'][0]}x{e['canvas'][1]})", fill=INK, font=A.font(12))
+        m = R.manifest(e)
+        stale = (f"; master at {m.get('px_per_wu')} px per tile on {m['canvas'][0]}x{m['canvas'][1]}: to regenerate"
+                 if len(ims) > 1 and R.to_regenerate(m) else "")
+        d.text((8, y), f"{name}  ({e['cat']}, canvas {e['canvas'][0]}x{e['canvas'][1]} at {A.PX_PER_WU} px per tile{stale})",
+               fill=INK, font=A.font(12))
         labels = ["blockout", "team A", "team B", "silhouette"]
         for k, im in enumerate(ims):
             x = 8 + k * (cw * S + cw + 12)
@@ -76,10 +81,11 @@ def main():
             d.text((8 + cw * S + cw + 20, y + h // 2), "not generated", fill=INK, font=A.font(12))
         y += h
     sheet.save(os.path.join(OUT, "review_masters.png"))
-    cap = os.path.join(A.ROOT, "out", "art_lab", "lab_imported_640x360.png")
+    tag = "%dx%d" % A.VIEW
+    cap = os.path.join(A.ROOT, "out", "art_lab", f"lab_imported_{tag}.png")
     if os.path.isfile(cap):
-        shutil.copyfile(cap, os.path.join(OUT, "art_lab_640x360.png"))
-    print(f"Wrote {os.path.relpath(OUT, A.ROOT)}/review_masters.png" + (" and art_lab_640x360.png" if os.path.isfile(cap) else ""))
+        shutil.copyfile(cap, os.path.join(OUT, f"art_lab_{tag}.png"))
+    print(f"Wrote {os.path.relpath(OUT, A.ROOT)}/review_masters.png" + (f" and art_lab_{tag}.png" if os.path.isfile(cap) else ""))
 
 
 if __name__ == "__main__":

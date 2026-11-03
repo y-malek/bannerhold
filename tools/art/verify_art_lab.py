@@ -7,7 +7,8 @@ anchor, team-slot pixels (alpha 252-254) replaced by the team ramp, Y-sort by y 
 A pixel-identical match proves the anchors, mirroring, team shader, Y-sort and nearest-filter
 integer rendering. It also checks that every captured pixel is a master palette colour, that the
 imported and the raw-PNG captures are identical (the alpha code survives import), and writes
-nearest-neighbour previews at 2x and 3x (1280x720, 1920x1080, 1280x800).
+nearest-neighbour previews at 2x and 4x (1920x1080 and 3840x2160 for the 960x540 view). The view size
+comes from the layout (art_specs.json logical_view_px).
 
 Usage:
     python tools/art/verify_art_lab.py
@@ -59,9 +60,14 @@ def main():
     _, hexset, _ = A.master()
     fails = 0
     caps = {}
-    for name, ground, size in (("lab_imported_640x360", layout["ground"], (640, 360)),
-                               ("lab_raw_640x360", layout["ground"], (640, 360)),
-                               ("lab_imported_640x400", layout["ground_deck"], (640, 400))):
+    size = tuple(layout["view"])
+    imported, raw = "lab_imported_%dx%d" % size, "lab_raw_%dx%d" % size
+    if size != A.VIEW or layout.get("px_per_wu") != A.PX_PER_WU:
+        print(f"  ERROR lab_layout.json is for {size[0]}x{size[1]} at {layout.get('px_per_wu')} px per tile, art_specs.json for "
+              f"{A.VIEW[0]}x{A.VIEW[1]} at {A.PX_PER_WU}: run tools/art/make_art_lab.py")
+        fails += 1
+    for name in (imported, raw):
+        ground = layout["ground"]
         path = os.path.join(OUT, name + ".png")
         if not os.path.isfile(path):
             print(f"  ERROR {name}: missing (run the art lab in Godot first)")
@@ -87,22 +93,22 @@ def main():
             fails += 1
         if not off and not bad:
             print(f"  OK    {name}: pixel-identical to the composite; all colours in the master palette")
-        for k, label in ((2, "x2"), (3, "x3")):
+        for k, label in ((2, "x2"), (4, "x4")):
             cap.resize((size[0] * k, size[1] * k), Image.NEAREST).save(os.path.join(OUT, f"{name}_{label}.png"))
-    if "lab_imported_640x360" in caps and "lab_raw_640x360" in caps:
-        same = ImageChops.difference(caps["lab_imported_640x360"], caps["lab_raw_640x360"]).getbbox() is None
+    if imported in caps and raw in caps:
+        same = ImageChops.difference(caps[imported], caps[raw]).getbbox() is None
         print(("  OK    " if same else "  ERROR ") + "imported and raw-PNG textures render " + ("identically: the team alpha code survives import" if same else "differently: check the import settings"))
         fails += 0 if same else 1
-    fails += check_screens(caps)
+    fails += check_screens(caps, imported, size)
     sys.exit(1 if fails else 0)
 
 
-def check_screens(caps):
+def check_screens(caps, logical, view):
     """Screen captures (art_lab.gd -- --screen): the window as the monitor shows it must be the logical
     frame scaled by a whole number with nearest filtering, every art pixel a k x k block."""
     fails = 0
-    for name, logical, size, k in (("screen_pc", "lab_imported_640x360", (1920, 1080), 3),
-                                   ("screen_deck", "lab_imported_640x400", (1280, 800), 2)):
+    k = 1080 // view[1]
+    for name, size in (("screen_pc", (view[0] * k, view[1] * k)),):
         path = os.path.join(OUT, name + ".png")
         if not os.path.isfile(path) or logical not in caps:
             print(f"  SKIP  {name}: no screen capture (run the art lab with -- --screen)")

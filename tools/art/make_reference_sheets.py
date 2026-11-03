@@ -73,6 +73,8 @@ KITS = {
     "valen_the_bright": dict(mats=dict(body="plate", legs="plate", metal="plate", cloth="team", skin="skin"), head="crest", crest_mat="trim", weapon="mace", shield="round", shield_mat="trim", cape=True, bulk=1.15),
     "sable_pale_queen": dict(mats=dict(body="cloth", cloth="team", skin="skin_undead"), robe=True, robe_mat="cloth", head="crown", crown_mat="bone", hover=2, orbit=["bone", "spectral", "bone"]),
     "captain_rook": dict(mats=dict(body="cloth_red", legs="leather", metal="steel", cloth="team", skin="skin"), head="hat", hat_mat="cloth_red", weapon="sword", cape=True),
+    "builder": dict(mats=dict(body="leather", legs="cloth", cloth="team", skin="skin"), head="hat", hat_mat="team", weapon="mace",
+                    weapon_mat="leather_wood", back="quiver"),
     "borr_ashfist": dict(mats=dict(body="iron_black", legs="hide", metal="iron_black", cloth="team", skin="skin"), head="horns", weapon="mace", weapon_mat="lava", shield="tower", shield_mat="stone", bulk=1.4),
 }
 
@@ -80,9 +82,8 @@ KITS = {
 def ramps_for(e):
     fid = e["faction"]
     r = B.faction_ramps(fid if fid in FAC["factions"] else "guild")
-    if fid == "guild":
-        sig = FAC["hero_classes"]["classes"][e["id"]]["signature"]
-        r["sig"] = sig
+    if fid == "guild" and e["id"] in FAC["hero_classes"]["classes"]:
+        r["sig"] = FAC["hero_classes"]["classes"][e["id"]]["signature"]
     elif e.get("class"):
         r["sig"] = FAC["hero_classes"]["classes"][e["class"]]["signature"]
     return r
@@ -371,6 +372,7 @@ def sheet_06():
         groups.append((A_title(fid), [ENTS[u] for u in BAL["factions"][fid]["units"]]))
     groups.append(("Hero classes", [e for e in ENTS.values() if e["cat"] == "hero"]))
     groups.append(("Legends", [e for e in ENTS.values() if e["cat"] == "legend"]))
+    groups.append(("The builder", [e for e in ENTS.values() if e["cat"] == "builder"]))
     keyset = ["keep_sunmarch", "gate_sunmarch", "squire_hall", "knight_hall", "lantern_tower", "dawn_cathedral", "lancer_stable", "conclave_banner"]
     groups.append(("Structures (Sunmarch)", [next(x for x in STRUCTS if x["id"] == k) for k in keyset]))
     s, y = scale_rows(groups, 2, "06  MASTER CHARACTER SCALE  (2x zoom, every launch entity on one ground line)",
@@ -483,15 +485,15 @@ def sheet_09():
     x1 = 40 + 16 * T * 2 + 60
     s0.text((x1, y + 10), f"Same layout at 1x (real pixel size on a {vw}x{vh} screen)", 13, "sun_gold")
     base_layout(s0, x1, y + 30, 1)
-    wrap(s0, x1, y + 30 + int(VIEW_H * T) + 20, "Only the Keep (1.5), the towers (8.0 / 8.6 / 9.2), the spawn point (8.0) and the Gate (10.0) have simulation positions "
-         "(data/balance.json match). Build tiles, Mints, the Shrine and the Elite Hall have no position in the simulation, so the view may place them "
-         f"freely. The GDD wireframe draws the base 25 tiles long; at {T} px per tile the simulation's base is 10 tiles ({10 * T} px). 14 sockets of 2x2 tiles "
+    wrap(s0, x1, y + 30 + int(VIEW_H * T) + 20, "Today only the Keep (1.5), the towers (8.0 / 8.6 / 9.2), the spawn point (8.0) and the Gate (10.0) have simulation "
+         "positions (data/balance.json match). GDD v2.12 lets every unit attack every building, so the sockets get positions too, and this grid is "
+         f"the proposal for them (ART_BIBLE.md 10.2). The GDD wireframe draws the base 25 tiles long; at {T} px per tile the simulation's base is 10 tiles ({10 * T} px). 14 sockets of 2x2 tiles "
          "fit beside a 4-tile path only in a 3-column grid, with the Shrine and Elite Hall placed behind the Keep (tiles -6 to -1). The enemy base is the mirror image.",
          640, 11)
     s0.save("09_siege_building_scale.png")
 
 
-ANIM_PROFILES = ("troop", "troop_t2", "raised", "elite", "elite_large", "siege", "siege_large", "hero", "legend")
+ANIM_PROFILES = ("troop", "troop_t2", "raised", "elite", "elite_large", "siege", "siege_large", "hero", "legend", "builder")
 
 
 def sheet_10():
@@ -595,7 +597,7 @@ def sheet_11():
         yy = wrap(s, x + 8, yy + 4, "Components: " + ", ".join(r["vfx"]), cw - 32, 10, "spirit_glow")
         # a 2x mock of the signature's footprint
         Z = 2
-        cx, cy = x + cw // 2 - 8, y + 330
+        cx, cy = x + cw // 2 - 8, y + 324
         s.line([(x + 12, cy), (x + cw - 28, cy)], "olive_drab")
         fam0 = fams[fam_ids[0]]["ramp"]
         radius = None
@@ -826,10 +828,13 @@ def sheet_14():
 
 
 def sheet_15():
-    W, H = 1960, 760
-    s = A.Sheet(W, H)
-    s.title("15  UI AND HUD: layout at the 640x360 logical view (1x) and the 640x400 Deck view (1x)",
-            "UI art is pixel art at 1x scaled by the world's integer factor; text renders at native resolution (GDD 12.2). Smallest text: 12 px at 1280x800.")
+    W = 1960
+    vw, vh = A.VIEW
+    y9 = 70 + vh + 40            # below the HUD and its label
+    s = A.Sheet(W, max(760, y9 + 190))
+    s.title(f"15  UI AND HUD: the match HUD at the {vw}x{vh} logical view (1x)",
+            "UI art is pixel art at 1x scaled by the world's integer factor; text renders at native resolution (GDD 12.2). Smallest text: 14 px at 1920x1080. "
+            "Layout: ART_BIBLE.md 17.3 (GDD v2.12).")
     t = UI["tokens"]
 
     def hud(x0, y0, w, h, Z, label):
@@ -840,21 +845,21 @@ def sheet_15():
         s.rect((x0, y0, x0 + w * Z, y0 + u(24) * Z), fill=t["panel_bg"], outline=t["panel_border"])
         s.text((x0 + 6, y0 + 4), "MINIMAP STRIP: lane 0-60, unit dots, Gates, Keeps, Banner", 10, "frost_white")
         s.rect((x0 + w * Z // 2 - u(60), y0 + u(24) * Z, x0 + w * Z // 2 + u(60), y0 + u(40) * Z), fill=t["panel_bg_raised"], outline=t["frame_gold"])
-        s.text((x0 + w * Z // 2, y0 + (u(24) + 2) * Z), "42  7:10  36", 12, "pure_white", "ma")
+        s.text((x0 + w * Z // 2, y0 + (u(24) + 2) * Z), "Banner: A   7:10", 12, "pure_white", "ma")
         s.rect((x0 + u(4), y0 + u(26) * Z, x0 + u(150), y0 + u(38) * Z), fill=t["panel_bg"], outline=t["panel_border"])
-        s.text((x0 + u(4) + 4, y0 + (u(26) + 2) * Z), "gold 342  favor 60", 10, "sun_gold")
+        s.text((x0 + u(4) + 4, y0 + (u(26) + 2) * Z), "gold 342  favor 60  supply 18", 10, "sun_gold")
         bar_h = u(52)
         s.rect((x0, y0 + (h - bar_h) * Z, x0 + w * Z, y0 + h * Z), fill=t["panel_bg"], outline=t["panel_border"])
         for k in range(3):
             px = x0 + u(6) + k * u(35) * Z
             s.rect((px, y0 + (h - bar_h + u(6)) * Z, px + u(32) * Z, y0 + (h - u(6)) * Z), fill=t["panel_bg_raised"], outline=t["frame_gold"])
             s.text((px + 4, y0 + (h - bar_h + u(6) + 2) * Z), f"hero {k + 1}", 10, "frost_white")
-        s.text((x0 + u(230), y0 + (h - u(40)) * Z), "build bar / Horns / Boons / Wrathfall", 10, "lavender_grey")
+        s.text((x0 + u(230), y0 + (h - u(40)) * Z), "build bar (the builder's orders) / repair / Crowd Boons / Wrathfall", 10, "lavender_grey")
         s.rect((x0 + w * Z - u(110), y0 + (h - bar_h + u(6)) * Z, x0 + w * Z - u(6), y0 + (h - u(6)) * Z), fill=t["panel_bg_raised"], outline=t["panel_border"])
-        s.text((x0 + w * Z - u(110) + 6, y0 + (h - bar_h + u(6) + 2) * Z), "selection", 10, "frost_white")
+        s.text((x0 + w * Z - u(110) + 6, y0 + (h - bar_h + u(6) + 2) * Z), "selection: builder", 10, "frost_white")
         s.text((x0, y0 + h * Z + 6), label, 12, "sun_gold")
-    hud(16, 70, A.VIEW[0], A.VIEW[1], 1, f"{A.VIEW[0]}x{A.VIEW[1]} logical at 1x (x3 = 1920x1080, x4 = 2560x1440)")
-    hud(700, 70, 640, 400, 1, "640x400 logical (Steam Deck 1280x800 at x2): 40 extra rows of battlefield")
+    hud(16, 70, vw, vh, 1, f"{vw}x{vh} logical at 1x (x{1080 // vh} = 1920x1080, x{2160 // vh} = 3840x2160); "
+        "wider or taller screens widen the battlefield and keep the HUD anchored to the edges (GDD 12.2)")
     x, y = 1380, 70
     s.text((x, y), "UI TOKENS (palette_ui.json)", 13, "sun_gold")
     y += 22
@@ -862,10 +867,10 @@ def sheet_15():
         s.rect((x, y, x + 14, y + 12), fill=h, outline="gunmetal")
         s.text((x + 20, y), f"{name}  {h}", 10, "frost_white")
         y += 15
-        if y > 900:
+        if y > s.im.height - 30:
             x, y = 1680, 92
-    s.text((16, 560), "9-SLICE PANEL FRAME at 4x: 1 px outline (#000000), 1 px bevel light, 1 px gold inner line on focus. Corners 4x4; edges tile.", 12, "sun_gold")
-    fx, fy, Z = 16, 590, 4
+    s.text((16, y9), "9-SLICE PANEL FRAME at 4x: 1 px outline (#000000), 1 px bevel light, 1 px gold inner line on focus. Corners 4x4; edges tile.", 12, "sun_gold")
+    fx, fy, Z = 16, y9 + 30, 4
     frame = Image.new("RGBA", (24, 16), A.hex_rgb(t["panel_bg"]) + (255,))
     p = frame.load()
     for i in range(24):
@@ -878,8 +883,9 @@ def sheet_15():
         p[1, j] = A.hex_rgb(t["panel_border"]) + (255,)
     s.paste_scaled(frame, (fx, fy), Z)
     s.paste_scaled(frame, (fx + 120, fy), 2)
-    wrap(s, 16, 680, "Hierarchy: 1 match state (timer, Banner points, Keep and Gate HP) top centre; 2 heroes and buyouts bottom left; 3 build and commands bottom; "
-         "4 selection bottom right; 5 combat log as a collapsible side strip. Team colours appear only on team-owned information. Rarity: common frost white, rare sky blue, mythic magenta.",
+    wrap(s, 16, y9 + 120, "Hierarchy: 1 match state (the Banner holder, the timer, Siege Bell and Final Charge; Keep and Gate HP on the minimap) top centre; "
+         "2 heroes and buyouts bottom left; 3 the builder's build bar, repair, Crowd Boons and Wrathfall bottom centre; "
+         "4 selection (the builder and its queue, a building, or a unit) bottom right; 5 combat log as a collapsible side strip. Team colours appear only on team-owned information. Rarity: common frost white, rare sky blue, mythic magenta.",
          1300, 11)
     s.save("15_ui_hud.png")
 

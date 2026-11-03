@@ -5,7 +5,7 @@
 **Covers:** GDD v2.12, `data/` as of commit `3de16a2` (no data changes)
 **Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; all seven golden master stills are generated, and Claude reviewed them at 1× on PC and Deck captures (C.7); the owner's review is still to come. All animations wait on a paid PixelLab plan: the trial is spent (Appendix B #13). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). #14 (the palette), #16 (the effects layer) and #18 (pixelfx) are approved (GDD v2.10, v2.11); #15 and #17 are still proposals. The owner's brief of 2026-11-01 (48-256 px sizes, a Castle Fight style map, ChatGPT references, claude-pxl) is written up as proposals #22-#25 (`docs/art/proposals/owner-brief-2026-11-01/`).
 
-**v1.4 (2026-11-01, Youssef; GDD v2.12):** art detail is 48 px minimum and 256 px maximum, drawn at 24 px per tile (2.1, 8, 9); desktop only, the Steam Deck is a later port; Castle Fight's match rules bring the builder (7.8) and a destroyed state for every structure (14.5); the map takes Castle Fight's layout (10.2, 16.1). `art_specs.json`, the register, the reference sheets, the art lab and the seven masters are still at 16 px per tile until the spec migration (8.8).
+**v1.4 (2026-11-01, Youssef; GDD v2.12):** art detail is 48 px minimum and 256 px maximum, drawn at 24 px per tile (2.1, 8, 9); desktop only, the Steam Deck is a later port; Castle Fight's match rules bring the builder (7.8) and a destroyed state for every structure (14.5); the map takes Castle Fight's layout (10.2, 16.1). The spec migration (8.8) is done: `art_specs.json`, the art tools, the register, the reference sheets, the art lab and `project.godot` are at 24 px per tile; the seven masters stay at 16 px per tile, marked to regenerate.
 
 This is the central visual-production reference for Bannerhold. The GDD stays the design reference; `data/` stays the source of truth for numbers. When this document and the GDD disagree, the disagreement is listed in [AUDIT.md](AUDIT.md) and in Appendix B until the owner decides.
 
@@ -546,7 +546,7 @@ At 2× a hero is 60 px among 30 px troops: it reads as a giant, collides with th
 
 The scale spec on sheets 06-09 was approved on 2026-10-31 (Appendix B #1-#3). The check at 1080p on PC happens with the golden sample; no mass production starts before the golden sample passes review. Changes go into `art_specs.json`, and the sheets are rebuilt.
 
-**v1.4 migration (to do):** `art_specs.json` (`px_per_wu` 24, `human_h_px` 30, logical view 960×540; every canvas, body and anchor ×1.5; the builder; a destroyed state on every structure), `tools/art/artlib.py`, the reference sheets, the art lab and `project.godot` move to 24 px per tile, and the seven golden masters are generated again (2.1). Until then the register and the sheets show the 16 px numbers.
+**v1.4 migration (done 2026-11-01):** `art_specs.json` 1.1.0 (`px_per_wu` 24, `human_h_px` 30, logical view 960×540; every canvas, body and anchor ×1.5; the builder; a destroyed state on every structure but the Banner; no Gate Hold or Release). `tools/art/artlib.py` reads the density from it, so no art tool hard-codes it; the register, the reference sheets and the art lab (960×540) are rebuilt, and `project.godot`'s viewport is 960×540. The seven golden masters are not upscaled (2.1): they stay at 16 px per tile with status `generated`, their manifests state `px_per_wu` 16 and `regenerate`, and `build_register.py` and `check_sprites.py` list them as to regenerate instead of failing. The art lab shows their blockouts until they are generated again at 24 px per tile.
 
 ---
 
@@ -859,7 +859,7 @@ Construct (scaffold over the lower half), 100 %, 50 % (cracks, a missing roof se
 
 ### 14.6 The Gate
 
-The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north tower, portcullis, south tower) in a 72×168 canvas, so units walk between them. The portcullis stays raised for its own units: GDD v2.12 removed Hold and Release, so it needs no animation (`art_specs.json` still lists `hold` and `release` until the migration, 8.8). A destroyed Gate stays down (GDD 3.9).
+The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north tower, portcullis, south tower) in a 72×168 canvas, so units walk between them. The portcullis stays raised for its own units: GDD v2.12 removed Hold and Release, so it needs no animation (`art_specs.json` lists none). A destroyed Gate stays down (GDD 3.9).
 
 ### 14.7 The Keep
 
@@ -972,7 +972,7 @@ Colour-vision team option (4.4); a setting to reduce screen shake and flashes; H
 
 ### 18.1 Verified project settings (`project.godot`)
 
-Godot 4.7.2, GL Compatibility renderer; viewport 640×360; stretch mode `viewport`; scale mode `integer`; window override 1920×1080; default canvas texture filter 0 (nearest). These are right and stay, except the viewport: 960×540 from v1.4, with the spec migration (8.8). **Proposed (Appendix B #15):** stretch mode `canvas_items` instead of `viewport`, so the world draws at the screen's resolution while the art keeps its integer scale.
+Godot 4.7.2, GL Compatibility renderer; viewport 960×540 (640×360 before v1.4, changed with the spec migration, 8.8); stretch mode `viewport`; scale mode `integer`; window override 1920×1080; default canvas texture filter 0 (nearest). These are right and stay. **Proposed (Appendix B #15):** stretch mode `canvas_items` instead of `viewport`, so the world draws at the screen's resolution while the art keeps its integer scale.
 
 ### 18.2 What the view must add
 
@@ -1199,7 +1199,7 @@ Dimensions, scale, pixel integrity, palette, animation consistency, VFX readabil
 
 ## Appendix A. Reference sheets
 
-All in `docs/art/reference_sheets/`, rebuilt by `make_reference_sheets.py`. Figures are **scale blockouts** generated from the specs: they prove size, canvas, anchor, palette and silhouette language. They are not final art. **Still at 16 px per tile:** they are rebuilt at 24 px with the spec migration (8.8).
+All in `docs/art/reference_sheets/`, rebuilt by `make_reference_sheets.py`. Figures are **scale blockouts** generated from the specs: they prove size, canvas, anchor, palette and silhouette language. They are not final art. Rebuilt at 24 px per tile with the spec migration (8.8, 2026-11-01).
 
 | # | Sheet | Contents |
 |---|---|---|
@@ -1217,7 +1217,7 @@ All in `docs/art/reference_sheets/`, rebuilt by `make_reference_sheets.py`. Figu
 | 12 | Faction VFX | Families, ramps and the data specials that trigger them |
 | 13 | Building architecture | Each faction's structure set and the damage states |
 | 14 | Environment and tileset | Ground zones, a lane strip, value bands |
-| 15 | UI and HUD | HUD layout at 640×360 and 640×400, tokens, 9-slice frame |
+| 15 | UI and HUD | HUD layout at 960×540 (17.3), tokens, 9-slice frame |
 
 Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing across factions (the final designs must differ, 14.1); the hero blockouts show proportions, not class costumes.
 
@@ -1246,11 +1246,11 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 19 | Raise the minimum canvas from 32 to 64 px (art redrawn at twice the detail) | No. On the 640×360 view the camera would show 20 of the 60 lane tiles instead of 40 (GDD 12.3). With a 1280×720 view instead, 1080p scales ×1.5 (not a whole number); the 1,640 character frames hold about 4× the pixels to clean (5.3M → 21.1M canvas pixels per direction); PixelLab animation costs about 2.4× (283 → 684 generations per direction, from its cost formula); and the Trebuchet and War Mammoth (192 px) and the Keep (256 px) reach PixelLab's 256 px limit. #15-#17 give a smoother, more modern look for less | Not taken: you chose #14-#18 on 2026-10-31; on 2026-11-01 #22 (24 px per tile, 1080p stays whole) was taken instead |
 | 20 | Fullscreen on Windows: exclusive (`WINDOW_MODE_EXCLUSIVE_FULLSCREEN`), not Godot's borderless fullscreen (18.6) | Yes. Measured in the art lab (C.3, C.4): borderless fullscreen showed the 1920×1080 frame 2 px low with its last 2 screen rows cut; exclusive fullscreen is exact. Linux and the Deck are not affected by this Windows behaviour, but the Deck still needs its own check on hardware | Proposed |
 | 21 | Team slot on the body as well as on forward-held gear (4.4): every troop's slot includes a tabard, sash or back piece, not only a shield face or a weapon pennant | Yes. In the art lab's melee pair at 0.8 tiles the team B Squire's shield covers the team A Squire's shield, its only team pixels, so team A shows no team colour in the clinch (C.7). The same happens where the War Mammoth's tusks cross a Squire | Proposed |
-| 22 | Art detail (owner's brief 2026-11-01): units and buildings 48 px minimum, 256 px maximum, as detail per pixel: 24 px per tile, H 30 px, view 960×540 for the same 40 tiles (2.1, 8, 9) | Yes. The camera, the lane and every entity's size in tiles stay; each sprite gets 2.25× the pixels. ×2 on 1080p, ×4 on 4K, ×2 with a wider view on 1440p. PixelLab generations for the whole game +5 % (4,092 → 4,308 before retries, `tools/art/estimate_pixellab.py`), pixels to clean ×2.25. The Deck's non-integer scale no longer blocks it: the Deck is a later port (GDD 12.5). Unlike #19 (2×), 1080p stays whole | **Approved 2026-11-01 (Youssef: "the actual details per pixel"), applied in v1.4 and GDD v2.12.** Still to do: the spec migration (8.8) and the seven masters at 24 px per tile |
+| 22 | Art detail (owner's brief 2026-11-01): units and buildings 48 px minimum, 256 px maximum, as detail per pixel: 24 px per tile, H 30 px, view 960×540 for the same 40 tiles (2.1, 8, 9) | Yes. The camera, the lane and every entity's size in tiles stay; each sprite gets 2.25× the pixels. ×2 on 1080p, ×4 on 4K, ×2 with a wider view on 1440p. PixelLab generations for the whole game +5 % (4,084 → 4,300 before retries, `tools/art/estimate_pixellab.py`; 4,092 → 4,308 before the Gate's Hold and Release loops were dropped), pixels to clean ×2.25. The Deck's non-integer scale no longer blocks it: the Deck is a later port (GDD 12.5). Unlike #19 (2×), 1080p stays whole | **Approved 2026-11-01 (Youssef: "the actual details per pixel"), applied in v1.4 and GDD v2.12.** Spec migration done 2026-11-01 (8.8). Still to do: the seven masters at 24 px per tile |
 | 23 | Map: Castle Fight's layout (owner's brief): fenced build plots beside the road at each end, a cobbled road near the bases, the Banner ring as the centre landmark with a fountain and garden off the path, the Conclave stands as the frame (`lane_map.png`) | Yes. It dresses the layout of 10.2. The stands stay because the crowd is a mechanic (Favor, Crowd Boons). Warcraft III screenshots are layout references only (1.4) | **Approved 2026-11-01** (Youssef: "the map and lane look good"), with Castle Fight's match rules (GDD v2.12; #26). Applied: 1.2, 1.4, 10.2, 16.1, 16.4 |
 | 24 | References: ChatGPT (GPT Image) concepts as PixelLab input, replacing 21.5's "mood and concept only" | Yes, with rules: one design per image; it guides only the first master of each faction (`concept_image` or `style_image`), then the approved masters are the style reference (GDD 13.5 #1); never shipped, traced or used as a strong init image; recorded in the asset's `source/` and `prompt.md`; disclosed on Steam as AI content. The three new concept sheets: take and reject list in the proposal, section 5 (AUDIT D30) | Proposed |
 | 25 | claude-pxl (github.com/crsolver/claude-pxl, MIT): pixel art written as code by Claude, for the UI kit, status and small icons, projectiles, ground tiles, shared damage overlays, team masks and blockouts; not for characters or buildings' main art | Yes, pinned to a commit (it has 2), palette set to the guildhall-256 subsets, team alpha codes added by a Python post-pass, every output through `check_sprites.py`. Shared damage overlays would remove most of the structure state edits, about half of the PixelLab estimate | Proposed |
-| 26 | Castle Fight match rules in the art (GDD v2.12): a builder sprite; a destroyed state for every structure; no Gate Hold or Release animation; a HUD without Captain's Horns or Banner Points | Yes: 7.8, 11.1, 14.5, 14.6, 17.3. The register adds the builder and the destroyed states with the spec migration (8.8) | Applied 2026-11-01 (owner decision, GDD v2.12) |
+| 26 | Castle Fight match rules in the art (GDD v2.12): a builder sprite; a destroyed state for every structure; no Gate Hold or Release animation; a HUD without Captain's Horns or Banner Points | Yes: 7.8, 11.1, 14.5, 14.6, 17.3. The register has the builder and the destroyed states since the spec migration (8.8, 2026-11-01) | Applied 2026-11-01 (owner decision, GDD v2.12) |
 
 ## Appendix C. Phase 3 status (golden sample)
 
@@ -1273,10 +1273,10 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | File | Role |
 |---|---|
 | `view/shaders/team_slot.gdshader` | The production team shader (4.4, 18.3) |
-| `tests/art_lab/art_lab.gd` | Renders the sample the way the view will: a node at the sim position, the sprite offset by its anchor, the enemy mirrored by a parent scale of −1, a Y-sorted lane, the team shader. Captures 640×360 with imported textures, 640×360 with raw PNGs, and 640×400 (Deck) |
+| `tests/art_lab/art_lab.gd` | Renders the sample the way the view will: a node at the sim position, the sprite offset by its anchor, the enemy mirrored by a parent scale of −1, a Y-sorted lane, the team shader. Captures the logical view of `lab_layout.json` (960×540 since v1.4; 640×360 and the Deck's 640×400 before) with imported textures and with raw PNGs |
 | `tests/art_lab/lab_layout.json`, `tests/art_lab/fixtures/` | Placements at sim melee range and the stand-in sprites (blockouts with team codes), written by `tools/art/make_art_lab.py` |
-| `tests/art_lab/art_lab.gd -- --screen` | Also captures the window from the screen as a player sees it: exclusive fullscreen 1920×1080 (×3) and a borderless 1280×800 window (×2, the Deck) |
-| `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel; checks that each screen capture is its frame at exactly ×3 or ×2 |
+| `tests/art_lab/art_lab.gd -- --screen` | Also captures the window from the screen as a player sees it: exclusive fullscreen 1920×1080 (×2 since v1.4; ×3, plus a 1280×800 Deck window, before) |
+| `tools/art/verify_art_lab.py` | Rebuilds each frame without Godot and compares pixel by pixel; checks that the screen capture is its frame at exactly ×2 (1920×1080 over 960×540) |
 | `tools/art/import_pixellab.py` | Raw PixelLab sprite → first-pass frame on the spec canvas: palette snap, colour budget, outline, team codes, feet on the anchor; reports what the hand pass must fix |
 | `tools/art/make_golden_review.py` | `docs/art/golden_sample/review_masters.png` (blockout, team A, team B, silhouette at 1× and 4×) and a copy of the art lab frame |
 | `assets/units/…`, `assets/legends/captain_rook/` | The six masters: `master.png`, `manifest.json`, `prompt.md`, and `source/` (raw PixelLab output and style reference, ignored by Godot) |

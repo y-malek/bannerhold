@@ -18,12 +18,12 @@
 | Group | What | Before retries | With retries |
 |---|---|---:|---:|
 | Characters and animations | 34 troops, siege and Elites (151 animations), 8 hero classes (64), 4 Legends (36), the builder (3) | 650 | 1,625 |
-| Buildings | 63 structures with 285 states (a destroyed state on every one, GDD v2.12) and 122 loops (idle, spawn, attack) | 1,663 | 4,158 |
+| Buildings | 63 structures with 285 states (a destroyed state on every one, GDD v2.12) and 114 loops (idle, spawn, attack) | 1,655 | 4,138 |
 | Environment | 11 ground tilesets, 35 props (with the plot fences, fountain, statues and stands), 8 animated props, 6 decals, 6 backgrounds (menu, season map, victory, defeat, loading, codex) | 528 | 1,320 |
 | Effects | 33 VFX families, 5 hit sparks, 8 match-wide effects (`vfx_workbench`, free for subscribers); 17 projectiles and 12 damage overlays (claude-pxl, free) | 0 | 0 |
 | Icons and items | 197 drawn icons: 116 skills, 12 relics, 12 Edicts, 8 temperaments, 16 contracts, 12 Conclave rules, Armory, Boons, Wrathfall, facilities, career nodes. 28 small icons in claude-pxl (free); 110 unit and building icons cut from their sprites (free) | 985 | 2,463 |
 | Portraits and UI | 47 portraits and crests (classes, Legends, rivals, sponsors, factions), 20 UI-kit sheets (frames, buttons, bars, panels, radial menu, cursors) | 482 | 1,205 |
-| **Total** | | **4,308** | **10,770** |
+| **Total** | | **4,300** | **10,750** |
 
 | PixelLab plan | Generations a month | Months for the whole game | Yearly plan |
 |---|---:|---:|---|
@@ -34,7 +34,7 @@
 - **The hand pass sets the pace, not the generator.** Cleaning 1,640 character frames and 285 building states at 24 px per tile takes months, so a monthly plan you can pause, or the yearly Apprentice, fits better than a big plan for one month.
 - **VFX are free only while you subscribe** (`vfx_workbench`); pixelfx stays free either way. Made with PixelLab's paid animation tools instead, the effects would add about 1,600 generations with retries.
 - **Unused generations do not roll over.** Generate in batches that pass review (Art Bible 21.6).
-- **The cheapest place to save:** structure states are 39 % of the total. Shared damage overlays drawn in claude-pxl, instead of one PixelLab edit per state, would remove most of them.
+- **The cheapest place to save:** structure states are 38 % of the total. Shared damage overlays drawn in claude-pxl, instead of one PixelLab edit per state, would remove most of them.
 - Commercial use in a paid Steam game is allowed; outputs may not train a competing model.
 
 ## 2. All costs (art and game)
