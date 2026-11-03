@@ -19,6 +19,7 @@ Assumptions (ART_BIBLE.md 11, 13, 14, 16, 17, 21; GDD 13, v2.12):
 - each structure: one image, one edit per further state, one animation per loop
 - effects are made in vfx_workbench (free); small, exact pieces can be drawn in code with claude-pxl instead (free)
 - unit and building icons are cut from their sprites by script (free)
+- the shared assets (tiles, props, effects, icons, portraits, UI) and their tools are art_specs.json shared_assets
 - retries x2.5 on every generated asset, as GDD 14.1
 
 Usage:
@@ -75,11 +76,32 @@ def count(name, key):
     return len(A.load_json(A.DATA, name)[key])
 
 
+def drawn_icons():
+    """Icons drawn one by one, counted from data/: skills, relics, Edicts, temperaments, contracts, Conclave rules,
+    plus the Armory tracks (3), Crowd Boons (3), Wrathfall, the guild facilities (4) and career node types (10)."""
+    skills = len(A.load_json(A.DATA, "skills.json")["skills"])
+    return (skills + count("relics.json", "relics") + count("edicts.json", "edicts")
+            + count("temperaments.json", "temperaments") + count("contracts.json", "contracts")
+            + count("conclave_rules.json", "rules") + 3 + 3 + 1 + 4 + 10)
+
+
+def shared_count(item, sprites):
+    """How many of a shared_assets item (art_specs.json): a number, or counted from the data or the sprites."""
+    return {"drawn_icons": drawn_icons, "sprite_icons": lambda: sprites}[item["count_from"]]()         if "count_from" in item else item["count"]
+
+
+def shared_cost(item, scale=1.0):
+    """Generations for one of a shared_assets item; size_px is at the spec's density."""
+    size = round(item.get("size_px", 0) * scale)
+    return {"tileset": lambda: 15, "ui_asset": lambda: 10, "image_pro": lambda: 25, "free": lambda: 0,
+            "image": lambda: image_cost(size), "anim": lambda: anim_cost(size, size, item["frames"])}[item["cost"]]()
+
+
 def estimate(d):
     """Rows of (group, item, how many, tool, generations); generations are before retries.
-    d: pixel density as a multiple of 16 px per tile; the fixed sizes below are at 16 px per tile."""
+    d: pixel density as a multiple of 16 px per tile; the shared assets come from art_specs.json shared_assets."""
     scale = d * A.PLAN_PX_PER_WU / A.PX_PER_WU     # spec canvases -> canvases at density d
-    specs, bal, _heroes, skills, _vfx = R.load()
+    specs, bal, _heroes, _skills, _vfx = R.load()
     ents = list(R.expand_entities(specs).values())
     structs = R.expand_structures(specs, bal)
     rows = []
@@ -111,30 +133,9 @@ def estimate(d):
     rows.append(("Buildings", "Every structure, its states (destroyed on all) and loops",
                  f"{len(structs)} ({n_states} states, {n_loops} loops)", "Pro Flash image and edits, animate_object", gens))
 
-    prop = image_cost(round(64 * d))
-    rows += [
-        ("Environment", "Ground tilesets (path, verge, cobbles, Banner ring, 4 base grounds and their edges)", "11", "Top-down tileset (pro)", 11 * 15),
-        ("Environment", "Props: braziers, banners, racks, rubble, carts, markers, plot fences, fountain, statues, stands", "35", "Pro Flash image", 35 * prop),
-        ("Environment", "Animated props: braziers, banners, fountain, crowd", "8", "animate_object", 8 * anim_cost(round(48 * d), round(48 * d), 6)),
-        ("Environment", "Decals: scorch, cracks, frost, blood, briar, debris", "6", "Pro Flash image (or claude-pxl, free)", 6 * 5),
-        ("Environment", "Backgrounds: main menu, season map, victory, defeat, loading, codex", "6", "create_image_pro 688×384", 6 * 25),
-        ("Effects", "33 VFX families, 5 hit sparks, 8 match-wide effects, damage fire and smoke", "46", "vfx_workbench (free for subscribers) or pixelfx", 0),
-        ("Effects", "Projectiles: arrows, bolts, harpoons, arcane bolts, boulder, Keep and tower shots", "17", "claude-pxl (free) or Pro Flash", 0),
-        ("Effects", "Shared damage overlays per faction (cracks, scorch, breaches)", "12", "claude-pxl (free)", 0),
-    ]
-    items = (len(skills), count("relics.json", "relics"), count("edicts.json", "edicts"),
-             count("temperaments.json", "temperaments"), count("contracts.json", "contracts"),
-             count("conclave_rules.json", "rules"))
-    drawn = sum(items) + 3 + 3 + 1 + 4 + 10   # + Armory tracks, Crowd Boons, Wrathfall, facilities, career node types
-    rows += [
-        ("Icons and items", f"Skills {items[0]}, relics {items[1]}, Edicts {items[2]}, temperaments {items[3]}, contracts {items[4]}, "
-         f"Conclave rules {items[5]}, Armory 3, Boons 3, Wrathfall, facilities 4, career nodes 10", str(drawn), "Pro Flash image, 48 px", drawn * 5),
-        ("Icons and items", "Status 12, blunders 8, resources 3, commands 5 (build, repair, sell, upgrade, sync)", "28", "claude-pxl (free)", 0),
-        ("Icons and items", "Unit and building icons, cut from their sprites", f"{len(ents) + len(structs)}", "script (free)", 0),
-        ("Portraits and UI", "Portraits and crests: 8 classes × 3 looks, 4 Legends × 2 sizes, 5 rivals, 4 sponsors, 6 crests", "47",
-         "Pro Flash image", 47 * image_cost(round(96 * d))),
-        ("Portraits and UI", "UI kit: frames, buttons (5 states), bars, panels, radial menu, minimap strip, cursors", "20 sheets", "create_ui_asset", 20 * 10),
-    ]
+    for item in specs["shared_assets"]:
+        n = shared_count(item, len(ents) + len(structs))
+        rows.append((item["group"], item["what"], str(n), item["tool"], n * shared_cost(item, scale)))
     return rows
 
 

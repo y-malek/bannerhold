@@ -347,6 +347,9 @@ def write(specs, bal, heroes, skills, ents, structs, warns, regen):
         w("**No game art exists in the repository yet.** Every launch asset below is *Not started*. "
           "The four concept PNGs in the repository root are mood images, not assets (ART_BIBLE.md 1.4).")
     w("")
+    w("**PixelLab plan:** the tool, generation size, palette, colour budget, style reference, prompt and cost of every asset "
+      "below are in `docs/art/PIXELLAB_PLAN.md` (`python tools/art/build_pixellab_plan.py`).")
+    w("")
     w(f"**Pixel density:** {A.PX_PER_WU} px per tile, H = {A.HUMAN_H_PX} px, logical view {A.VIEW[0]}×{A.VIEW[1]} "
       "(`art_specs.json` world; ART_BIBLE.md 8.1). Every size below is at that density.")
     w("")
@@ -451,22 +454,15 @@ def write(specs, bal, heroes, skills, ents, structs, warns, regen):
 
     w("## 5. Shared launch assets")
     w("")
-    w("| Asset group | Contents | Source of the list | Status |")
-    w("|---|---|---|---|")
-    shared = [
-        ("Lane tilesets", f"Conclave arena path, verges, Banner ring, 4 faction base grounds ({A.PX_PER_WU}×{A.PX_PER_WU} tiles, 3 variants each + edges)", "GDD 3.1, 13.4; ART_BIBLE.md 16"),
-        ("Environment props", "about 20: stands, braziers, banners, rubble, debris, crowd silhouettes", "GDD 13.4"),
-        ("Projectiles", "arrow, bolt, light arrow, spectral arrow, ember harpoon, storm harpoon, arcane bolt (3 tints), boulder, Keep astral shot, tower bolts (4)", "data: every unit and tower with range above 2 tiles"),
-        ("Hit sparks", "blade, pierce, arcane, siege, astral", "data: damage_matrix attack types"),
-        ("Status icons", "stun, slow, taunt, Rot, bleed, burn, poison, shield, mark, Banner, Roaring Cheer, Iron Chant", "data/README.md effects; GDD 5.2, 6.3"),
-        ("Blunder icons", "one per temperament blunder (8)", "data/temperaments.json; GDD 6.4"),
-        ("Match-wide VFX", "Wrathfall, Breach, Siege Bells, Final Charge, Muster Bell, Home Ground stripe, spawn puff, Shrine raise (4)", "GDD 3.2-3.11"),
-        ("Icons", "about 140: units, buildings, skills (116), relics (12), Edicts (12), resources, commands", "GDD 13.4; data files"),
-        ("Portraits and crests", "8 classes × variants, 4 Legends, 4 faction crests, Conclave crest", "GDD 13.4"),
-        ("UI kit", "9-slice frames, buttons, bars, radial menus, minimap strip, cursor, glyph sets", "GDD 12; ART_BIBLE.md 17"),
-    ]
-    for a, b, c in shared:
-        w(f"| {a} | {b} | {c} | Not started |")
+    w("From `art_specs.json` `shared_assets`, the same list `tools/art/estimate_pixellab.py` and "
+      "`tools/art/build_pixellab_plan.py` read. Generations are per item, before retries.")
+    w("")
+    w("| Group | Contents | How many | Tool | Generations each | Source | Status |")
+    w("|---|---|---:|---|---:|---|---|")
+    import estimate_pixellab as E   # imported here: it imports this module
+    for item in specs["shared_assets"]:
+        n = E.shared_count(item, len(ents) + len(structs))
+        w(f"| {item['group']} | {item['what']} | {n} | {item['tool']} | {E.shared_cost(item)} | {item['source']} | Not started |")
     w("")
 
     w("## 6. Reference sheets (ART_BIBLE.md Appendix A)")
