@@ -79,7 +79,8 @@ Attention is earned in this order. A lower level may never out-shout a higher on
 
 | Reference | Take | Reject |
 |---|---|---|
-| `Bannerhold_ Four Factions, One Realm.png` (repo root, untracked) | Each faction's colour mood, the idea of a faction "postcard" | Painterly rendering, hundreds of colours |
+| **The owner's concept references** (`docs/art/proposals/owner-brief-2026-11-01/concepts/`, index in its `README.md`; owner, 2026-11-05: "for your info to account for while producing art … inspiration and some kind of reference") | Per asset, as the index says: each troop's design (image 12), the hero classes (11), building architecture and states (17, 18), the arena layout (20), clip timing (10, 16), signatures (21). Look at the asset's image before briefing it | What each row of the index rejects; never shipped, traced or used as an init image (21.5) |
+| `Bannerhold_ Four Factions, One Realm.png` (repo root) | Each faction's colour mood, the idea of a faction "postcard" | Painterly rendering, hundreds of colours |
 | `Bannerhold_ Four Factions, Twelve Heroes.png` | Character attitude, faction trim ideas | The 12 named faction heroes: the GDD has 8 factionless classes and 4 Legends |
 | `Bannerhold Gameplay & UI Concept.png` | Dark-navy UI panels, gold framing, hero panel with ability icons | Isometric open map, river, wood and mana resources, a 12:34 timer (the cap is 10:00), Town Hall / Wall / Watchtower, 2-4 player modes |
 | Artist Reference Pack (Downloads) | Canvas templates, pivot guides, arena wireframes, curated links | Its faction palettes (off the master palette, 4.7), its 2× hero rule (8.6), its base wireframe proportions (10.2) |
