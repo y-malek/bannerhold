@@ -207,10 +207,15 @@ def refs(e):
 
 
 def reviewed_masters(e):
-    """The owner-reviewed masters the asset should match (GDD 13.5 #1): the same faction's units for a character (the
-    reviewed Legends for a guild hero or the builder); for a building, the reviewed buildings (any faction: they set
-    the camera and finish, not the architecture)."""
+    """The owner-reviewed masters the asset should match (GDD 13.5 #1), by tier:
+    - a troop, Elite or siege engine: its own faction's reviewed units, never a Legend or a hero. A Legend is made to
+      stand out (owner, 2026-11-05: Valen "more majestic and unique than the other units"), so its gold and wings
+      must not become a soldier's style;
+    - a hero class or the builder (no faction, GDD 8.1): the reviewed Legends and heroes, the nearest human-sized finish;
+    - a Legend: the reviewed Legends and heroes, and its own faction's units (its home palette and regalia, Bible 7.4);
+    - a building: the reviewed buildings, any faction (they set the camera and finish, not the architecture)."""
     structure = e["cat"] == "structure"
+    heroic = ("hero", "legend")
     out = []
     for p in sorted(glob.glob(os.path.join(A.ROOT, "assets", "**", "manifest.json"), recursive=True)):
         m = A.load_json(p)
@@ -218,10 +223,17 @@ def reviewed_masters(e):
             continue
         if (m.get("category") == "structure") != structure:
             continue
-        # the guild (hero classes, the builder) has no golden asset: the reviewed Legends are the nearest, human-sized
-        guild_match = e.get("cat") in ("hero", "builder") and m.get("category") in ("hero", "legend")
-        if not structure and m.get("faction") != e.get("faction") and not guild_match:
-            continue
+        if not structure:
+            same_faction = m.get("faction") == e.get("faction")
+            m_heroic = m.get("category") in heroic
+            if e.get("cat") in ("hero", "builder"):
+                ok = m_heroic
+            elif e.get("cat") == "legend":
+                ok = m_heroic or same_faction
+            else:
+                ok = same_faction and not m_heroic
+            if not ok:
+                continue
         d = os.path.relpath(os.path.dirname(p), A.ROOT).replace("\\", "/")
         if d == R.asset_dir(e).replace("\\", "/"):
             continue

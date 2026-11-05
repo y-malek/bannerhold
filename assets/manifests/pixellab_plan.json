@@ -602,7 +602,6 @@
     "style_image": [
      "assets/units/sunmarch/bowman/source/concept_owner.png",
      "assets/units/sunmarch/bowman/master.png",
-     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -810,7 +809,6 @@
     "style_image": [
      "assets/units/sunmarch/acolyte/source/concept_owner.png",
      "assets/units/sunmarch/acolyte/master.png",
-     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -1018,7 +1016,6 @@
     "style_image": [
      "assets/units/sunmarch/trebuchet/source/concept_owner.png",
      "assets/units/sunmarch/trebuchet/master.png",
-     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -1136,7 +1133,6 @@
     "style_image": [
      "assets/units/sunmarch/dawn_lancer/source/concept_owner.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
-     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -1254,7 +1250,6 @@
     "style_image": [
      "assets/units/sunmarch/sun_seraph/source/concept_owner.png",
      "assets/units/sunmarch/sun_seraph/master.png",
-     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -2325,7 +2320,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/sellsword/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Sellsword, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Broad-brim hat, arming sword and buckler, slashed sleeves. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2424,7 +2419,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/pikeman/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Pikeman, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Morion helm, pike held upright on the walk, levelled to attack. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2523,7 +2518,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/crossbow/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Crossbow, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Pavise on the back, heavy crossbow, kettle hat. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2622,7 +2617,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/hedge_mage/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Hedge Mage, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Patched travelling robe, book and short staff. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2721,7 +2716,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/ram/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Ram, a Goldbanner siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Roofed ram (tortoise) on six wheels, iron ram head, crew legs below. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: bright blue pennants on the frame, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2830,7 +2825,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/knight_errant/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Knight Errant, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. An elite fighter, richer trim than a soldier. Mismatched plate, long cape, plumed helm, bastard sword. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -2939,7 +2934,7 @@
     },
     "style_image": [
      "assets/units/goldbanner/longbow_captain/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Longbow Captain, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Feathered hat, company sash, longbow taller than the archer. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -5184,6 +5179,7 @@
     },
     "style_image": [
      "assets/legends/valen_the_bright/master.png",
+     "assets/legends/captain_rook/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -5340,6 +5336,8 @@
      "shading": true
     },
     "style_image": [
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/marrowkin/bone_colossus/master.png",
      "assets/units/marrowkin/boneling/master.png"
     ],
@@ -5637,6 +5635,8 @@
      "shading": true
     },
     "style_image": [
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/brimhorn/skullsplitter/master.png",
      "assets/units/brimhorn/war_mammoth/master.png"
     ],
