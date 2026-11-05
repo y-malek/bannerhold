@@ -236,6 +236,61 @@ class Checks(unittest.TestCase):
         self.assertFalse(any("team" in m for m in errs + notes))
 
 
+class HandPass(unittest.TestCase):
+    """hand_pass.py: lone pixels merge, inner lines leave the outline colour, the outline and team codes stay."""
+
+    def setUp(self):
+        import hand_pass as H
+        self.H = H
+        self.allowed = C.faction_allowed("sunmarch", "squire")
+
+    def noisy(self):
+        f = coded(figure())
+        p = f.load()
+        for x, y in ((16, 20), (18, 26), (30, 36)):        # lone light pixels in the steel
+            p[x, y] = IVORY + (255,)
+        for y in range(22, 30):                           # an inner line in the outline colour
+            p[20, y] = OUTLINE + (255,)
+        return f
+
+    def test_lone_pixels_merge_and_the_outline_stays(self):
+        f = self.noisy()
+        out, rep = self.H.hand_pass(f, self.allowed, keep=0, steps=2)
+        self.assertEqual(rep["lone_after"], 0)
+        o, src = out.load(), f.load()
+        for x, y in ((16, 20), (18, 26), (30, 36)):
+            self.assertEqual(o[x, y][:3], STEEL)
+        for y in range(f.height):                          # every edge pixel is still the outline, nothing moved
+            for x in range(f.width):
+                if src[x, y][3] and any(not (0 <= x + dx < f.width and 0 <= y + dy < f.height) or not src[x + dx, y + dy][3]
+                                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    self.assertEqual(o[x, y][:3], OUTLINE)
+        self.assertEqual(out.getbbox(), f.getbbox())
+
+    def test_inner_lines_take_a_darker_colour_the_sprite_already_has(self):
+        f = self.noisy()
+        p = f.load()
+        p[5, 5] = (0x7B, 0x7E, 0x85, 255)                  # the sprite already uses a darker steel step
+        p[6, 5] = (0x7B, 0x7E, 0x85, 255)
+        out, rep = self.H.hand_pass(f, self.allowed, keep=6, steps=2)
+        o = out.load()
+        self.assertGreater(rep["inner_lines_recoloured"], 0)
+        for y in range(22, 30):
+            self.assertNotEqual(o[20, y][:3], OUTLINE)
+            self.assertEqual(o[20, y][:3], (0x7B, 0x7E, 0x85))   # #AAADB2's darker step, already in the sprite
+        used = {px[:3] for px in f.getdata() if px[3]}
+        self.assertTrue({px[:3] for px in out.getdata() if px[3]} <= used)   # no new colour: the budget holds
+
+    def test_team_codes_stay_and_a_stripe_widens_on_its_shadow_side(self):
+        f = coded(figure(team_rows=(5, 25)))
+        team0 = sum(1 for px in f.getdata() if px[3] in C.TEAM_ALPHA)
+        out, rep = self.H.hand_pass(f, self.allowed, keep=6, steps=2)
+        self.assertEqual(sum(1 for px in out.getdata() if px[3] in C.TEAM_ALPHA), team0)
+        out, rep = self.H.hand_pass(f, self.allowed, keep=6, steps=2, widen=1)
+        self.assertGreater(rep["team_px_added"], 0)
+        self.assertEqual(sum(1 for px in out.getdata() if px[3] in C.TEAM_ALPHA), team0 + rep["team_px_added"])
+
+
 class Stabilize(unittest.TestCase):
     """stabilize_clip.py: the master's pixels come back where the figure has not moved; what moved is kept."""
 

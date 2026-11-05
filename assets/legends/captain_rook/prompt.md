@@ -30,7 +30,7 @@ Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full b
 
 `#101E39 #1E2E77 #252B34 #3774D4 #40261E #4E535B #583A2F #6D2B16 #70001E #7B7E85 #7ECFF6 #884025 #896555 #8A561C #9B1E80 #A15837 #A7A084 #AAADB2 #AD0027 #B8724E #BB957F #CB40A0 #CCC7AA #CD8E68 #E0AA87 #EFA323 #F0C8AB #FAC053 #FFFFFF`
 
-`style_image`: the 16 px still in `assets/legends/captain_rook/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: `assets/legends/captain_rook/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

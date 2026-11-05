@@ -198,11 +198,34 @@ def refs(e):
         else:
             # v1.5 (21.7): never a reference smaller than the target; a 16 px still shrank the Squire to 24 of 34 px
             out.append(f"the {density} px still in `{d.replace(chr(92), "/")}/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)")
-    if not out:
-        if e.get("shares"):
-            out.append(f"the approved `{e['shares']}` master (same skeleton, GDD 13.3)")
-        elif e["id"] not in GOLDEN:
-            out.append(f"the approved {palette_name(e)} golden master, once the golden sample passes (ART_BIBLE.md 21.6)")
+    # After the owner's concept: the shared skeleton (GDD 13.3), else the faction's owner-reviewed masters (13.5 #1)
+    if e.get("shares"):
+        out.append(f"the approved `{e['shares']}` master (same skeleton, GDD 13.3)")
+    elif e["id"] not in GOLDEN:
+        out += reviewed_masters(e) or [f"the approved {palette_name(e)} golden master, once the golden sample passes (ART_BIBLE.md 21.6)"]
+    return out
+
+
+def reviewed_masters(e):
+    """The owner-reviewed masters the asset should match (GDD 13.5 #1): the same faction's units for a character (the
+    reviewed Legends for a guild hero or the builder); for a building, the reviewed buildings (any faction: they set
+    the camera and finish, not the architecture)."""
+    structure = e["cat"] == "structure"
+    out = []
+    for p in sorted(glob.glob(os.path.join(A.ROOT, "assets", "**", "manifest.json"), recursive=True)):
+        m = A.load_json(p)
+        if m.get("review_status") not in ("reviewed", "integrated", "tested") or m.get("px_per_wu") != A.PX_PER_WU:
+            continue
+        if (m.get("category") == "structure") != structure:
+            continue
+        # the guild (hero classes, the builder) has no golden asset: the reviewed Legends are the nearest, human-sized
+        guild_match = e.get("cat") in ("hero", "builder") and m.get("category") in ("hero", "legend")
+        if not structure and m.get("faction") != e.get("faction") and not guild_match:
+            continue
+        d = os.path.relpath(os.path.dirname(p), A.ROOT).replace("\\", "/")
+        if d == R.asset_dir(e).replace("\\", "/"):
+            continue
+        out.append(f"{d}/master.png")
     return out
 
 
@@ -477,8 +500,14 @@ def write_md(chars, structs, shared_items, palettes):
          "4. **Animate from the saved character or object**, never from a new generation (GDD 13.5 #4). Save every PixelLab "
          "id in the manifest.",
          "5. **Style references:** an owner concept in `source/concept_*.png` guides the design only; it never ships and is "
-         "never traced (ART_BIBLE.md 21.5). After the golden sample, a faction's approved masters are the style reference "
-         "for the rest of it.",
+         "never traced (ART_BIBLE.md 21.5). Pro Flash refuses a `style_image` larger than its canvas, so the concept is "
+         "**described in the prompt** (its hair, gear, pose and colours), not passed as an image; a reviewed master "
+         "may go in as `style_image` only when it fits the canvas and isn't smaller than the target (21.7). The crops come "
+         "from the owner's concept sheets "
+         "(`docs/art/proposals/owner-brief-2026-11-01/concepts/README.md`, which also says what not to take from them). "
+         "After the golden sample, a faction's owner-reviewed masters are the style reference for the rest of it. A "
+         "building listed with another House's reviewed master takes only the camera, finish and states from it: its "
+         "architecture is its own House's (14.1).",
          "6. **Costs** are PixelLab's cost bands of 2026-11-01, before retries; plan ×2.5 (GDD 14.1). "
          "`tools/art/estimate_pixellab.py` prices the master on the spec canvas, so it is the upper bound.", "",
          "## 2. Palettes (guildhall-256 subsets that check_sprites.py allows)", ""]

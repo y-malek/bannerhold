@@ -1,0 +1,240 @@
+{
+ "asset_id": "unit.sunmarch.sun_seraph",
+ "name": "Sun Seraph",
+ "faction": "sunmarch",
+ "category": "elite",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  20,
+  19,
+  32,
+  50
+ ],
+ "height_h": 1.1,
+ "footprint": [
+  1.0,
+  0.71
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 13,
+ "team_slot": true,
+ "team_slot_pct": 7.0,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "job_id": "9489c1e1-58f2-40c7-9a48-00dae3d44a9e",
+   "route": "pixellab:animate_image (last frame pinned to the master)",
+   "raw": "source/idle_frames/",
+   "replaced": {
+    "job_id": "b40e37d4-e352-49f0-8f75-df1a42fa6dfb",
+    "why": "drifted (bow, horse turning or halo)"
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png",
+   "halo": "the master's halo pasted at the head's offset (docs/art/proposals/golden-sample-2026-11/seraph_halo.py --master)"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "job_id": "4ab7e7ff-b5e9-450b-ade3-696c8e7e1dc1",
+   "route": "pixellab:animate_image",
+   "raw": "source/walk_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png",
+   "halo": "the master's halo pasted at the head's offset (docs/art/proposals/golden-sample-2026-11/seraph_halo.py --master)"
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab: edit_image_pro_flash key poses (wind-up, impact) on the master + animate_image segments with both ends pinned (rest to wind-up, wind-up to impact, impact to rest); keys and segments in source/attack_keys/",
+   "frames_from": "s1.2 s1.4 c2.3 c2.4 c2.4 c2.3 s1.4 s1.2: cast and back the same way (two generated recoveries painted gold arcs off the halo; c2.2 a spark)",
+   "key_jobs": {
+    "windup": "c87bbdc4-77ae-4fe2-94ac-1c3b23d43b3f",
+    "impact": "2d0e9a3f-7d19-4764-992a-756ba39239e7"
+   },
+   "segment_jobs": {
+    "s1": "3d843404-948c-4b29-a086-4b529bac64f5",
+    "c2": "038fe6af-e59c-4c4b-aa16-896867440952",
+    "c3_rejected": [
+     "2908bba5-132c-4d93-a721-dd4ebf9328dc",
+     "34e9a99a-b2f1-4d83-9d1c-55c99b6be861"
+    ]
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png",
+   "note": "Her arcane cast (balance.json: atk arcane, range 6.5). The halo is the master's, pasted at the head (seraph_halo.py)."
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 15,
+   "loop": false,
+   "route": "pixellab:animate_image (both ends pinned to the master), the first 3 of 4 kept",
+   "job_id": "50f25b4d-2558-4850-9ac0-073fc8d1ee32",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "death": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "job_id": "cb56f320-a10c-458e-be51-d44295967273",
+   "route": "pixellab:animate_image",
+   "raw": "source/death_frames/",
+   "replaced": {
+    "job_id": "33ce4191-51bd-4ecc-a584-742f8596f36d",
+    "why": "baked glow or sparkles"
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png",
+   "halo": "the 1 px ring recoloured gold (seraph_halo.py)"
+  },
+  "signature": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab: edit_image_pro_flash key poses (wind-up, impact) on the master + animate_image segments with both ends pinned (rest to wind-up, wind-up to impact, impact to rest); keys and segments in source/signature_keys/",
+   "frames_from": "s1.2 s1.4 s2.2 s2.3 s2.4 s3.1 s3.2 s3.3",
+   "key_jobs": {
+    "windup": "c87bbdc4-77ae-4fe2-94ac-1c3b23d43b3f",
+    "impact": "3883f75a-14f6-4626-96d4-cc01823f17e2"
+   },
+   "segment_jobs": {
+    "s1": "3d843404-948c-4b29-a086-4b529bac64f5",
+    "s2": "5d0a405f-9cd2-4957-8e63-8e83efc2ecaa",
+    "s3": "d52f8f74-c47e-400a-9cab-d94e07623523"
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png",
+   "note": "The heal blessing: arms raised, wings spread (no skill is named in data/ yet; the healing light is the effects layer's)."
+  }
+ },
+ "vfx_refs": [
+  "healing",
+  "holy"
+ ],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "hit": "hit.png",
+  "death": "death.png",
+  "signature": "signature.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked; style image: the owner-reviewed squire master)",
+  "job_id": "bd283d5c-704d-455a-a172-a15fceaf4e0b",
+  "size": [
+   52,
+   56
+  ],
+  "seed": 0,
+  "max_colors": 18,
+  "generation_ids": [
+   "1c6b1f41-0414-4c58-a6f6-83d7dbfc8220",
+   "562e8bdd-2667-4605-ac74-8ece20927cea",
+   "7dc84099-f01a-4230-9598-edac5b6468cf",
+   "bd283d5c-704d-455a-a172-a15fceaf4e0b",
+   "ae1ce57d-fdc5-4ea6-b51c-54eefcf12759",
+   "bba93a47-732e-4570-8785-1a632280ab72",
+   "e1b8f37e-09b7-43a8-9ed4-602dc153a10d"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [
+   "source/pixellab_pro_flash_r1.png",
+   "source/pixellab_pro_flash_r2.png"
+  ],
+  "concept": "source/concept_owner.png",
+  "style_image": "assets/units/sunmarch/squire/master.png",
+  "style_options": {
+   "color_palette": true,
+   "outline": true,
+   "detail": true,
+   "shading": true
+  },
+  "prompt_style_sentence": "Muted, worn materials with soft three-step shading, light from the upper left; small gold accents only.",
+  "v1": {
+   "job_id": "7dc84099-f01a-4230-9598-edac5b6468cf",
+   "size": [
+    52,
+    56
+   ],
+   "seed": 0,
+   "kept_in": "source/master_v1.png"
+  }
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Batch 1a master, east-facing, palette-locked to the Sunmarch subset, generated at 52x56 (seed 0). Visible 34x55 px; team slot 7.4 % of pixels; 191 orphan and 0 interior outline-colour pixels left for the hand pass. Designed from the owner's concept (source/concept_owner.png), described in words: Pro Flash takes no style image larger than its canvas. r1 was 3 px short; r2 6 px tall; r3 kept. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "v2 after the owner's review of v1 ('the units seem fine but they need to be refined more and be true detailed pixel art'; 'the units in the golden sample were better looking'). v1's prompts repeated gold trim and saturated fills, so it came back flat, gold-heavy and speckled. v2 uses short golden-style prompts (muted materials, three-step shading, gold accents only) and an owner-reviewed master as Pro Flash's style image, which carries the golden finish. Visible 32x50 px; team slot 5.3 %; 165 orphan pixels for the hand pass. 3 px under the spec height (50 of 53) with every style reference and seed tried (v2a-v2d): the owner decides. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 165 -> 6 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 69 inner outline-colour pixels set two steps below their material (2.2); team stripe widened by 16 px on its shadow side; team slot 7.6 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 166 -> 6 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 39 inner outline-colour pixels set two steps below their material (2.2); team stripe widened by 15 px on its shadow side; team slot 7.0 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "'the angel's halo above their head ... should be golden or yellow from the color palette'. The 1 px halo ring had become outline navy on import; its 14 pixels are now #FAC053 (top) and #EFA323 (sides, bottom). Before: source/master_before_halo.png."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Batch 1a animations (owner: 'start animations'). Idle, walk and death by animate_image on the cleaned master (idles pinned at both ends where the first try drifted); attacks key-posed; every clip hand-passed. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Masters: 'the only thing i would edit is the angel's halo ... other than that start animations' - the halo is gold; her 50 px height (3 px under the 53 px spec) is accepted with the rest of the master."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 1a animations confirmed in the review scene (golden_review.gd --set sunmarch): 'All good'."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2 --widen-team 1",
+  "before": "source/master_v2_before_hand_pass.png",
+  "lone_before": 166,
+  "lone_after": 6,
+  "inner_lines_before": 75,
+  "inner_lines_recoloured": 39,
+  "lone_merged": 205,
+  "team_px_added": 15,
+  "team_px_before": 47,
+  "team_px_after": 62
+ }
+}

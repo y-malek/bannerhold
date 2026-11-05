@@ -30,7 +30,7 @@ Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing righ
 
 `#008589 #00A8A5 #00CBC0 #101E39 #1E2E77 #262F0D #302355 #311E22 #3774D4 #534D6F #583A2F #587500 #68EAD8 #6B234B #70001E #716854 #746B91 #755C5D #7ECFF6 #95B000 #978AB2 #A44D6E #A7A084 #CCC7AA #D16485 #DBEB48 #FFFFFF`
 
-`style_image`: the 16 px still in `assets/units/marrowkin/boneling/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: `assets/units/marrowkin/boneling/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

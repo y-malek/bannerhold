@@ -1,0 +1,192 @@
+{
+ "asset_id": "unit.sunmarch.trebuchet",
+ "name": "Trebuchet",
+ "faction": "sunmarch",
+ "category": "siege",
+ "canvas": [
+  144,
+  144
+ ],
+ "visible_bounds": [
+  42,
+  59,
+  81,
+  82
+ ],
+ "height_h": 2.6,
+ "footprint": [
+  3.4,
+  2.27
+ ],
+ "anchor": [
+  72,
+  141
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 13,
+ "team_slot": true,
+ "team_slot_pct": 2.5,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "job_id": "ea8c5e2c-e231-49df-b313-0dba708280ab",
+   "route": "pixellab:animate_image",
+   "raw": "source/idle_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "job_id": "77cbb9eb-20e8-40a0-8010-862a85ea3c45",
+   "route": "pixellab:animate_image",
+   "raw": "source/walk_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab: edit_image_pro_flash key poses (wind-up, impact) on the master + animate_image segments with both ends pinned (rest to wind-up, wind-up to impact, impact to rest); keys and segments in source/attack_keys/",
+   "frames_from": "s1.2 s1.4 s2.1-4 s3.2 s3.3; the flying stone removed (effects layer)",
+   "key_jobs": {
+    "windup": "64ac91ca-b939-4dd9-b0b0-220d1163bec9",
+    "impact": "dcda0eaa-105f-496c-aa9d-b3b1e157cc21"
+   },
+   "segment_jobs": {
+    "s1": "670c4433-ac6c-481f-9081-c74c3f5e8f18",
+    "s2": "60ef3686-f1d2-4078-af91-e09ea7ee1316",
+    "s3": "7cc270da-258f-4a94-ac36-9f50563758df"
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "hit": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "job_id": null,
+   "route": "procedural",
+   "note": "the master shifted 1 px back, then the master (siege engines do not flinch, ART_BIBLE.md 15); the flash is the shader's"
+  },
+  "death": {
+   "frames": 8,
+   "fps": 9,
+   "loop": false,
+   "job_id": "5ef10c79-4b47-4e1d-87ce-6cdc5215a9a4",
+   "route": "pixellab:animate_image",
+   "raw": "source/death_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  }
+ },
+ "vfx_refs": [
+  "siege_boulder"
+ ],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "hit": "hit.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked; style image: the owner-reviewed war_mammoth master, its finish only, not its colours)",
+  "job_id": "ab68e367-691d-4fd3-b122-993c379e6f00",
+  "size": [
+   92,
+   84
+  ],
+  "seed": 2,
+  "max_colors": 16,
+  "generation_ids": [
+   "10ec7991-b018-43ca-887d-2536d330be6d",
+   "3095958d-2e6e-45b6-925e-ec8e5ceef6f5",
+   "eaf14318-38b8-45a0-8cc8-ec7f4c8f7aa8",
+   "5a03da78-dec8-4206-88ab-5e97c7d78461",
+   "c4575cd2-f636-41ae-acd7-d9d758922ef8",
+   "ab68e367-691d-4fd3-b122-993c379e6f00"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [
+   "source/pixellab_pro_flash_r1.png",
+   "source/pixellab_pro_flash_r2.png"
+  ],
+  "concept": "source/concept_owner.png",
+  "style_image": "assets/units/brimhorn/war_mammoth/master.png",
+  "style_options": {
+   "color_palette": false,
+   "outline": true,
+   "detail": true,
+   "shading": true
+  },
+  "prompt_style_sentence": "Muted, worn materials with soft three-step shading, light from the upper left; small gold accents only.",
+  "v1": {
+   "job_id": "eaf14318-38b8-45a0-8cc8-ec7f4c8f7aa8",
+   "size": [
+    92,
+    84
+   ],
+   "seed": 2,
+   "kept_in": "source/master_v1.png"
+  }
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Batch 1a master, east-facing, palette-locked to the Sunmarch subset, generated at 92x84 (seed 2). Visible 86x81 px; team slot 2.9 % of pixels; 204 orphan and 580 interior outline-colour pixels left for the hand pass. Designed from the owner's concept (source/concept_owner.png), described in words: Pro Flash takes no style image larger than its canvas. r1 was 7 px short and off the concept's classic frame; r2 5 px tall; r3 kept. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "v2 after the owner's review of v1 ('the units seem fine but they need to be refined more and be true detailed pixel art'; 'the units in the golden sample were better looking'). v1's prompts repeated gold trim and saturated fills, so it came back flat, gold-heavy and speckled. v2 uses short golden-style prompts (muted materials, three-step shading, gold accents only) and an owner-reviewed master as Pro Flash's style image, which carries the golden finish. Visible 81x82 px; team slot 2.4 %; 362 orphan pixels for the hand pass. v2a (the Squire Hall as style) was cleaner but 5 px short; v2c uses the War Mammoth's finish (not its colours) and passes. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 362 -> 8 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 99 inner outline-colour pixels set two steps below their material (2.2); team slot 2.5 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 389 -> 8 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 93 inner outline-colour pixels set two steps below their material (2.2); team slot 2.5 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Batch 1a animations (owner: 'start animations'). Idle, walk and death by animate_image on the cleaned master (idles pinned at both ends where the first try drifted); attacks key-posed; every clip hand-passed. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 1a animations confirmed in the review scene (golden_review.gd --set sunmarch): 'All good'."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_v2_before_hand_pass.png",
+  "lone_before": 389,
+  "lone_after": 8,
+  "inner_lines_before": 212,
+  "inner_lines_recoloured": 93,
+  "lone_merged": 516,
+  "team_px_added": 0,
+  "team_px_before": 80,
+  "team_px_after": 81
+ }
+}
