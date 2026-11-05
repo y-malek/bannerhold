@@ -214,7 +214,7 @@ Sunmarch · troop_t1 · status: Reviewed
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
 - **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
-- **Style reference:** `assets/units/sunmarch/bowman/source/concept_owner.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/sunmarch/bowman/source/concept_owner.png`; `assets/units/sunmarch/bowman/master.png`; `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Bowman, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Padded gambeson, short bow held level, quiver on the back. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -252,7 +252,7 @@ Sunmarch · troop_t1 · status: Reviewed
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
 - **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
-- **Style reference:** `assets/units/sunmarch/acolyte/source/concept_owner.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/sunmarch/acolyte/source/concept_owner.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Acolyte, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Hooded ivory robe, censer on a chain. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -291,7 +291,7 @@ Sunmarch · siege · status: Reviewed
 | **Total** | | spec canvas 144×144, anchor 72,141 | **17** (×2.5 with retries: 43) |
 
 - **Master:** 92×84, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
-- **Style reference:** `assets/units/sunmarch/trebuchet/source/concept_owner.png`; `assets/units/sunmarch/trebuchet/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/sunmarch/trebuchet/source/concept_owner.png`; `assets/units/sunmarch/trebuchet/master.png`; `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Trebuchet, a Sunmarch siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Wheeled counterweight trebuchet, arm raises on the throw, 2 crew. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: bright blue pennants on the frame, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -311,7 +311,7 @@ Sunmarch · elite · status: Reviewed
 | **Total** | | spec canvas 72×72, anchor 51,69 | **12** (×2.5 with retries: 30) |
 
 - **Master:** 68×56, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
-- **Style reference:** `assets/units/sunmarch/dawn_lancer/source/concept_owner.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/sunmarch/dawn_lancer/source/concept_owner.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Dawn Lancer, a Sunmarch rider; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A rider on a horse, both in side view. Barded warhorse, couched lance, sun-crest helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue stripe on the horse's caparison and a blue sash on the rider, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -332,7 +332,7 @@ Sunmarch · elite · status: Reviewed
 | **Total** | | spec canvas 72×72, anchor 36,69 | **13** (×2.5 with retries: 33) |
 
 - **Master:** 52×56, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
-- **Style reference:** `assets/units/sunmarch/sun_seraph/source/concept_owner.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/sunmarch/sun_seraph/source/concept_owner.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Sun Seraph, a Sunmarch soldier of the Sunlit Order; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Winged healer, hovers, halo ring. Floating above the ground; its shadow stays on the ground. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -770,7 +770,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 32×40, palette `guild + ironwall` (22 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/ironwall/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/ironwall/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Ironwall, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Heavy plate, square tower shield, broad greatsword. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -793,7 +793,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 32×40, palette `guild + brightshield` (23 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/brightshield/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/brightshield/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Brightshield, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Round sun shield held high, flanged mace, white cape. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -816,7 +816,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 24×36, palette `guild + nightfang` (24 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/nightfang/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/nightfang/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Nightfang, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded, scarf tails, curved throwing fangs in both hands, crouched stance. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -839,7 +839,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 28×36, palette `guild + galeblade` (22 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/galeblade/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/galeblade/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Galeblade, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Slim duelist, long curved sword, flowing sash. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -862,7 +862,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 24×36, palette `guild + lightmender` (24 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/lightmender/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/lightmender/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lightmender, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded robe, staff with a hanging lantern. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -885,7 +885,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 28×40, palette `guild + runebinder` (23 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/runebinder/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/runebinder/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Runebinder, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Tall collar, three rune stones orbiting the free hand. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -908,7 +908,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 28×40, palette `guild + gravecutter` (23 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/gravecutter/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/gravecutter/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Gravecutter, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Black hood and bone mask, two-handed war scythe. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -931,7 +931,7 @@ Guild · hero · status: Not started
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
 - **Master:** 28×40, palette `guild + stormwright` (23 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/heroes/stormwright/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/heroes/stormwright/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Stormwright, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Storm coat, copper lightning rod, sparks in the hair. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
@@ -949,17 +949,17 @@ Guild · builder · status: Not started
 | **Total** | | spec canvas 48×48, anchor 24,45 | **9** (×2.5 with retries: 23) |
 
 - **Master:** 24×36, palette `guild` (21 colours, section 2), `max_colors` 14.
-- **Style reference:** `assets/units/guild/builder/source/concept_owner.png`; `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/units/guild/builder/source/concept_owner.png`; `assets/legends/captain_rook/master.png`; `assets/legends/valen_the_bright/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > The Architect, the guild's master builder, a human worker. Full body, side view facing right, low top-down three-quarter camera. A sturdy guild worker in a leather apron over a bright blue tabard, a bright blue cap, rolled building plans under one arm and a wooden mallet in the other hand, tool pouches on the belt; no weapon, no armour. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a tool in hand, never a weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `valen_the_bright`: Valen the Bright
 
-Sunmarch · legend · status: Not started
+Sunmarch · legend · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 36×44 | 5 |
+| master still | create_image_pro_flash | 36×48 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -972,8 +972,8 @@ Sunmarch · legend · status: Not started
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **23** (×2.5 with retries: 58) |
 
-- **Master:** 36×44, palette `sunmarch` (27 colours, section 2), `max_colors` 22.
-- **Style reference:** `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 36×48, palette `sunmarch` (27 colours, section 2), `max_colors` 22.
+- **Style reference:** `assets/legends/valen_the_bright/master.png`; `assets/units/sunmarch/acolyte/master.png`; `assets/units/sunmarch/bowman/master.png`; `assets/units/sunmarch/dawn_lancer/master.png`; `assets/units/sunmarch/dawn_priest/master.png`; `assets/units/sunmarch/lightbow/master.png`; `assets/units/sunmarch/squire/master.png`; `assets/units/sunmarch/sun_knight/master.png`; `assets/units/sunmarch/sun_seraph/master.png`; `assets/units/sunmarch/trebuchet/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Valen the Bright, a legendary Brightshield (vanguard) of the Sunmarch House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Gilded paladin, sunburst shield, winged helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 

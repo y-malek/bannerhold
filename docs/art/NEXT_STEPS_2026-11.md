@@ -169,3 +169,25 @@ Every raw frame, key and segment is kept in each asset's `source/`.
 **Owner review (2026-11-05): "All good".** The eight batch 1a units are `reviewed`, and Sunmarch now has 9 reviewed
 troops with the golden Squire. Next in the batch (section 3): Valen the Bright (the Legend), then batch 1b, the 14
 Sunmarch buildings with the Keep first.
+
+## 8. Valen the Bright (2026-11-05)
+
+- **v1 master:** gilded trim on steel. Owner: "He needs to be more majestic and unique than the other units to stand
+  out."
+- **v2 master:** a gilded paladin in his class colour (Brightshield's radiant gold), with big white helm wings, the sword
+  raised in salute, a white cape lined in team blue and a sunburst tower shield (Bible 7.4). The finish comes from the
+  reviewed Sun Knight as style image, without its colours: the Captain Rook as style speckled the gold. Owner: "Use it,
+  animate". The wing tips stand 3 px above the old spec, so `art_specs.json` now gives him body 41 with a note, as the
+  Skullsplitter's horns have.
+- **Clips:** idle, walk, attack, hit, death, cast, deploy, the Challenge signature (taunt: sword raised, shield thrust
+  out) and the Sunrise Legend signature (kneels with the sword planted, rises with it lifted to the sky), all
+  hand-passed. Retreat is the walk mirrored. The portrait is a UI asset, made with the UI.
+- **Painted light:** PixelLab painted holy light on him in most segments (blade arcs, bursts, beams). So each clip is
+  built from its clean frames, with holds, and the light stays on the effects layer. His hit is a procedural recoil from
+  the master, because both generated hits painted beams.
+- **Cost:** 79 generations for Valen in all (masters 30, clips 49); 1,107 left in this cycle.
+- **Checks:** the team-leak rule flags the frames where his cape spreads. The red-team copies show only the cape lining
+  and the sash in red, as his spec intends. Like the walk-drift rule, it needs refining: compare team pixels per part,
+  not per frame.
+
+**Owner review (2026-11-05): "All good".** Valen is `reviewed`. With him, every Sunmarch character is reviewed: 9 troops and the Legend. Next: batch 1b, the 14 Sunmarch buildings, with the Keep first.

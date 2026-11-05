@@ -602,6 +602,7 @@
     "style_image": [
      "assets/units/sunmarch/bowman/source/concept_owner.png",
      "assets/units/sunmarch/bowman/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -809,6 +810,7 @@
     "style_image": [
      "assets/units/sunmarch/acolyte/source/concept_owner.png",
      "assets/units/sunmarch/acolyte/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -1016,6 +1018,7 @@
     "style_image": [
      "assets/units/sunmarch/trebuchet/source/concept_owner.png",
      "assets/units/sunmarch/trebuchet/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -1133,6 +1136,7 @@
     "style_image": [
      "assets/units/sunmarch/dawn_lancer/source/concept_owner.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_priest/master.png",
@@ -1250,6 +1254,7 @@
     "style_image": [
      "assets/units/sunmarch/sun_seraph/source/concept_owner.png",
      "assets/units/sunmarch/sun_seraph/master.png",
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -3969,7 +3974,8 @@
     },
     "style_image": [
      "assets/heroes/ironwall/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Ironwall, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Heavy plate, square tower shield, broad greatsword. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4108,7 +4114,8 @@
     },
     "style_image": [
      "assets/heroes/brightshield/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Brightshield, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Round sun shield held high, flanged mace, white cape. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4247,7 +4254,8 @@
     },
     "style_image": [
      "assets/heroes/nightfang/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Nightfang, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded, scarf tails, curved throwing fangs in both hands, crouched stance. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4386,7 +4394,8 @@
     },
     "style_image": [
      "assets/heroes/galeblade/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Galeblade, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Slim duelist, long curved sword, flowing sash. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4525,7 +4534,8 @@
     },
     "style_image": [
      "assets/heroes/lightmender/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Lightmender, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded robe, staff with a hanging lantern. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4664,7 +4674,8 @@
     },
     "style_image": [
      "assets/heroes/runebinder/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Runebinder, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Tall collar, three rune stones orbiting the free hand. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4803,7 +4814,8 @@
     },
     "style_image": [
      "assets/heroes/gravecutter/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Gravecutter, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Black hood and bone mask, two-handed war scythe. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -4942,7 +4954,8 @@
     },
     "style_image": [
      "assets/heroes/stormwright/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "Stormwright, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Storm coat, copper lightning rod, sparks in the hair. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -5081,7 +5094,8 @@
     },
     "style_image": [
      "assets/units/guild/builder/source/concept_owner.png",
-     "assets/legends/captain_rook/master.png"
+     "assets/legends/captain_rook/master.png",
+     "assets/legends/valen_the_bright/master.png"
     ],
     "style_note": "same design and proportions; ignore its pixel size and its colours",
     "description": "The Architect, the guild's master builder, a human worker. Full body, side view facing right, low top-down three-quarter camera. A sturdy guild worker in a leather apron over a bright blue tabard, a bright blue cap, rolled building plans under one arm and a wooden mallet in the other hand, tool pouches on the belt; no weapon, no armour. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a tool in hand, never a weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background."
@@ -5145,7 +5159,7 @@
    "faction": "sunmarch",
    "cat": "legend",
    "h": 1.15,
-   "status": "Not started",
+   "status": "Reviewed",
    "batch": 1,
    "spec_canvas": [
     96,
@@ -5158,7 +5172,7 @@
    "generation": {
     "tool": "create_image_pro_flash",
     "width": 36,
-    "height": 44,
+    "height": 48,
     "no_background": true,
     "max_colors": 22,
     "palette": "sunmarch",
@@ -5169,6 +5183,7 @@
      "shading": true
     },
     "style_image": [
+     "assets/legends/valen_the_bright/master.png",
      "assets/units/sunmarch/acolyte/master.png",
      "assets/units/sunmarch/bowman/master.png",
      "assets/units/sunmarch/dawn_lancer/master.png",
@@ -5188,7 +5203,7 @@
      "tool": "create_image_pro_flash",
      "size": [
       36,
-      44
+      48
      ],
      "cost": 5
     },
