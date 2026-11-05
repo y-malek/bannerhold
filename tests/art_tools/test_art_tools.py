@@ -80,6 +80,44 @@ class PlanSizes(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class ReferenceTiers(unittest.TestCase):
+    """build_pixellab_plan.reviewed_masters: a troop never takes a Legend as its style reference (owner, 2026-11-05)."""
+
+    def setUp(self):
+        import artlib as A
+        self.A = A
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root0 = A.ROOT
+        A.ROOT = self.tmp.name
+        for path, cat, fac in (("assets/units/sunmarch/squire", "troop_t1", "sunmarch"),
+                               ("assets/units/marrowkin/boneling", "troop_t1", "marrowkin"),
+                               ("assets/legends/valen_the_bright", "legend", "sunmarch"),
+                               ("assets/legends/captain_rook", "legend", "goldbanner")):
+            d = os.path.join(self.tmp.name, path)
+            os.makedirs(d)
+            json.dump({"category": cat, "faction": fac, "review_status": "reviewed", "px_per_wu": A.PX_PER_WU},
+                      open(os.path.join(d, "manifest.json"), "w"))
+
+    def tearDown(self):
+        self.A.ROOT = self.root0
+        self.tmp.cleanup()
+
+    def refs(self, eid, cat, fac):
+        return {r.split("/")[-2] for r in BP.reviewed_masters({"id": eid, "cat": cat, "faction": fac})}
+
+    def test_troops_take_their_faction_units_only(self):
+        self.assertEqual(self.refs("bowman", "troop_t1", "sunmarch"), {"squire"})
+        self.assertEqual(self.refs("sun_seraph", "elite", "sunmarch"), {"squire"})
+
+    def test_heroes_and_the_builder_take_legends(self):
+        self.assertEqual(self.refs("ironwall", "hero", "guild"), {"valen_the_bright", "captain_rook"})
+        self.assertEqual(self.refs("builder", "builder", "guild"), {"valen_the_bright", "captain_rook"})
+
+    def test_legends_take_legends_and_their_faction(self):
+        self.assertEqual(self.refs("borr_ashfist", "legend", "brimhorn"), {"valen_the_bright", "captain_rook"})
+        self.assertEqual(self.refs("sable_pale_queen", "legend", "marrowkin"), {"valen_the_bright", "captain_rook", "boneling"})
+
+
 class Islands(unittest.TestCase):
     def test_small_detached_piece_removed_large_kept(self):
         px = {(x, y): "#AAADB2" for x in range(10) for y in range(10)}          # body, 100 px
