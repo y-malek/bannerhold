@@ -1,0 +1,260 @@
+{
+ "asset_id": "legend.valen_the_bright",
+ "name": "Valen the Bright",
+ "faction": "sunmarch",
+ "category": "legend",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  31,
+  50,
+  32,
+  43
+ ],
+ "height_h": 1.15,
+ "footprint": [
+  1.0,
+  0.71
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 16,
+ "team_slot": true,
+ "team_slot_pct": 8.2,
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "jobs": {
+    "idle2": "51a01ddd-b899-457d-b66e-4a0903767463"
+   },
+   "frames_from": "idle2.1 idle2.2 idle2.3 idle2.4 idle2.5 idle2.6",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 66,
+   "note": "pinned at both ends to the master; the floating wisps leave as islands",
+   "replaced": "5d613830-f719-4749-bed5-ed1aacf3dd1d (a wisp painted over the helm)"
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "jobs": {
+    "walk": "699a41ea-80ca-424a-8c55-f128c087e7f8"
+   },
+   "frames_from": "walk.1 walk.2 walk.3 walk.4 walk.5 walk.6 walk.7 walk.8",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image between edit_image_pro_flash key poses (ends pinned)",
+   "jobs": {
+    "s1": "77f9d91f-7cf8-4daf-aa0c-c7824942c76e",
+    "s2": "7bb725e3-9bee-4494-97b9-51cedeaa1317",
+    "s3": "259720c5-24ab-48f8-979f-1f8ce1434405"
+   },
+   "frames_from": "s1.3 s1.4 s1.4 s2.3 s2.4 s2.4 s3.1 s3.4",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0,
+   "note": "key-posed; holds on the wind-up and the impact; s2.3 is a short smear frame; the painted blade arcs (s1.1-2, s2.1-2) and the flaring recovery frames (s3.2-3) skipped",
+   "key_jobs": {
+    "windup": "3516035c-b5d4-41de-af13-5c92c479ad6b",
+    "impact": "915142a3-4159-4a9d-a816-c7b599c81f0f"
+   }
+  },
+  "hit": {
+   "frames": 4,
+   "fps": 15,
+   "loop": false,
+   "route": "procedural: the master recoiling 1, 2, 1, 0 px back (the flash is the shader's)",
+   "replaced": "f92ee764-abb4-458b-932b-3f85b7191f0a, 985958c1-1fc5-47f2-9e3e-3827d13b10d1 (white beams and flames painted in)"
+  },
+  "death": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "jobs": {
+    "death": "12f6eb14-3f71-4bf9-a8d3-9e727c1bb1e8"
+   },
+   "frames_from": "death.1 death.2 death.3 death.4 death.5 death.6 death.7 death.8",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0
+  },
+  "cast": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image between edit_image_pro_flash key poses (ends pinned)",
+   "jobs": {
+    "c1": "092975e2-cc6d-4f91-bf2e-9612cd3c0559",
+    "c2": "d0d113d2-367b-4c25-a2e8-a88ea22a8a0e"
+   },
+   "frames_from": "c1.3 c1.4 c1.4 c1.4 c1.4 c2.3 c2.4 c2.4",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0,
+   "note": "the hand raised to the sky and held; the painted burst and beam (c1.1-2, c2.1-2) skipped: the light is the effects layer's",
+   "key_jobs": {
+    "cast": "4c1eb469-3be9-49c8-b0a1-7e3d940ebefd"
+   }
+  },
+  "signature": {
+   "frames": 12,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image between edit_image_pro_flash key poses (ends pinned)",
+   "jobs": {
+    "sg1": "8ccef622-ac8b-4878-8e57-14eba79bdab4",
+    "sg2": "f01133d7-e690-4816-bd13-91a9e0d972c9"
+   },
+   "frames_from": "sg1.1 sg1.3 sg1.4 sg1.4 sg1.4 sg1.4 sg1.4 sg2.2 sg2.3 sg2.3 sg2.4 sg2.4",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 24,
+   "note": "Challenge (taunt, 3 tiles): sword raised, shield thrust out, the call held; sg1.2 and sg2.1 skipped (painted light); sparks leave as islands",
+   "key_jobs": {
+    "challenge": "fd78cde0-16f3-44fc-94c9-57d7bcf66a34"
+   }
+  },
+  "legend_signature": {
+   "frames": 16,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image between edit_image_pro_flash key poses (ends pinned)",
+   "jobs": {
+    "su1": "29f8abf6-6882-4775-a2c4-140668a2d77e",
+    "su2": "98331eec-28b4-4de6-91a8-8affa30cc59b",
+    "su3": "bd893eb9-5744-438e-b84b-5fc8c1c02af4"
+   },
+   "frames_from": "su1.1 su1.2 su1.3 su1.4 su1.4 su1.4 su2.1 su2.2 su2.3 su2.4 su2.4 su2.4 su3.1 su3.2 su3.3 su3.4",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0,
+   "note": "Sunrise (revives every fallen allied hero): kneels with the sword planted, rises with it lifted to the sky; holds on both",
+   "key_jobs": {
+    "kneel": "b953056e-84c6-4014-b6af-57142e1ed448",
+    "rise": "11eef6b0-8564-4c38-9096-08466e49e7af"
+   }
+  },
+  "deploy": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "jobs": {
+    "deploy": "b1e3d234-4252-4fe0-ab5c-81ad9aeff988"
+   },
+   "frames_from": "deploy.1 deploy.2 deploy.3 deploy.4 deploy.5 deploy.6",
+   "hand_pass": "tools/art/hand_pass.py per frame",
+   "islands_removed_px": 0,
+   "note": "pinned at both ends to the master"
+  },
+  "retreat": {
+   "route": "the walk, mirrored to face home (art_specs)"
+  }
+ },
+ "vfx_refs": [
+  "radiant_shield",
+  "holy"
+ ],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "hit": "hit.png",
+  "death": "death.png",
+  "cast": "cast.png",
+  "signature": "signature.png",
+  "legend_signature": "legend_signature.png",
+  "deploy": "deploy.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked; style image: the owner-reviewed sun_knight master, its finish only, not its colours)",
+  "job_id": "bb191364-3567-4ae7-9286-62fb07510b0f",
+  "size": [
+   36,
+   44
+  ],
+  "seed": 0,
+  "max_colors": 22,
+  "style_image": "assets/units/sunmarch/sun_knight/master.png",
+  "style_options": {
+   "color_palette": false,
+   "outline": true,
+   "detail": true,
+   "shading": true
+  },
+  "generation_ids": [
+   "dbe050f7-7fbe-43ea-abd1-b19dfbdb6597",
+   "e0c61b4d-0e77-410b-8e86-01e5a5649779",
+   "8f9bea8a-05c5-4d66-b13b-137711dcc46d",
+   "d04ef0f1-d13b-482e-9217-2467e283ccbd",
+   "e65e3f18-bbd7-4989-858a-13ae2a0a3ed3",
+   "bb191364-3567-4ae7-9286-62fb07510b0f"
+  ],
+  "rejected": [
+   "source/pixellab_pro_flash_rook.png (the Captain Rook as style image: muddier, 3 px tall)",
+   "source/master_m1..m3 (the Captain Rook or no style image: the gold came out speckled)"
+  ],
+  "prompt_file": "prompt.md",
+  "concept": "source/signature_concept_owner.png",
+  "v1": {
+   "job_id": "dbe050f7-7fbe-43ea-abd1-b19dfbdb6597",
+   "kept_in": "source/master_v1.png"
+  }
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 119,
+  "lone_after": 6,
+  "inner_lines_before": 97,
+  "inner_lines_recoloured": 77,
+  "lone_merged": 158,
+  "team_px_added": 0,
+  "team_px_before": 51,
+  "team_px_after": 57,
+  "eye": "1 team-coded eye pixel(s) recoloured #252B34 (the eye turned red on team B)"
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Legend master (owner: 'Start Valen'). Designed from the owner's concept (bareheaded, ivory and gold plate, sunburst shield, longsword, cape) with the spec's winged helm; golden-style prompt with the reviewed Sun Knight as style image. Visible 30x41 px (spec 38 + 2); team slot 7.0 %; lone pixels 119 -> 6. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "'He needs to be more majestic and unique than the other units to stand out.' v2: a gilded paladin in his class colour (radiant gold), large white helm wings, sword in salute, white cape, sunburst tower shield (Bible 7.4). Owner: 'Use it, animate', with the wing tips 3 px above the old spec (body now 41, noted in art_specs)."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Every Legend clip (owner: 'Use it, animate'). PixelLab painted holy light on him in most segments; each clip is built from the clean frames, with holds, and the light is left to the effects layer. The portrait is a UI asset, made later. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Every clip confirmed in the review scene (golden_review.gd --set sunmarch): 'All good'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

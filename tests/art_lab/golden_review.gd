@@ -30,9 +30,10 @@ const SUNMARCH := {
 	"dawn_lancer": "res://assets/units/sunmarch/dawn_lancer",
 	"sun_seraph": "res://assets/units/sunmarch/sun_seraph",
 	"trebuchet": "res://assets/units/sunmarch/trebuchet",
+	"valen_the_bright": "res://assets/legends/valen_the_bright",
 }
-const SUNMARCH_ROWS := [["squire", "bowman", "lightbow"], ["acolyte", "dawn_priest", "sun_knight"], ["dawn_lancer"], ["sun_seraph"], ["trebuchet"]]
-const SUNMARCH_Y := [60, 125, 215, 305, 532]
+const SUNMARCH_ROWS := [["squire", "bowman", "lightbow"], ["acolyte", "dawn_priest", "sun_knight"], ["dawn_lancer", "sun_seraph"], ["valen_the_bright"], ["trebuchet"]]
+const SUNMARCH_Y := [60, 125, 212, 318, 532]
 var _assets: Dictionary = ASSETS
 var _rows: Array = ROWS
 var _row_y: Array = ROW_Y
