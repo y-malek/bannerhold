@@ -1,0 +1,29 @@
+{
+ "bible": {
+  "units": 20,
+  "hidden_pct": 17.8,
+  "fully_visible": 7,
+  "over_half_hidden": 1,
+  "path_px": 96,
+  "depth_tile": 24.0,
+  "ellipse": 0.5
+ },
+ "35": {
+  "units": 20,
+  "hidden_pct": 30.9,
+  "fully_visible": 5,
+  "over_half_hidden": 5,
+  "path_px": 55,
+  "depth_tile": 13.77,
+  "ellipse": 0.574
+ },
+ "45": {
+  "units": 20,
+  "hidden_pct": 26.3,
+  "fully_visible": 5,
+  "over_half_hidden": 5,
+  "path_px": 68,
+  "depth_tile": 16.97,
+  "ellipse": 0.707
+ }
+}

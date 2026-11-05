@@ -4,59 +4,128 @@
  "faction": "marrowkin",
  "category": "elite",
  "canvas": [
-  64,
-  64
+  96,
+  96
  ],
  "visible_bounds": [
-  11,
-  9,
-  53,
-  52
+  5,
+  0,
+  90,
+  93
  ],
  "world_size_wu": [
-  3.31,
-  3.25
+  2.38,
+  3.54
  ],
- "height_h": 2.8,
+ "height_h": 2.83,
  "footprint": [
   2.4,
-  1.0
+  1.42
  ],
  "anchor": [
-  44,
-  61
+  66,
+  93
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "marrowkin",
  "palette_exceptions": [],
- "unique_colors": 11,
+ "unique_colors": 13,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 4.1,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "job_id": "dc25e784-4d01-45be-aa85-ca1ade9c3dbd",
+   "route": "pixellab:animate_image"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "job_id": "31e40702-bf68-41af-9233-da2d4eb2c116",
+   "route": "pixellab:animate_image"
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:edit_image_pro_flash key poses + animate_image (first and last frame pinned)",
+   "key_jobs": {
+    "windup": "54888462-f76d-488b-a3cf-f47f0f398e0e",
+    "impact": "96dc22ba-de94-459b-a756-cbda56374bc9"
+   },
+   "segment_jobs": {
+    "c1": "ae9fb6ed-e6b9-4ed0-bcf7-6ff3a8e3fce4",
+    "c2": "67a79c30-ce35-4312-a99a-2e08b1255172",
+    "c3": "c1802066-cbb9-4d8b-8933-373b61cf74ff"
+   },
+   "note": "Key-posed (owner review round 2, 2026-11-05: 'the attack on the ground needs to lean forward with an angle to the opponent'): key poses by edit_image_pro_flash on the master (wind-up: both fists high; impact: the whole body leaning far forward at a steep angle, fists on the ground ahead), then animate_image between them with both ends pinned; frames c1.2, c1.4, c2.2, c2.3, c2.4, c3.2, c3.3, c3.4. No baked effects.",
+   "replaced": [
+    {
+     "job_id": "6ed28ef3-d16d-4521-8ae3-ec41fb5d3946",
+     "kept_in": "source/attack_before_review.png, source/attack_frames_before_review/"
+    },
+    {
+     "job_id": "b97ddedb-e941-4cd4-b34a-ef283fbd00a7",
+     "kept_in": "source/attack_review1.png, source/attack_frames_review1/"
+    }
+   ]
+  },
+  "hit": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "job_id": "5f927a0e-c621-4ab8-a4f8-18e57eb1ec2e",
+   "route": "pixellab:animate_image",
+   "note": "4 generated, the first 3 kept"
+  },
+  "death": {
+   "frames": 8,
+   "fps": 9,
+   "loop": false,
+   "job_id": "305a1790-149e-4786-a304-6e5fa29c5dee",
+   "route": "pixellab:animate_image"
+  }
+ },
  "vfx_refs": [
   "bone_burst",
   "siege_slam"
  ],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "hit": "hit.png",
+  "death": "death.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pro_flash",
-  "image_id": "a92be8b2-aee3-55b1-8682-6f538996e2aa",
-  "job_id": "1bd259c3-6d42-4814-b0fd-37dc19a80d06",
-  "generations_charged": 5,
-  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
-  "style_character_id": null,
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "313fa165-393f-568e-aebc-ddfc5623e585",
+  "job_id": "3ffeb899-28f1-4dfc-bf9f-9328f300bcc9",
   "generation_ids": [
-   "1bd259c3-6d42-4814-b0fd-37dc19a80d06"
+   "3ffeb899-28f1-4dfc-bf9f-9328f300bcc9",
+   "dc25e784-4d01-45be-aa85-ca1ade9c3dbd",
+   "31e40702-bf68-41af-9233-da2d4eb2c116",
+   "6ed28ef3-d16d-4521-8ae3-ec41fb5d3946",
+   "5f927a0e-c621-4ab8-a4f8-18e57eb1ec2e",
+   "305a1790-149e-4786-a304-6e5fa29c5dee",
+   "b97ddedb-e941-4cd4-b34a-ef283fbd00a7",
+   "54888462-f76d-488b-a3cf-f47f0f398e0e",
+   "96dc22ba-de94-459b-a756-cbda56374bc9",
+   "ae9fb6ed-e6b9-4ed0-bcf7-6ff3a8e3fce4",
+   "67a79c30-ce35-4312-a99a-2e08b1255172",
+   "c1802066-cbb9-4d8b-8933-373b61cf74ff"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 96x96 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -81,6 +150,30 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 96x96 canvas; the still is kept as it is (16 px per tile, 64x64), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Round 1 of 3 (round 2 was 4 px short, round 3 sliced its back at the canvas edge); spec set to the measured 2.83 H. The attack is PixMiniMax: two animate_image attempts baked white impact flashes into the body; frames 5-6 still have small white dust puffs at the feet (hand pass: move them to the effects layer). Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed. Attack: 'should be leaning towards the enemy more for impact'. Redone the same day (PixMiniMax lunge); the owner confirms it before the status moves to reviewed."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Review round 2: 'the attack on the ground needs to lean forward with an angle to the opponent'. Attack remade from key poses (fists high, then the whole body leaning steeply forward with fists on the ground ahead). Waiting for the owner to confirm in the review scene."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Confirmed in the review scene ('Both good'): the key-posed ground attack leaning towards the enemy."
   }
  ],
  "integration_status": "none"

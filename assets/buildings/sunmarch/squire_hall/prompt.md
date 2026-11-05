@@ -3,18 +3,18 @@
 <!-- plan:start: written by tools/art/build_pixellab_plan.py from art_specs.json; change the specs, not this block -->
 ## Next generation (ART_BIBLE.md v1.4: 24 px per tile, guildhall-256)
 
-PixelLab MCP `create_image_pro_flash` at 72×68 (the visible size / 0.96; `import_pixellab.py` pads it to the 72×72 spec canvas). 5 generations for the still, 27 for the asset with its states and loops.
+PixelLab MCP `create_image_pro_flash` at 72×64 (the visible size / 0.96; `import_pixellab.py` pads it to the 72×72 spec canvas). 5 generations for the still, 27 for the asset with its states and loops.
 
 ### Description
 
-Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks. A wide stone hall, its front wall facing the viewer: pale dressed ivory stone walls on a stone plinth with two front steps, a tall pitched navy blue slate roof with a small square bell spire, a square wooden door under a gold sun lintel, two tall arched windows glowing warm gold, weapon racks with spears and kite shields beside the door, two tall narrow bright blue cloth banners with a gold sun on the front wall. An infantry hall with weapon racks on the front wall and two blue banners, not a chapel: no pointed central gable. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. 1 pixel dark navy outline, transparent background.
+Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks. A wide stone hall, its front wall facing the viewer: pale dressed ivory stone walls on a stone plinth with two front steps, a tall pitched navy blue slate roof with a small square bell spire, a square wooden door under a gold sun lintel, two tall arched windows glowing warm gold, weapon racks with spears and kite shields beside the door, two tall narrow bright blue cloth banners with a gold sun on the front wall. An infantry hall with weapon racks on the front wall and two blue banners, not a chapel: no pointed central gable. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
 ```json
 {
  "width": 72,
- "height": 68,
+ "height": 64,
  "no_background": true,
  "max_colors": 20,
  "style_options": {
@@ -30,7 +30,7 @@ Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon 
 
 `#101E39 #1E2E77 #203453 #252B34 #324C6D #3774D4 #40261E #466587 #4E535B #583A2F #7699B8 #7B7E85 #7ECFF6 #884025 #896555 #8A561C #92B4CF #AAADB2 #B0CFE5 #B8724E #BB957F #DDDEE1 #E0AA87 #EFA323 #F0C8AB #FAC053 #FFFFFF`
 
-`style_image`: `assets/buildings/sunmarch/squire_hall/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/buildings/sunmarch/squire_hall/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

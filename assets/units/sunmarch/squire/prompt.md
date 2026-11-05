@@ -7,7 +7,7 @@ PixelLab MCP `create_image_pro_flash` at 24×36 (the visible size / 0.96; `impor
 
 ### Description
 
-Squire, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera. A young foot soldier. Open-face steel kettle hat with a wide brim, face visible. Ivory white surcoat with a bright blue vertical stripe down the middle, cool grey steel mail and greaves, gold trim. A tall ivory kite shield with a gold rim held forward on the near arm, a short steel sword. Put a blue stripe down the ivory surcoat as well as the blue shield face, so the team colour shows in a clinch. Clean pixel clusters, no noise. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+Squire, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera. A young foot soldier. Open-face steel kettle hat with a wide brim, face visible. Ivory white surcoat with a bright blue vertical stripe down the middle, cool grey steel mail and greaves, gold trim. A tall ivory kite shield with a gold rim held forward on the near arm, a short steel sword. No blue glow, blue steel or blue magic anywhere except the team colour. Put a blue stripe down the ivory surcoat as well as the blue shield face, so the team colour shows in a clinch. Clean pixel clusters, no noise. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
@@ -30,7 +30,7 @@ Squire, a Sunmarch soldier of the Sunlit Order. Full body, side view facing righ
 
 `#101E39 #1E2E77 #203453 #252B34 #324C6D #3774D4 #40261E #466587 #4E535B #583A2F #7699B8 #7B7E85 #7ECFF6 #884025 #896555 #8A561C #92B4CF #AAADB2 #B0CFE5 #B8724E #BB957F #DDDEE1 #E0AA87 #EFA323 #F0C8AB #FAC053 #FFFFFF`
 
-`style_image`: `assets/units/sunmarch/squire/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/units/sunmarch/squire/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

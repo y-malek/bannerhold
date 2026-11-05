@@ -4,58 +4,117 @@
  "faction": "brimhorn",
  "category": "troop_t2",
  "canvas": [
-  32,
-  32
+  48,
+  56
  ],
  "visible_bounds": [
-  2,
-  0,
-  30,
-  29
+  3,
+  3,
+  45,
+  50
  ],
  "world_size_wu": [
-  1.88,
-  1.81
+  1.08,
+  1.88
  ],
  "height_h": 1.2,
  "footprint": [
   1.0,
-  0.5
+  0.71
  ],
  "anchor": [
-  16,
-  29
+  24,
+  53
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "brimhorn",
  "palette_exceptions": [],
- "unique_colors": 12,
+ "unique_colors": 14,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 2.2,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "job_id": "5ecf863e-0455-496a-8f2c-2948bf658a99",
+   "route": "pixellab:animate_image"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "job_id": "8d9cc41a-bcb9-442b-8a98-af4f5bacfc45",
+   "route": "pixellab:animate_image"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:edit_image_pro_flash key poses + animate_image (first and last frame pinned)",
+   "key_jobs": {
+    "windup": "c7691108-2e4f-4b0f-80e9-4e34c0c02e7c",
+    "impact": "37680add-4f0e-4326-899a-1c7b7b9c7515"
+   },
+   "segment_jobs": {
+    "s1": "418140f4-c04f-4eef-952c-c152a5463f2d",
+    "s2": "070646da-5004-4642-b443-34111e37e0b6",
+    "s3": "afa520a2-fa61-49aa-a4de-e37fa902c954"
+   },
+   "note": "Key-posed (owner review round 2, 2026-11-05: 'the blade attack feels off'): two key poses made with edit_image_pro_flash on the master (wind-up: the cleaver high behind the head in both hands; impact: bent over the blow, the blade low and forward), then animate_image between them with both ends pinned (rest to wind-up, wind-up to impact, impact to rest); frames s1.2, s1.4, s2.2, s2.4, s3.2, s3.3.",
+   "replaced": [
+    {
+     "job_id": "2dcd0a9b-5a6b-45b7-8f40-7dea2aba8430",
+     "kept_in": "source/attack_before_review.png, source/attack_frames_before_review/"
+    },
+    {
+     "job_id": "19a2676d-9ec6-431e-9fc6-5039b0ab268b",
+     "kept_in": "source/attack_review1.png, source/attack_frames_review1/"
+    }
+   ]
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "job_id": "e64c275e-068d-46e2-80c8-7be0556b7c02",
+   "route": "pixellab:animate_image"
+  }
+ },
  "vfx_refs": [
   "ember"
  ],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pro_flash",
-  "image_id": "e6e15d1c-97d7-5a2a-8dc0-ec711262b121",
-  "job_id": "9eb59a68-1b2c-4f6f-ad4b-aadf4e401b02",
-  "generations_charged": 5,
-  "style_reference": "east rotation of PixelLab v3 character 6d08eff9-1056-4b70-a177-7dae559f0550 (2 generations), colours ignored",
-  "style_character_id": "6d08eff9-1056-4b70-a177-7dae559f0550",
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "4d3119bb-0d65-5ff6-bcbd-60bc95e7a5da",
+  "job_id": "df0e8746-6495-47ff-aa01-c1fc1c9184d4",
   "generation_ids": [
-   "9eb59a68-1b2c-4f6f-ad4b-aadf4e401b02"
+   "df0e8746-6495-47ff-aa01-c1fc1c9184d4",
+   "5ecf863e-0455-496a-8f2c-2948bf658a99",
+   "8d9cc41a-bcb9-442b-8a98-af4f5bacfc45",
+   "2dcd0a9b-5a6b-45b7-8f40-7dea2aba8430",
+   "e64c275e-068d-46e2-80c8-7be0556b7c02",
+   "19a2676d-9ec6-431e-9fc6-5039b0ab268b",
+   "c7691108-2e4f-4b0f-80e9-4e34c0c02e7c",
+   "37680add-4f0e-4326-899a-1c7b7b9c7515",
+   "418140f4-c04f-4eef-952c-c152a5463f2d",
+   "070646da-5004-4642-b443-34111e37e0b6",
+   "afa520a2-fa61-49aa-a4de-e37fa902c954"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -86,6 +145,30 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Owner concept added: source/concept_spritecook.png (SpriteCook, 74x74, 1,358 colours, off the palette; ART_BIBLE.md 21.1, 21.5). It is the first style reference for the regeneration at 24 px per tile (prompt.md, PIXELLAB_PLAN.md): design only, never shipped or traced. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Round 1 of 2: the curled ram horns read and the face is human. The horns rise 4 px above the helm, so the spec has a 48x56 canvas and a 45 px body (art_specs.json 1.3.0). Attack frames 2-4 carry an ember smear arc drawn on the body (Appendix B #17, proposed). Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed. Attack: 'the sword shifts from hand to hand, might need tweaking'. Redone the same day (PixMiniMax, the cleaver kept in both hands); the owner confirms it in the review scene before the status moves to reviewed."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Review round 2: 'skull splitter still attacks but the blade attack feels off'. Attack remade from two key poses (wind-up overhead in both hands, impact bent low and forward) with animate_image between pinned frames. Waiting for the owner to confirm in the review scene."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Confirmed in the review scene ('Both good'): the key-posed blade attack."
   }
  ],
  "integration_status": "none"

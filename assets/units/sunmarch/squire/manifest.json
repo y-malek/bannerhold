@@ -4,56 +4,90 @@
  "faction": "sunmarch",
  "category": "troop_t1",
  "canvas": [
-  32,
-  32
+  48,
+  48
  ],
  "visible_bounds": [
-  8,
-  6,
-  20,
-  23
+  5,
+  3,
+  38,
+  42
  ],
  "world_size_wu": [
-  1.25,
-  1.44
+  0.88,
+  1.33
  ],
  "height_h": 1.05,
  "footprint": [
   0.9,
-  0.45
+  0.64
  ],
  "anchor": [
-  16,
-  29
+  24,
+  45
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "sunmarch",
  "palette_exceptions": [],
- "unique_colors": 10,
+ "unique_colors": 12,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 9.4,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "job_id": "1568d3d8-da94-40ac-b74d-9140f00ee43b",
+   "route": "pixellab:animate_image"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "job_id": "35bf0627-253f-448b-ad30-4bf10c2f4985",
+   "route": "pixellab:animate_image"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "job_id": "a2d28e3d-78a1-4aa7-9387-b1c866431aaf",
+   "route": "pixellab:animate_image"
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "job_id": "8e020db8-5535-44a7-96ce-43db80c98ab6",
+   "route": "pixellab:animate_image"
+  }
+ },
  "vfx_refs": [],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pro_flash",
-  "image_id": "cb97a02f-4100-58ed-a6ee-ca49afe5d104",
-  "job_id": "3163d14f-899a-4960-b405-d0cfd16fe82b",
-  "generations_charged": 5,
-  "style_reference": "east rotation of PixelLab v3 character 4b46b38e-9616-45c3-8a4c-b956f705ffc2 (2 generations), colours ignored",
-  "style_character_id": "4b46b38e-9616-45c3-8a4c-b956f705ffc2",
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "e93b08b9-3c6b-563d-9804-051a03d1af07",
+  "job_id": "bdfec1de-dc95-4cf5-bbbb-c6faeccf473a",
   "generation_ids": [
-   "3163d14f-899a-4960-b405-d0cfd16fe82b"
+   "bdfec1de-dc95-4cf5-bbbb-c6faeccf473a",
+   "1568d3d8-da94-40ac-b74d-9140f00ee43b",
+   "35bf0627-253f-448b-ad30-4bf10c2f4985",
+   "a2d28e3d-78a1-4aa7-9387-b1c866431aaf",
+   "8e020db8-5535-44a7-96ce-43db80c98ab6"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -78,6 +112,18 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Master reused from the Gate 3 benchmark (round 2, no style reference); idle and walk re-rolled on 2026-11-05 (the first idle spawned a floating blob). Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed."
   }
  ],
  "integration_status": "none"

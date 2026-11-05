@@ -4,57 +4,91 @@
  "faction": "sunmarch",
  "category": "structure",
  "canvas": [
-  48,
-  48
+  72,
+  72
  ],
  "visible_bounds": [
-  5,
   2,
-  38,
-  43
+  2,
+  70,
+  68
  ],
  "world_size_wu": [
-  2.38,
-  2.69
+  2.75,
+  2.42
  ],
- "height_h": 2.1,
+ "height_h": 1.93,
  "footprint": [
   2,
   2
  ],
  "anchor": [
-  24,
-  45
+  36,
+  69
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "sunmarch",
  "palette_exceptions": [],
- "unique_colors": 20,
+ "unique_colors": 16,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 3.6,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural:hall_loops.py",
+   "note": "Owner review round 2 (2026-11-05: 'i don't like the building animation, it feels off'). The PixelLab loop redrew the hall each frame, so it popped. Now made from the master by docs/art/proposals/golden-sample-2026-11/hall_loops.py: only the parts move (ART_BIBLE.md 21.4). Idle: the right banner's hem ripples 1 px, the window light flickers gold to bright gold.",
+   "replaced": {
+    "job_id": "eaf39094-fca1-4854-92d1-ebd484c4888e",
+    "route": "pixellab:animate_image",
+    "kept_in": "source/idle_loop_pixellab.png"
+   }
+  },
+  "spawn_pulse": {
+   "frames": 4,
+   "fps": 12,
+   "loop": false,
+   "route": "procedural:hall_loops.py",
+   "note": "Owner review round 2 (2026-11-05: 'i don't like the building animation, it feels off'). The PixelLab loop redrew the hall each frame, so it popped. Now made from the master by docs/art/proposals/golden-sample-2026-11/hall_loops.py: only the parts move (ART_BIBLE.md 21.4). Spawn: the door opens to a dark interior and shuts; the banner snaps out. Softened the same day (owner: the door opening and closing 'seems too much'): the door now opens only a 3 px crack, in the lighter navy, for two frames. First procedural version: source/spawn_pulse_procedural_v1.png.",
+   "replaced": {
+    "job_id": "70e257e2-624f-4677-926d-a68e3a18844e",
+    "route": "pixellab:animate_image",
+    "kept_in": "source/spawn_pulse_pixellab.png"
+   }
+  }
+ },
  "vfx_refs": [],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "idle_loop": "idle_loop.png",
+  "spawn_pulse": "spawn_pulse.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pixflux",
-  "image_id": "e5b4fc58-7122-50dc-969e-f24290fab22f",
-  "job_id": "90fc636d-eee5-439d-aa90-4534d551f461",
-  "generations_charged": 1,
-  "style_reference": null,
-  "style_character_id": null,
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "9a01ed23-9895-5097-881a-fcf8c7f8d63a",
+  "job_id": "b8d5f59a-3be9-4df4-8f76-2a7d38ca9ecc",
   "generation_ids": [
-   "90fc636d-eee5-439d-aa90-4534d551f461",
-   "79eca4c1-0e4b-4c12-a6b3-9e432e28e849"
+   "b8d5f59a-3be9-4df4-8f76-2a7d38ca9ecc",
+   "eaf39094-fca1-4854-92d1-ebd484c4888e",
+   "70e257e2-624f-4677-926d-a68e3a18844e",
+   "d61730bb-2230-4c27-8ff6-5dac475e3415",
+   "a3fa3fa2-d3aa-4f57-a141-89c78d8b74a2",
+   "d8041342-35e7-4ed3-a275-09cc7324bcc1",
+   "7341a139-4320-44a5-a377-530aa358ebc4"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 72x72 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -73,7 +107,44 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 72x72 canvas; the still is kept as it is (16 px per tile, 48x48), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Round 3: rounds 1 drew it corner-on with columns, 2 was 4 px short. States are edit_image_pro_flash edits of the master, registered on it; d50's fallen block sits 1 px below the floor row. Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Review round 2: 'i don't like the building animation, it feels off'. Idle loop and spawn pulse remade from the master (hall_loops.py): only the banner hem, window light and door move. Waiting for the owner to confirm in the review scene."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Review round 3: 'the animation of the building where the door open and closes seems too much'. Spawn pulse softened to a door crack. Waiting for the owner to confirm."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Round 3 confirmed in the review scene ('Both good'): the procedural idle loop and the softened spawn pulse."
   }
  ],
- "integration_status": "none"
+ "integration_status": "none",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ]
 }

@@ -4,59 +4,103 @@
  "faction": "marrowkin",
  "category": "troop_t1",
  "canvas": [
-  32,
-  32
+  48,
+  48
  ],
  "visible_bounds": [
-  11,
-  11,
-  18,
-  18
+  6,
+  20,
+  36,
+  25
  ],
  "world_size_wu": [
-  1.12,
-  1.12
+  0.71,
+  0.96
  ],
  "height_h": 0.75,
  "footprint": [
   0.6,
-  0.3
+  0.43
  ],
  "anchor": [
-  16,
-  29
+  24,
+  45
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "marrowkin",
  "palette_exceptions": [],
- "unique_colors": 11,
+ "unique_colors": 9,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 2.4,
+ "animations": {
+  "rise": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "job_id": "ce28c740-68ea-49fb-b237-d121222fc1c2",
+   "route": "pixellab:animate_image",
+   "note": "a sink played backwards"
+  },
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "job_id": "226ef56a-fc62-4308-9aa2-1e92a2b887ec",
+   "route": "pixellab:animate_image"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "job_id": "7a518f70-6e72-4529-8d2b-5a257fea0cc1",
+   "route": "pixellab:animate_image"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "job_id": "f5022f63-ca42-423f-bf4b-d1d2800cdcfc",
+   "route": "pixellab:animate_image"
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "job_id": "f9695f9a-3a16-46e9-bfb1-794a3bfa1b48",
+   "route": "pixellab:animate_image"
+  }
+ },
  "vfx_refs": [
   "rot",
   "raise"
  ],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "rise": "rise.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pro_flash",
-  "image_id": "9ade7382-c727-51b2-ae0a-46d3d94915f2",
-  "job_id": "3b7bb880-4976-4d7a-a6b2-3d099c046914",
-  "generations_charged": 5,
-  "style_reference": "east rotation of PixelLab v3 character 4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206 (2 generations), colours ignored",
-  "style_character_id": "4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206",
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "805ca051-6971-5116-9915-32b4d57ccb58",
+  "job_id": "2b071db3-2fbf-4854-97c1-27aedd4ccf66",
   "generation_ids": [
-   "3b7bb880-4976-4d7a-a6b2-3d099c046914"
+   "2b071db3-2fbf-4854-97c1-27aedd4ccf66",
+   "ce28c740-68ea-49fb-b237-d121222fc1c2",
+   "226ef56a-fc62-4308-9aa2-1e92a2b887ec",
+   "7a518f70-6e72-4529-8d2b-5a257fea0cc1",
+   "f5022f63-ca42-423f-bf4b-d1d2800cdcfc",
+   "f9695f9a-3a16-46e9-bfb1-794a3bfa1b48"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -81,6 +125,18 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Master reused from the Gate 3 benchmark (round 2: the round-1 master with the 16 px style reference read as a white-blue blob); the attack re-rolled (the Gate 3 attack drew a pale blue blade that leaked into the team slot). Rise: lies down and stands up rather than clawing out of the ground. Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed."
   }
  ],
  "integration_status": "none"

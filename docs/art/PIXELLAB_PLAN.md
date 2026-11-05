@@ -49,9 +49,9 @@ Sunmarch · troop_t1 · status: Generated (16 px per tile: to regenerate at 24) 
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
 - **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
-- **Style reference:** `assets/units/sunmarch/squire/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** the 16 px still in `assets/units/sunmarch/squire/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> Squire, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera. A young foot soldier. Open-face steel kettle hat with a wide brim, face visible. Ivory white surcoat with a bright blue vertical stripe down the middle, cool grey steel mail and greaves, gold trim. A tall ivory kite shield with a gold rim held forward on the near arm, a short steel sword. Put a blue stripe down the ivory surcoat as well as the blue shield face, so the team colour shows in a clinch. Clean pixel clusters, no noise. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Squire, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera. A young foot soldier. Open-face steel kettle hat with a wide brim, face visible. Ivory white surcoat with a bright blue vertical stripe down the middle, cool grey steel mail and greaves, gold trim. A tall ivory kite shield with a gold rim held forward on the near arm, a short steel sword. No blue glow, blue steel or blue magic anywhere except the team colour. Put a blue stripe down the ivory surcoat as well as the blue shield face, so the team colour shows in a clinch. Clean pixel clusters, no noise. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `boneling`: Boneling
 
@@ -69,9 +69,9 @@ Marrowkin · troop_t1 · status: Generated (16 px per tile: to regenerate at 24)
 | **Total** | | spec canvas 48×48, anchor 24,45 | **11** (×2.5 with retries: 28) |
 
 - **Master:** 20×28, palette `marrowkin` (27 colours, section 2), `max_colors` 14.
-- **Style reference:** `assets/units/marrowkin/boneling/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** the 16 px still in `assets/units/marrowkin/boneling/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera. Crouching low and ready. An oversized cracked skull with glowing cyan eye sockets, thin bony limbs, exposed ribs, a short tattered bright blue rag tied around the waist, a small rusted shortsword held forward. Dirty warm bone with dark charcoal shadows. Draw the bones in warm bone and khaki, never green or teal, with no checker dithering; the team colour is a blue rag at the waist. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera. Crouching low and ready. An oversized cracked skull with glowing cyan eye sockets, thin bony limbs, exposed ribs, a short tattered bright blue rag tied around the waist, a small rusted shortsword held forward. Dirty warm bone with dark charcoal shadows. No blue glow, blue steel or blue magic anywhere except the team colour. Draw the bones in warm bone and khaki, never green or teal, with no checker dithering; the team colour is a blue rag at the waist. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `bone_colossus`: Bone Colossus
 
@@ -79,7 +79,7 @@ Marrowkin · elite · status: Generated (16 px per tile: to regenerate at 24) ·
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 62×90 | 5 |
+| master still | create_image_pro_flash | 64×92 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 1 |
@@ -88,10 +88,10 @@ Marrowkin · elite · status: Generated (16 px per tile: to regenerate at 24) ·
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 96×96 | 2 |
 | **Total** | | spec canvas 96×96, anchor 66,93 | **14** (×2.5 with retries: 35) |
 
-- **Master:** 62×90, palette `marrowkin` (27 colours, section 2), `max_colors` 18.
-- **Style reference:** `assets/units/marrowkin/bone_colossus/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 64×92, palette `marrowkin` (27 colours, section 2), `max_colors` 18.
+- **Style reference:** the 16 px still in `assets/units/marrowkin/bone_colossus/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> Bone Colossus, a huge Marrowkin creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera. A towering hunched giant built from many fused skeletons: a huge barrel ribcage torso of many ribs and small skulls, massive long arms reaching forward ending in big knuckled bone fists, short thick legs, a tiny skull head with glowing cyan eyes sunk low between the shoulders, scraps of burgundy shroud, a tattered bright blue cloth hanging down the front of the ribcage. Dirty warm bone with dark charcoal and violet shadows. Fill the frame height: it is the tallest unit, nearly three soldiers tall. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Bone Colossus, a huge Marrowkin creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera. A towering hunched giant built from many fused skeletons: a huge barrel ribcage torso of many ribs and small skulls, massive long arms reaching forward ending in big knuckled bone fists, short thick legs, a tiny skull head with glowing cyan eyes sunk low between the shoulders, scraps of burgundy shroud, a tattered bright blue cloth hanging down the front of the ribcage. Dirty warm bone with dark charcoal and violet shadows. No blue glow, blue steel or blue magic anywhere except the team colour. Fill the frame height: it is the tallest unit, nearly three soldiers tall. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `skullsplitter`: Skullsplitter
 
@@ -99,18 +99,18 @@ Brimhorn · troop_t2 · status: Generated (16 px per tile: to regenerate at 24) 
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 30×46 | 5 |
-| character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
-| idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
-| walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
-| attack 6 frames at 12 fps: a wide sweeping strike with its weapon | animate_character (custom v3) from the saved character | 48×48 | 1 |
-| death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
-| **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
+| master still | create_image_pro_flash | 32×52 | 5 |
+| character from the still (rotations) | create_character_pro_flash (source image) | 48×56 | 1 |
+| idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×56 | 1 |
+| walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×56 | 1 |
+| attack 6 frames at 12 fps: a wide sweeping strike with its weapon | animate_character (custom v3) from the saved character | 48×56 | 1 |
+| death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×56 | 1 |
+| **Total** | | spec canvas 48×56, anchor 24,53 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 30×46, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
-- **Style reference:** `assets/units/brimhorn/skullsplitter/source/concept_spritecook.png`; `assets/units/brimhorn/skullsplitter/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 32×52, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
+- **Style reference:** `assets/units/brimhorn/skullsplitter/source/concept_spritecook.png`; the 16 px still in `assets/units/brimhorn/skullsplitter/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7) (same design and proportions; ignore its pixel size and its colours)
 
-> Skullsplitter, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf); the Tier 2 upgrade of the Ironjaw: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera. Blackened iron half-helm with big curled cream ram horns, broad shoulders, one big blackened iron shoulder plate with spikes, dark brown hide and fur clothing, ember orange war paint, a bright blue sash across the chest, a huge two-handed blackened iron cleaver with a glowing ember orange edge. Make the curled ram horns big and clear, the strongest shape on the head; the shoulder plate must not read as a face; in the idle the cleaver is held upright or rests on the shoulder, so it fits the frame. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Skullsplitter, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm; the Tier 2 upgrade of the Ironjaw: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera. Blackened iron half-helm with big curled cream ram horns, broad shoulders, one big blackened iron shoulder plate with spikes, dark brown hide and fur clothing, ember orange war paint, a bright blue sash across the chest, a huge two-handed blackened iron cleaver with a glowing ember orange edge. No blue glow, blue steel or blue magic anywhere except the team colour. Make the curled ram horns big and clear, the strongest shape on the head; the shoulder plate must not read as a face; in the idle the cleaver is held upright or rests on the shoulder, so it fits the frame. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `war_mammoth`: War Mammoth
 
@@ -118,7 +118,7 @@ Brimhorn · siege · status: Generated (16 px per tile: to regenerate at 24) · 
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 96×78 | 5 |
+| master still | create_image_pro_flash | 96×80 | 5 |
 | one-direction object (animate_object) | create_object_pro_flash (source_image_id) | 144×144 | 0 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_object (v3) | 144×144 | 2 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_object (v3) | 144×144 | 2 |
@@ -127,10 +127,10 @@ Brimhorn · siege · status: Generated (16 px per tile: to regenerate at 24) · 
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_object (v3) | 144×144 | 3 |
 | **Total** | | spec canvas 144×144, anchor 87,141 | **17** (×2.5 with retries: 43) |
 
-- **Master:** 96×78, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
-- **Style reference:** `assets/units/brimhorn/war_mammoth/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 96×80, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
+- **Style reference:** the 16 px still in `assets/units/brimhorn/war_mammoth/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera. Standing on all four legs. A huge woolly mammoth with dark brown shaggy fur, long curved cream tusks capped with blackened iron, a small wooden war howdah on its back with hide walls, a bright blue banner cloth draped over the howdah, two small horned warriors riding in the howdah, its trunk hanging down. Iron caps on the tusk tips; a symmetric banner emblem, so it mirrors. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera. Standing on all four legs. A huge woolly mammoth with dark brown shaggy fur, long curved cream tusks capped with blackened iron, a small wooden war howdah on its back with hide walls, a bright blue banner cloth draped over the howdah, two small horned warriors riding in the howdah, its trunk hanging down. No blue glow, blue steel or blue magic anywhere except the team colour. Iron caps on the tusk tips; a symmetric banner emblem, so it mirrors. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `captain_rook`: Captain Rook
 
@@ -138,7 +138,7 @@ Goldbanner · legend · status: Generated (16 px per tile: to regenerate at 24) 
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 28×42 | 5 |
+| master still | create_image_pro_flash | 28×48 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -151,10 +151,10 @@ Goldbanner · legend · status: Generated (16 px per tile: to regenerate at 24) 
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **23** (×2.5 with retries: 58) |
 
-- **Master:** 28×42, palette `goldbanner` (29 colours, section 2), `max_colors` 22.
-- **Style reference:** `assets/legends/captain_rook/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 28×48, palette `goldbanner` (29 colours, section 2), `max_colors` 22.
+- **Style reference:** the 16 px still in `assets/legends/captain_rook/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full body, side view facing right, low top-down three-quarter camera. A dashing mercenary captain and duelist in a confident fencing stance. Wide-brimmed captain's hat with a big magenta plume, long crimson coat with cream lining and copper buttons, a bright blue sash across the chest, a copper coin pouch on the belt, tall brown leather boots, a slender steel rapier held forward. Slim build. Make the sash and the coat lining the blue team colour; keep the magenta plume, the clearest hero read. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full body, side view facing right, low top-down three-quarter camera. A dashing mercenary captain and duelist in a confident fencing stance. Wide-brimmed captain's hat with a big magenta plume, long crimson coat with cream lining and copper buttons, a bright blue sash across the chest, a copper coin pouch on the belt, tall brown leather boots, a slender steel rapier held forward. Slim build. No blue glow, blue steel or blue magic anywhere except the team colour. Make the sash and the coat lining the blue team colour; keep the magenta plume, the clearest hero read. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### `squire_hall`: Squire Hall
 
@@ -162,19 +162,19 @@ Sunmarch · structure · status: Generated (16 px per tile: to regenerate at 24)
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Style reference:** the 16 px still in `assets/buildings/sunmarch/squire_hall/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)
 
-> Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks. A wide stone hall, its front wall facing the viewer: pale dressed ivory stone walls on a stone plinth with two front steps, a tall pitched navy blue slate roof with a small square bell spire, a square wooden door under a gold sun lintel, two tall arched windows glowing warm gold, weapon racks with spears and kite shields beside the door, two tall narrow bright blue cloth banners with a gold sun on the front wall. An infantry hall with weapon racks on the front wall and two blue banners, not a chapel: no pointed central gable. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. 1 pixel dark navy outline, transparent background.
+> Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks. A wide stone hall, its front wall facing the viewer: pale dressed ivory stone walls on a stone plinth with two front steps, a tall pitched navy blue slate roof with a small square bell spire, a square wooden door under a gold sun lintel, two tall arched windows glowing warm gold, weapon racks with spears and kite shields beside the door, two tall narrow bright blue cloth banners with a gold sun on the front wall. An infantry hall with weapon racks on the front wall and two blue banners, not a chapel: no pointed central gable. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. 1 pixel dark navy outline, transparent background.
 
 ## 4. Characters
 
@@ -186,7 +186,7 @@ Sunmarch · troop_t2 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 28×42 | 5 |
+| master still | create_image_pro_flash | 28×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -194,10 +194,10 @@ Sunmarch · troop_t2 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 28×42, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
+- **Master:** 28×44, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `squire` master (same skeleton, GDD 13.3)
 
-> Sun Knight, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Squire: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Great helm with a sun crest, full plate, tabard with gold sun. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Sun Knight, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Squire: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Great helm with a sun crest, full plate, tabard with gold sun. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `bowman`: Bowman
 
@@ -205,7 +205,7 @@ Sunmarch · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -213,10 +213,10 @@ Sunmarch · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 24×34, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Bowman, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Padded gambeson, short bow held level, quiver on the back. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Bowman, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Padded gambeson, short bow held level, quiver on the back. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `lightbow`: Lightbow
 
@@ -235,7 +235,7 @@ Sunmarch · troop_t2 · status: Not started
 - **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `bowman` master (same skeleton, GDD 13.3)
 
-> Lightbow, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Bowman: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Tall white-and-gold longbow, half-plate, arrows of light. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Lightbow, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Bowman: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Tall white-and-gold longbow, half-plate, arrows of light. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `acolyte`: Acolyte
 
@@ -243,7 +243,7 @@ Sunmarch · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 22×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -251,10 +251,10 @@ Sunmarch · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 22×34, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `sunmarch` (27 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Acolyte, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Hooded ivory robe, censer on a chain. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Acolyte, a Sunmarch soldier of the Sunlit Order. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Hooded ivory robe, censer on a chain. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `dawn_priest`: Dawn Priest
 
@@ -273,7 +273,7 @@ Sunmarch · troop_t2 · status: Not started
 - **Master:** 24×40, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `acolyte` master (same skeleton, GDD 13.3)
 
-> Dawn Priest, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Acolyte: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Sun mitre, staff topped by a sun disc. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Dawn Priest, a Sunmarch soldier of the Sunlit Order; the Tier 2 upgrade of the Acolyte: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Sun mitre, staff topped by a sun disc. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `trebuchet`: Trebuchet
 
@@ -281,7 +281,7 @@ Sunmarch · siege · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 90×84 | 5 |
+| master still | create_image_pro_flash | 92×84 | 5 |
 | one-direction object (animate_object) | create_object_pro_flash (source_image_id) | 144×144 | 0 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_object (v3) | 144×144 | 2 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_object (v3) | 144×144 | 2 |
@@ -290,10 +290,10 @@ Sunmarch · siege · status: Not started
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_object (v3) | 144×144 | 3 |
 | **Total** | | spec canvas 144×144, anchor 72,141 | **17** (×2.5 with retries: 43) |
 
-- **Master:** 90×84, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
+- **Master:** 92×84, palette `sunmarch` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Trebuchet, a Sunmarch siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Wheeled counterweight trebuchet, arm raises on the throw, 2 crew. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: bright blue pennants on the frame. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Trebuchet, a Sunmarch siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Wheeled counterweight trebuchet, arm raises on the throw, 2 crew. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: bright blue pennants on the frame, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `dawn_lancer`: Dawn Lancer
 
@@ -301,7 +301,7 @@ Sunmarch · elite · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 66×54 | 5 |
+| master still | create_image_pro_flash | 68×56 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -310,10 +310,10 @@ Sunmarch · elite · status: Not started
 | death 8 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 51,69 | **12** (×2.5 with retries: 30) |
 
-- **Master:** 66×54, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
+- **Master:** 68×56, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Dawn Lancer, a Sunmarch rider; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A rider on a horse, both in side view. Barded warhorse, couched lance, sun-crest helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue stripe on the horse's caparison and a blue sash on the rider. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Dawn Lancer, a Sunmarch rider; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A rider on a horse, both in side view. Barded warhorse, couched lance, sun-crest helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue stripe on the horse's caparison and a blue sash on the rider, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `sun_seraph`: Sun Seraph
 
@@ -321,7 +321,7 @@ Sunmarch · elite · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 50×56 | 5 |
+| master still | create_image_pro_flash | 52×56 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -331,10 +331,10 @@ Sunmarch · elite · status: Not started
 | signature 8 frames at 12 fps: signature skill : wind-up, action, recover | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **13** (×2.5 with retries: 33) |
 
-- **Master:** 50×56, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
+- **Master:** 52×56, palette `sunmarch` (27 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sun Seraph, a Sunmarch soldier of the Sunlit Order; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Winged healer, hovers, halo ring. Floating above the ground; its shadow stays on the ground. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Sun Seraph, a Sunmarch soldier of the Sunlit Order; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Winged healer, hovers, halo ring. Floating above the ground; its shadow stays on the ground. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### 4.2 Marrowkin units
 
@@ -344,7 +344,7 @@ Marrowkin · troop_t2 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 34×44 | 5 |
+| master still | create_image_pro_flash | 36×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -352,10 +352,10 @@ Marrowkin · troop_t2 · status: Not started
 | death 8 frames at 12 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **11** (×2.5 with retries: 28) |
 
-- **Master:** 34×44, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
+- **Master:** 36×44, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Rotbelly, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the : the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Bloated stitched corpse, cleaver, distended gut. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Rotbelly, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the : the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Bloated stitched corpse, cleaver, distended gut. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `bone_archer`: Bone Archer
 
@@ -363,7 +363,7 @@ Marrowkin · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 22×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -371,10 +371,10 @@ Marrowkin · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 22×34, palette `marrowkin` (27 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `marrowkin` (27 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Bone Archer, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Skeleton with a bone-and-sinew bow. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Bone Archer, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Skeleton with a bone-and-sinew bow. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `ghost_archer`: Ghost Archer
 
@@ -382,7 +382,7 @@ Marrowkin · troop_t2 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×38 | 5 |
+| master still | create_image_pro_flash | 24×40 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -390,10 +390,10 @@ Marrowkin · troop_t2 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 24×38, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
+- **Master:** 24×40, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `bone_archer` master (same skeleton, GDD 13.3)
 
-> Ghost Archer, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the Bone Archer: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Spectral hooded archer, legs fade into a hovering hem. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Ghost Archer, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the Bone Archer: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Spectral hooded archer, legs fade into a hovering hem. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `grave_witch`: Grave Witch
 
@@ -412,7 +412,7 @@ Marrowkin · troop_t1 · status: Not started
 - **Master:** 24×40, palette `marrowkin` (27 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Grave Witch, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Hunched crone, crooked hat, lantern staff. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Grave Witch, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Hunched crone, crooked hat, lantern staff. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `lich`: Lich
 
@@ -431,7 +431,7 @@ Marrowkin · troop_t2 · status: Not started
 - **Master:** 28×44, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `grave_witch` master (same skeleton, GDD 13.3)
 
-> Lich, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the Grave Witch: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Floating crowned skeleton sorcerer, burgundy shroud. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Lich, a Marrowkin undead of the Bone Court; the Tier 2 upgrade of the Grave Witch: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Floating crowned skeleton sorcerer, burgundy shroud. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `stitch_giant`: Stitch Giant
 
@@ -439,7 +439,7 @@ Marrowkin · siege · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 50×72 | 5 |
+| master still | create_image_pro_flash | 52×72 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 1 |
@@ -448,10 +448,10 @@ Marrowkin · siege · status: Not started
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 96×96 | 2 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **14** (×2.5 with retries: 35) |
 
-- **Master:** 50×72, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
+- **Master:** 52×72, palette `marrowkin` (27 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Stitch Giant, a huge Marrowkin creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera, standing ready. A huge creature with a small head. Lumpy stitched giant hauling a tombstone maul. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue cloth banner on the body. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Stitch Giant, a huge Marrowkin creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera, standing ready. A huge creature with a small head. Lumpy stitched giant hauling a tombstone maul. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue cloth banner on the body, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `banshee`: Banshee
 
@@ -459,7 +459,7 @@ Marrowkin · elite · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 38×46 | 5 |
+| master still | create_image_pro_flash | 40×48 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -469,10 +469,10 @@ Marrowkin · elite · status: Not started
 | signature 8 frames at 12 fps: signature skill : wind-up, action, recover | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **13** (×2.5 with retries: 33) |
 
-- **Master:** 38×46, palette `marrowkin` (27 colours, section 2), `max_colors` 18.
+- **Master:** 40×48, palette `marrowkin` (27 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Banshee, a Marrowkin undead of the Bone Court; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Floating spectral woman, streaming hair, open-mouth wail. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Banshee, a Marrowkin undead of the Bone Court; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Floating spectral woman, streaming hair, open-mouth wail. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### 4.3 Goldbanner units
 
@@ -482,7 +482,7 @@ Goldbanner · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -490,10 +490,10 @@ Goldbanner · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 24×34, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sellsword, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Broad-brim hat, arming sword and buckler, slashed sleeves. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Sellsword, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Broad-brim hat, arming sword and buckler, slashed sleeves. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `pikeman`: Pikeman
 
@@ -501,7 +501,7 @@ Goldbanner · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×38 | 5 |
+| master still | create_image_pro_flash | 24×40 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -509,10 +509,10 @@ Goldbanner · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **11** (×2.5 with retries: 28) |
 
-- **Master:** 24×38, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
+- **Master:** 24×40, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Pikeman, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Morion helm, pike held upright on the walk, levelled to attack. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Pikeman, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Morion helm, pike held upright on the walk, levelled to attack. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `crossbow`: Crossbow
 
@@ -520,7 +520,7 @@ Goldbanner · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -528,10 +528,10 @@ Goldbanner · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 24×34, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Crossbow, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Pavise on the back, heavy crossbow, kettle hat. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Crossbow, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Pavise on the back, heavy crossbow, kettle hat. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `hedge_mage`: Hedge Mage
 
@@ -550,7 +550,7 @@ Goldbanner · troop_t1 · status: Not started
 - **Master:** 24×40, palette `goldbanner` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Hedge Mage, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Patched travelling robe, book and short staff. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Hedge Mage, a Goldbanner Company mercenary. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Patched travelling robe, book and short staff. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `ram`: Ram
 
@@ -558,7 +558,7 @@ Goldbanner · siege · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 78×46 | 5 |
+| master still | create_image_pro_flash | 80×48 | 5 |
 | one-direction object (animate_object) | create_object_pro_flash (source_image_id) | 96×96 | 0 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_object (v3) | 96×96 | 1 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_object (v3) | 96×96 | 1 |
@@ -567,10 +567,10 @@ Goldbanner · siege · status: Not started
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_object (v3) | 96×96 | 2 |
 | **Total** | | spec canvas 96×96, anchor 60,93 | **12** (×2.5 with retries: 30) |
 
-- **Master:** 78×46, palette `goldbanner` (29 colours, section 2), `max_colors` 16.
+- **Master:** 80×48, palette `goldbanner` (29 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ram, a Goldbanner siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Roofed ram (tortoise) on six wheels, iron ram head, crew legs below. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: bright blue pennants on the frame. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Ram, a Goldbanner siege engine; a siege unit. Full body, side view facing right, low top-down three-quarter camera, at rest. The whole engine in side view, its crew small beside it. Roofed ram (tortoise) on six wheels, iron ram head, crew legs below. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: bright blue pennants on the frame, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `knight_errant`: Knight Errant
 
@@ -578,7 +578,7 @@ Goldbanner · elite · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 32×46 | 5 |
+| master still | create_image_pro_flash | 32×48 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 72×72 | 2 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 72×72 | 1 |
@@ -587,10 +587,10 @@ Goldbanner · elite · status: Not started
 | death 8 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **12** (×2.5 with retries: 30) |
 
-- **Master:** 32×46, palette `goldbanner` (29 colours, section 2), `max_colors` 18.
+- **Master:** 32×48, palette `goldbanner` (29 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Knight Errant, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. An elite fighter, richer trim than a soldier. Mismatched plate, long cape, plumed helm, bastard sword. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Knight Errant, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. An elite fighter, richer trim than a soldier. Mismatched plate, long cape, plumed helm, bastard sword. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `longbow_captain`: Longbow Captain
 
@@ -610,7 +610,7 @@ Goldbanner · elite · status: Not started
 - **Master:** 28×44, palette `goldbanner` (29 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Longbow Captain, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Feathered hat, company sash, longbow taller than the archer. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Longbow Captain, a Goldbanner Company mercenary; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Feathered hat, company sash, longbow taller than the archer. Boiled leather, a cream padded jack, crimson and magenta cloth, copper fittings, cool munitions steel; shape language: mixed, practical, mismatched gear. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### 4.4 Brimhorn units
 
@@ -620,7 +620,7 @@ Brimhorn · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 28×42 | 5 |
+| master still | create_image_pro_flash | 28×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -628,10 +628,10 @@ Brimhorn · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 28×42, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
+- **Master:** 28×44, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ironjaw, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf). Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Horned half-helm, iron jaw guard, broad cleaver. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Ironjaw, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Horned half-helm, iron jaw guard, broad cleaver. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `harpooner`: Harpooner
 
@@ -639,7 +639,7 @@ Brimhorn · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 28×38 | 5 |
+| master still | create_image_pro_flash | 28×40 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -647,10 +647,10 @@ Brimhorn · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 28×38, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
+- **Master:** 28×40, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Harpooner, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf). Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Hide armour, hooked harpoon with an ember head and a rope coil. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Harpooner, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Hide armour, hooked harpoon with an ember head and a rope coil. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `storm_harpooner`: Storm Harpooner
 
@@ -669,7 +669,7 @@ Brimhorn · troop_t2 · status: Not started
 - **Master:** 28×40, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `harpooner` master (same skeleton, GDD 13.3)
 
-> Storm Harpooner, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf); the Tier 2 upgrade of the Harpooner: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Storm-iron harpoon crackling with arcs. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Storm Harpooner, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm; the Tier 2 upgrade of the Harpooner: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Storm-iron harpoon crackling with arcs. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `ash_shaman`: Ash Shaman
 
@@ -677,7 +677,7 @@ Brimhorn · troop_t1 · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×42 | 5 |
+| master still | create_image_pro_flash | 24×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
@@ -685,10 +685,10 @@ Brimhorn · troop_t1 · status: Not started
 | death 6 frames at 10 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **10** (×2.5 with retries: 25) |
 
-- **Master:** 24×42, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
+- **Master:** 24×44, palette `brimhorn` (29 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ash Shaman, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf). Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Horned skull headdress, ash-smeared, ember staff. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Ash Shaman, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm. Full body, side view facing right, low top-down three-quarter camera, standing ready. Human proportions, chunky and stylised. Horned skull headdress, ash-smeared, ember staff. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `flame_seer`: Flame Seer
 
@@ -707,7 +707,7 @@ Brimhorn · troop_t2 · status: Not started
 - **Master:** 28×44, palette `brimhorn` (29 colours, section 2), `max_colors` 16.
 - **Style reference:** the approved `ash_shaman` master (same skeleton, GDD 13.3)
 
-> Flame Seer, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf); the Tier 2 upgrade of the Ash Shaman: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Burning headdress, magma brazier staff. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Flame Seer, a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm; the Tier 2 upgrade of the Ash Shaman: the same skeleton with heavier gear. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Burning headdress, magma brazier staff. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash or tabard stripe across the chest and a blue back piece, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `lava_golem`: Lava Golem
 
@@ -727,7 +727,7 @@ Brimhorn · elite · status: Not started
 - **Master:** 60×84, palette `brimhorn` (29 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lava Golem, a huge Brimhorn creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A towering golem: a small head on a huge body. Basalt plates over a magma core, glowing cracks, huge fists. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue cloth banner hanging on the body. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Lava Golem, a huge Brimhorn creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A towering golem: a small head on a huge body. Basalt plates over a magma core, glowing cracks, huge fists. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue cloth banner hanging on the body, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `wyvern_rider`: Wyvern Rider
 
@@ -735,7 +735,7 @@ Brimhorn · elite · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 72×62 | 5 |
+| master still | create_image_pro_flash | 72×64 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 6 frames at 8 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 1 |
@@ -744,10 +744,10 @@ Brimhorn · elite · status: Not started
 | death 8 frames at 9 fps: falls and collapses on the ground | animate_character (custom v3) from the saved character | 96×96 | 2 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **14** (×2.5 with retries: 35) |
 
-- **Master:** 72×62, palette `brimhorn` (29 colours, section 2), `max_colors` 18.
+- **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 18.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Wyvern Rider, a huge Brimhorn creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A huge creature with a small head. Red-scaled wyvern hovering, rider with a harpoon lance, wing flap on the walk. Floating above the ground; its shadow stays on the ground. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue cloth banner on the body. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Wyvern Rider, a huge Brimhorn creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera, standing ready. A huge creature with a small head. Red-scaled wyvern hovering, rider with a harpoon lance, wing flap on the walk. Floating above the ground; its shadow stays on the ground. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue cloth banner on the body, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### 4.5 Heroes, Legends and the builder
 
@@ -772,7 +772,7 @@ Guild · hero · status: Not started
 - **Master:** 32×40, palette `guild + ironwall` (22 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + ironwall golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ironwall, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Heavy plate, square tower shield, broad greatsword. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Ironwall, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Heavy plate, square tower shield, broad greatsword. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `brightshield`: Brightshield
 
@@ -795,7 +795,7 @@ Guild · hero · status: Not started
 - **Master:** 32×40, palette `guild + brightshield` (23 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + brightshield golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Brightshield, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Round sun shield held high, flanged mace, white cape. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Brightshield, a mercenary hero of the guild, a vanguard, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Round sun shield held high, flanged mace, white cape. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `nightfang`: Nightfang
 
@@ -818,7 +818,7 @@ Guild · hero · status: Not started
 - **Master:** 24×36, palette `guild + nightfang` (24 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + nightfang golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Nightfang, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded, scarf tails, curved throwing fangs in both hands, crouched stance. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Nightfang, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded, scarf tails, curved throwing fangs in both hands, crouched stance. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `galeblade`: Galeblade
 
@@ -841,7 +841,7 @@ Guild · hero · status: Not started
 - **Master:** 28×36, palette `guild + galeblade` (22 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + galeblade golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Galeblade, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Slim duelist, long curved sword, flowing sash. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Galeblade, a mercenary hero of the guild, a skirmisher, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Slim duelist, long curved sword, flowing sash. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `lightmender`: Lightmender
 
@@ -864,7 +864,7 @@ Guild · hero · status: Not started
 - **Master:** 24×36, palette `guild + lightmender` (24 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + lightmender golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lightmender, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded robe, staff with a hanging lantern. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Lightmender, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Hooded robe, staff with a hanging lantern. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `runebinder`: Runebinder
 
@@ -887,7 +887,7 @@ Guild · hero · status: Not started
 - **Master:** 28×40, palette `guild + runebinder` (23 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + runebinder golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Runebinder, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Tall collar, three rune stones orbiting the free hand. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Runebinder, a mercenary hero of the guild, a weaver, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Tall collar, three rune stones orbiting the free hand. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `gravecutter`: Gravecutter
 
@@ -910,7 +910,7 @@ Guild · hero · status: Not started
 - **Master:** 28×40, palette `guild + gravecutter` (23 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + gravecutter golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Gravecutter, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Black hood and bone mask, two-handed war scythe. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Gravecutter, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Black hood and bone mask, two-handed war scythe. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `stormwright`: Stormwright
 
@@ -918,7 +918,7 @@ Guild · hero · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 28×38 | 5 |
+| master still | create_image_pro_flash | 28×40 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -930,10 +930,10 @@ Guild · hero · status: Not started
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **20** (×2.5 with retries: 50) |
 
-- **Master:** 28×38, palette `guild + stormwright` (23 colours, section 2), `max_colors` 20.
+- **Master:** 28×40, palette `guild + stormwright` (23 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + stormwright golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Stormwright, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Storm coat, copper lightning rod, sparks in the hair. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Stormwright, a mercenary hero of the guild, a striker, factionless: neutral guild leathers and steel with its class colour. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Storm coat, copper lightning rod, sparks in the hair. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `builder`: The Architect
 
@@ -941,17 +941,17 @@ Guild · builder · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 24×34 | 5 |
+| master still | create_image_pro_flash | 24×36 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 48×48 | 1 |
 | idle 4 frames at 5 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | walk 6 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | build 6 frames at 10 fps: strikes a stake with the mallet, building; loops (repair plays it too) | animate_character (custom v3) from the saved character | 48×48 | 1 |
 | **Total** | | spec canvas 48×48, anchor 24,45 | **9** (×2.5 with retries: 23) |
 
-- **Master:** 24×34, palette `guild` (21 colours, section 2), `max_colors` 14.
+- **Master:** 24×36, palette `guild` (21 colours, section 2), `max_colors` 14.
 - **Style reference:** the approved guild golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> The Architect, the guild's master builder, a human worker. Full body, side view facing right, low top-down three-quarter camera. A sturdy guild worker in a leather apron over a bright blue tabard, a bright blue cap, rolled building plans under one arm and a wooden mallet in the other hand, tool pouches on the belt; no weapon, no armour. Chunky stylised proportions, a tool in hand, never a weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> The Architect, the guild's master builder, a human worker. Full body, side view facing right, low top-down three-quarter camera. A sturdy guild worker in a leather apron over a bright blue tabard, a bright blue cap, rolled building plans under one arm and a wooden mallet in the other hand, tool pouches on the belt; no weapon, no armour. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, a tool in hand, never a weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `valen_the_bright`: Valen the Bright
 
@@ -959,7 +959,7 @@ Sunmarch · legend · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 34×42 | 5 |
+| master still | create_image_pro_flash | 36×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -972,10 +972,10 @@ Sunmarch · legend · status: Not started
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **23** (×2.5 with retries: 58) |
 
-- **Master:** 34×42, palette `sunmarch` (27 colours, section 2), `max_colors` 22.
+- **Master:** 36×44, palette `sunmarch` (27 colours, section 2), `max_colors` 22.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Valen the Bright, a legendary Brightshield (vanguard) of the Sunmarch House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Gilded paladin, sunburst shield, winged helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Valen the Bright, a legendary Brightshield (vanguard) of the Sunmarch House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Gilded paladin, sunburst shield, winged helm. Polished cool steel plate, an ivory surcoat, gold trim on the top planes, navy cloth; shape language: rectangles and verticals. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `sable_pale_queen`: Sable, the Pale Queen
 
@@ -983,7 +983,7 @@ Marrowkin · legend · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 30×44 | 5 |
+| master still | create_image_pro_flash | 32×44 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -996,10 +996,10 @@ Marrowkin · legend · status: Not started
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **23** (×2.5 with retries: 58) |
 
-- **Master:** 30×44, palette `marrowkin` (27 colours, section 2), `max_colors` 22.
+- **Master:** 32×44, palette `marrowkin` (27 colours, section 2), `max_colors` 22.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sable, the Pale Queen, a legendary Runebinder (weaver) of the Marrowkin House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Pale queen in a bone crown, hovering, rune tablets of bone. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Sable, the Pale Queen, a legendary Runebinder (weaver) of the Marrowkin House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A tall figure with a soldier's head size: the height comes from the body. Pale queen in a bone crown, hovering, rune tablets of bone. Floating above the ground; its shadow stays on the ground. Warm dirty bone, charcoal and burgundy shrouds, rusted iron; shape language: thin, jagged, uneven lines and tattered hems. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 #### `borr_ashfist`: Borr Ashfist
 
@@ -1007,7 +1007,7 @@ Brimhorn · legend · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| master still | create_image_pro_flash | 36×46 | 5 |
+| master still | create_image_pro_flash | 36×48 | 5 |
 | character from the still (rotations) | create_character_pro_flash (source image) | 96×96 | 2 |
 | idle 6 frames at 6 fps: breathing and a small weight shift; loops | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | walk 8 frames at 10 fps: a walk cycle facing right; loops, feet planted on each contact | animate_character (custom v3) from the saved character | 96×96 | 2 |
@@ -1020,10 +1020,10 @@ Brimhorn · legend · status: Not started
 | deploy 6 frames at 12 fps: steps forward into the fight and readies | animate_character (custom v3) from the saved character | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **23** (×2.5 with retries: 58) |
 
-- **Master:** 36×46, palette `brimhorn` (29 colours, section 2), `max_colors` 22.
+- **Master:** 36×48, palette `brimhorn` (29 colours, section 2), `max_colors` 22.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Borr Ashfist, a legendary Ironwall (vanguard) of the Brimhorn House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Huge horned warlord, molten iron gauntlet, basalt greatshield. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash and coat or cape lining. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+> Borr Ashfist, a legendary Ironwall (vanguard) of the Brimhorn House. Full body, side view facing right, low top-down three-quarter camera, standing ready. A wide heavy body, broad shoulders, a low centre of mass. Huge horned warlord, molten iron gauntlet, basalt greatshield. Dark brown hide and fur, blackened iron, cream horn, ember orange war paint; shape language: horned helms and spiked iron bands. Team colour: a bright blue sash and coat or cape lining, as a clear bright blue patch. No blue glow, blue steel or blue magic anywhere except the team colour. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ## 5. Buildings
 
@@ -1035,19 +1035,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Knight Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Knight Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `archer_lodge`: Archer Lodge
 
@@ -1055,19 +1055,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Archer Lodge, a Sunmarch building: an archer barracks: a long hall with target butts. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Archer Lodge, a Sunmarch building: an archer barracks: a long hall with target butts. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lightbow_gallery`: Lightbow Gallery
 
@@ -1075,21 +1075,41 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lightbow Gallery, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Lightbow Gallery, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `chapel`: Chapel
+
+Sunmarch · structure · status: Not started
+
+| Step | Tool | Size | Generations |
+|---|---|---|---:|
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
+| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
+| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+
+- **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
+
+> Chapel, a Sunmarch building: a caster barracks: a small sanctuary. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+
+#### `dawn_chapel`: Dawn Chapel
 
 Sunmarch · structure · status: Not started
 
@@ -1107,27 +1127,7 @@ Sunmarch · structure · status: Not started
 - **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Chapel, a Sunmarch building: a caster barracks: a small sanctuary. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
-
-#### `dawn_chapel`: Dawn Chapel
-
-Sunmarch · structure · status: Not started
-
-| Step | Tool | Size | Generations |
-|---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×72 | 5 |
-| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
-
-- **Master:** 72×72, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
-
-> Dawn Chapel, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Dawn Chapel, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `sunforge`: Sunforge
 
@@ -1135,19 +1135,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sunforge, a Sunmarch building: a siege workshop: a yard with the Trebuchet's arm or head showing over the wall. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Sunforge, a Sunmarch building: a siege workshop: a yard with the Trebuchet's arm or head showing over the wall. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lantern_tower`: Lantern Tower
 
@@ -1155,19 +1155,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 46×94 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 46×94 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 46×94 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 46×94 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 46×94 | 5 |
+| full (master still) | create_image_pro_flash | 48×88 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 48×88 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 48×88 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
 | attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
 | **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 46×94, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 48×88, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lantern Tower, a Sunmarch building: a defence tower: tall and narrow, its attack origin at the top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Lantern Tower, a Sunmarch building: a defence tower: tall and narrow, its attack origin at the top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `sun_altar`: Sun Altar
 
@@ -1175,19 +1175,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sun Altar, a Sunmarch building: an open-air monument. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Sun Altar, a Sunmarch building: an open-air monument. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `dawn_cathedral`: Dawn Cathedral
 
@@ -1195,19 +1195,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×120 | 6 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×120 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×120 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×120 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×120 | 6 |
+| full (master still) | create_image_pro_flash | 96×112 | 6 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×112 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×112 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
 | raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
 | **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 96×120, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×112, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Dawn Cathedral, a Sunmarch building: the faction shrine, the tallest structure after the Keep. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Dawn Cathedral, a Sunmarch building: the faction shrine, the tallest structure after the Keep. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lancer_stable`: Lancer Stable
 
@@ -1215,19 +1215,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lancer Stable, a Sunmarch building: a walled compound with the sign of its Elite, the Dawn Lancer. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Lancer Stable, a Sunmarch building: a walled compound with the sign of its Elite, the Dawn Lancer. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `seraph_spire`: Seraph Spire
 
@@ -1235,19 +1235,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Seraph Spire, a Sunmarch building: a walled compound with the sign of its Elite, the Sun Seraph. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Seraph Spire, a Sunmarch building: a walled compound with the sign of its Elite, the Sun Seraph. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `keep_sunmarch`: Keep (Sunmarch)
 
@@ -1255,19 +1255,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 178×190 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 178×190 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 178×190 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 178×190 | 6 |
+| full (master still) | create_image_pro_flash | 180×176 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 180×176 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 180×176 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
 | breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
 | **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 178×190, palette `sunmarch` (27 colours, section 2), `max_colors` 24.
+- **Master:** 180×176, palette `sunmarch` (27 colours, section 2), `max_colors` 24.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Keep (Sunmarch), a Sunmarch building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Keep (Sunmarch), a Sunmarch building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `gate_sunmarch`: Gate (Sunmarch)
 
@@ -1275,16 +1275,16 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 66×168 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×168 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×168 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 66×168 | 6 |
+| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 68×160 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×160 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×160 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 68×160 | 6 |
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
-- **Master:** 66×168, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×160, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Gate (Sunmarch), a Sunmarch building: the faction Gate: two gate towers and a raised portcullis spanning a road. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Gate (Sunmarch), a Sunmarch building: the faction Gate: two gate towers and a raised portcullis spanning a road. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mint_sunmarch`: Mint (Sunmarch)
 
@@ -1292,19 +1292,19 @@ Sunmarch · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved sunmarch golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mint (Sunmarch), a Sunmarch building: a small treasury with a coin sign. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mint (Sunmarch), a Sunmarch building: a small treasury with a coin sign. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 ### 5.2 Marrowkin
 
@@ -1314,19 +1314,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Bone Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Bone Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `rot_pit`: Rot Pit
 
@@ -1334,19 +1334,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Rot Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Rot Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `archer_crypt`: Archer Crypt
 
@@ -1354,19 +1354,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Archer Crypt, a Marrowkin building: an archer barracks: a long hall with target butts. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Archer Crypt, a Marrowkin building: an archer barracks: a long hall with target butts. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `ghost_crypt`: Ghost Crypt
 
@@ -1374,21 +1374,41 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ghost Crypt, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Ghost Crypt, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `witch_crypt`: Witch Crypt
+
+Marrowkin · structure · status: Not started
+
+| Step | Tool | Size | Generations |
+|---|---|---|---:|
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
+| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
+| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+
+- **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
+
+> Witch Crypt, a Marrowkin building: a caster barracks: a small sanctuary. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+
+#### `lich_tomb`: Lich Tomb
 
 Marrowkin · structure · status: Not started
 
@@ -1406,27 +1426,7 @@ Marrowkin · structure · status: Not started
 - **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Witch Crypt, a Marrowkin building: a caster barracks: a small sanctuary. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
-
-#### `lich_tomb`: Lich Tomb
-
-Marrowkin · structure · status: Not started
-
-| Step | Tool | Size | Generations |
-|---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×72 | 5 |
-| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
-
-- **Master:** 72×72, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
-
-> Lich Tomb, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Lich Tomb, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `stitchery`: Stitchery
 
@@ -1434,19 +1434,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Stitchery, a Marrowkin building: a siege workshop: a yard with the Stitch Giant's arm or head showing over the wall. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Stitchery, a Marrowkin building: a siege workshop: a yard with the Stitch Giant's arm or head showing over the wall. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `skull_tower`: Skull Tower
 
@@ -1454,19 +1454,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 46×94 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 46×94 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 46×94 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 46×94 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 46×94 | 5 |
+| full (master still) | create_image_pro_flash | 48×88 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 48×88 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 48×88 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
 | attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
 | **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 46×94, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 48×88, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Skull Tower, a Marrowkin building: a defence tower: tall and narrow, its attack origin at the top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Skull Tower, a Marrowkin building: a defence tower: tall and narrow, its attack origin at the top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `wither_stone`: Wither Stone
 
@@ -1474,19 +1474,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Wither Stone, a Marrowkin building: an open-air monument. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Wither Stone, a Marrowkin building: an open-air monument. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `necropolis`: Necropolis
 
@@ -1494,19 +1494,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×120 | 6 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×120 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×120 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×120 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×120 | 6 |
+| full (master still) | create_image_pro_flash | 96×112 | 6 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×112 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×112 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
 | raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
 | **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 96×120, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×112, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Necropolis, a Marrowkin building: the faction shrine, the tallest structure after the Keep. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Necropolis, a Marrowkin building: the faction shrine, the tallest structure after the Keep. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `colossus_pit`: Colossus Pit
 
@@ -1514,19 +1514,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Colossus Pit, a Marrowkin building: a walled compound with the sign of its Elite, the Bone Colossus. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Colossus Pit, a Marrowkin building: a walled compound with the sign of its Elite, the Bone Colossus. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `wailing_tomb`: Wailing Tomb
 
@@ -1534,19 +1534,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Wailing Tomb, a Marrowkin building: a walled compound with the sign of its Elite, the Banshee. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Wailing Tomb, a Marrowkin building: a walled compound with the sign of its Elite, the Banshee. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `keep_marrowkin`: Keep (Marrowkin)
 
@@ -1554,19 +1554,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 178×190 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 178×190 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 178×190 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 178×190 | 6 |
+| full (master still) | create_image_pro_flash | 180×176 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 180×176 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 180×176 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
 | breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
 | **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 178×190, palette `marrowkin` (27 colours, section 2), `max_colors` 24.
+- **Master:** 180×176, palette `marrowkin` (27 colours, section 2), `max_colors` 24.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Keep (Marrowkin), a Marrowkin building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Keep (Marrowkin), a Marrowkin building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `gate_marrowkin`: Gate (Marrowkin)
 
@@ -1574,16 +1574,16 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 66×168 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×168 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×168 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 66×168 | 6 |
+| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 68×160 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×160 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×160 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 68×160 | 6 |
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
-- **Master:** 66×168, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×160, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Gate (Marrowkin), a Marrowkin building: the faction Gate: two gate towers and a raised portcullis spanning a road. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Gate (Marrowkin), a Marrowkin building: the faction Gate: two gate towers and a raised portcullis spanning a road. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mint_marrowkin`: Mint (Marrowkin)
 
@@ -1591,19 +1591,19 @@ Marrowkin · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved marrowkin golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mint (Marrowkin), a Marrowkin building: a small treasury with a coin sign. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mint (Marrowkin), a Marrowkin building: a small treasury with a coin sign. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 ### 5.3 Goldbanner
 
@@ -1613,19 +1613,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Sellsword Hall, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Sellsword Hall, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `veteran_contract_sellsword_hall`: Veteran Contract (Sellsword Hall)
 
@@ -1647,19 +1647,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Pike Yard, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Pike Yard, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `veteran_contract_pike_yard`: Veteran Contract (Pike Yard)
 
@@ -1681,19 +1681,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Crossbow Range, a Goldbanner building: an archer barracks: a long hall with target butts. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Crossbow Range, a Goldbanner building: an archer barracks: a long hall with target butts. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `veteran_contract_crossbow_range`: Veteran Contract (Crossbow Range)
 
@@ -1715,19 +1715,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mage Tent, a Goldbanner building: a caster barracks: a small sanctuary. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mage Tent, a Goldbanner building: a caster barracks: a small sanctuary. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `veteran_contract_mage_tent`: Veteran Contract (Mage Tent)
 
@@ -1749,19 +1749,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ram Shed, a Goldbanner building: a siege workshop: a yard with the Ram's arm or head showing over the wall. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Ram Shed, a Goldbanner building: a siege workshop: a yard with the Ram's arm or head showing over the wall. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `guard_post`: Guard Post
 
@@ -1769,19 +1769,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 46×94 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 46×94 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 46×94 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 46×94 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 46×94 | 5 |
+| full (master still) | create_image_pro_flash | 48×88 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 48×88 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 48×88 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
 | attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
 | **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 46×94, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 48×88, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Guard Post, a Goldbanner building: a defence tower: tall and narrow, its attack origin at the top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Guard Post, a Goldbanner building: a defence tower: tall and narrow, its attack origin at the top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `paymaster`: Paymaster
 
@@ -1789,19 +1789,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Paymaster, a Goldbanner building: an open-air monument. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Paymaster, a Goldbanner building: an open-air monument. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `hall_of_gold`: Hall Of Gold
 
@@ -1809,19 +1809,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×120 | 6 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×120 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×120 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×120 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×120 | 6 |
+| full (master still) | create_image_pro_flash | 96×112 | 6 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×112 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×112 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
 | raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
 | **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 96×120, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×112, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Hall Of Gold, a Goldbanner building: the faction shrine, the tallest structure after the Keep. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Hall Of Gold, a Goldbanner building: the faction shrine, the tallest structure after the Keep. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `errant_hall`: Errant Hall
 
@@ -1829,19 +1829,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Errant Hall, a Goldbanner building: a walled compound with the sign of its Elite, the Knight Errant. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Errant Hall, a Goldbanner building: a walled compound with the sign of its Elite, the Knight Errant. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `longbow_range`: Longbow Range
 
@@ -1849,19 +1849,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Longbow Range, a Goldbanner building: a walled compound with the sign of its Elite, the Longbow Captain. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Longbow Range, a Goldbanner building: a walled compound with the sign of its Elite, the Longbow Captain. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `keep_goldbanner`: Keep (Goldbanner)
 
@@ -1869,19 +1869,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 178×190 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 178×190 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 178×190 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 178×190 | 6 |
+| full (master still) | create_image_pro_flash | 180×176 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 180×176 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 180×176 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
 | breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
 | **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 178×190, palette `goldbanner` (29 colours, section 2), `max_colors` 24.
+- **Master:** 180×176, palette `goldbanner` (29 colours, section 2), `max_colors` 24.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Keep (Goldbanner), a Goldbanner building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Keep (Goldbanner), a Goldbanner building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `gate_goldbanner`: Gate (Goldbanner)
 
@@ -1889,16 +1889,16 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 66×168 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×168 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×168 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 66×168 | 6 |
+| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 68×160 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×160 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×160 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 68×160 | 6 |
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
-- **Master:** 66×168, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×160, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Gate (Goldbanner), a Goldbanner building: the faction Gate: two gate towers and a raised portcullis spanning a road. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Gate (Goldbanner), a Goldbanner building: the faction Gate: two gate towers and a raised portcullis spanning a road. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mint_goldbanner`: Mint (Goldbanner)
 
@@ -1906,19 +1906,19 @@ Goldbanner · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved goldbanner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mint (Goldbanner), a Goldbanner building: a small treasury with a coin sign. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mint (Goldbanner), a Goldbanner building: a small treasury with a coin sign. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 ### 5.4 Brimhorn
 
@@ -1928,19 +1928,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ironjaw Den, a Brimhorn building: an infantry barracks: a wide hall with weapon racks. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Ironjaw Den, a Brimhorn building: an infantry barracks: a wide hall with weapon racks. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `skullsplitter_pit`: Skullsplitter Pit
 
@@ -1948,19 +1948,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Skullsplitter Pit, a Brimhorn building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Skullsplitter Pit, a Brimhorn building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `harpoon_lodge`: Harpoon Lodge
 
@@ -1968,19 +1968,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×68 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Harpoon Lodge, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Harpoon Lodge, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `storm_lodge`: Storm Lodge
 
@@ -1988,21 +1988,41 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Storm Lodge, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Storm Lodge, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `ash_tent`: Ash Tent
+
+Brimhorn · structure · status: Not started
+
+| Step | Tool | Size | Generations |
+|---|---|---|---:|
+| full (master still) | create_image_pro_flash | 72×64 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×64 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×64 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
+| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
+| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+
+- **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
+
+> Ash Tent, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+
+#### `flame_circle`: Flame Circle
 
 Brimhorn · structure · status: Not started
 
@@ -2020,27 +2040,7 @@ Brimhorn · structure · status: Not started
 - **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Ash Tent, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
-
-#### `flame_circle`: Flame Circle
-
-Brimhorn · structure · status: Not started
-
-| Step | Tool | Size | Generations |
-|---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×72 | 5 |
-| idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
-
-- **Master:** 72×72, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
-
-> Flame Circle, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Flame Circle, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mammoth_pen`: Mammoth Pen
 
@@ -2048,19 +2048,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 72×72 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×72 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×72 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×72 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×72 | 5 |
+| full (master still) | create_image_pro_flash | 72×68 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 72×68 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 72×68 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 72×72, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mammoth Pen, a Brimhorn building: a siege workshop: a yard with the War Mammoth's arm or head showing over the wall. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mammoth Pen, a Brimhorn building: a siege workshop: a yard with the War Mammoth's arm or head showing over the wall. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `spike_tower`: Spike Tower
 
@@ -2068,19 +2068,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 46×94 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 46×94 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 46×94 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 46×94 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 46×94 | 5 |
+| full (master still) | create_image_pro_flash | 48×88 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 48×88 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 48×88 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
 | attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
 | **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 46×94, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 48×88, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Spike Tower, a Brimhorn building: a defence tower: tall and narrow, its attack origin at the top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Spike Tower, a Brimhorn building: a defence tower: tall and narrow, its attack origin at the top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `quake_totem`: Quake Totem
 
@@ -2088,19 +2088,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Quake Totem, a Brimhorn building: an open-air monument. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Quake Totem, a Brimhorn building: an open-air monument. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `war_forge`: War Forge
 
@@ -2108,19 +2108,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×120 | 6 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×120 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×120 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×120 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×120 | 6 |
+| full (master still) | create_image_pro_flash | 96×112 | 6 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×112 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×112 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
 | raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
 | **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 96×120, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×112, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> War Forge, a Brimhorn building: the faction shrine, the tallest structure after the Keep. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> War Forge, a Brimhorn building: the faction shrine, the tallest structure after the Keep. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lava_forge`: Lava Forge
 
@@ -2128,19 +2128,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Lava Forge, a Brimhorn building: a walled compound with the sign of its Elite, the Lava Golem. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Lava Forge, a Brimhorn building: a walled compound with the sign of its Elite, the Lava Golem. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `wyvern_roost`: Wyvern Roost
 
@@ -2148,19 +2148,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 96×96 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×96 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×96 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×96 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×96 | 5 |
+| full (master still) | create_image_pro_flash | 96×92 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 96×92 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 96×92 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
 | spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
 | **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 96×96, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 96×92, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Wyvern Roost, a Brimhorn building: a walled compound with the sign of its Elite, the Wyvern Rider. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Wyvern Roost, a Brimhorn building: a walled compound with the sign of its Elite, the Wyvern Rider. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `keep_brimhorn`: Keep (Brimhorn)
 
@@ -2168,19 +2168,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 178×190 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 178×190 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 178×190 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 178×190 | 6 |
+| full (master still) | create_image_pro_flash | 180×176 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 180×176 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 180×176 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
 | breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
 | **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
 
-- **Master:** 178×190, palette `brimhorn` (29 colours, section 2), `max_colors` 24.
+- **Master:** 180×176, palette `brimhorn` (29 colours, section 2), `max_colors` 24.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Keep (Brimhorn), a Brimhorn building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Keep (Brimhorn), a Brimhorn building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `gate_brimhorn`: Gate (Brimhorn)
 
@@ -2188,16 +2188,16 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 66×168 | 6 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×168 | 6 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×168 | 6 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 66×168 | 6 |
+| full (master still; cut into three Y-sorted pieces after import (ART_BIBLE.md 14.6)) | create_image_pro_flash | 68×160 | 6 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×160 | 6 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×160 | 6 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 68×160 | 6 |
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
-- **Master:** 66×168, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×160, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Gate (Brimhorn), a Brimhorn building: the faction Gate: two gate towers and a raised portcullis spanning a road. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Gate (Brimhorn), a Brimhorn building: the faction Gate: two gate towers and a raised portcullis spanning a road. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mint_brimhorn`: Mint (Brimhorn)
 
@@ -2205,19 +2205,19 @@ Brimhorn · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| full (master still) | create_image_pro_flash | 66×66 | 5 |
-| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 66×66 | 5 |
-| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 66×66 | 5 |
-| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 66×66 | 5 |
-| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 66×66 | 5 |
+| full (master still) | create_image_pro_flash | 68×60 | 5 |
+| construct state: the same building half built: a wooden scaffold over its lower half | edit_image_pro_flash on the master | 68×60 | 5 |
+| d50 state: the same building at half health: cracks, a missing roof section, smoke | edit_image_pro_flash on the master | 68×60 | 5 |
+| d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
+| destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
 | income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
 | **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
 
-- **Master:** 66×66, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
+- **Master:** 68×60, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved brimhorn golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
-> Mint (Brimhorn), a Brimhorn building: a small treasury with a coin sign. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, facing the camera, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
+> Mint (Brimhorn), a Brimhorn building: a small treasury with a coin sign. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 ### 5.5 Conclave
 
@@ -2227,14 +2227,14 @@ Conclave · structure · status: Not started
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
-| neutral (master still) | create_image_pro_flash | 34×96 | 5 |
-| team_a state: the banner in the team blue | edit_image_pro_flash on the master | 34×96 | 5 |
-| team_b state: the banner in the team red | edit_image_pro_flash on the master | 34×96 | 5 |
+| neutral (master still) | create_image_pro_flash | 36×92 | 5 |
+| team_a state: the banner in the team blue | edit_image_pro_flash on the master | 36×92 | 5 |
+| team_b state: the banner in the team red | edit_image_pro_flash on the master | 36×92 | 5 |
 | wave 6 frames at 8 fps: the banner waves | animate_object (v3) on the master | 48×96 | 1 |
 | capture 8 frames at 12 fps: the banner swings to the holder's colour | animate_object (v3) on the master | 48×96 | 1 |
 | **Total** | | spec canvas 48×96, anchor 24,93 | **17** (×2.5 with retries: 43) |
 
-- **Master:** 34×96, palette `conclave` (21 colours, section 2), `max_colors` 20.
+- **Master:** 36×92, palette `conclave` (21 colours, section 2), `max_colors` 20.
 - **Style reference:** the approved guild + conclave_banner golden master, once the golden sample passes (ART_BIBLE.md 21.6)
 
 > Conclave Banner, a Conclave building: the Conclave Banner on a tall pole in a worn stone ring. A tall wooden pole in a ring of worn grey stone slabs with bronze fittings, a long cream banner with a gold Conclave crown hanging from a crossbar. Three-quarter top-down view, standing on a 1x1-tile plot. 1 pixel dark navy outline, transparent background.

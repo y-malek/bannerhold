@@ -7,7 +7,8 @@ data/ and the palettes; costs use estimate_pixellab.py's rules.
 
 Rules it applies:
 - generation size: Pro Flash fills about 96 % of its canvas (21.1), so a master is generated at its visible size
-  (spec body plus the 1 px outline on each side) / 0.96, rounded up to even, and import_pixellab.py pads it to the
+  (spec body plus the 1 px outline on each side) / 0.96, rounded up to a multiple of 4 (Pro Flash accepts no other
+  size), and import_pixellab.py pads it to the
   spec canvas. Asking for the spec canvas instead draws the figure too big
 - palette: the faction subset check_sprites.py allows (guildhall-256, outline #101E39, team A ramp); max_colors is the
   tier budget (2.6, palette_factions.json colour_budget)
@@ -68,7 +69,7 @@ FACTION = {
                             "shuttered square windows with lamplight", "tent flaps and wide yard gates", "stakes and crates",
                             "striped company pennants", "coins, seals and stripes"],
                    "damage": "torn canvas and splintered timber"},
-    "brimhorn": {"name": "Brimhorn", "who": "a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf)",
+    "brimhorn": {"name": "Brimhorn", "who": "a Brimhorn clan warrior, a burly human of the fire mountains (not an orc, not a dwarf) with a human face under the helm",
                  "materials": "dark brown hide and fur, blackened iron, cream horn, ember orange war paint",
                  "shape": "horned helms and spiked iron bands",
                  "arch": ["rough basalt blocks", "blackened iron bands and spikes", "hide over stone with horned gables",
@@ -140,13 +141,17 @@ LOOP = {
 }
 
 
-def even_up(x):
+def up4(x):
+    """Round up to a multiple of 4: Pro Flash refuses other sizes (seen in the Gate 3 benchmark, 2026-11-05)."""
     n = math.ceil(x - 1e-9)
-    return n + n % 2
+    return -(-n // 4) * 4
 
 
 def gen_size(body, canvas):
-    return [min(even_up((body[0] + 2) / FILL), canvas[0]), min(even_up((body[1] + 2) / FILL), canvas[1])]
+    """Visible size / FILL, rounded up to a multiple of 4, never above the spec canvas (itself rounded down to 4).
+    Rounding to the nearest multiple was tried and rejected (2026-11-05): Pro Flash often fills well under FILL (the
+    Gate 3 Ironjaw and Ash Shaman filled 82 % of 44 px), so rounding down would make short figures shorter."""
+    return [min(up4((body[i] + 2) / FILL), canvas[i] // 4 * 4) for i in (0, 1)]
 
 
 def clean(sil):
@@ -170,13 +175,29 @@ def palette_name(e):
         ("guild" if e["cat"] == "builder" else f"guild + {e.get('class', e['id'])}")
 
 
+TEAM_RAMP = {"#1E2E77", "#3774D4", "#7ECFF6"}   # palette_factions.json teams.a
+
+
+def sig_colours(e):
+    """A hero class's or Legend's signature colours (palette_factions.json hero_classes)."""
+    hc = A.load_json(A.PALETTES, "palette_factions.json")["hero_classes"]["classes"]
+    cls = e["id"] if e.get("cat") == "hero" else e.get("class")
+    return [h.upper() for h in hc.get(cls, {}).get("signature", [])]
+
+
 def refs(e):
     """Style references for the master, best first: owner concepts, then the asset's earlier still."""
     d = R.asset_dir(e)
     out = [p.replace("\\", "/") for p in sorted(glob.glob(os.path.join(A.ROOT, d, "source", "concept_*.png")))]
     out = [os.path.relpath(p, A.ROOT).replace("\\", "/") for p in out]
     if os.path.exists(os.path.join(A.ROOT, d, "master.png")):
-        out.append(f"{d}/master.png".replace("\\", "/"))
+        man = os.path.join(A.ROOT, d, "manifest.json")
+        density = A.load_json(man).get("px_per_wu") if os.path.exists(man) else A.PX_PER_WU
+        if density == A.PX_PER_WU:
+            out.append(f"{d}/master.png".replace("\\", "/"))
+        else:
+            # v1.5 (21.7): never a reference smaller than the target; a 16 px still shrank the Squire to 24 of 34 px
+            out.append(f"the {density} px still in `{d.replace(chr(92), "/")}/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7)")
     if not out:
         if e.get("shares"):
             out.append(f"the approved `{e['shares']}` master (same skeleton, GDD 13.3)")
@@ -241,7 +262,10 @@ def char_prompt(e, heroes, skills):
         "a bright blue sash and coat or cape lining" if cat in ("hero", "legend") else \
         TEAM.get(bt, "a bright blue sash or tabard stripe across the chest and a blue back piece")
     if not (look and "blue" in look):
-        parts.append(f"Team colour: {team}.")
+        parts.append(f"Team colour: {team}, as a clear bright blue patch.")
+    if not (set(sig_colours(e)) & TEAM_RAMP):
+        # v1.5 (21.7, 22.1): a generated blue glow or blue steel lands on the team ramp and turns red on the enemy
+        parts.append("No blue glow, blue steel or blue magic anywhere except the team colour.")
     if e["id"] in FIXES:
         parts.append(FIXES[e["id"]])
     tail = "a tool in hand, never a weapon, " if cat == "builder" else "" if bt == "machine" else "an oversized readable weapon, "
@@ -324,7 +348,7 @@ def structures(specs, bal):
             design = look or (f"{a[0][:1].upper() + a[0][1:]} with {a[1]}, {a[2]}, {a[3]}, {a[4]}, {a[5]}; {a[6]}; "
                               f"motif: {a[7]}.")
             team = "" if (look and "blue" in look) or st["kind"] == "banner" else " Team colour: bright blue banners and roof pennants."
-            view = "Three-quarter top-down view" if st["kind"] == "banner" else                 "Three-quarter top-down view, its roof and front wall visible, facing the camera"
+            view = "Three-quarter top-down view" if st["kind"] == "banner" else                 "Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on"
             fix = f" {FIXES[st['id']]}" if st["id"] in FIXES else ""
             prompt = (f"{st['name']}, a {f['name']} building: {hook(st, units)}. {design}{fix} {view}, "
                       f"standing on a {fw}x{fh}-tile plot.{team} "

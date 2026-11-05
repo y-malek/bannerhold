@@ -1,0 +1,84 @@
+{
+ "asset_id": "unit.sunmarch.squire",
+ "name": "Squire",
+ "faction": "sunmarch",
+ "category": "troop_t1",
+ "canvas": [
+  32,
+  32
+ ],
+ "visible_bounds": [
+  8,
+  6,
+  20,
+  23
+ ],
+ "world_size_wu": [
+  1.25,
+  1.44
+ ],
+ "height_h": 1.05,
+ "footprint": [
+  0.9,
+  0.45
+ ],
+ "anchor": [
+  16,
+  29
+ ],
+ "px_per_wu": 16,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 10,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "cb97a02f-4100-58ed-a6ee-ca49afe5d104",
+  "job_id": "3163d14f-899a-4960-b405-d0cfd16fe82b",
+  "generations_charged": 5,
+  "style_reference": "east rotation of PixelLab v3 character 4b46b38e-9616-45c3-8a4c-b956f705ffc2 (2 generations), colours ignored",
+  "style_character_id": "4b46b38e-9616-45c3-8a4c-b956f705ffc2",
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "3163d14f-899a-4960-b405-d0cfd16fe82b"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the sunmarch subset of BLK-NX64. Visible 20x23 px; team slot 5.7 % of pixels (target 8-15 %); 56 orphan pixels and 41 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. Silhouette and squint pass on both screens. Team slot 5.7 % (shield face) reads alone, but in the lab's melee pair the team B Squire's shield covers it, so team A shows no team colour in the clinch (Appendix B #21). Hand pass: a team stripe on the surcoat; 57 orphans. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  }
+ ],
+ "integration_status": "none"
+}

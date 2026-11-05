@@ -4,59 +4,141 @@
  "faction": "goldbanner",
  "category": "legend",
  "canvas": [
-  64,
-  64
+  96,
+  96
  ],
  "visible_bounds": [
-  24,
-  34,
   27,
-  27
+  3,
+  57,
+  90
  ],
  "world_size_wu": [
-  1.69,
-  1.69
+  1.0,
+  1.75
  ],
  "height_h": 1.05,
  "footprint": [
   0.9,
-  0.45
+  0.64
  ],
  "anchor": [
-  32,
-  61
+  48,
+  93
  ],
- "px_per_wu": 16,
+ "px_per_wu": 24,
  "palette": "goldbanner",
  "palette_exceptions": [],
- "unique_colors": 17,
+ "unique_colors": 14,
  "team_slot": true,
- "animations": {},
+ "team_slot_pct": 4.3,
+ "animations": {
+  "deploy": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "job_id": "97f0fb0b-d717-42b1-a8b5-7efb4888260d",
+   "route": "pixellab:animate_image"
+  },
+  "idle": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "job_id": "39a12290-8100-4233-bbc9-115ec7e9d235",
+   "route": "pixellab:animate_image"
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "job_id": "e238a250-f1ce-42a7-bf5e-04c811da937d",
+   "route": "pixellab:animate_image"
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "job_id": "c22da49c-1068-4333-8c94-bfd7a46a17d3",
+   "route": "pixellab:animate_image"
+  },
+  "hit": {
+   "frames": 4,
+   "fps": 15,
+   "loop": false,
+   "job_id": "15fab63f-015e-4207-acbc-0416198b9632",
+   "route": "pixellab:animate_image"
+  },
+  "cast": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "job_id": "fc8d31e8-4b17-4d16-93ef-0a50aee3a75c",
+   "route": "pixellab:animate_image",
+   "note": "islands up to 40 px removed (effect debris)"
+  },
+  "signature": {
+   "frames": 12,
+   "fps": 12,
+   "loop": false,
+   "job_id": "29e69124-4e33-4c31-97ca-f5cacb5238e5",
+   "route": "pixellab:animate_image",
+   "note": "islands up to 400 px removed: detached slash trails, which belong on the effects layer (13.6)"
+  },
+  "legend_signature": {
+   "frames": 16,
+   "fps": 12,
+   "loop": false,
+   "job_id": "f5b7ca72-836b-406a-beea-b59fea226b84",
+   "route": "pixellab:animate_image",
+   "note": "Pay Day: a coin flip (12.3)"
+  },
+  "death": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "job_id": "0604fbbd-d23e-4662-a10f-e7223187b87b",
+   "route": "pixellab:animate_image"
+  }
+ },
  "vfx_refs": [
   "gale",
   "coin"
  ],
  "sheet_files": {
-  "master": "master.png"
+  "master": "master.png",
+  "deploy": "deploy.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "hit": "hit.png",
+  "cast": "cast.png",
+  "signature": "signature.png",
+  "legend_signature": "legend_signature.png",
+  "death": "death.png"
  },
  "source": "pixellab",
  "generator": {
   "tool": "PixelLab",
-  "operation": "create_image_pro_flash",
-  "image_id": "19e9a181-9c4a-57af-a04d-be3e1c9f87ce",
-  "job_id": "05dcfa52-8538-474e-b87d-1f0724df8fb9",
-  "generations_charged": 5,
-  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
-  "style_character_id": null,
-  "character_id": null,
-  "skeleton_id": null,
+  "operation": "create_image_pro_flash (palette-locked, no style reference)",
+  "image_id": "22d4610c-c8e3-58a6-96fc-b43dd9b4a8cf",
+  "job_id": "ca1b85d6-9f5d-46dd-98cf-599506c538c4",
   "generation_ids": [
-   "05dcfa52-8538-474e-b87d-1f0724df8fb9"
+   "ca1b85d6-9f5d-46dd-98cf-599506c538c4",
+   "97f0fb0b-d717-42b1-a8b5-7efb4888260d",
+   "39a12290-8100-4233-bbc9-115ec7e9d235",
+   "e238a250-f1ce-42a7-bf5e-04c811da937d",
+   "c22da49c-1068-4333-8c94-bfd7a46a17d3",
+   "15fab63f-015e-4207-acbc-0416198b9632",
+   "fc8d31e8-4b17-4d16-93ef-0a50aee3a75c",
+   "29e69124-4e33-4c31-97ca-f5cacb5238e5",
+   "f5b7ca72-836b-406a-beea-b59fea226b84",
+   "0604fbbd-d23e-4662-a10f-e7223187b87b"
   ],
-  "prompt_file": "prompt.md"
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master; --strip for animations)",
+  "previous": "source/16px/ (the v1.4 still at 16 px per tile, kept, never upscaled)"
  },
- "review_status": "generated",
- "regenerate": "at 24 px per tile on the 96x96 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-10-31",
@@ -81,6 +163,18 @@
    "by": "Claude",
    "stage": "generated",
    "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 96x96 canvas; the still is kept as it is (16 px per tile, 64x64), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden sample regenerated at 24 px per tile under ART_BIBLE.md v1.5 (hybrid45). Round 3 (round 1 was 6 px short, round 2 3 px tall); the plume counts in the 42 px body. Cast and signature re-rolled with 'no effects'; their detached slash trails were removed in the import; a few signature frames turn towards the camera. Raw output in source/. Orphans and the outline's inner lines are left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Owner review at 1920x1080 (the golden_review scene; the first run showed the 960x540 frame at x1 on a black screen, since fixed to exclusive fullscreen at x2): 'I like the colors'; 'the overall look is nice'; walks 'quite good, good for now', refine if needed. Signature: 'looks quite good'."
   }
  ],
  "integration_status": "none"

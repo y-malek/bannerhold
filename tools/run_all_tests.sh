@@ -9,6 +9,7 @@ PY="${PYTHON:-$(command -v python3 || command -v python)}"
 export GODOT
 step() { echo "=== $(date +%H:%M:%S) $*"; "$@"; }
 step "$PY" tools/validate_data.py --quiet
+step "$PY" tests/art_tools/test_art_tools.py
 step "$GODOT" --headless --path . --script res://tests/run_tests.gd
 step "$PY" tools/experiments.py baseline --tick 50 --runs 300
 step "$PY" tools/experiments.py contracts --tick 50

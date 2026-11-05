@@ -1,0 +1,874 @@
+{
+ "variant": "bible",
+ "depth_px_per_tile": 24.0,
+ "ellipse_ratio": 0.5,
+ "tilt": 35,
+ "field_top": 0,
+ "path_px": [
+  222,
+  318
+ ],
+ "sprites": {
+  "barracks": {
+   "file": "barracks.png",
+   "anchor": [
+    37,
+    78
+   ],
+   "size": [
+    74,
+    81
+   ]
+  },
+  "tower": {
+   "file": "tower.png",
+   "anchor": [
+    25,
+    104
+   ],
+   "size": [
+    50,
+    107
+   ]
+  },
+  "keep": {
+   "file": "keep.png",
+   "anchor": [
+    81,
+    225
+   ],
+   "size": [
+    162,
+    228
+   ]
+  },
+  "gate_tower": {
+   "file": "gate_tower.png",
+   "anchor": [
+    21,
+    120
+   ],
+   "size": [
+    42,
+    123
+   ]
+  },
+  "fence": {
+   "file": "fence.png",
+   "anchor": [
+    89,
+    181
+   ],
+   "size": [
+    178,
+    184
+   ]
+  },
+  "war_mammoth": {
+   "file": "war_mammoth.png",
+   "anchor": [
+    87,
+    141
+   ],
+   "size": [
+    144,
+    144
+   ]
+  },
+  "trebuchet": {
+   "file": "trebuchet.png",
+   "anchor": [
+    72,
+    141
+   ],
+   "size": [
+    144,
+    144
+   ]
+  },
+  "sh_troop": {
+   "file": "sh_troop.png",
+   "anchor": [
+    12,
+    6
+   ],
+   "size": [
+    24,
+    13
+   ]
+  },
+  "sh_heavy": {
+   "file": "sh_heavy.png",
+   "anchor": [
+    13,
+    7
+   ],
+   "size": [
+    26,
+    14
+   ]
+  },
+  "sh_small": {
+   "file": "sh_small.png",
+   "anchor": [
+    8,
+    4
+   ],
+   "size": [
+    16,
+    9
+   ]
+  },
+  "sh_mammoth": {
+   "file": "sh_mammoth.png",
+   "anchor": [
+    30,
+    15
+   ],
+   "size": [
+    60,
+    31
+   ]
+  },
+  "sh_treb": {
+   "file": "sh_treb.png",
+   "anchor": [
+    27,
+    14
+   ],
+   "size": [
+    55,
+    28
+   ]
+  },
+  "ring_hero": {
+   "file": "ring_hero.png",
+   "anchor": [
+    11,
+    5
+   ],
+   "size": [
+    23,
+    10
+   ]
+  }
+ },
+ "items": [
+  {
+   "sprite": "fence",
+   "x": 210,
+   "y": 210,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 210
+  },
+  {
+   "sprite": "fence",
+   "x": 210,
+   "y": 498,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 498
+  },
+  {
+   "sprite": "barracks",
+   "x": 156,
+   "y": 96,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 96
+  },
+  {
+   "sprite": "barracks",
+   "x": 210,
+   "y": 96,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 96
+  },
+  {
+   "sprite": "barracks",
+   "x": 264,
+   "y": 96,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 96
+  },
+  {
+   "sprite": "barracks",
+   "x": 156,
+   "y": 150,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 150
+  },
+  {
+   "sprite": "barracks",
+   "x": 210,
+   "y": 150,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 150
+  },
+  {
+   "sprite": "barracks",
+   "x": 264,
+   "y": 150,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 150
+  },
+  {
+   "sprite": "barracks",
+   "x": 156,
+   "y": 204,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 204
+  },
+  {
+   "sprite": "barracks",
+   "x": 210,
+   "y": 204,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 204
+  },
+  {
+   "sprite": "barracks",
+   "x": 156,
+   "y": 384,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 384
+  },
+  {
+   "sprite": "barracks",
+   "x": 210,
+   "y": 384,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 384
+  },
+  {
+   "sprite": "barracks",
+   "x": 264,
+   "y": 384,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 384
+  },
+  {
+   "sprite": "barracks",
+   "x": 156,
+   "y": 438,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 438
+  },
+  {
+   "sprite": "barracks",
+   "x": 210,
+   "y": 438,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 438
+  },
+  {
+   "sprite": "barracks",
+   "x": 264,
+   "y": 438,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 438
+  },
+  {
+   "sprite": "keep",
+   "x": 180,
+   "y": 318,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 318
+  },
+  {
+   "sprite": "tower",
+   "x": 336,
+   "y": 222,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 222
+  },
+  {
+   "sprite": "tower",
+   "x": 350,
+   "y": 366,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 366
+  },
+  {
+   "sprite": "tower",
+   "x": 365,
+   "y": 168,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 168
+  },
+  {
+   "sprite": "gate_tower",
+   "x": 384,
+   "y": 220,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 220
+  },
+  {
+   "sprite": "gate_tower",
+   "x": 384,
+   "y": 332,
+   "kind": "structure",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 332
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 574,
+   "y": 232,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 232
+  },
+  {
+   "sprite": "squire",
+   "x": 574,
+   "y": 232,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 0,
+   "strip": "walk",
+   "sort": 232
+  },
+  {
+   "sprite": "sh_heavy",
+   "x": 612,
+   "y": 232,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 232
+  },
+  {
+   "sprite": "ironjaw",
+   "x": 612,
+   "y": 232,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 2,
+   "strip": "attack",
+   "sort": 232
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 590,
+   "y": 241,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 241
+  },
+  {
+   "sprite": "sellsword",
+   "x": 590,
+   "y": 241,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 1,
+   "strip": "walk",
+   "sort": 241
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 641,
+   "y": 241,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 241
+  },
+  {
+   "sprite": "ash_shaman",
+   "x": 641,
+   "y": 241,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 3,
+   "strip": "attack",
+   "sort": 241
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 619,
+   "y": 251,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 251
+  },
+  {
+   "sprite": "squire",
+   "x": 619,
+   "y": 251,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 2,
+   "strip": "attack",
+   "sort": 251
+  },
+  {
+   "sprite": "sh_heavy",
+   "x": 658,
+   "y": 251,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 251
+  },
+  {
+   "sprite": "ironjaw",
+   "x": 658,
+   "y": 251,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 0,
+   "strip": "walk",
+   "sort": 251
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 574,
+   "y": 260,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 260
+  },
+  {
+   "sprite": "builder",
+   "x": 574,
+   "y": 260,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 3,
+   "strip": "walk",
+   "sort": 260
+  },
+  {
+   "sprite": "sh_small",
+   "x": 624,
+   "y": 260,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 260
+  },
+  {
+   "sprite": "boneling",
+   "x": 624,
+   "y": 260,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 1,
+   "strip": "walk",
+   "sort": 260
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 590,
+   "y": 270,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 270
+  },
+  {
+   "sprite": "squire",
+   "x": 590,
+   "y": 270,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 0,
+   "strip": "walk",
+   "sort": 270
+  },
+  {
+   "sprite": "sh_heavy",
+   "x": 629,
+   "y": 270,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 270
+  },
+  {
+   "sprite": "ironjaw",
+   "x": 629,
+   "y": 270,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 2,
+   "strip": "attack",
+   "sort": 270
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 619,
+   "y": 280,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 280
+  },
+  {
+   "sprite": "sellsword",
+   "x": 619,
+   "y": 280,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 1,
+   "strip": "attack",
+   "sort": 280
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 670,
+   "y": 280,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 280
+  },
+  {
+   "sprite": "ash_shaman",
+   "x": 670,
+   "y": 280,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 3,
+   "strip": "walk",
+   "sort": 280
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 586,
+   "y": 289,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 289
+  },
+  {
+   "sprite": "squire",
+   "x": 586,
+   "y": 289,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 2,
+   "strip": "idle",
+   "sort": 289
+  },
+  {
+   "sprite": "sh_small",
+   "x": 624,
+   "y": 289,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 289
+  },
+  {
+   "sprite": "boneling",
+   "x": 624,
+   "y": 289,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 0,
+   "strip": "attack",
+   "sort": 289
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 590,
+   "y": 299,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 299
+  },
+  {
+   "sprite": "sellsword",
+   "x": 590,
+   "y": 299,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 3,
+   "strip": "walk",
+   "sort": 299
+  },
+  {
+   "sprite": "sh_heavy",
+   "x": 641,
+   "y": 299,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 299
+  },
+  {
+   "sprite": "ironjaw",
+   "x": 641,
+   "y": 299,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 1,
+   "strip": "walk",
+   "sort": 299
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 619,
+   "y": 308,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 308
+  },
+  {
+   "sprite": "squire",
+   "x": 619,
+   "y": 308,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 0,
+   "strip": "attack",
+   "sort": 308
+  },
+  {
+   "sprite": "sh_troop",
+   "x": 658,
+   "y": 308,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 308
+  },
+  {
+   "sprite": "ash_shaman",
+   "x": 658,
+   "y": 308,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": 2,
+   "strip": "idle",
+   "sort": 308
+  },
+  {
+   "sprite": "ring_hero",
+   "x": 538,
+   "y": 270,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 270
+  },
+  {
+   "sprite": "sellsword",
+   "x": 538,
+   "y": 270,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 2,
+   "strip": "attack",
+   "sort": 270
+  },
+  {
+   "sprite": "builder",
+   "x": 216,
+   "y": 208,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": 1,
+   "strip": "build",
+   "sort": 208
+  },
+  {
+   "sprite": "sh_treb",
+   "x": 456,
+   "y": 251,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 251
+  },
+  {
+   "sprite": "trebuchet",
+   "x": 456,
+   "y": 251,
+   "kind": "unit",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 251
+  },
+  {
+   "sprite": "sh_mammoth",
+   "x": 756,
+   "y": 289,
+   "kind": "shadow",
+   "mirror": false,
+   "team": 1,
+   "frame": null,
+   "strip": null,
+   "sort": 289
+  },
+  {
+   "sprite": "war_mammoth",
+   "x": 756,
+   "y": 289,
+   "kind": "unit",
+   "mirror": true,
+   "team": 2,
+   "frame": null,
+   "strip": null,
+   "sort": 289
+  }
+ ],
+ "bench": "res://bench/"
+}
