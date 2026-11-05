@@ -14,7 +14,9 @@ It checks, per strip:
 - orphan pixels per frame (no same-colour neighbour, diagonals included); more than 6 fails on troops
 - the lowest pixel (the outline under the feet) on the floor row, anchor y - 1, in grounded animations; hovering units are skipped
 - visible bounds drift of at most 1 px between consecutive frames of loops
-- visible bounds (outline included) within 2 px of the spec body + 2
+- visible bounds (outline included) within 2 px of the spec body + 2: an error on the master, a note on idle
+- team-slot pixels per frame against the folder's master.png: more than twice the master's plus 12 fails (a new
+  team-ramp colour was drawn, such as a pale blue blade, and would turn red on the enemy); under a quarter is a note
 
 A folder whose manifest was drawn at another pixel density than the spec's (px_per_wu) is not checked: it is
 reported as to regenerate when the manifest says so ("regenerate"), and fails otherwise (ART_BIBLE.md 2.1).
@@ -124,6 +126,11 @@ def check_strip(path, spec, allowed, budget, fix=False):
     n = im.width // cw
     ax, ay = spec["anchor"]
     prev = None
+    master_team = None
+    sibling = os.path.join(os.path.dirname(path), "master.png")
+    if anim != "master" and os.path.exists(sibling):
+        mi = Image.open(sibling).convert("RGBA")
+        master_team = sum(1 for p in mi.getdata() if p[3] in TEAM_ALPHA)
     for k in range(n):
         fr = im.crop((k * cw, 0, (k + 1) * cw, ch))
         bb = bounds(fr)
@@ -148,10 +155,21 @@ def check_strip(path, spec, allowed, budget, fix=False):
         if anim in LOOPS and prev and max(abs(a - b) for a, b in zip(bb, prev)) > 1:
             errs.append(f"{anim} frame {k}: bounds drift {prev} -> {bb} (max 1 px)")
         prev = bb
-        if spec.get("body") and anim in ("idle", "full"):
+        if spec.get("body") and anim in ("master", "idle", "full"):
             bw, bh = bb[2] - bb[0], bb[3] - bb[1]
             if abs(bh - 2 - spec["body"][1]) > 2:
-                notes.append(f"{anim} frame {k}: visible height {bh} px with outline, spec body {spec['body'][1]} px + 2")
+                msg = f"{anim} frame {k}: visible height {bh} px with outline, spec body {spec['body'][1]} px + 2"
+                # The master sets the unit's scale for every animation, so a wrong height there is an error (8.2).
+                (errs if anim == "master" else notes).append(msg + (" (max 2 px off)" if anim == "master" else ""))
+        if master_team is not None:
+            team = sum(1 for p in fr.getdata() if p[3] in TEAM_ALPHA)
+            # A generator that draws a new team-ramp colour (a pale blue blade, ice, cold steel) gets it coded as team
+            # colour, so the enemy copy turns it red (4.4). Flag frames far above the master's team area.
+            if team > 2 * master_team + 12:
+                errs.append(f"{anim} frame {k}: {team} team-slot pixels, master has {master_team} "
+                            f"(new team-ramp colour drawn? check the enemy copy)")
+            elif master_team >= 8 and team < master_team / 4:
+                notes.append(f"{anim} frame {k}: {team} team-slot pixels, master has {master_team} (team read may be lost)")
     if fix and off:
         pal = [(h, oklab(A.hex_rgb(h))) for h in sorted(allowed or hexset)]
         out = im.copy()

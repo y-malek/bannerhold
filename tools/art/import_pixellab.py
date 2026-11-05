@@ -13,8 +13,11 @@ It does the mechanical part of the cleanup. The hand pass in Aseprite still foll
 - team slot: pixels on the team A ramp get alpha 252/253/254 (4.4)
 - placement: the lowest pixel on the floor row (anchor y - 1); the feet centred on draw_cx, or on the anchor x (10.4)
 
+Strip mode (--strip) does the same per frame for an animation, against the unit's master (see import_strip).
+
 Usage:
     python tools/art/import_pixellab.py raw.png --id squire --out assets/units/sunmarch/squire/master.png
+    python tools/art/import_pixellab.py frames/ --id squire --strip --master master.png --skip 1 --out walk.png
     python tools/art/import_pixellab.py west.png --id squire --out master.png --mirror --preview review.png
 """
 import argparse
@@ -105,6 +108,89 @@ def clean_orphans(px, keep_max=6):
     return fixed
 
 
+def drop_islands(px, max_size):
+    """Remove 8-connected pieces of at most max_size pixels that are not the largest piece: generator debris such as
+    a dot floating over the head or a plume flying off (Gate 3 benchmark). Returns the number of pixels removed."""
+    if not max_size:
+        return 0
+    seen, parts = set(), []
+    for start in px:
+        if start in seen:
+            continue
+        stack, part = [start], []
+        seen.add(start)
+        while stack:
+            x, y = stack.pop()
+            part.append((x, y))
+            for dx, dy in N8:
+                q = (x + dx, y + dy)
+                if q in px and q not in seen:
+                    seen.add(q)
+                    stack.append(q)
+        parts.append(part)
+    parts.sort(key=len, reverse=True)
+    removed = 0
+    for part in parts[1:]:
+        if len(part) <= max_size:
+            for q in part:
+                del px[q]
+            removed += len(part)
+    return removed
+
+
+def import_strip(a, spec, team_ramp):
+    """--strip: a PixelLab animation (frames left to right, or a folder of numbered frames) to a checked strip.
+
+    Every frame snaps to the colours of the unit's own master (ART_BIBLE.md 21.1), small detached islands are removed,
+    the outline and team codes are set, and grounded frames move vertically so the lowest pixel is on the floor row.
+    Frames are NOT re-centred horizontally: PixelLab's animate_image keeps the master's canvas and position, so steps,
+    lunges and falls stay where they were drawn. --offset crops a larger stored canvas (animate_character v3 frames
+    come back about 48x64) back onto the spec canvas."""
+    cw, ch = spec["canvas"]
+    ay = spec["anchor"][1]
+    master = Image.open(a.master).convert("RGBA")
+    allowed = {hexof(p) for p in master.getdata() if p[3] > 0}
+    if os.path.isdir(a.raw):
+        names = sorted((n for n in os.listdir(a.raw) if n.lower().endswith(".png")), key=lambda n: int(os.path.splitext(n)[0]))
+        frames = [Image.open(os.path.join(a.raw, n)).convert("RGBA") for n in names]
+    else:
+        im = Image.open(a.raw).convert("RGBA")
+        fw = a.frame_width or cw
+        frames = [im.crop((k * fw, 0, (k + 1) * fw, im.height)) for k in range(im.width // fw)]
+    frames = frames[a.skip:]
+    if a.reverse:
+        frames = frames[::-1]
+    ox, oy = a.offset
+    out = Image.new("RGBA", (cw * len(frames), ch), (0, 0, 0, 0))
+    rows = []
+    for k, fr in enumerate(frames):
+        fr = fr.crop((ox, oy, ox + cw, oy + ch))
+        if a.mirror:
+            fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
+        px = snap(fr, allowed)
+        if not px:
+            rows.append({"frame": k, "empty": True})
+            continue
+        # Debris first, then the floor: a dust puff below the feet would otherwise set the floor row and leave the
+        # body floating once the puff is removed (Bone Colossus attack, owner review 2026-11-05).
+        islands = drop_islands(px, a.islands)
+        if not a.no_floor:
+            dy = (ay - 1) - max(y for _, y in px)
+            px = {(x, y + dy): c for (x, y), c in px.items()}
+        clipped = sum(1 for x, y in px if not (0 <= x < cw and 0 <= y < ch))
+        px = {q: c for q, c in px.items() if 0 <= q[0] < cw and 0 <= q[1] < ch}
+        outline(px)
+        fixed = clean_orphans(px) if a.fix_orphans else 0
+        out.paste(render(px, (cw, ch), team_ramp), (k * cw, 0))
+        xs, ys = [x for x, _ in px], [y for _, y in px]
+        rows.append({"frame": k, "bounds": [min(xs), min(ys), max(xs) + 1, max(ys) + 1], "colours": len(set(px.values())),
+                     "islands_removed_px": islands, "orphans_fixed": fixed, "orphans_left": len(orphans(px)),
+                     "clipped_px": clipped, "team_px": sum(1 for c in px.values() if c in team_ramp)})
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    out.save(a.out)
+    print(json.dumps({"id": a.id, "out": a.out, "frames": len(frames), "canvas": [cw, ch], "per_frame": rows}, indent=1))
+
+
 def feet_cx(px):
     bottom = max(y for _, y in px)
     xs = [x for x, y in px if y >= bottom - 2]
@@ -169,6 +255,16 @@ def main():
     ap.add_argument("--front-x", type=int, help="front anchor without draw_cx: the canvas x (pixel edge) of the frontmost "
                                                 "pixel, e.g. the War Mammoth's anchor x plus its tusk length (10.4, art_specs.json notes)")
     ap.add_argument("--preview", help="write a review image (team A, team B, silhouette at 1x and 4x)")
+    st = ap.add_argument_group("strip mode (--strip): an animation from PixelLab to a strip on the spec canvas")
+    st.add_argument("--strip", action="store_true", help="raw is a strip (frames left to right) or a folder of 0.png, 1.png...")
+    st.add_argument("--master", help="the unit's imported master.png: frames snap to its colours (required with --strip)")
+    st.add_argument("--frame-width", type=int, help="width of one raw frame (default: the spec canvas width)")
+    st.add_argument("--offset", type=lambda s: tuple(int(v) for v in s.split(",")), default=(0, 0),
+                    help="x,y of the spec canvas inside a larger raw frame (animate_character v3 frames)")
+    st.add_argument("--skip", type=int, default=0, help="drop this many leading frames (animate_image puts the input first)")
+    st.add_argument("--reverse", action="store_true", help="play the frames backwards (a rise made as a sink)")
+    st.add_argument("--islands", type=int, default=24, help="remove detached pieces up to this many pixels (0 = off)")
+    st.add_argument("--no-floor", action="store_true", help="do not move frames to the floor row (rise, hover)")
     a = ap.parse_args()
 
     spec = C.spec_for(a.id)
@@ -180,6 +276,10 @@ def main():
         budget = fac["colour_budget"]["keep"]
     team_ramp = [h.upper() for h in fac["teams"]["a"]["ramp"]]
     ramps = {t: [h.upper() for h in fac["teams"][t]["ramp"]] for t in ("a", "b")}
+    if a.strip:
+        if not a.master:
+            sys.exit("--strip needs --master (the unit's imported master.png)")
+        return import_strip(a, spec, team_ramp)
 
     im = Image.open(a.raw).convert("RGBA")
     if a.mirror:

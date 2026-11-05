@@ -1,0 +1,31 @@
+{
+ "schema": "generate2dsprite.animation_clips.v2",
+ "frames": [
+  "frames/idle-0.png",
+  "frames/idle-1.png",
+  "frames/idle-2.png",
+  "frames/idle-3.png"
+ ],
+ "anchor_px": [
+  24,
+  45
+ ],
+ "clips": {
+  "idle": {
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "duration_ms": 200,
+   "loop_policy": "cycle"
+  }
+ },
+ "states": {
+  "idle": "idle"
+ },
+ "sampling": "nearest",
+ "pixel_art": true,
+ "art_source": "existing"
+}

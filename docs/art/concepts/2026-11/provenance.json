@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-05",
+  "status": "concept (ART_BIBLE 21.5): never shipped, never traced pixel for pixel",
+  "generator": {
+    "tool": "pixellab",
+    "route": "pixellab:create_image_pro",
+    "plan": "Tier 1 (Pixel Apprentice) subscription",
+    "provider_terms_checked": "not re-read for this batch; Bible 21.1 records commercial use allowed and no training of a competing model"
+  },
+  "settings": {"width": 688, "height": 384, "no_background": false, "seed": 261105, "palette_name": "Bannerhold guildhall-256", "palette_file": "concept_palette.json (master entries 4-249)", "reference_images": []},
+  "inputs": [],
+  "post": ["none: files are PixelLab's output byte for byte"],
+  "cost": {"generations": 225, "calls_charged": 9, "calls_rejected_free": 1, "note": "the first lineup prompt was over 2,000 characters and was refused before queueing; nothing was charged"},
+  "images": [
+    {"file": "01a_gameplay_35deg.png", "prompt": "PROMPTS.md#1a", "job_id": "7050754e-7d36-4b09-a3bc-500151b32d89", "asset_id": "0f2ef426-c6d3-5b0a-b726-25e154c2b013", "sha256_16": "52b6e5d2cd744ef0", "colours": 39},
+    {"file": "01b_gameplay_45deg.png", "prompt": "PROMPTS.md#1b", "job_id": "b369e656-36ea-46a7-9d28-c05062991233", "asset_id": "8d62f82b-ef15-5149-99c6-7a3cda560315", "sha256_16": "be4e20679fa60565", "colours": 46},
+    {"file": "02_faction_lineup.png", "prompt": "PROMPTS.md#2", "job_id": "70959ba2-0075-470c-a4d1-2dc19a67c707", "asset_id": "a5bfb949-2a28-5abd-94b2-64dec60a6e2d", "sha256_16": "3fc8a4d21f784f35", "colours": 42},
+    {"file": "03_human_modularity.png", "prompt": "PROMPTS.md#3", "job_id": "ea5ceab7-e16f-47f9-93ee-8bf3a219fb0c", "asset_id": "02263d48-ff52-5cb9-a261-a4b5218480c1", "sha256_16": "725033e5c4afa317", "colours": 42},
+    {"file": "04a_architecture_sets.png", "prompt": "PROMPTS.md#4a", "job_id": "59bf9b47-f5f2-467b-94e9-3f859689d33f", "asset_id": "6949eeb4-0757-521c-8cca-dadddc670c7f", "sha256_16": "da9ac64fc3961f99", "colours": 46},
+    {"file": "04b_damage_states.png", "prompt": "PROMPTS.md#4b", "job_id": "ef99921b-a4d0-4999-b489-b3fb3c5a08bf", "asset_id": "19cd3c24-ccce-534e-bb2e-5bc31568681b", "sha256_16": "da4b99bd81de7c3d", "colours": 43},
+    {"file": "05_vfx_direction.png", "prompt": "PROMPTS.md#5", "job_id": "0af23686-99f0-4d61-977e-52c3301bcd27", "asset_id": "568bdecf-797d-53a3-953b-7d407fd94af9", "sha256_16": "e93e5be7f939ce82", "colours": 46},
+    {"file": "06a_battle_hud.png", "prompt": "PROMPTS.md#6a", "job_id": "c70c977e-d306-47af-8f6f-7854c5a904e3", "asset_id": "87d2bfb4-6be8-55ff-8c25-117f2b7eadac", "sha256_16": "052c13d0bbc71ba6", "colours": 29},
+    {"file": "06b_guild_management.png", "prompt": "PROMPTS.md#6b", "job_id": "b3f4c330-b2e4-49a4-98fe-f5bcd600ae62", "asset_id": "95a6dc2c-dda2-59a6-a200-bbfbee9172a5", "sha256_16": "056612d9c19756af", "colours": 35}
+  ]
+}

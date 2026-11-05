@@ -1,0 +1,87 @@
+{
+ "asset_id": "unit.brimhorn.war_mammoth",
+ "name": "War Mammoth",
+ "faction": "brimhorn",
+ "category": "siege",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  16,
+  42,
+  60,
+  51
+ ],
+ "world_size_wu": [
+  3.75,
+  3.19
+ ],
+ "height_h": 2.4,
+ "footprint": [
+  3.6,
+  1.4
+ ],
+ "anchor": [
+  58,
+  93
+ ],
+ "px_per_wu": 16,
+ "palette": "brimhorn",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "siege_slam",
+  "quake"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "a629d065-3fea-5cdb-ab31-a98aa25e5fef",
+  "job_id": "ad61c6d5-e1da-4ee2-a65f-d6e1ecbe5349",
+  "generations_charged": 5,
+  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "ad61c6d5-e1da-4ee2-a65f-d6e1ecbe5349"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 144x144 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the brimhorn subset of BLK-NX64. Visible 60x51 px; team slot 9.2 % of pixels (target 8-15 %); 171 orphan pixels and 113 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. Team slot 9.2 %, the only master in the 8-15 % target. Front anchor works; its tusks cover the shield of the Squire it faces (Appendix B #21). Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 144x144 canvas; the still is kept as it is (16 px per tile, 96x96), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  }
+ ],
+ "integration_status": "none"
+}

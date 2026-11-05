@@ -1,0 +1,3 @@
+{"rock_a": ["rocks/2.png", 2], "rock_b": ["rocks/41.png", 41], "rubble_a": ["rocks/36.png", 36], "rubble_b": ["rocks/43.png", 43],
+ "brazier": ["props/0.png", 0], "crates": ["props/17.png", 17], "barrel": ["props/24.png", 24], "rack": ["props/8.png", 8],
+ "banner": ["banner/11.png", 11]}

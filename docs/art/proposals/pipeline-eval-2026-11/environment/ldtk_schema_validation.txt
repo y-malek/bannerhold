@@ -1,0 +1,9 @@
+LDtk JSON schema validation, 2026-11-05 (jsonschema 4.23.0, LDtk docs/JSON_SCHEMA.json at commit 2b7b551, v1.5.3)
+schema https://json-schema.org/draft-07/schema# LDtk 1.5.3
+Typical_TopDown_example.ldtk errors: 0
+arena.ldtk errors: 0
+bad1.ldtk errors: 1
+    levels/0/layerInstances/1/gridTiles/0 -> 'px' is a required property
+bad2.ldtk errors: 1
+    defs/layers/1/gridSize -> '24' is not of type 'integer'
+(bad1 and bad2 are arena.ldtk with a required key removed and a type changed: negative controls)

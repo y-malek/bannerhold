@@ -3,18 +3,18 @@
 <!-- plan:start: written by tools/art/build_pixellab_plan.py from art_specs.json; change the specs, not this block -->
 ## Next generation (ART_BIBLE.md v1.4: 24 px per tile, guildhall-256)
 
-PixelLab MCP `create_image_pro_flash` at 62×90 (the visible size / 0.96; `import_pixellab.py` pads it to the 96×96 spec canvas). 5 generations for the still, 14 for the asset with its animations.
+PixelLab MCP `create_image_pro_flash` at 64×92 (the visible size / 0.96; `import_pixellab.py` pads it to the 96×96 spec canvas). 5 generations for the still, 14 for the asset with its animations.
 
 ### Description
 
-Bone Colossus, a huge Marrowkin creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera. A towering hunched giant built from many fused skeletons: a huge barrel ribcage torso of many ribs and small skulls, massive long arms reaching forward ending in big knuckled bone fists, short thick legs, a tiny skull head with glowing cyan eyes sunk low between the shoulders, scraps of burgundy shroud, a tattered bright blue cloth hanging down the front of the ribcage. Dirty warm bone with dark charcoal and violet shadows. Fill the frame height: it is the tallest unit, nearly three soldiers tall. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+Bone Colossus, a huge Marrowkin creature; an Elite unit with richer trim and an Elite plume or pennant. Full body, side view facing right, low top-down three-quarter camera. A towering hunched giant built from many fused skeletons: a huge barrel ribcage torso of many ribs and small skulls, massive long arms reaching forward ending in big knuckled bone fists, short thick legs, a tiny skull head with glowing cyan eyes sunk low between the shoulders, scraps of burgundy shroud, a tattered bright blue cloth hanging down the front of the ribcage. Dirty warm bone with dark charcoal and violet shadows. No blue glow, blue steel or blue magic anywhere except the team colour. Fill the frame height: it is the tallest unit, nearly three soldiers tall. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
 ```json
 {
- "width": 62,
- "height": 90,
+ "width": 64,
+ "height": 92,
  "no_background": true,
  "max_colors": 18,
  "style_options": {
@@ -30,7 +30,7 @@ Bone Colossus, a huge Marrowkin creature; an Elite unit with richer trim and an 
 
 `#008589 #00A8A5 #00CBC0 #101E39 #1E2E77 #262F0D #302355 #311E22 #3774D4 #534D6F #583A2F #587500 #68EAD8 #6B234B #70001E #716854 #746B91 #755C5D #7ECFF6 #95B000 #978AB2 #A44D6E #A7A084 #CCC7AA #D16485 #DBEB48 #FFFFFF`
 
-`style_image`: `assets/units/marrowkin/bone_colossus/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/units/marrowkin/bone_colossus/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

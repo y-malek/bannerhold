@@ -1,0 +1,87 @@
+{
+ "asset_id": "legend.goldbanner.captain_rook",
+ "name": "Captain Rook",
+ "faction": "goldbanner",
+ "category": "legend",
+ "canvas": [
+  64,
+  64
+ ],
+ "visible_bounds": [
+  24,
+  34,
+  27,
+  27
+ ],
+ "world_size_wu": [
+  1.69,
+  1.69
+ ],
+ "height_h": 1.05,
+ "footprint": [
+  0.9,
+  0.45
+ ],
+ "anchor": [
+  32,
+  61
+ ],
+ "px_per_wu": 16,
+ "palette": "goldbanner",
+ "palette_exceptions": [],
+ "unique_colors": 17,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "gale",
+  "coin"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "19e9a181-9c4a-57af-a04d-be3e1c9f87ce",
+  "job_id": "05dcfa52-8538-474e-b87d-1f0724df8fb9",
+  "generations_charged": 5,
+  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "05dcfa52-8538-474e-b87d-1f0724df8fb9"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 96x96 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the goldbanner subset of BLK-NX64. Visible 27x27 px; team slot 2.2 % of pixels (target 8-15 %); 47 orphan pixels and 53 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. The magenta plume and rapier lunge are the clearest hero read in the frame. Team slot 2.2 %: teams A and B look the same at 1x. Hand pass: sash and coat lining as the team slot. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 96x96 canvas; the still is kept as it is (16 px per tile, 64x64), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  }
+ ],
+ "integration_status": "none"
+}

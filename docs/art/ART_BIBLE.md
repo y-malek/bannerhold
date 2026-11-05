@@ -1,9 +1,11 @@
 # Bannerhold Art Bible
 
-**Version:** 1.4
-**Date:** 2026-11-01
+**Version:** 1.5
+**Date:** 2026-11-05
 **Covers:** GDD v2.12, `data/` as of commit `3de16a2` (no data changes)
-**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample) has started: see Appendix C. PixelLab MCP is connected; all seven golden master stills are generated, and Claude reviewed them at 1× on PC and Deck captures (C.7); the owner's review is still to come. All animations wait on a paid PixelLab plan: the trial is spent (Appendix B #13). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). #14 (the palette), #16 (the effects layer) and #18 (pixelfx) are approved (GDD v2.10, v2.11); #15 and #17 are still proposals. The owner's brief of 2026-11-01 (48-256 px sizes, a Castle Fight style map, ChatGPT references, claude-pxl) is written up as proposals #22-#25 (`docs/art/proposals/owner-brief-2026-11-01/`).
+**Status:** APPROVED 2026-10-31 (Youssef; GDD v2.9 section 0.9). Phases 1-2 are done (audit, standards, palette, specs, reference sheets). Phase 3 (golden sample): **the seven assets are generated again at 24 px per tile under v1.5, with their animations and the Squire Hall's states (C.8, 2026-11-05); the owner's review at 1080p is next** (21.6). PixelLab MCP is connected on a paid plan (Tier 1). On 2026-10-31 the owner chose a new direction for colour, rendering and effects (Appendix B #14-#19). #14 (the palette), #16 (the effects layer) and #18 (pixelfx) are approved (GDD v2.10, v2.11); #15 and #17 are still proposals. The owner's brief of 2026-11-01 (48-256 px sizes, a Castle Fight style map, ChatGPT references, claude-pxl) is written up as proposals #22-#25 (`docs/art/proposals/owner-brief-2026-11-01/`).
+
+**v1.5 (2026-11-05, Youssef; the art-pipeline evaluation, Gates 1-6):** the camera is **hybrid45**: square 24 px ground tiles and the layout of 10 stay, and every element drawn on the ground (shadows, rings, area ellipses) and every building top follows a 45° camera (3, 7.4, 10.3, 14.4, 16.6; `art_specs.json` 1.3.0). 48 px is a minimum canvas, not a cap (2.1). The production pipeline is settled (21): PixelLab Pro Flash masters, `animate_image` animations on the master, `import_pixellab.py --strip`, the new `check_sprites.py` checks (22.1); other tools are occasional or rejected (21.1). Saved Godot scenes name their nodes (18.4). Evidence: `docs/art/ART_PIPELINE_TOOL_EVALUATION.md`, `CONCEPT_DIRECTION_2026-11.md`, `PIPELINE_BENCHMARK_2026-11.md`, `ENGINE_CAMERA_ENVIRONMENT_2026-11.md`, `PRODUCTION_RECOMMENDATION_2026-11.md`.
 
 **v1.4 (2026-11-01, Youssef; GDD v2.12):** art detail is 48 px minimum and 256 px maximum, drawn at 24 px per tile (2.1, 8, 9); desktop only, the Steam Deck is a later port; Castle Fight's match rules bring the builder (7.8) and a destroyed state for every structure (14.5); the map takes Castle Fight's layout (10.2, 16.1). The spec migration (8.8) is done: `art_specs.json`, the art tools, the register, the reference sheets, the art lab and `project.godot` are at 24 px per tile; the seven masters stay at 16 px per tile, marked to regenerate.
 
@@ -83,6 +85,7 @@ Attention is earned in this order. A lower level may never out-shout a higher on
 | Artist Reference Pack (Downloads) | Canvas templates, pivot guides, arena wireframes, curated links | Its faction palettes (off the master palette, 4.7), its 2× hero rule (8.6), its base wireframe proportions (10.2) |
 | Castle Fight (Warcraft III custom map) | The layout: one road, fenced build plots on both sides at each end, a neutral middle with a landmark; buildings that read from above (GDD v2.12) | Warcraft III's models, textures and doodads. Layout only |
 | The three GPT Image sheets (`docs/art/proposals/owner-brief-2026-11-01/concepts/`) | The coliseum, Sunmarch and Marrowkin identity, building and HUD ideas, VFX families (that proposal, section 5) | The near-isometric lane, the wrong fourth faction, Goldbanner's gryphon or tree, mana and three resources |
+| Gate 2 concepts (`docs/art/concepts/2026-11/`, PixelLab, 2026-11-05) | Faction shape grammars (image 2), building camera and damage character (4b), effect families (5), HUD and guild layouts (6a, 6b); described in prompts, never used as image input | The road crossing the lane and the over-10:00 timers (1), the corner-on buildings (4a), Brimhorn drawn as horned beastmen, the dragon (6b) |
 | ESLABONG | Its flat three-quarter view (square floor grid, upright sprites; GDD v2.12) and a coverage benchmark: every unit has anticipation, impact and death; every skill has a cast and a visible result | Its art, characters, designs and identity. No ESLABONG asset was opened or copied. |
 
 ### 1.5 The identity in one paragraph
@@ -95,7 +98,7 @@ A cool navy-black outline around every unit and building; chunky 30 px figures w
 
 ### 2.1 Grid and scale
 
-- **Detail (v1.4, GDD v2.12): 48 px minimum, 256 px maximum.** Every unit and building is drawn on a canvas of at least 48 px (the smallest troop) and at most 256 px (the largest asset, the Keep, is 192). This is detail per pixel, not a zoom: the camera, the lane and every entity's size in tiles and in H are unchanged; art is drawn at **24 px per tile** (16 before v1.4), so each sprite has 2.25× the pixels. Tiles (24), projectiles, hit sparks, status icons and decals are smaller by nature.
+- **Detail (v1.4, GDD v2.12): 48 px minimum, 256 px maximum.** Every unit and building is drawn on a canvas of at least 48 px (the smallest troop) and at most 256 px (the largest asset, the Keep, is 192). This is detail per pixel, not a zoom: the camera, the lane and every entity's size in tiles and in H are unchanged; art is drawn at **24 px per tile** (16 before v1.4), so each sprite has 2.25× the pixels. Tiles (24), projectiles, hit sparks, status icons and decals are smaller by nature. **48 px is a minimum, not a cap (v1.5):** when a pose or an animation needs more room (a long cleave, a levelled pike, a fall), the canvas grows at the same 24 px per tile; the figure never does.
 - All art is drawn at 1× on an integer grid. One art pixel is one logical pixel of the 960×540 view (640×360 before v1.4).
 - No art is scaled, rotated or skewed at runtime. Rotations a sprite needs (a spinning axe, a trebuchet arm) are drawn as frames.
 - No upscaled art. A 48×48 drawing doubled to 96×96 is rejected, and so is v1.3 art (16 px per tile) enlarged to 24 px per tile: it is generated again, never scaled.
@@ -148,13 +151,18 @@ Per-sprite budgets (outline and team slot included) live in `palette_factions.js
 
 ## 3. Camera and perspective
 
-- **View:** low top-down (three-quarter). The camera looks down at about 35°: top planes and front faces are visible; characters and buildings stand upright; the ground is drawn with square 24×24 tiles. This is Eslabong's flat three-quarter view, with buildings that show their roof and front wall as Castle Fight's do from above (GDD v2.12); there is no perspective.
+- **View (v1.5): hybrid45.** A flat three-quarter view, orthographic, with no perspective:
+  - **The ground keeps square 24×24 tiles and the layout of 10.** The path is 96 px deep, the depth slots 10 px apart, and every socket where the simulation puts it.
+  - **What is drawn on the ground follows a 45° camera:** shadows, team and selection rings, area rings and decals are ellipses **0.71** as deep as they are long (10.3, 16.6; `art_specs.json` `world.ground_ellipse_ratio`).
+  - **Buildings show their front wall and their top at 45°:** tops and roofs about as deep as at 45°, walls about 8 % shorter than v1.4's (14.4).
+  - **Characters stand upright as drawn** (PixelLab `low top-down`). At 30 px the camera angle changes them by 1-2 px, so they are not redrawn per angle.
+- **Why** (Gate 4, `docs/art/ENGINE_CAMERA_ENVIRONMENT_2026-11.md`): a geometric 35° or 45° ground squeezes the path to 55 or 68 px, hides 26-31 % of unit pixels in a crowd (17.8 % on square tiles) and turns the build grids into rows of roofs. hybrid45 keeps the readability and gives the 45° look where it shows.
 - **Lane:** horizontal. Own base on the west (left), enemy base on the east. Units face east; the enemy side mirrors (11.6).
 - **Depth:** the simulation lane has no width (core/unit.gd has `x` only). Screen y is depth inside the 4-tile path plus height. Y-sorting by the anchor's y resolves overlap (18.4).
 - **Logical view:** 960×540 on desktop (GDD 12.2; wider screens widen it: 2560×1440 shows 1280×720). The view shows 40 of the 60 lane tiles: 960 px / 40 = **24 px per tile**, which matches the 24×24 tiles (640×360 and 16 px before v1.4).
 - **PixelLab:** characters in the `low top-down` view; buildings prompted with their roof and front wall visible.
 - **No camera zoom.** Integer scaling only (GDD 12.2). Snap views Home and Front (GDD 12.3).
-- **Never mix:** no side-view sprites, no isometric diamonds, no straight-down top views.
+- **Never mix:** no side-view sprites, no isometric diamonds, no straight-down top views, no corner-on buildings (a building's front wall is square to the camera).
 
 ---
 
@@ -443,7 +451,7 @@ The GDD's eight roadmap factions keep their own order; this table ranks only the
 - Heroes are human-sized (1.03-1.15 H; Legends up to 1.25 H). They stand out by:
   1. a unique silhouette element (tower shield, scythe, lantern staff, orbiting runes),
   2. more frames and a busier idle (6 frames, cloth and cape motion),
-  3. a 1 px team-coloured ground ring under the feet (ellipse 21×8 px),
+  3. a 1 px team-coloured ground ring under the feet (ellipse 21×15 px, v1.5; 21×8 before),
   4. a nameplate and health bar (UI layer),
   5. their class colour family (`palette_factions.json` hero_classes).
 - Classes use neutral guild materials because heroes have no faction (GDD 8.1). Legends use their home faction's palette and regalia: Valen (Sunmarch, Brightshield), Sable (Marrowkin, Runebinder), Rook (Goldbanner, Galeblade), Borr (Brimhorn, Ironwall).
@@ -565,20 +573,20 @@ At 24 px per tile (v1.4). Every unit and building canvas is at least 48 px and a
 | Siege | 96×96 | Ram, Stitch Giant | |
 | Large siege | 144×144 | Trebuchet, War Mammoth | Fits PixelLab's full frame count (21.4) |
 | Heroes, Legends | 96×96 | 32-42 px | Room for weapons and skill poses |
-| Barracks (T1, T2), workshop, Sanctum, Mint | 72×72 | 60-69 × 60-66 | 2×2-tile socket; art rises above it |
-| Tower | 48×96 | 42×87 | 2×2 socket |
-| Shrine | 96×120 | 90×114 | 3×3 socket |
-| Elite Hall | 96×96 | 90×90 | 3×3 socket |
-| Keep | 192×192 | 168×180 (6 H) | 4×4 footprint; the largest asset (the ceiling is 256) |
-| Gate | 72×168 (3 pieces) | 60×162 | Spans the 4-tile path (14.6) |
-| Banner | 48×96 | 30×90 | |
+| Barracks (T1, T2), workshop, Sanctum, Mint | 72×72 | 60-69 × 55-61 | 2×2-tile socket; art rises above it |
+| Tower | 48×96 | 42×80 | 2×2 socket |
+| Shrine | 96×120 | 90×105 | 3×3 socket |
+| Elite Hall | 96×96 | 90×83 | 3×3 socket |
+| Keep | 192×192 | 168×166 (5.5 H) | 4×4 footprint; the largest asset (the ceiling is 256) |
+| Gate | 72×168 (3 pieces) | 60×149 | Spans the 4-tile path (14.6) |
+| Banner | 48×96 | 30×83 | |
 | Lane tiles | 24×24 | | |
 | Icons | 24×24, 48×48 | | |
 | Portraits | 96×96 (match HUD), 144×144 (roster, Legends) | | |
 | Projectiles | 12×12 to 24×12 | | Boulder 12×12 plus its own shadow |
 | Status icons | 11×11 | | Blunder icons 13×13 |
 
-Rules: the smallest canvas that holds the artwork and every frame of its animation, with the 3-row floor margin; no stretching to fit; never upscale.
+Rules: the smallest canvas that holds the artwork and every frame of its animation, with the 3-row floor margin; no stretching to fit; never upscale. Structure heights are v1.5's (hybrid45, 14.4: ×0.92 of v1.4's); canvases did not change.
 
 ---
 
@@ -613,7 +621,7 @@ Rules: the smallest canvas that holds the artwork and every frame of its animati
 ### 10.3 Conversions
 
 - px = tiles × 24; tiles = sim milli-tiles / 1000.
-- Area effects are drawn as ellipses: horizontal radius = data radius × 24 px, vertical radius = half that (the path depth is foreshortened). Iron Sweep's 1.5-tile cleave is a 72×36 px ellipse.
+- Area effects are drawn as ellipses: horizontal radius = data radius × 24 px, vertical radius = **0.71** of that (hybrid45, 3; it was half before v1.5). Iron Sweep's 1.5-tile cleave is a 72×51 px ellipse.
 
 ### 10.4 Anchors and contact
 
@@ -707,10 +715,10 @@ Numbers from `data/skills.json`; sizes at 1 tile = 24 px; VFX families from `pal
 
 | Class | Body language | Signature presentation | Ascended changes |
 |---|---|---|---|
-| Ironwall | Planted, heavy, shield forward | **Iron Sweep** (every 10 s, 60 to up to 4 within 1.5 tiles): 4-frame wind-up with the greatsword drawn back, heavy crescent arc 72×36 px, amber sparks, ground scuff; Brace shows a 4 s steel shimmer | Iron Storm: arc 96×48, 6 hits; Iron Verdict: the arc turns crimson-edged on heroes |
-| Brightshield | Upright, shield held high | **Challenge** (every 15 s, taunt within 3 tiles for 3 s): shield flare, a gold ring 144×72 px, red ! over each taunted enemy with a 6-frame line to the hero | Sun Duel: a gold line to one enemy hero within 6 tiles; Wide Call: ring 240×120 |
+| Ironwall | Planted, heavy, shield forward | **Iron Sweep** (every 10 s, 60 to up to 4 within 1.5 tiles): 4-frame wind-up with the greatsword drawn back, heavy crescent arc 72×51 px, amber sparks, ground scuff; Brace shows a 4 s steel shimmer | Iron Storm: arc 96×68, 6 hits; Iron Verdict: the arc turns crimson-edged on heroes |
+| Brightshield | Upright, shield held high | **Challenge** (every 15 s, taunt within 3 tiles for 3 s): shield flare, a gold ring 144×102 px, red ! over each taunted enemy with a 6-frame line to the hero | Sun Duel: a gold line to one enemy hero within 6 tiles; Wide Call: ring 240×170 |
 | Nightfang | Crouched, always moving | **Shadow Leap** (every 6 s, to the lowest-HP Light or Unarmored enemy within range + 2): smoke puff, 2 dithered afterimages on the arc, landing puff, crosshair mark on the target | Twin Fangs: violet speed lines for 4 s; Deep Leap: longer arc |
-| Galeblade | Light on the feet, sash flowing | **Gale Flurry** (every 8 s, 3 strikes at +15 %): 3 wind crescents in 6 frames, white-teal streaks | Whirlwind: a 360° spin ring 48×24; Cutting Wind: wider, brighter crescents |
+| Galeblade | Light on the feet, sash flowing | **Gale Flurry** (every 8 s, 3 strikes at +15 %): 3 wind crescents in 6 frames, white-teal streaks | Whirlwind: a 360° spin ring 48×34; Cutting Wind: wider, brighter crescents |
 | Lightmender | Calm, lantern raised | **Mending Light** (every 2.5 s, heal 70 within 5 tiles): warm beam hand to target, rising plus-motes, a gold ring at the target's feet | Bright Ring: 2 beams; Deep Mend: a brighter core on targets below 30 % HP |
 | Runebinder | Precise, runes orbiting | **Rune Chain** (every 4 s, cycles Fire AoE 40 within 1.5 / Frost slow 30 % within 1 / Star 80 Astral): the orbiting rune for the next step glows; triangle fire burst, diamond ice spray with a frost decal, circle-star astral bolt | Rune Storm: a faster orbit; True Name: the Star bolt splits in two |
 | Gravecutter | Patient, then sudden | **Final Cut** (every 8 s, leap within 4 tiles, 200 %, execute below 15 %, a kill resets it): scythe wind-up, leap with a bone-white trail, black-red crescent, a bone-white flash and blood flecks on an execute; a reset shows a 2-frame ready flash on the scythe | Reaping Arc: a double crescent on 2 targets; Soul Toll: a cyan soul rising to the hero on each kill |
@@ -723,7 +731,7 @@ Numbers from `data/skills.json`; sizes at 1 tile = 24 px; VFX families from `pal
 | Valen the Bright | **Sunrise:** once per match, brings back all fallen allied heroes at 30 % HP | 16-frame raised-shield pose; a sun disc rises behind Valen; a gold column at each returning hero |
 | Sable, the Pale Queen | **Grave Call:** every 45 s, raises 1 Boneling beside her | 12-frame gesture with bone tablets; cracked-ground decal and the Boneling rise |
 | Captain Rook | **Pay Day:** 50 % more gold from enemy hero takedowns | On a takedown, a coin flip in Rook's hand and a gold +gold popup |
-| Borr Ashfist | **Mountain's Wrath:** below 30 % HP, a fire nova deals 60 within 3 tiles, once per life | 16-frame roar, ground cracks, a magma nova 144×72 px |
+| Borr Ashfist | **Mountain's Wrath:** below 30 % HP, a fire nova deals 60 within 3 tiles, once per life | 16-frame roar, ground cracks, a magma nova 144×102 px |
 
 ### 12.4 Relics and temperaments
 
@@ -753,11 +761,11 @@ Effects are built from reusable components, tinted by a family ramp:
 | channel loop | loop 4 | 24×15 above the head | Chain Storm |
 | rune cycle | loop 6 | 3 orbiting glyphs | Rune Chain |
 | status icon | loop 2-4 | 11×11 | 13.4 |
-| raise | 6 | 24×12 decal + rise | Boneyard, Lich, Grave Call |
+| raise | 6 | 24×17 decal + rise | Boneyard, Lich, Grave Call |
 | revive column | 8 | 18×60 | Rebirth, Sunrise |
 | resource popup | 8 | text plus icon | Bounties, Soul Toll, Pay Day |
 | siege boulder, siege slam | 6 | 24-48 px | Trebuchet, Ram, Stitch Giant, War Mammoth |
-| ground decal | 1 (fades in 4) | up to 72×36 | Cracks, scorch, frost, briar |
+| ground decal | 1 (fades in 4) | up to 72×51 | Cracks, scorch, frost, briar |
 
 ### 13.2 From data to components
 
@@ -852,7 +860,7 @@ The socket is the footprint (2×2, 3×3, Keep 4×4). Art may rise above the sock
 
 ### 14.4 Proportions
 
-Buildings are compressed in height about 2× compared to characters: a barracks is 2.1 H, a tower 2.9 H, the Shrine 3.8 H, the Keep 6 H. Doors stay 1.1-1.3 H tall, so a door always fits a soldier.
+Buildings are compressed in height about 2× compared to characters. Since v1.5 (hybrid45, 3) their tops and roofs are drawn as a 45° camera sees them, which leaves them about 8 % shorter: a barracks is 1.9 H, a tower 2.7 H, the Shrine 3.5 H, the Keep 5.5 H (`art_specs.json` 1.3.0). Doors stay 1.1-1.3 H tall, so a door always fits a soldier. The front wall is square to the camera; no side wall shows (3).
 
 ### 14.5 States
 
@@ -864,7 +872,7 @@ The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north to
 
 ### 14.7 The Keep
 
-192×192, 6 H tall. Idle loop of flags and lights; a 6-frame attack (the Astral shot leaves from the top, attack origin (96, 39)); a Breach loop while the Breach lasts (wards shattered, outline flashing).
+192×192, 5.5 H tall (v1.5). Idle loop of flags and lights; a 6-frame attack (the Astral shot leaves from the top, attack origin (96, 53)); a Breach loop while the Breach lasts (wards shattered, outline flashing).
 
 ---
 
@@ -921,7 +929,7 @@ Decals for scorch, cracks, frost and blood: at most 64 per lane, the oldest fadi
 
 ### 16.6 Shadows
 
-Each unit and building has a solid ground ellipse in the zone's shadow colour (path #583A2F, verge #3C471B, Sunmarch #252B34, Marrowkin #302355, Goldbanner #3C471B, Brimhorn #311E22). It is a separate sprite under the unit, so it Y-sorts with the ground and stays palette-pure. Hovering units keep the ellipse on the ground.
+Each unit and building has a solid ground ellipse, 0.71 as deep as it is long (v1.5, 3; footprints in `art_specs.json`), in the zone's shadow colour (path #583A2F, verge #3C471B, Sunmarch #252B34, Marrowkin #302355, Goldbanner #3C471B, Brimhorn #311E22). It is a separate sprite under the unit, so it Y-sorts with the ground and stays palette-pure. Hovering units keep the ellipse on the ground.
 
 ### 16.7 Atmosphere
 
@@ -1007,6 +1015,7 @@ Import every sprite as **Lossless**, mipmaps off, filter nearest. Any VRAM compr
 - `SpriteFrames` resources are built by a script from the manifests (one per unit), never by hand.
 - Structures: a `StructureView` per socket with its states as frames.
 - VFX: pooled `AnimatedSprite2D` instances per family; projectiles pooled; `CPUParticles2D` only for small ambient effects (the Compatibility renderer), with per-type caps.
+- **Node names (v1.5, Gate 4):** a scene saved by a tool names every node it creates. Units and effects spawned at runtime get explicit names or `add_child(node, true)`. Godot 4.7.2 does not make its auto-generated `@Node2D@N` names unique against a saved scene's, and in the Gate 4 arena the clashing saved siblings stopped drawing (`docs/art/proposals/pipeline-eval-2026-11/environment/name_clash_repro.gd`).
 
 ### 18.5 Atlases
 
@@ -1089,6 +1098,9 @@ PixelLab stays the art platform (GDD 14.1): exact grid sizes, saved characters a
 | `create_character` v3 without a reference draws humanoids only; quadruped templates are bear, cat, dog, horse, lion (no elephant) | The War Mammoth was made as a Pro Flash image; it can become an object (`create_object_pro_flash` from `source_image_id`, free for one direction) and use `animate_object` |
 | SpriteCook test (owner, 2026-11-03): the Skullsplitter prompt with width and height 48 and `max_colors` 32 came back as a 74×74 image with 1,358 colours, the figure filling the whole height; 23 of its 3,098 opaque pixels are on guildhall-256 (mean OKLab ΔE 0.032); 1-bit alpha | GDD 14.1's finding stands (a competitor returned 72×72 with 576 colours for 64×64): SpriteCook output cannot ship. The design (big curled horns, ember-edged cleaver, blue sash) is the best Skullsplitter read so far, so it is kept as an owner concept reference (21.5) |
 | Trial plan: 40 generations, one job at a time. The daily bonus did not cover Pro Flash | Not enough for the golden sample's animations (Appendix B #13). The last 2 went on the Squire Hall with `create_image_pixflux` (1 each: init image and forced palette, no style reference), so the trial is spent |
+| Pipeline evaluation (2026-11-04 to 2026-11-05; the Gate reports listed in the v1.5 note) | Retained: PixelLab and Bannerhold's own tools. Occasional: `animate_character` v3 with the master as the east start frame, `create_image_pro` concept and prop sheets, Sprite Fusion Pixel Snapper only for outside fake-pixel images before the import, LPC as a CC0 or OGA-BY pose reference, Agent Sprite Forge's Godot export as a format model. Rejected: Agent Sprite Forge and sprite-gen as generators, LDtk, upscaling or runtime distortion |
+| Gate 3 benchmark (6 units at 24 px per tile, 78 generations) | `animate_image` on the imported 48×48 master keeps the canvas and anchor and costs 1 generation a clip; deaths are reliable, walks weak (1 of 6), attacks may turn to the camera (then Route B). Pro Flash accepts only sizes in multiples of 4. A style reference smaller than the target shrinks the figure. Generated blue glows and steel land on the team ramp and get team-coded (22.1 checks it). Tier 1 runs 8 jobs at once |
+| Gate 4 props (30 generations) | `create_image_pro` at 32×32 returns 64 candidates for 10 generations: one call is a prop family's library |
 | Paid plans (PixelLab's help agent, 2026-10-31): Apprentice $12 a month for 2,000 generations, Artisan $24 for 5,000, Architect $50 for 10,000; `vfx_workbench` is free for subscribers | The four-faction alpha (GDD v2.11) needs about 2,500 generations before retries, about 6,200 at the GDD's ×2.5: one Architect month, or Apprentice months paced with the cleanup. More than half is buildings and their damage states. At 24 px per tile (v1.4), with every asset the game needs: `docs/BUDGET.md`, `tools/art/estimate_pixellab.py` |
 
 Commercial use: PixelLab's help agent says generated images may be used commercially; the stated restriction is that outputs may not train a competing model. The owner should still read the Terms of Service (GDD 14.1 risks).
@@ -1096,7 +1108,7 @@ Commercial use: PixelLab's help agent says generated images may be used commerci
 **Effects toolkit (Appendix B #18, approved 2026-10-31):** [pixelfx](https://github.com/patch-gg/pixelfx) (MIT), pinned at `a841596`, is the offline tool for effect families. Per effect it exports a palette colour sheet, an additive light sheet (13.6) and JSON with fps, pivot and hit timing. Rules:
 - **Scale:** effects are re-authored at Bannerhold's scale. The library draws for a 24×38 character and its everyday hit spark is 136×80; ours are 8×8 to 14×14 (13.1). Sheets are never rescaled (2.1).
 - **Colour:** every colour comes from the family ramp in `palette_vfx.json`. The vendored copy's built-in ramps are replaced, and the exporter fails any colour pixel off the palette.
-- **Shape:** floor rings at 2:1 (10.3), not the library's flatter default. No generic explosion (13.3): its effects are technique references, and each family keeps its own shape.
+- **Shape:** floor rings at 1:0.71 (10.3, hybrid45), not the library's flatter default. No generic explosion (13.3): its effects are technique references, and each family keeps its own shape.
 - **Bodies:** effects drawn on a body (frozen, poisoned, blessed) become shaders (13.6).
 - **What we don't use:** the library's stock character and acting (our characters are PixelLab sprites). Its hit timings inform Appendix B #17.
 - **Shipping:** Node is a dev tool only, and the game ships no JavaScript. The vendored copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover (AUDIT R13).
@@ -1104,9 +1116,9 @@ Commercial use: PixelLab's help agent says generated images may be used commerci
 ### 21.2 Pipeline per asset
 
 1. **Brief:** the asset's entry in `PIXELLAB_PLAN.md` (from the spec row in `art_specs.json`, the faction palette and budget, the silhouette hook and its look), with the reference sheets' blockout as the size guide.
-2. **Master character:** one approved east-facing still at 1× in its canvas. Save the PixelLab character ID and skeleton.
-3. **Animations:** always from the saved character and skeleton; never regenerate the character from scratch.
-4. **Cleanup** in Aseprite: quantize to the faction palette (`check_sprites.py --fix` proposes), fix the outline, remove orphans, align feet to the floor row and the anchor, paint the `team` layer.
+2. **Master:** one approved east-facing still at 1× in its canvas: Pro Flash, palette-locked, at the plan's size (a multiple of 4), imported with `import_pixellab.py`. Re-roll until `check_sprites.py` passes its height (22.1).
+3. **Animations (v1.5):** `animate_image` on the imported master (the input frame comes back as frame 0 and is dropped), 1 generation a clip at 48 px, frame counts from `art_specs.json`; never regenerate the unit from scratch. For an attack that turns towards the camera, use the master as the east start frame of a PixelLab v3 character (`animate_character`, `custom_start_frame`). Then `import_pixellab.py --strip --master master.png` per clip: snap to the master's colours, islands, outline, team codes, floor row, no re-centring.
+4. **Cleanup** in Aseprite: orphans, faces, weapon tips, walk contacts, the outline's inner lines (2.2), and the `team` layer where the slot is thin.
 5. **Check:** `check_sprites.py` (22.1).
 6. **Manifest:** fill `manifest.json`; status `cleaned` or `animated`.
 7. **Import** and in-game review at 1080p (×2) on PC by the owner (desktop only since GDD v2.12) (GDD 13.5 #6); status `reviewed`, then `integrated`, then `tested`.
@@ -1132,16 +1144,16 @@ General image models may make mood and concept images only. They never ship and 
 
 Every batch: the blockout comparison (same scale, side by side), the readability tests (2.7), the checks (22.1), and the owner's review at 1080p on PC. A batch with one failed golden-standard rule goes back as a batch.
 
-### 21.7 Prompt standard (v1.4)
+### 21.7 Prompt standard (v1.5)
 
 `build_pixellab_plan.py` writes every prompt the same way, so the roster reads as one game:
 
-- **Generation size:** the visible size (spec body plus the 1 px outline each side) / 0.96, rounded up to even, at most the spec canvas: Pro Flash fills about 96 % of its canvas (21.1). The Skullsplitter is generated at 30×46 for its 48×48 canvas. Asking for the spec canvas draws the figure too big; `import_pixellab.py` pads to the canvas.
+- **Generation size:** the visible size (spec body plus the 1 px outline each side) / 0.96, rounded up to a multiple of 4 (Pro Flash accepts no other size), at most the spec canvas: Pro Flash fills about 96 % of its canvas (21.1). The Skullsplitter is generated at 32×48 for its 48×48 canvas. Asking for the spec canvas draws the figure too big; `import_pixellab.py` pads to the canvas.
 - **Palette and budget:** the guildhall-256 subset `check_sprites.py` allows for the faction (outline #101E39 and the team A ramp included), and `max_colors` = the tier budget (2.6).
-- **Order of the sentences:** name and who it is (faction, tier); "Full body, side view facing right, low top-down three-quarter camera"; the `look` if the spec has one, else the body type and the silhouette hook (6, 7.1); the faction's materials and shape language (6.1-6.4); the team colour on the body as well as on forward gear (4.4, Appendix B #21); fixes found in review (C.6, C.7); "chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background".
-- **Buildings:** name and the kind's hook (14.2); the faction's architecture (14.1) or the building's `look`; "three-quarter top-down view, its roof and front wall visible, facing the camera"; the plot size; team colour on banners and roof pennants. States are `edit_image_pro_flash` edits of the master (14.5).
+- **Order of the sentences:** name and who it is (faction, tier); "Full body, side view facing right, low top-down three-quarter camera"; the `look` if the spec has one, else the body type and the silhouette hook (6, 7.1); the faction's materials and shape language (6.1-6.4); the team colour as **a clear bright blue patch** on the body as well as on forward gear (4.4, Appendix B #21), and **no blue glow, blue steel or blue magic anywhere else** (22.1's team-leak check); Brimhorn prompts add **a human face under the helm** (6.4); fixes found in review (C.6, C.7); "chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background".
+- **Buildings:** name and the kind's hook (14.2); the faction's architecture (14.1) or the building's `look`; "three-quarter top-down view, its roof and front wall visible, the front wall square to the camera" (never corner-on, 3); the plot size; team colour on banners and roof pennants. States are `edit_image_pro_flash` edits of the master (14.5).
 - **No pixel sizes in a prompt:** the canvas sets the size; text such as "54 px pike" is dropped.
-- **Style reference, best first:** an owner concept (`source/concept_*.png`), then the asset's earlier still (identity only); after the golden sample, the faction's approved master; a Tier 2 unit uses its Tier 1 master (GDD 13.3).
+- **Style reference, best first:** an owner concept (`source/concept_*.png`), then the asset's earlier still (identity only); after the golden sample, the faction's approved master; a Tier 2 unit uses its Tier 1 master (GDD 13.3). **Never a reference smaller than the target** (v1.5): the 16 px stills shrank the regenerated Squire to 24 px of its 34 (Gate 3), so they guide identity in words, not as images.
 
 ---
 
@@ -1159,7 +1171,9 @@ Every batch: the blockout comparison (same scale, side by side), the readability
 | Orphans | At most 6 per troop frame (2.4) |
 | Floor row | Grounded frames touch the floor row; nothing below it except death frames |
 | Drift | Visible bounds move at most 1 px between consecutive loop frames |
-| Bounds | Visible bounds fit the spec body ±2 px |
+| Bounds | Visible bounds fit the spec body ±2 px: an **error on the master** (it sets the scale of every animation), a note on idle |
+| Team leak (v1.5) | A frame with more than twice its folder master's team-slot pixels plus 12 fails: a new team-ramp colour was drawn (a pale blue blade, ice, cold steel) and would turn red on the enemy. Under a quarter of the master's is a note (the team read may be lost) |
+| Tests | `tests/art_tools/test_art_tools.py` covers the import's strip mode and these checks (a step of `tools/run_all_tests.sh`) |
 
 ### 22.2 Manual
 
@@ -1258,7 +1272,7 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 15 | Rendering: draw the world at the screen's resolution with the art kept on the 640×360 grid: stretch mode `canvas_items`, scale mode `integer` (art pixels stay whole: ×3 at 1080p, ×2 on the Deck), transforms snapped to screen pixels (`rendering/2d/snap/snap_2d_transforms_to_pixel`) | Yes, after an art-lab test. Units, projectiles and the camera move by screen pixels (a third of an art pixel at 1080p) instead of 3-pixel steps; 2.1 does not change (no runtime scaling or rotation of art). Cost: neighbouring sprites no longer share one pixel grid. Test: captures at 1920×1080 and 1280×800 in motion, beside today's `viewport` mode; `verify_art_lab.py` gains the native-resolution captures. GDD 12.2 changes (AUDIT D25) | Proposed |
 | 16 | Effects layer: in-world effects may use alpha fades, additive light and particles on their own canvas layer at screen resolution; unit and building sprites stay opaque palette art (13.6) | Yes. An effect's colour still comes from its family ramp; only its light and its fades leave the palette on screen, as a new exception in 4.6. Limits: the caps in 23.3 stay; troop-level effects (priority 4) get light on the impact frame only, with no light pools; 2D lights only on priority 1-3 effects and on the Keep and Shrine, never per unit (GDD 12.6). Overdraw and frame time with 360 units are profiled on the Deck before the rule is final (AUDIT R11) | Approved 2026-10-31 (decided by Claude at the owner's request; GDD v2.11): 4.6, 13.6. The Deck profile still gates the caps |
 | 17 | Animation feel: attack smears, drawn squash frames on heavy impacts, and a view-only hit-stop of 2-3 frames (0.03-0.1 s) on contact | Yes. The sim never pauses (it is deterministic at 20 Hz): the view holds the attacker's and target's frames and catches up inside the 20 % of the attack interval that 11.3 leaves free. Squash is drawn, not a runtime scale (2.1). Screen shake stays Wrathfall only (1.3) | Proposed |
-| 18 | Effects toolkit: author the VFX families with pixelfx (github.com/patch-gg/pixelfx, MIT, pinned at `a841596`) as an offline tool that exports, per effect, a palette colour sheet, an additive light sheet (#16) and JSON with fps, pivot and hit timing | Yes, adapted. The probe (`tools/art/probe_pixelfx.mjs`, results in `docs/art/proposals/pixelfx/`) gave three effects guildhall-256 ramps: the hit spark kept every colour pixel on the palette (914 px, 0 off; its look is in the light buffer, 13,673 px); the torch did not (20,460 of 30,022 off: built-in wood and iron colours and the library's own fire and smoke ramps), nor the heal (11,182 of 21,702 off: its stock character). Rules: (a) effects are re-authored at Bannerhold's scale: the library draws for a 24×38 character and its everyday hit spark is 136×80, ours 5×5 to 9×9 (13.1); sheets are never rescaled (2.1); (b) every colour comes from the family ramp in `palette_vfx.json`: the vendored copy's built-in ramps are replaced and the exporter fails any colour pixel off the palette; (c) floor rings at 2:1 (10.3), not the library's flatter default; (d) effects drawn on a body (frozen, poisoned, blessed) become shaders, like the troop hit (11.7), not baked sheets; (e) the library's stock character and acting are not used (our characters are PixelLab sprites); its hit timings inform #17; (f) no generic explosion (13.3): its effects are technique references, each family keeps its own shape; (g) Node is a dev tool only and the game ships no JavaScript; the copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover. Its Claude Code skill (`skills/pixelfx`) can also be installed as a plugin | Approved 2026-10-31 (decided by Claude at the owner's request; GDD v2.11): 21.1 |
+| 18 | Effects toolkit: author the VFX families with pixelfx (github.com/patch-gg/pixelfx, MIT, pinned at `a841596`) as an offline tool that exports, per effect, a palette colour sheet, an additive light sheet (#16) and JSON with fps, pivot and hit timing | Yes, adapted. The probe (`tools/art/probe_pixelfx.mjs`, results in `docs/art/proposals/pixelfx/`) gave three effects guildhall-256 ramps: the hit spark kept every colour pixel on the palette (914 px, 0 off; its look is in the light buffer, 13,673 px); the torch did not (20,460 of 30,022 off: built-in wood and iron colours and the library's own fire and smoke ramps), nor the heal (11,182 of 21,702 off: its stock character). Rules: (a) effects are re-authored at Bannerhold's scale: the library draws for a 24×38 character and its everyday hit spark is 136×80, ours 5×5 to 9×9 (13.1); sheets are never rescaled (2.1); (b) every colour comes from the family ramp in `palette_vfx.json`: the vendored copy's built-in ramps are replaced and the exporter fails any colour pixel off the palette; (c) floor rings at 2:1 (10.3; 1:0.71 since v1.5), not the library's flatter default; (d) effects drawn on a body (frozen, poisoned, blessed) become shaders, like the troop hit (11.7), not baked sheets; (e) the library's stock character and acting are not used (our characters are PixelLab sprites); its hit timings inform #17; (f) no generic explosion (13.3): its effects are technique references, each family keeps its own shape; (g) Node is a dev tool only and the game ships no JavaScript; the copy keeps LICENSE and NOTICE (Hugo Duprez, Hollow Crown) and leaves out the gallery font, which the MIT licence does not cover. Its Claude Code skill (`skills/pixelfx`) can also be installed as a plugin | Approved 2026-10-31 (decided by Claude at the owner's request; GDD v2.11): 21.1 |
 | 19 | Raise the minimum canvas from 32 to 64 px (art redrawn at twice the detail) | No. On the 640×360 view the camera would show 20 of the 60 lane tiles instead of 40 (GDD 12.3). With a 1280×720 view instead, 1080p scales ×1.5 (not a whole number); the 1,640 character frames hold about 4× the pixels to clean (5.3M → 21.1M canvas pixels per direction); PixelLab animation costs about 2.4× (283 → 684 generations per direction, from its cost formula); and the Trebuchet and War Mammoth (192 px) and the Keep (256 px) reach PixelLab's 256 px limit. #15-#17 give a smoother, more modern look for less | Not taken: you chose #14-#18 on 2026-10-31; on 2026-11-01 #22 (24 px per tile, 1080p stays whole) was taken instead |
 | 20 | Fullscreen on Windows: exclusive (`WINDOW_MODE_EXCLUSIVE_FULLSCREEN`), not Godot's borderless fullscreen (18.6) | Yes. Measured in the art lab (C.3, C.4): borderless fullscreen showed the 1920×1080 frame 2 px low with its last 2 screen rows cut; exclusive fullscreen is exact. Linux and the Deck are not affected by this Windows behaviour, but the Deck still needs its own check on hardware | Proposed |
 | 21 | Team slot on the body as well as on forward-held gear (4.4): every troop's slot includes a tabard, sash or back piece, not only a shield face or a weapon pennant | Yes. In the art lab's melee pair at 0.8 tiles the team B Squire's shield covers the team A Squire's shield, its only team pixels, so team A shows no team colour in the clinch (C.7). The same happens where the War Mammoth's tusks cross a Squire | Proposed |
@@ -1267,6 +1281,10 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 24 | References: ChatGPT (GPT Image) concepts as PixelLab input, replacing 21.5's "mood and concept only" | Yes, with rules: one design per image; it guides only the first master of each faction (`concept_image` or `style_image`), then the approved masters are the style reference (GDD 13.5 #1); never shipped, traced or used as a strong init image; recorded in the asset's `source/` and `prompt.md`; disclosed on Steam as AI content. The three new concept sheets: take and reject list in the proposal, section 5 (AUDIT D30) | Proposed |
 | 25 | claude-pxl (github.com/crsolver/claude-pxl, MIT): pixel art written as code by Claude, for the UI kit, status and small icons, projectiles, ground tiles, shared damage overlays, team masks and blockouts; not for characters or buildings' main art | Yes, pinned to a commit (it has 2), palette set to the guildhall-256 subsets, team alpha codes added by a Python post-pass, every output through `check_sprites.py`. Shared damage overlays would remove most of the structure state edits, about half of the PixelLab estimate | Proposed |
 | 26 | Castle Fight match rules in the art (GDD v2.12): a builder sprite; a destroyed state for every structure; no Gate Hold or Release animation; a HUD without Captain's Horns or Banner Points | Yes: 7.8, 11.1, 14.5, 14.6, 17.3. The register has the builder and the destroyed states since the spec migration (8.8, 2026-11-01) | Applied 2026-11-01 (owner decision, GDD v2.12) |
+| 27 | Camera: hybrid45 (square ground and layout; ground ellipses 0.71 and building tops at 45°) instead of 35° | Yes (Gate 4: the same readability as v1.4's square ground, the 45° look where it shows; a geometric 35° or 45° hides 48-74 % more unit pixels) | **Approved 2026-11-05 (Youssef), applied in v1.5:** 3, 7.4, 9, 10.3, 12, 13.1, 14.4, 14.7, 16.6; `art_specs.json` 1.3.0 |
+| 28 | The production pipeline and tool verdicts (21.1, 21.2; `docs/art/PRODUCTION_RECOMMENDATION_2026-11.md`) | Yes | **Approved 2026-11-05 (Youssef, Gates 5-6), applied in v1.5** |
+| 29 | 48 px is the minimum canvas, not a cap; a larger one at the same density when an animation needs room (2.1) | Yes | **Approved 2026-11-05 (Youssef), applied in v1.5.** Closes #11: the Skullsplitter's attack may take a larger canvas |
+| 30 | Oxblood #70001E is both a Goldbanner and Marrowkin body colour (5.1) and team B's dark (4.4); in the Gate 3 crowd about 39 ally pixels read as team B | Keep it if the team test (2.7) passes at 1× on the golden sample; otherwise move those body shadows one step off the team ramp | **Kept (owner, 2026-11-05, golden-sample review: "I like the colors")** |
 
 ## Appendix C. Phase 3 status (golden sample)
 
@@ -1344,7 +1362,7 @@ python tools/art/verify_art_lab.py
 
 ### C.5 Not done yet
 
-- Every animation, and the PixelLab characters and skeletons built from the masters (Appendix B #13: the trial is spent).
+- **v1.5:** the animations and the 24 px masters are done (C.8). What follows is left over from the 16 px stills; C.8 lists what is open now.
 - The hand pass on the seven masters (C.6, C.7), the re-rolls of the Boneling and the Squire Hall, and the owner's review at 1×.
 - Three hero ability presentations, projectiles, impacts and status effects (Phase 4).
 - The atlas test, the hero ground ring and nameplate, shadows at `draw_cx`.
@@ -1385,3 +1403,29 @@ Every master also uses the outline colour for inner lines (33-214 px each), wher
 | Squire Hall | Fails 14.2: reads as a chapel | Pass as a Sunmarch building | Fails (1.0 %): on the Deck the two halls' banners cannot be told apart | Stand-in. Re-roll with Pro Flash (C.6) |
 
 Every master keeps its outline on the path and the verge (the ground test; the faction base grounds are not made yet). The team ramps themselves work: blue and red are told apart at once wherever the slot covers about 5 % or more. What fails is the slot's share: only the War Mammoth reaches the 8 % target.
+
+### C.8 The golden sample at 24 px per tile (v1.5, 2026-11-05, status `generated`)
+
+Made in Gate 6 of the art-pipeline evaluation with the v1.5 pipeline (21.1, 21.2): palette-locked Pro Flash masters with no style reference (the 16 px stills guide identity in words only, 21.7), `animate_image` on each master (PixMiniMax for one clip), `import_pixellab.py --strip`, and the Squire Hall's states as `edit_image_pro_flash` edits. Each folder keeps the v1.4 still in `source/16px/` (never upscaled) and the raw PixelLab output in `source/`. Every PixelLab job id is in its `manifest.json`. Review sheet: `docs/art/golden_sample/review_masters.png`. Animated review in Godot: `tests/art_lab/golden_review.gd` (capture `docs/art/golden_sample/golden_review_960x540.png`). The art lab with the new masters: all four checks pass, including the 1920×1080 screen at exactly ×2.
+
+| Asset | Canvas | Master | Clips | Team slot | Open for the hand pass and review |
+|---|---|---|---|---|---|
+| Squire | 48×48 | Gate 3 round 2 (34 px) | idle, walk, attack, death | 9.4 % | Orphans; walk drift 2 px |
+| Boneling | 48×48 | Gate 3 round 2 (23 px, warm bone) | rise, idle, walk, attack, death | 2.4 %: below the 8 % target | Orphans; the rise lies down and stands rather than clawing out; the rag is a small team read |
+| Skullsplitter | **48×56** (horns, 2.1) | Round 1 of 2 (47 px with the horns) | idle, walk, attack, death | 2.2 %: below target | Orphans (134 on the master); an ember smear arc drawn on the attack (Appendix B #17); closes #11 |
+| Bone Colossus | 96×96 | Round 1 of 3 (89 px; spec now 2.83 H) | idle, walk, attack, hit, death | 4.1 % | The attack is PixMiniMax: `animate_image` baked white impact flashes twice; small white dust at the feet on 2 attack frames goes to the effects layer |
+| War Mammoth | 144×144 | Round 1 (front anchor on the tusks) | idle, walk, attack, hit (procedural, 15), death | 8.7 %: in target | Walk drift |
+| Captain Rook | 96×96 | Round 3 (44 px with the plume) | deploy, idle, walk, attack, hit, cast, signature, legend signature (Pay Day), death | 4.3 % | Cast and signature were re-rolled without effects and their detached slash trails removed; a few signature frames turn towards the camera |
+| Squire Hall | 72×72 | Round 3: front-on, weapon racks, two banners (rounds 1-2: corner-on, then 4 px short) | idle loop, spawn pulse; construct, full, d50, d25, destroyed | 3.6 % | d50's fallen block sits 1 px below the floor row; the team read is lost in construct and d25 (banners down), as expected |
+
+`check_sprites.py` on the seven folders: no palette, alpha, colour-budget, master-height, floor or team-leak errors. What it still reports is the hand pass's work: orphans on every troop frame (2.4), and bounds drift on walks, where the legs' swing moves the outline 2-3 px. **The 1 px drift rule (22.1) suits idles but not walks; review the rule with the walks.**
+
+**For the owner's review (21.6, Appendix B #30):** the team slot is under the 8 % target on five of the seven (C.7 found the same at 16 px); oxblood #70001E in Goldbanner and Marrowkin bodies; the Skullsplitter's smear; whether the Rook's signature frames that turn are acceptable.
+
+PixelLab spend for the golden sample: about 130 generations (12 masters including re-rolls, about 45 clips, 4 building edits).
+
+**Owner review (Youssef, 2026-11-05, 1920×1080 at ×2):** approved overall ("I like the colors", "the overall look is nice"; walks good for now). Two changes, made the same day: the **Skullsplitter's** attack moved the cleaver from hand to hand (redone with PixMiniMax, the cleaver kept in both hands); the **Bone Colossus's** attack needed to lean towards the enemy (redone with a PixMiniMax lunge; its speed lines and dust go to the effects layer in the hand pass). Status: `reviewed` for the Squire, Boneling, War Mammoth, Captain Rook and Squire Hall; the Skullsplitter and Bone Colossus wait for the owner to confirm the new attacks. Appendix B #30 (oxblood) is kept. Found and fixed while redoing them: the strip import removed debris after setting the floor row, so a dust puff below the feet left the body 1 px high; debris now goes first (`tests/art_tools/test_art_tools.py`). The review fixes cost 6 more (1,531 of 2,000 left in this cycle).
+
+**Owner review, round 2 (same day):** the Squire Hall's animation "feels off", the Skullsplitter's blade attack "feels off", and the Bone Colossus's ground attack must "lean forward with an angle to the opponent". Changes: (1) the hall's idle loop and spawn pulse are now made from the master by `docs/art/proposals/golden-sample-2026-11/hall_loops.py`. The PixelLab loops redrew the whole hall each frame; now only the banner hem, window light and door move (21.4). (2) Both attacks are **key-posed**: `edit_image_pro_flash` turns the master into a wind-up and an impact pose, then `animate_image` fills each gap with both end frames pinned (rest to wind-up, wind-up to impact, impact to rest), and the best frames are chosen. Pinning both ends stops the cleaver changing hands and the figure turning, and the clips come without baked effects. The keys and segments are kept in each unit's `source/attack_keys/`, and the round-1 clips in `source/attack_review1.png`. The three assets are back to `generated` until the owner confirms them. Round 2 cost 26 generations (1,505 left).
+
+**Round 3 (same day):** the War Mammoth "seems to be lagging or … electrocuted or frozen", and the hall's door "seems too much". (1) **Boil:** the generator redrew the mammoth's fur on every frame, so 19-50 % of its upper body changed while the silhouette barely moved. On a figure this size that reads as shimmer, not motion. The new `tools/art/stabilize_clip.py` puts the master's pixels back wherever the shape has not changed (at the frame's own body offset) and keeps what moved. That brings the boil to 4-16 % in the walk and idle, on the moving edges only. Use it on any large generated body. (2) The review scene now rests one-shot clips on their last frame for 1 s; looped back to back, the 2-frame procedural hit was a 1 px buzz at 12 fps. (3) The hall's spawn pulse opens the door only a 3 px crack. No generations spent. The owner confirmed both ("Both good"): the War Mammoth and the Squire Hall are `reviewed`; then the Skullsplitter and Bone Colossus key-posed attacks too ("Both good"). All seven golden-sample assets are `reviewed`; next come the hand pass and the first faction batch.

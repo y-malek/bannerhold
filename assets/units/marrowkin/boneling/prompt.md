@@ -7,7 +7,7 @@ PixelLab MCP `create_image_pro_flash` at 20×28 (the visible size / 0.96; `impor
 
 ### Description
 
-Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera. Crouching low and ready. An oversized cracked skull with glowing cyan eye sockets, thin bony limbs, exposed ribs, a short tattered bright blue rag tied around the waist, a small rusted shortsword held forward. Dirty warm bone with dark charcoal shadows. Draw the bones in warm bone and khaki, never green or teal, with no checker dithering; the team colour is a blue rag at the waist. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing right, low top-down three-quarter camera. Crouching low and ready. An oversized cracked skull with glowing cyan eye sockets, thin bony limbs, exposed ribs, a short tattered bright blue rag tied around the waist, a small rusted shortsword held forward. Dirty warm bone with dark charcoal shadows. No blue glow, blue steel or blue magic anywhere except the team colour. Draw the bones in warm bone and khaki, never green or teal, with no checker dithering; the team colour is a blue rag at the waist. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
@@ -30,7 +30,7 @@ Boneling, a Marrowkin undead of the Bone Court. Full body, side view facing righ
 
 `#008589 #00A8A5 #00CBC0 #101E39 #1E2E77 #262F0D #302355 #311E22 #3774D4 #534D6F #583A2F #587500 #68EAD8 #6B234B #70001E #716854 #746B91 #755C5D #7ECFF6 #95B000 #978AB2 #A44D6E #A7A084 #CCC7AA #D16485 #DBEB48 #FFFFFF`
 
-`style_image`: `assets/units/marrowkin/boneling/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/units/marrowkin/boneling/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

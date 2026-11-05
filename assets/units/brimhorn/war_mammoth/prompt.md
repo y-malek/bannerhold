@@ -3,18 +3,18 @@
 <!-- plan:start: written by tools/art/build_pixellab_plan.py from art_specs.json; change the specs, not this block -->
 ## Next generation (ART_BIBLE.md v1.4: 24 px per tile, guildhall-256)
 
-PixelLab MCP `create_image_pro_flash` at 96×78 (the visible size / 0.96; `import_pixellab.py` pads it to the 144×144 spec canvas). 5 generations for the still, 17 for the asset with its animations.
+PixelLab MCP `create_image_pro_flash` at 96×80 (the visible size / 0.96; `import_pixellab.py` pads it to the 144×144 spec canvas). 5 generations for the still, 17 for the asset with its animations.
 
 ### Description
 
-War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera. Standing on all four legs. A huge woolly mammoth with dark brown shaggy fur, long curved cream tusks capped with blackened iron, a small wooden war howdah on its back with hide walls, a bright blue banner cloth draped over the howdah, two small horned warriors riding in the howdah, its trunk hanging down. Iron caps on the tusk tips; a symmetric banner emblem, so it mirrors. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing right, low top-down three-quarter camera. Standing on all four legs. A huge woolly mammoth with dark brown shaggy fur, long curved cream tusks capped with blackened iron, a small wooden war howdah on its back with hide walls, a bright blue banner cloth draped over the howdah, two small horned warriors riding in the howdah, its trunk hanging down. No blue glow, blue steel or blue magic anywhere except the team colour. Iron caps on the tusk tips; a symmetric banner emblem, so it mirrors. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
 ```json
 {
  "width": 96,
- "height": 78,
+ "height": 80,
  "no_background": true,
  "max_colors": 16,
  "style_options": {
@@ -30,7 +30,7 @@ War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing
 
 `#101E39 #1E2E77 #29140F #311E22 #3774D4 #40261E #473135 #52170B #583A2F #5E4649 #6D2B16 #70001E #716854 #755C5D #7ECFF6 #896555 #8E7273 #9B443C #A15837 #A7A084 #BB957F #C42531 #CCC7AA #CD8E68 #E76C00 #EFA323 #FAC053 #FF9D4F #FFFFFF`
 
-`style_image`: `assets/units/brimhorn/war_mammoth/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/units/brimhorn/war_mammoth/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

@@ -1,0 +1,87 @@
+{
+ "asset_id": "unit.marrowkin.bone_colossus",
+ "name": "Bone Colossus",
+ "faction": "marrowkin",
+ "category": "elite",
+ "canvas": [
+  64,
+  64
+ ],
+ "visible_bounds": [
+  11,
+  9,
+  53,
+  52
+ ],
+ "world_size_wu": [
+  3.31,
+  3.25
+ ],
+ "height_h": 2.8,
+ "footprint": [
+  2.4,
+  1.0
+ ],
+ "anchor": [
+  44,
+  61
+ ],
+ "px_per_wu": 16,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "bone_burst",
+  "siege_slam"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "a92be8b2-aee3-55b1-8682-6f538996e2aa",
+  "job_id": "1bd259c3-6d42-4814-b0fd-37dc19a80d06",
+  "generations_charged": 5,
+  "style_reference": "the Squire's Pro Flash master (source/pixellab_pro_flash.png of unit.sunmarch.squire), colours ignored",
+  "style_character_id": null,
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "1bd259c3-6d42-4814-b0fd-37dc19a80d06"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 96x96 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the marrowkin subset of BLK-NX64. Visible 53x52 px; team slot 5.2 % of pixels (target 8-15 %); 281 orphan pixels and 214 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Keep. The strongest read in the frame; team passes (5.2 %, 85 px of cloth). Open: 2.55 H against the 2.8 H spec. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 96x96 canvas; the still is kept as it is (16 px per tile, 64x64), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  }
+ ],
+ "integration_status": "none"
+}

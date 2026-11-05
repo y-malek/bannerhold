@@ -3,18 +3,18 @@
 <!-- plan:start: written by tools/art/build_pixellab_plan.py from art_specs.json; change the specs, not this block -->
 ## Next generation (ART_BIBLE.md v1.4: 24 px per tile, guildhall-256)
 
-PixelLab MCP `create_image_pro_flash` at 28×42 (the visible size / 0.96; `import_pixellab.py` pads it to the 96×96 spec canvas). 5 generations for the still, 23 for the asset with its animations.
+PixelLab MCP `create_image_pro_flash` at 28×48 (the visible size / 0.96; `import_pixellab.py` pads it to the 96×96 spec canvas). 5 generations for the still, 23 for the asset with its animations.
 
 ### Description
 
-Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full body, side view facing right, low top-down three-quarter camera. A dashing mercenary captain and duelist in a confident fencing stance. Wide-brimmed captain's hat with a big magenta plume, long crimson coat with cream lining and copper buttons, a bright blue sash across the chest, a copper coin pouch on the belt, tall brown leather boots, a slender steel rapier held forward. Slim build. Make the sash and the coat lining the blue team colour; keep the magenta plume, the clearest hero read. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
+Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full body, side view facing right, low top-down three-quarter camera. A dashing mercenary captain and duelist in a confident fencing stance. Wide-brimmed captain's hat with a big magenta plume, long crimson coat with cream lining and copper buttons, a bright blue sash across the chest, a copper coin pouch on the belt, tall brown leather boots, a slender steel rapier held forward. Slim build. No blue glow, blue steel or blue magic anywhere except the team colour. Make the sash and the coat lining the blue team colour; keep the magenta plume, the clearest hero read. Chunky stylised proportions, an oversized readable weapon, a simple clean silhouette, 1 pixel dark navy outline, transparent background.
 
 ### Parameters
 
 ```json
 {
  "width": 28,
- "height": 42,
+ "height": 48,
  "no_background": true,
  "max_colors": 22,
  "style_options": {
@@ -30,7 +30,7 @@ Captain Rook, a legendary Galeblade (skirmisher) of the Goldbanner House. Full b
 
 `#101E39 #1E2E77 #252B34 #3774D4 #40261E #4E535B #583A2F #6D2B16 #70001E #7B7E85 #7ECFF6 #884025 #896555 #8A561C #9B1E80 #A15837 #A7A084 #AAADB2 #AD0027 #B8724E #BB957F #CB40A0 #CCC7AA #CD8E68 #E0AA87 #EFA323 #F0C8AB #FAC053 #FFFFFF`
 
-`style_image`: `assets/legends/captain_rook/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: the 16 px still in `assets/legends/captain_rook/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

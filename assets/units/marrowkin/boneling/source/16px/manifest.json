@@ -1,0 +1,87 @@
+{
+ "asset_id": "unit.marrowkin.boneling",
+ "name": "Boneling",
+ "faction": "marrowkin",
+ "category": "troop_t1",
+ "canvas": [
+  32,
+  32
+ ],
+ "visible_bounds": [
+  11,
+  11,
+  18,
+  18
+ ],
+ "world_size_wu": [
+  1.12,
+  1.12
+ ],
+ "height_h": 0.75,
+ "footprint": [
+  0.6,
+  0.3
+ ],
+ "anchor": [
+  16,
+  29
+ ],
+ "px_per_wu": 16,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "animations": {},
+ "vfx_refs": [
+  "rot",
+  "raise"
+ ],
+ "sheet_files": {
+  "master": "master.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash",
+  "image_id": "9ade7382-c727-51b2-ae0a-46d3d94915f2",
+  "job_id": "3b7bb880-4976-4d7a-a6b2-3d099c046914",
+  "generations_charged": 5,
+  "style_reference": "east rotation of PixelLab v3 character 4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206 (2 generations), colours ignored",
+  "style_character_id": "4734d8a9-cc1f-4bc1-b461-5ed0f8fc4206",
+  "character_id": null,
+  "skeleton_id": null,
+  "generation_ids": [
+   "3b7bb880-4976-4d7a-a6b2-3d099c046914"
+  ],
+  "prompt_file": "prompt.md"
+ },
+ "review_status": "generated",
+ "regenerate": "at 24 px per tile on the 48x48 spec canvas (ART_BIBLE.md v1.4, 2.1 and 8.8). This still was made at 16 px per tile; it stays as the identity and style reference and is generated again, never upscaled.",
+ "review_log": [
+  {
+   "date": "2026-10-31",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Golden master still, east-facing, palette-locked to the marrowkin subset of BLK-NX64. Visible 18x18 px; team slot 1.5 % of pixels (target 8-15 %); 25 orphan pixels and 33 interior outline-colour pixels left for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Recoloured from BLK-NX64 to guildhall-256 when it became the master palette (ART_BIBLE.md Appendix B #14): each colour moved to the same step of its material's new ramp in the faction palette (steel to the grey ramp, bone to khaki). source/ keeps the BLK-NX64 generation. Still not reviewed by the owner."
+  },
+  {
+   "date": "2026-10-31",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "1x review on screen captures: PC 1920x1080 (x3, exclusive fullscreen) and Deck 1280x800 (x2), both pixel-exact (ART_BIBLE.md C.7). Re-roll. Reads green-teal, not bone, on both screens; silhouette a hunched blob; team slot 1.5 % fails the team test. Re-roll on the bone ramp with the waist rag as the team slot. Not the owner's review."
+  },
+  {
+   "date": "2026-11-01",
+   "by": "Claude",
+   "stage": "generated",
+   "notes": "Spec migration to 24 px per tile (GDD v2.12, ART_BIBLE.md 8.8): marked to regenerate on the 48x48 canvas; the still is kept as it is (16 px per tile, 32x32), not upscaled (2.1). Until then the art lab shows its blockout. Status unchanged."
+  }
+ ],
+ "integration_status": "none"
+}
