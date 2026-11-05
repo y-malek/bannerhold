@@ -30,7 +30,7 @@ War Mammoth, a huge Brimhorn creature; a siege unit. Full body, side view facing
 
 `#101E39 #1E2E77 #29140F #311E22 #3774D4 #40261E #473135 #52170B #583A2F #5E4649 #6D2B16 #70001E #716854 #755C5D #7ECFF6 #896555 #8E7273 #9B443C #A15837 #A7A084 #BB957F #C42531 #CCC7AA #CD8E68 #E76C00 #EFA323 #FAC053 #FF9D4F #FFFFFF`
 
-`style_image`: the 16 px still in `assets/units/brimhorn/war_mammoth/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: `assets/units/brimhorn/war_mammoth/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 

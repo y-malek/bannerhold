@@ -30,7 +30,7 @@ Squire Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon 
 
 `#101E39 #1E2E77 #203453 #252B34 #324C6D #3774D4 #40261E #466587 #4E535B #583A2F #7699B8 #7B7E85 #7ECFF6 #884025 #896555 #8A561C #92B4CF #AAADB2 #B0CFE5 #B8724E #BB957F #DDDEE1 #E0AA87 #EFA323 #F0C8AB #FAC053 #FFFFFF`
 
-`style_image`: the 16 px still in `assets/buildings/sunmarch/squire_hall/master.png` guides identity in words only, never as an image (ART_BIBLE.md 21.7). Usage note: "same design and proportions; ignore its pixel size and its colours".
+`style_image`: `assets/buildings/sunmarch/squire_hall/master.png`. Usage note: "same design and proportions; ignore its pixel size and its colours".
 
 ### Import
 
