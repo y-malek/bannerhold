@@ -5,6 +5,7 @@
 ## Every node gets an explicit name (18.4). Needs a window (not --headless):
 ##   godot --path . --script res://tests/art_lab/golden_review.gd                 (watch; close the window to quit)
 ##   godot --path . --script res://tests/art_lab/golden_review.gd -- --capture    (saves out/art_lab/golden_review_*.png)
+##   ... -- --set sunmarch [--capture]   (Sunmarch batch 1a instead of the golden sample)
 extends SceneTree
 
 const ASSETS := {
@@ -17,6 +18,25 @@ const ASSETS := {
 	"squire_hall": "res://assets/buildings/sunmarch/squire_hall",
 }
 const ROWS := [["squire", "boneling", "skullsplitter"], ["captain_rook"], ["bone_colossus"], ["war_mammoth"], ["squire_hall"]]
+const ROW_Y := [62, 150, 262, 400, 532]
+# --set sunmarch: Sunmarch batch 1a (NEXT_STEPS_2026-11.md 5), the golden Squire beside its faction
+const SUNMARCH := {
+	"squire": "res://assets/units/sunmarch/squire",
+	"bowman": "res://assets/units/sunmarch/bowman",
+	"lightbow": "res://assets/units/sunmarch/lightbow",
+	"acolyte": "res://assets/units/sunmarch/acolyte",
+	"dawn_priest": "res://assets/units/sunmarch/dawn_priest",
+	"sun_knight": "res://assets/units/sunmarch/sun_knight",
+	"dawn_lancer": "res://assets/units/sunmarch/dawn_lancer",
+	"sun_seraph": "res://assets/units/sunmarch/sun_seraph",
+	"trebuchet": "res://assets/units/sunmarch/trebuchet",
+}
+const SUNMARCH_ROWS := [["squire", "bowman", "lightbow"], ["acolyte", "dawn_priest", "sun_knight"], ["dawn_lancer"], ["sun_seraph"], ["trebuchet"]]
+const SUNMARCH_Y := [60, 125, 215, 305, 532]
+var _assets: Dictionary = ASSETS
+var _rows: Array = ROWS
+var _row_y: Array = ROW_Y
+var _set := "golden"
 const OUT := "res://out/art_lab"
 const HOLD_S := 1.0  # seconds a one-shot clip rests on its last frame before the review plays it again
 var _frame := 0
@@ -99,6 +119,11 @@ func _unit(parent: Node, id: String, team: int, pos: Vector2, anim: String, sf: 
 
 func _initialize() -> void:
 	_capture = "--capture" in OS.get_cmdline_user_args()
+	if "sunmarch" in OS.get_cmdline_user_args():
+		_set = "sunmarch"
+		_assets = SUNMARCH
+		_rows = SUNMARCH_ROWS
+		_row_y = SUNMARCH_Y
 	# The game's scaling (project.godot, ART_BIBLE.md 18.1): the 960x540 view at a whole-number scale, nearest filter.
 	root.content_scale_size = Vector2i(960, 540)
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -114,38 +139,37 @@ func _initialize() -> void:
 	lane.name = "Lane"
 	lane.y_sort_enabled = true
 	root.add_child(lane)
-	var row_y := [62, 150, 262, 400, 532]
-	for r in ROWS.size():
+	for r in _rows.size():
 		var x := 16.0
 		var total := 0
 		var widest := 0.0
-		for id in ROWS[r]:
-			var mm: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ASSETS[id] + "/manifest.json"))
+		for id in _rows[r]:
+			var mm: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_assets[id] + "/manifest.json"))
 			total += mm["sheet_files"].size() - 1
 			widest = maxf(widest, float(mm["canvas"][0]))
 		var fit := (448.0 - widest * 0.5) / float(total)
-		for id in ROWS[r]:
-			var dir: String = ASSETS[id]
+		for id in _rows[r]:
+			var dir: String = _assets[id]
 			var man: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "/manifest.json"))
 			var sf := _frames(dir, man)
 			var names := sf.get_animation_names()
 			var cw: float = float(man["canvas"][0])
 			var step: float = minf(maxf(cw * 0.55, 26.0), fit)
 			for i in names.size():
-				_unit(lane, id, 1, Vector2(x + i * step + float(man["anchor"][0]) * 0.5, row_y[r]), names[i], sf, man)
-				_unit(lane, id, 2, Vector2(936.0 - (x + i * step) - float(man["anchor"][0]) * 0.5, row_y[r]), names[i], sf, man)
+				_unit(lane, id, 1, Vector2(x + i * step + float(man["anchor"][0]) * 0.5, _row_y[r]), names[i], sf, man)
+				_unit(lane, id, 2, Vector2(936.0 - (x + i * step) - float(man["anchor"][0]) * 0.5, _row_y[r]), names[i], sf, man)
 			x += names.size() * step + 10.0
 
 
 func _process(_delta: float) -> bool:
 	_frame += 1
 	if _capture and _frame in [50, 57, 64]:
-		root.get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/golden_review_%d.png" % [OUT, _frame]))
+		root.get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s_review_%d.png" % [OUT, _set, _frame]))
 	if _capture and _frame == 66:
 		# the screen as a player sees it, to prove the x2 scale (not only the logical frame)
 		var shot := DisplayServer.screen_get_image(DisplayServer.window_get_current_screen())
 		if shot:
-			shot.save_png(ProjectSettings.globalize_path("%s/golden_review_screen.png" % OUT))
+			shot.save_png(ProjectSettings.globalize_path("%s/%s_review_screen.png" % [OUT, _set]))
 		print("golden_review: saved captures to out/art_lab/ (window %s, scale %s)" % [DisplayServer.window_get_size(), root.get_final_transform().get_scale()])
 		quit()
 	return false

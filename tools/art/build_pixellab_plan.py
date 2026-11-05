@@ -500,7 +500,10 @@ def write_md(chars, structs, shared_items, palettes):
          "4. **Animate from the saved character or object**, never from a new generation (GDD 13.5 #4). Save every PixelLab "
          "id in the manifest.",
          "5. **Style references:** an owner concept in `source/concept_*.png` guides the design only; it never ships and is "
-         "never traced (ART_BIBLE.md 21.5); the crops come from the owner's concept sheets "
+         "never traced (ART_BIBLE.md 21.5). Pro Flash refuses a `style_image` larger than its canvas, so the concept is "
+         "**described in the prompt** (its hair, gear, pose and colours), not passed as an image; a reviewed master "
+         "may go in as `style_image` only when it fits the canvas and isn't smaller than the target (21.7). The crops come "
+         "from the owner's concept sheets "
          "(`docs/art/proposals/owner-brief-2026-11-01/concepts/README.md`, which also says what not to take from them). "
          "After the golden sample, a faction's owner-reviewed masters are the style reference for the rest of it. A "
          "building listed with another House's reviewed master takes only the camera, finish and states from it: its "

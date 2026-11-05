@@ -1,0 +1,181 @@
+{
+ "asset_id": "unit.sunmarch.dawn_priest",
+ "name": "Dawn Priest",
+ "faction": "sunmarch",
+ "category": "troop_t2",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  16,
+  8,
+  20,
+  37
+ ],
+ "height_h": 1.02,
+ "footprint": [
+  0.8,
+  0.57
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 8.1,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "job_id": "144ba3d5-ccf1-4c61-b9b5-f6483678b8f4",
+   "route": "pixellab:animate_image",
+   "raw": "source/idle_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "job_id": "ea63c083-da6a-4d67-a10e-3999ad737e2a",
+   "route": "pixellab:animate_image",
+   "raw": "source/walk_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab: edit_image_pro_flash key poses (wind-up, impact) on the master + animate_image segments with both ends pinned (rest to wind-up, wind-up to impact, impact to rest); keys and segments in source/attack_keys/",
+   "frames_from": "s1.2 s1.4 s2.2 s2.4 s3.2 s3.3",
+   "key_jobs": {
+    "windup": "a3366644-f396-42c8-8c25-fb194b6f7c39",
+    "impact": "f0ed31be-d642-4a4f-87ae-bd54320b91ba"
+   },
+   "segment_jobs": {
+    "s1": "549cc793-e11b-4fca-8f25-62a1f1a45fa2",
+    "s2": "32d84393-9565-40ae-903e-543a44891903",
+    "s3": "6aa2b700-27e9-4539-92a1-6683d5a5fea0"
+   },
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "job_id": "fb09069f-0a9f-45b2-b862-4909175d9f2d",
+   "route": "pixellab:animate_image",
+   "raw": "source/death_frames/",
+   "hand_pass": "tools/art/hand_pass.py per frame (lone pixels, inner lines); the pre-pass strip is source/<clip>_before_hand_pass.png"
+  }
+ },
+ "vfx_refs": [
+  "healing",
+  "holy"
+ ],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked; style image: the owner-reviewed squire master)",
+  "job_id": "246daa92-3868-422a-9aa8-39904860fb17",
+  "size": [
+   24,
+   40
+  ],
+  "seed": 0,
+  "max_colors": 16,
+  "generation_ids": [
+   "51aadf7d-dde0-49bb-b9d6-7339444ac859",
+   "246daa92-3868-422a-9aa8-39904860fb17"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "concept": "source/concept_owner.png",
+  "style_image": "assets/units/sunmarch/squire/master.png",
+  "style_options": {
+   "color_palette": true,
+   "outline": true,
+   "detail": true,
+   "shading": true
+  },
+  "prompt_style_sentence": "Muted, worn materials with soft three-step shading, light from the upper left; small gold accents only.",
+  "v1": {
+   "job_id": "51aadf7d-dde0-49bb-b9d6-7339444ac859",
+   "size": [
+    24,
+    40
+   ],
+   "seed": 0,
+   "kept_in": "source/master_v1.png"
+  }
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "Batch 1a master, east-facing, palette-locked to the Sunmarch subset, generated at 24x40 (seed 0). Visible 21x35 px; team slot 12.4 % of pixels; 71 orphan and 68 interior outline-colour pixels left for the hand pass. Designed from the owner's concept (source/concept_owner.png), described in words: Pro Flash takes no style image larger than its canvas. First try kept. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "generated",
+   "notes": "v2 after the owner's review of v1 ('the units seem fine but they need to be refined more and be true detailed pixel art'; 'the units in the golden sample were better looking'). v1's prompts repeated gold trim and saturated fills, so it came back flat, gold-heavy and speckled. v2 uses short golden-style prompts (muted materials, three-step shading, gold accents only) and an owner-reviewed master as Pro Flash's style image, which carries the golden finish. Visible 20x37 px; team slot 8.1 %; 55 orphan pixels for the hand pass. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 55 -> 5 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 18 inner outline-colour pixels set two steps below their material (2.2); team slot 8.3 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (hand_pass.py)",
+   "stage": "cleaned",
+   "notes": "Hand pass on the master (owner: 'Yes, hand pass next'). Lone pixels 57 -> 4 (merged into the neighbour nearest in tone, then the commonest; eyes and glints kept); 14 inner outline-colour pixels set two steps below their material (2.2); team slot 8.1 %. Outer outline, silhouette and canvas unchanged. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Batch 1a animations (owner: 'start animations'). Idle, walk and death by animate_image on the cleaned master (idles pinned at both ends where the first try drifted); attacks key-posed; every clip hand-passed. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 1a animations confirmed in the review scene (golden_review.gd --set sunmarch): 'All good'."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_v2_before_hand_pass.png",
+  "lone_before": 57,
+  "lone_after": 4,
+  "inner_lines_before": 26,
+  "inner_lines_recoloured": 14,
+  "lone_merged": 54,
+  "team_px_added": 0,
+  "team_px_before": 42,
+  "team_px_after": 42
+ }
+}
