@@ -1,0 +1,175 @@
+{
+ "asset_id": "building.sunmarch.gate_sunmarch",
+ "name": "Gate (Sunmarch)",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "gate",
+ "canvas": [
+  72,
+  168
+ ],
+ "visible_bounds": [
+  3,
+  17,
+  66,
+  148
+ ],
+ "height_h": 4.14,
+ "footprint": [
+  2,
+  4
+ ],
+ "anchor": [
+  36,
+  165
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 14,
+ "team_slot": true,
+ "team_slot_pct": 4.6,
+ "animations": {},
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
+  "job_id": "899d14b7-80db-492c-839b-27d5c3334674",
+  "size": [
+   72,
+   152
+  ],
+  "seed": 13,
+  "max_colors": 20,
+  "generation_ids": [
+   "3718cdb3-2702-4fdc-942c-9f810fc560c2",
+   "26809e9b-b918-449b-8d81-e32263b90cbf",
+   "899d14b7-80db-492c-839b-27d5c3334674",
+   "1a610892-d858-455d-8632-edb60fdd0886",
+   "7cb83f9c-c85a-4fc4-ad80-19b502d878ad",
+   "d6229df3-7c3c-48c2-9809-4816fddf7e43",
+   "c1975215-6fa7-4e86-898f-4b954963e6da",
+   "dbb44d25-6be0-4917-bae1-5046af00eefb"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": [
+   "source/master_s0 (72x164: 160 px, 9 over; the south pennant stretched into a long blue bar)",
+   "source/master_s7 (72x152: 49 px wide of 60, the arch on thin legs, the south pennant smeared)",
+   "source/master_s21 (72x152: 144 px, 7 short)",
+   "source/master_h156 (72x156: two front towers flank the arch, which breaks the three-piece layout; 133 px)"
+  ]
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 201,
+  "lone_after": 8,
+  "inner_lines_before": 232,
+  "inner_lines_recoloured": 168,
+  "lone_merged": 292,
+  "team_px_added": 0,
+  "team_px_before": 239,
+  "team_px_after": 244
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.6: spans the 4-tile path, three Y-sorted pieces; the arch faces the camera (owner, 2026-11-06: 'front-facing arch is better i guess'). The north tower stands behind the crenellated gatehouse, the south tower in front of its arch; one pennant. Visible 66x148 px (spec 60x151, -3: outside the 2 px tolerance, for the owner to decide); team slot 4.6 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the master and split into the three pieces. Visible height 148 px is 3 under the spec's 151 (outside the 2 px tolerance), for the owner to decide. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Approved on sunmarch_gate.png ('Approve the Gate'): the front-facing arch, the states and the three pieces, with its height (-3 px against the spec) accepted."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "full": "the master",
+  "d50": "d6229df3-7c3c-48c2-9809-4816fddf7e43",
+  "d25": "c1975215-6fa7-4e86-898f-4b954963e6da",
+  "destroyed": "dbb44d25-6be0-4917-bae1-5046af00eefb"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row, hand-passed",
+ "pieces": {
+  "north_tower": {
+   "files": {
+    "master": "north_tower_master.png",
+    "full": "north_tower_full.png",
+    "d50": "north_tower_d50.png",
+    "d25": "north_tower_d25.png",
+    "destroyed": null
+   },
+   "sort_row": 65,
+   "bbox_master": [
+    22,
+    17,
+    50,
+    65
+   ]
+  },
+  "portcullis": {
+   "files": {
+    "master": "portcullis_master.png",
+    "full": "portcullis_full.png",
+    "d50": "portcullis_d50.png",
+    "d25": "portcullis_d25.png",
+    "destroyed": "portcullis_destroyed.png"
+   },
+   "sort_row": 121,
+   "bbox_master": [
+    3,
+    65,
+    69,
+    121
+   ]
+  },
+  "south_tower": {
+   "files": {
+    "master": "south_tower_master.png",
+    "full": "south_tower_full.png",
+    "d50": "south_tower_d50.png",
+    "d25": "south_tower_d25.png",
+    "destroyed": "south_tower_destroyed.png"
+   },
+   "sort_row": 165,
+   "bbox_master": [
+    22,
+    103,
+    50,
+    165
+   ]
+  }
+ },
+ "pieces_route": "docs/art/proposals/golden-sample-2026-11/gate_pieces.py: regions found on the master (cuts {\"gatehouse_top\": 65, \"gatehouse_wide_bottom\": 120, \"gatehouse_low\": 120, \"north_columns\": [20, 51]}) and applied to every state; each piece is on the full 72x168 canvas, so they share the Gate's origin and anchor and add back up to the image exactly",
+ "pieces_note": "Y-sort each piece on its sort_row (the canvas row under its lowest pixel): the north tower at the top of the path, the gatehouse across its middle, the south tower at its bottom. Units on the path pass in front of the north tower and the gatehouse and behind the south tower. The destroyed north tower is empty: it fell.",
+ "height_exception": {
+  "off_px": -3,
+  "approved_by": "Youssef",
+  "date": "2026-11-06",
+  "why": "approved as installed; the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
+ }
+}
