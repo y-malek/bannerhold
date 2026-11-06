@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c414co01h0t12"
-path="res://.godot/imported/spawn_pulse.png-4a6be856c62191972d8b2ffe8a5256f4.ctex"
+uid="uid://nlnpljk18lc7"
+path="res://.godot/imported/full.png-5f538a10b6860fccb59d67ac1049bd7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings/sunmarch/squire_hall/spawn_pulse.png"
-dest_files=["res://.godot/imported/spawn_pulse.png-4a6be856c62191972d8b2ffe8a5256f4.ctex"]
+source_file="res://assets/buildings/sunmarch/dawn_cathedral/full.png"
+dest_files=["res://.godot/imported/full.png-5f538a10b6860fccb59d67ac1049bd7a.ctex"]
 
 [params]
 

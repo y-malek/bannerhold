@@ -1,0 +1,142 @@
+{
+ "asset_id": "building.sunmarch.keep_sunmarch",
+ "name": "Keep (Sunmarch)",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "keep",
+ "canvas": [
+  192,
+  192
+ ],
+ "visible_bounds": [
+  22,
+  22,
+  151,
+  167
+ ],
+ "height_h": 5.52,
+ "footprint": [
+  4,
+  4
+ ],
+ "anchor": [
+  96,
+  189
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 19,
+ "team_slot": true,
+ "team_slot_pct": 7.0,
+ "animations": {
+  "idle_loop": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "5 pennants wave, 4 banner hems ripple, the window light flickers"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "the gable's gold sun charges to white and releases while the pennants snap; the Astral shot is the effects layer's, from (96, 53)"
+  },
+  "breach_loop": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "one slow pulse a second: the outline warms dark gold, gold, bright gold and back, then rests; the shattered wards are an effect",
+   "replaced": "a 4-frame blink at 8 fps; owner: 'the breach animation is quite fast so slow it down'"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle_loop": "idle_loop.png",
+  "attack": "attack.png",
+  "breach_loop": "breach_loop.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, no style image: no reviewed asset is near its size)",
+  "job_id": "29246d53-41c6-4732-83d0-3adb571061f5",
+  "size": [
+   188,
+   188
+  ],
+  "seed": 13,
+  "max_colors": 24,
+  "generation_ids": [
+   "4337a260-0062-4fbf-adf7-94d6b5c359d1",
+   "af959406-6d47-4b60-84e3-919f3024ee04",
+   "b65f8e37-f1b5-4aac-817d-a4b4b8cb95c4",
+   "1d9e4610-a375-4c2a-ae0e-c7e8d1b78977",
+   "29246d53-41c6-4732-83d0-3adb571061f5",
+   "0917ce56-202a-4108-aa4b-58026db2bae1",
+   "ae3525ec-6392-409f-8ca4-66ca3a4bc0c8",
+   "601aad5d-00d9-4957-b850-95f0949b8fed"
+  ],
+  "prompt_file": "prompt.md",
+  "concept": "source/concept_owner.png",
+  "rejected": [
+   "source/master_s0, s7, s21 (180x176: 154-159 px, under the 168 px spec; s0 and s21 grey stone)",
+   "source/master_b7 (188x188: 148 px)"
+  ]
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 1579,
+  "lone_after": 19,
+  "inner_lines_before": 1645,
+  "inner_lines_recoloured": 1331,
+  "lone_merged": 2114,
+  "team_px_added": 0,
+  "team_px_before": 1223,
+  "team_px_after": 1223
+ },
+ "review_status": "animated",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b first master (owner: 'Start the Keep'). From the owner's concept (cream stone castle, four towers with navy cones, a gold sun gable, blue banners), turned to face the camera (Bible 3, hybrid45), in the approved Squire Hall's materials. Visible 151x167 px (spec 166 + 2); team slot 7.0 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "States and loops (owner: 'Build its states'). The destroyed state keeps one banner, so the team read is thin there, as on the Squire Hall. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "decision",
+   "notes": "Asked whether the Keep's attack should move to the effects layer like the other buildings' actions (ART_BIBLE.md 14.8): 'Keep it as is'. The drawn attack and Breach loop stay (14.7)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "full": "the master",
+  "d50": "0917ce56-202a-4108-aa4b-58026db2bae1",
+  "d25": "ae3525ec-6392-409f-8ca4-66ca3a4bc0c8",
+  "destroyed": "601aad5d-00d9-4957-b850-95f0949b8fed"
+ },
+ "state_route": "edit_image_pro_flash on the master (192x192), physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row, hand-passed"
+}

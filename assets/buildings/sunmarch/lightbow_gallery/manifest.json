@@ -1,0 +1,164 @@
+{
+ "asset_id": "building.sunmarch.lightbow_gallery",
+ "name": "Lightbow Gallery",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "barracks_t2",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  1,
+  1,
+  71,
+  68
+ ],
+ "height_h": 2.12,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 2.3,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 banner hem ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "edit_image_pro_flash (text) on the Archer Lodge candidate s13, palette correction on",
+  "job_id": "e4505900-c442-4750-8363-1cc98200be06",
+  "size": [
+   72,
+   72
+  ],
+  "seed": 0,
+  "max_colors": 20,
+  "generation_ids": [
+   "e4505900-c442-4750-8363-1cc98200be06",
+   "cc56c95c-0d86-4a7b-bd4e-b4885275f5de",
+   "c97c0215-87d6-4724-8fbd-658dcd2369dd",
+   "76f67a01-2728-4d45-afb2-82fb144e5ecd",
+   "3ebfdd20-13d9-4f5f-86ce-2c98c38a4d81"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": []
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 208,
+  "lone_after": 12,
+  "inner_lines_before": 0,
+  "inner_lines_recoloured": 0,
+  "lone_merged": 228,
+  "team_px_added": 0,
+  "team_px_before": 98,
+  "team_px_after": 98
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Tier 2 of the Archer Lodge; Bible 14.2: T2 adds a gallery. The gallery is the added height. Visible 71x68 px (spec 69x63, +5: outside the 2 px tolerance, for the owner to decide); team slot 2.3 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next. Its height (+5 px against the spec) was accepted with it."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "lightbow",
+ "height_exception": {
+  "off_px": 5,
+  "approved_by": "Youssef",
+  "date": "2026-11-06",
+  "why": "approved as installed; the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
+ },
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "cc56c95c-0d86-4a7b-bd4e-b4885275f5de",
+  "full": "the master",
+  "d50": "c97c0215-87d6-4724-8fbd-658dcd2369dd",
+  "d25": "76f67a01-2728-4d45-afb2-82fb144e5ecd",
+  "destroyed": "3ebfdd20-13d9-4f5f-86ce-2c98c38a4d81"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 0,
+  "banners": 1,
+  "windows": 5
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

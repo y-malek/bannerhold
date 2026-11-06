@@ -1,0 +1,158 @@
+{
+ "asset_id": "building.sunmarch.sunforge",
+ "name": "Sunforge",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "workshop",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  1,
+  6,
+  69,
+  63
+ ],
+ "height_h": 2.02,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 16,
+ "team_slot": true,
+ "team_slot_pct": 3.3,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 pennant wave, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
+  "job_id": "ab5c123d-07ba-4cb9-88bd-01077b723117",
+  "size": [
+   72,
+   68
+  ],
+  "seed": 0,
+  "max_colors": 20,
+  "generation_ids": [
+   "ab5c123d-07ba-4cb9-88bd-01077b723117",
+   "5f97f562-8461-466e-a97e-8b7c40266ce1",
+   "00d9528b-1db5-4a8a-b850-7382616c1d75",
+   "d46bf23f-4b62-4965-989a-cb75cf6c5a32",
+   "fbbc4a2b-b4e9-4242-939e-1bdd4b1d7a0a"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": []
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 193,
+  "lone_after": 10,
+  "inner_lines_before": 432,
+  "inner_lines_recoloured": 188,
+  "lone_merged": 349,
+  "team_px_added": 0,
+  "team_px_before": 112,
+  "team_px_after": 112
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.2 hook: a yard with the engine's arm showing over the wall. Visible 69x63 px (spec 69x63, +0); team slot 3.3 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "trebuchet",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "5f97f562-8461-466e-a97e-8b7c40266ce1",
+  "full": "the master",
+  "d50": "00d9528b-1db5-4a8a-b850-7382616c1d75",
+  "d25": "d46bf23f-4b62-4965-989a-cb75cf6c5a32",
+  "destroyed": "fbbc4a2b-b4e9-4242-939e-1bdd4b1d7a0a"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 1,
+  "banners": 0,
+  "windows": 4
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

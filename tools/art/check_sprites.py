@@ -157,10 +157,16 @@ def check_strip(path, spec, allowed, budget, fix=False):
         prev = bb
         if spec.get("body") and anim in ("master", "idle", "full"):
             bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-            if abs(bh - 2 - spec["body"][1]) > 2:
+            off = bh - 2 - spec["body"][1]
+            if abs(off) > 2:
                 msg = f"{anim} frame {k}: visible height {bh} px with outline, spec body {spec['body'][1]} px + 2"
-                # The master sets the unit's scale for every animation, so a wrong height there is an error (8.2).
-                (errs if anim == "master" else notes).append(msg + (" (max 2 px off)" if anim == "master" else ""))
+                # The master sets the unit's scale for every animation, so a wrong height there is an error (8.2), unless
+                # the owner approved that exact offset (manifest "height_exception"): then it is a note, and any other
+                # height is still an error.
+                if anim == "master" and spec.get("height_exception") == off:
+                    notes.append(msg + f" ({off:+d} px, approved exception)")
+                else:
+                    (errs if anim == "master" else notes).append(msg + (" (max 2 px off)" if anim == "master" else ""))
         if master_team is not None:
             team = sum(1 for p in fr.getdata() if p[3] in TEAM_ALPHA)
             # A generator that draws a new team-ramp colour (a pale blue blade, ice, cold steel) gets it coded as team
@@ -216,6 +222,9 @@ def main():
                     total += 1
                 continue
             spec = dict(spec or {}, canvas=m["canvas"], anchor=m["anchor"], faction=m.get("faction"), cat=m.get("category"), id=eid)
+            exc = m.get("height_exception") or {}
+            if exc.get("approved_by") and "off_px" in exc:
+                spec["height_exception"] = exc["off_px"]
         if not spec:
             print(f"{p}: no manifest and no spec for id '{eid}' (use --id)")
             total += 1

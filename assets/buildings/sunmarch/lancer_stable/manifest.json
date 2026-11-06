@@ -1,0 +1,158 @@
+{
+ "asset_id": "building.sunmarch.lancer_stable",
+ "name": "Lancer Stable",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "elite_hall",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  2,
+  6,
+  91,
+  87
+ ],
+ "height_h": 2.76,
+ "footprint": [
+  3,
+  3
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 15,
+ "team_slot": true,
+ "team_slot_pct": 4.1,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 pennant wave, 2 banner hems ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, no style image)",
+  "job_id": "df1b53a3-9c1a-45a0-8ac5-d9d69fbfad70",
+  "size": [
+   96,
+   92
+  ],
+  "seed": 0,
+  "max_colors": 20,
+  "generation_ids": [
+   "df1b53a3-9c1a-45a0-8ac5-d9d69fbfad70",
+   "b8339c83-caf9-4b51-b808-4c8add18f301",
+   "df10ceeb-f05e-48c7-8288-ae3aefdf1b6c",
+   "43aee359-4094-450e-90cb-51eb30955f66",
+   "6b5770a5-1e06-4e58-a9ae-c31a3fcac034"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": []
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 319,
+  "lone_after": 6,
+  "inner_lines_before": 1282,
+  "inner_lines_recoloured": 756,
+  "lone_merged": 439,
+  "team_px_added": 0,
+  "team_px_before": 209,
+  "team_px_after": 257
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.2 hook: a walled compound with its Elite's sign (the gold horse-head and lance emblem on the pillar). Visible 91x87 px (spec 90x85, +2); team slot 4.1 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "dawn_lancer",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "b8339c83-caf9-4b51-b808-4c8add18f301",
+  "full": "the master",
+  "d50": "df10ceeb-f05e-48c7-8288-ae3aefdf1b6c",
+  "d25": "43aee359-4094-450e-90cb-51eb30955f66",
+  "destroyed": "6b5770a5-1e06-4e58-a9ae-c31a3fcac034"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 1,
+  "banners": 2,
+  "windows": 10
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

@@ -3,7 +3,7 @@
 <!-- plan:start: written by tools/art/build_pixellab_plan.py from art_specs.json; change the specs, not this block -->
 ## Next generation (ART_BIBLE.md v1.4: 24 px per tile, guildhall-256)
 
-PixelLab MCP `create_image_pro_flash` at 72×64 (the visible size / 0.96; `import_pixellab.py` pads it to the 72×72 spec canvas). 5 generations for the still, 27 for the asset with its states and loops.
+PixelLab MCP `create_image_pro_flash` at 72×64 (the visible size / 0.96; `import_pixellab.py` pads it to the 72×72 spec canvas). 5 generations for the still, 26 for the asset with its states and loops.
 
 ### Description
 
@@ -45,7 +45,6 @@ python tools/art/import_pixellab.py <raw.png> --id squire_hall --out assets/buil
 3. d25 state: the same building badly damaged: holes, fire, falling debris (edit_image_pro_flash on the master, 5)
 4. destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry (edit_image_pro_flash on the master, 5)
 5. idle_loop 4 frames at 6 fps: flags wave and lights flicker (animate_object (v3) on the master, 1)
-6. spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out (animate_object (v3) on the master, 1)
 <!-- plan:end -->
 
 ## History: the 2026-10-31 generation (16 px per tile, BLK-NX64; superseded by the section above)

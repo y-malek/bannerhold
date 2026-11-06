@@ -44,25 +44,12 @@
     "route": "pixellab:animate_image",
     "kept_in": "source/idle_loop_pixellab.png"
    }
-  },
-  "spawn_pulse": {
-   "frames": 4,
-   "fps": 12,
-   "loop": false,
-   "route": "procedural:hall_loops.py",
-   "note": "Owner review round 2 (2026-11-05: 'i don't like the building animation, it feels off'). The PixelLab loop redrew the hall each frame, so it popped. Now made from the master by docs/art/proposals/golden-sample-2026-11/hall_loops.py: only the parts move (ART_BIBLE.md 21.4). Spawn: the door opens to a dark interior and shuts; the banner snaps out. Softened the same day (owner: the door opening and closing 'seems too much'): the door now opens only a 3 px crack, in the lighter navy, for two frames. First procedural version: source/spawn_pulse_procedural_v1.png.",
-   "replaced": {
-    "job_id": "70e257e2-624f-4677-926d-a68e3a18844e",
-    "route": "pixellab:animate_image",
-    "kept_in": "source/spawn_pulse_pixellab.png"
-   }
   }
  },
  "vfx_refs": [],
  "sheet_files": {
   "master": "master.png",
   "idle_loop": "idle_loop.png",
-  "spawn_pulse": "spawn_pulse.png",
   "construct": "construct.png",
   "full": "full.png",
   "d50": "d50.png",
@@ -137,6 +124,12 @@
    "by": "Youssef",
    "stage": "reviewed",
    "notes": "Round 3 confirmed in the review scene ('Both good'): the procedural idle loop and the softened spawn pulse."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "reviewed",
+   "notes": "Spawn pulse retired with the other buildings' action clips (owner, 2026-11-06: effects only, Bible 14.8); the approved idle loop and states are unchanged."
   }
  ],
  "integration_status": "none",
@@ -146,5 +139,23 @@
   "d50",
   "d25",
   "destroyed"
- ]
+ ],
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural:hall_loops.py",
+    "note": "Owner review round 2 (2026-11-05: 'i don't like the building animation, it feels off'). The PixelLab loop redrew the hall each frame, so it popped. Now made from the master by docs/art/proposals/golden-sample-2026-11/hall_loops.py: only the parts move (ART_BIBLE.md 21.4). Spawn: the door opens to a dark interior and shuts; the banner snaps out. Softened the same day (owner: the door opening and closing 'seems too much'): the door now opens only a 3 px crack, in the lighter navy, for two frames. First procedural version: source/spawn_pulse_procedural_v1.png.",
+    "replaced": {
+     "job_id": "70e257e2-624f-4677-926d-a68e3a18844e",
+     "route": "pixellab:animate_image",
+     "kept_in": "source/spawn_pulse_pixellab.png"
+    }
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
 }

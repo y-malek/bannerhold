@@ -1,0 +1,167 @@
+{
+ "asset_id": "building.sunmarch.archer_lodge",
+ "name": "Archer Lodge",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "barracks",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  1,
+  11,
+  71,
+  58
+ ],
+ "height_h": 1.93,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 15,
+ "team_slot": true,
+ "team_slot_pct": 2.5,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 banner hem ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
+  "job_id": "235a4bf9-1ceb-4794-a667-1eeae49a75e2",
+  "size": [
+   72,
+   68
+  ],
+  "seed": 13,
+  "max_colors": 20,
+  "generation_ids": [
+   "d6731cfd-59c2-4c83-9c70-18c373ff398f",
+   "0a8f0aba-fe37-40e2-ae62-44e22e05572b",
+   "235a4bf9-1ceb-4794-a667-1eeae49a75e2",
+   "4232abd9-2337-4efb-ab51-8272dafaeada",
+   "9f2c672a-f6f7-4ca0-b27c-5c163c0c01e7",
+   "4c256e9a-a942-49b7-a311-830c195783e8",
+   "a7d81f2a-db5b-4f86-91c3-60efde58eed7",
+   "7fd04227-c4f4-4c31-9ea6-826245873a1c"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": [
+   "source/master_s0 (72x64: 53 px, under the 60 px spec)",
+   "source/master_s7 (72x72: 65 px, and the bell spire repeats the Squire Hall)"
+  ]
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 206,
+  "lone_after": 6,
+  "inner_lines_before": 10,
+  "inner_lines_recoloured": 8,
+  "lone_merged": 249,
+  "team_px_added": 0,
+  "team_px_before": 97,
+  "team_px_after": 97
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.2 hook: a long hall with target butts. The ridge gallery came with this seed; the Lightbow Gallery grows it into the T2 two-level gallery. Visible 71x58 px (spec 66x60, -2); team slot 2.5 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner. The construct state was redone once (the first try drew navy walls)."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "bowman",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "4232abd9-2337-4efb-ab51-8272dafaeada",
+  "full": "the master",
+  "d50": "9f2c672a-f6f7-4ca0-b27c-5c163c0c01e7",
+  "d25": "4c256e9a-a942-49b7-a311-830c195783e8",
+  "destroyed": "a7d81f2a-db5b-4f86-91c3-60efde58eed7"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "state_rejected": {
+  "construct": "source/construct_v1.png (job 7fd04227-c4f4-4c31-9ea6-826245873a1c): the lower walls came out dark navy instead of the cream stone; redone with the stone named"
+ },
+ "loop_parts": {
+  "pennants": 0,
+  "banners": 1,
+  "windows": 3
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

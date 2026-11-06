@@ -246,6 +246,18 @@ class Checks(unittest.TestCase):
         errs, _ = self.check("master", coded(figure(h=32)))     # on spec
         self.assertFalse(any("visible height" in e for e in errs), errs)
 
+    def test_approved_height_exception_is_a_note_for_that_offset_only(self):
+        im = coded(figure(h=22))
+        bb = im.getchannel("A").point(lambda a: 255 if a else 0).getbbox()
+        off = bb[3] - bb[1] - 2 - self.spec["body"][1]
+        self.spec = dict(self.spec, height_exception=off)
+        errs, notes = self.check("master", im)
+        self.assertFalse(any("visible height" in e for e in errs), errs)
+        self.assertTrue(any("approved exception" in n for n in notes), notes)
+        self.spec = dict(self.spec, height_exception=off + 3)     # a different height is still an error
+        errs, _ = self.check("master", im)
+        self.assertTrue(any("visible height" in e for e in errs), errs)
+
     def test_idle_height_stays_a_note(self):
         errs, notes = self.check("idle", coded(figure(h=22)))
         self.assertFalse(any("visible height" in e for e in errs))
