@@ -239,7 +239,7 @@ func test_building_lost() -> void:
 func test_units_raze() -> void:
 	var m := Match.new({"seed": 4, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
 	var b = m.sides[1]
-	m.command(1, "barracks", [0, 12])   # local (5.0, +4.0): off the path
+	m.command(1, "barracks", [0, 2])    # local (6.0, +2.5): off the path, near the Gate (the v0.5.1 base grid)
 	_until(m, func(x): return x.sides[1].barracks.size() == 1, 20000)
 	var bld = b.barracks[0]["ent"]
 	m.kill(b.gate)
@@ -250,8 +250,10 @@ func test_units_raze() -> void:
 	check(bld.hp < bld.maxhp, "raze: a troop attacks a building with no unit in reach")
 	check(knight.y > 0, "raze: a melee troop leaves the path to reach it", str(knight.y))
 	# siege targets structures first, even with an enemy unit in reach
-	var m2 := Match.new({"seed": 5, "factions": ["sunmarch", "marrowkin"], "ai": [false, false]})
-	m2.command(1, "barracks", [0, 10])
+	# targeting only: at the default unit damage (x3, 15.4 #18) the boneling can kill the trebuchet before its first shot
+	var m2 := Match.new({"seed": 5, "factions": ["sunmarch", "marrowkin"], "ai": [false, false],
+			"balance_patches": [{"path": "match.unit_damage_mult", "set": 1.0}]})
+	m2.command(1, "barracks", [0, 7])   # local (6.0, +6.0), near the Gate
 	_until(m2, func(x): return x.sides[1].barracks.size() == 1, 20000)
 	var bld2 = m2.sides[1].barracks[0]["ent"]
 	m2.kill(m2.sides[1].gate)

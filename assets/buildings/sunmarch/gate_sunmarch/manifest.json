@@ -79,7 +79,7 @@
   "team_px_before": 239,
   "team_px_after": 244
  },
- "review_status": "reviewed",
+ "review_status": "review_requested_changes",
  "review_log": [
   {
    "date": "2026-11-05",
@@ -98,6 +98,12 @@
    "by": "Youssef",
    "stage": "reviewed",
    "notes": "Approved on sunmarch_gate.png ('Approve the Gate'): the front-facing arch, the states and the three pieces, with its height (-3 px against the spec) accepted."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "review_requested_changes",
+   "notes": "Seen in the match viewer: 'I hate the gate looks. it feels weird and unnatural. it should be rendered facing the lane not front facing to me.' To redo side-on: the gateway's passage faces along the lane, as units walk through it."
   }
  ],
  "integration_status": "not_integrated",

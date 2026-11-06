@@ -1028,6 +1028,9 @@ func deal(att: Unit, tgt: Unit, amount := -1, atk := -1, true_dmg := false, sour
 	if tgt.shield:
 		dmg = dmg * (1000 - sides[tgt.side].p_reduction) / 1000
 	if tkind <= HERO:
+		# Units die k times faster against everything; heals and shields scale with it (heal_amount), so every matchup
+		# and healer keeps its strength relative to the others (match.unit_damage_mult; GDD 15.4 #18).
+		dmg = dmg * d.unit_dmg_mult / 1000
 		var own: SideState = sides[tgt.side]
 		if t < d.home_until and own.local(tgt.x) < d.gate_x + d.home_reach:
 			dmg = dmg * (1000 - d.home_reduction) / 1000
@@ -1219,6 +1222,7 @@ func _diag_credit(uid: int, bucket: String) -> void:
 
 
 func heal_amount(tgt: Unit, amount: int) -> int:
+	amount = amount * d.unit_dmg_mult / 1000        # heals keep pace with the damage units take (deal)
 	if t < tgt.rot_until:
 		return amount * (1000 - d.rot_heal_cut) / 1000
 	return amount

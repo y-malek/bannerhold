@@ -804,6 +804,39 @@ def feasible(c, lim):
     return True
 
 
+# The base grid (ART_BIBLE.md 10.2; owner, 2026-11-06: "the buildings should not overlap"): every socket sits in a cell
+# the size of its art, and no two cells overlap, nor the Keep's art. Cells are tiles: width, height above the socket's
+# front edge. The view draws the path 4 tiles deep, and y counts from the path's edge (view/lane_layout.gd).
+ART_CELL = {2: (3.0, 3.0), 3: (4.0, 4.0)}      # by socket size; the Shrine's art is taller
+SHRINE_CELL = (4.0, 5.0)
+KEEP_ART = (8.0, 8.0)                          # the Keep's 192 px canvas, standing on the path's lower edge
+PATH_HALF = 2.0
+
+
+def _cell(x, y, half, size):
+    """The art cell of a footprint centred at (x, y): (x0, y0, x1, y1) in tiles from the path's centre line."""
+    cw, ch = size
+    centre = y + (PATH_HALF if y > 0 else -PATH_HALF)
+    front = centre + half                       # the socket's front edge: the art's anchor
+    return (x - cw / 2, front - ch, x + cw / 2, front)
+
+
+def check_art_cells(m, bl, boxes, w):
+    cells = []
+    for name, (x, y), h in boxes:
+        if abs(y) < 1.0 - TOL:
+            R.warn(f"{w}.{name}", "socket within 1 tile of the path: its art cell is not checked")
+            continue
+        size = SHRINE_CELL if name == "shrine" else ART_CELL[round(2 * h)]
+        cells.append((name, _cell(x, y, h, size)))
+    kx = m["keep_x"]
+    cells.append(("the Keep's art", (kx - KEEP_ART[0] / 2, PATH_HALF - KEEP_ART[1], kx + KEEP_ART[0] / 2, PATH_HALF)))
+    for i, (na, a) in enumerate(cells):
+        for nb, b in cells[i + 1:]:
+            if a[0] < b[2] - TOL and b[0] < a[2] - TOL and a[1] < b[3] - TOL and b[1] < a[3] - TOL:
+                R.error(w, f"the art of {na} and {nb} would overlap (cells {a} and {b})")
+
+
 def check_layout(D):
     """Building positions (GDD 3.1, ART_BIBLE 10.2): inside the premises, off the path, no overlaps."""
     B = D["balance"]
@@ -823,6 +856,7 @@ def check_layout(D):
         for nb, (xb, yb), hb in boxes[i + 1:]:
             if abs(xa - xb) < ha + hb - TOL and abs(ya - yb) < ha + hb - TOL:
                 R.error(w, f"{na} and {nb} overlap")
+    check_art_cells(m, bl, boxes, w)
     if len(bl["sockets"]) < e["build_tiles"]:
         R.error(f"{w}.sockets", f"{len(bl['sockets'])} sockets for {e['build_tiles']} build tiles")
     if not e["mint"].get("uses_build_tile", True) and len(bl["mint_sockets"]) < e["mint"]["max"]:

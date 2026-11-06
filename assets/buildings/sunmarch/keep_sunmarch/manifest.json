@@ -104,7 +104,7 @@
   "team_px_before": 1223,
   "team_px_after": 1223
  },
- "review_status": "animated",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-11-05",
@@ -123,6 +123,12 @@
    "by": "Youssef",
    "stage": "decision",
    "notes": "Asked whether the Keep's attack should move to the effects layer like the other buildings' actions (ART_BIBLE.md 14.8): 'Keep it as is'. The drawn attack and Breach loop stay (14.7)."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "The slowed breach confirmed ('Sunmarch's slow breach is fine'); master, states and loops reviewed."
   }
  ],
  "integration_status": "not_integrated",

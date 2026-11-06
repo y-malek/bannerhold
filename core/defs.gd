@@ -26,6 +26,7 @@ var armor_index := {}
 var atk_index := {}
 var matrix: Array = []         # [atk][armor] per-mille
 var ward_k := 0
+var unit_dmg_mult := 1000     # damage to units and every heal, per-mille (match.unit_damage_mult; GDD 15.4 #18)
 
 # match
 var overtime_ms := 0           # overtime starts (structures take overtime_mult, + overtime_step per full minute)
@@ -186,6 +187,7 @@ func _compile() -> void:
 	ward_k = fx(raw["ward_constant"])
 
 	var m: Dictionary = raw["match"]
+	unit_dmg_mult = fx(m.get("unit_damage_mult", 1.0))
 	var ot: Dictionary = m["overtime"]
 	overtime_ms = fx(ot["start_s"])
 	overtime_mult = fx(ot["structure_mult"])
