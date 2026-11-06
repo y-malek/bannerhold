@@ -314,3 +314,36 @@ from every building kind but the Keep's).
   checks and the Godot suite (52) pass.
 - **Next:** the building action effects belong with the effects work (Bible 13.6, 23). Then the Gate, once its design
   is settled.
+
+## 11. Batch 1b: the Sunmarch Gate (2026-11-06)
+
+- **Design (owner: "front-facing arch is better i guess"):** stacked top to bottom, as the path crosses it left to
+  right. A north tower stands behind a wide crenellated gatehouse whose arch faces the camera, with the portcullis
+  raised. A south tower stands in front of the arch. One pennant, on the north tower.
+- **Master:** `source/master_s13.png` (72×152, seed 13, Squire Hall style image), hand-passed. Earlier and later tries
+  are in `source/`:
+  - s0: 9 px over, and the south pennant stretched into a bar;
+  - s7: narrow, the arch on thin legs, the pennant smeared;
+  - s21: 7 px short;
+  - h156: two front towers, which breaks the three pieces.
+  **Height:** 148 px is 3 under the spec's 151, 1 px outside the tolerance, for the owner to decide.
+- **States:** d50, d25 and destroyed as edits of the master (physical damage only). At destroyed, two gatehouse stumps
+  and rubble remain, with the passage open; the north tower has fallen.
+- **Pieces (Bible 14.6)** by `docs/art/proposals/golden-sample-2026-11/gate_pieces.py`, as `<piece>_<state>.png` on the
+  full 72×168 canvas, so all three share the Gate's origin:
+  - **north_tower:** the rows above the gatehouse, within the tower's own columns;
+  - **south_tower:** the tower grown from the bottom row (open passage separates it from the gatehouse inside the arch),
+    plus everything below the gatehouse;
+  - **portcullis:** the gatehouse.
+
+  Each sorts on the row under its lowest pixel: 65, 121 and 165. The cut is made on the master and used for every
+  state, and the pieces add back up to each image exactly. The fallen north tower has no destroyed file (`null`).
+- **How units read:** a unit just behind the gatehouse shows through the open arch. Units crossing in front of the
+  gatehouse pass beside the south tower, and behind it where they cross its columns (`docs/art/batch1b/sunmarch_gate.png`,
+  the Y-sort demo). That is the front-facing arch's shorthand; the game decides where on the path units walk.
+- **No animation** (14.6). Its banners could share the buildings' idle loop if wanted.
+- **Cost:** 36 generations (three tries 18, states 18; 673 to 637 left).
+
+**Owner review (2026-11-06): "Approve the Gate".** The Gate is `reviewed`, its height (−3 px) accepted as a
+`height_exception`. With it, every Sunmarch building is reviewed except the Keep, which waits only for a look at its
+slowed breach (`docs/art/batch1b/keep_loops.gif`).
