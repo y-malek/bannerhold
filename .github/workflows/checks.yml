@@ -84,6 +84,16 @@ jobs:
             exit 1
           fi
 
+      # The match viewer draws the art, so a fresh checkout needs Godot's texture import first.
+      - name: Match viewer smoke test
+        run: |
+          godot --headless --path . --import > import.log 2>&1 || { tail -40 import.log; exit 1; }
+          godot --headless --path . --script res://tests/view_smoke.gd 2>&1 | tee view_smoke.log
+          if grep -E "$SCRIPT_ERRORS" view_smoke.log; then
+            echo "::error::The match viewer stopped on a script error (see the lines above)."
+            exit 1
+          fi
+
   # The Python tools on Windows: cp1252 file encoding, no python3 in Git Bash,
   # and Godot started from Python. Bash here is Git Bash.
   windows:

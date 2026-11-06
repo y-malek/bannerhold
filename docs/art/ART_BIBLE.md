@@ -606,17 +606,23 @@ Rules: the smallest canvas that holds the artwork and every frame of its animati
 | Banner ring | 26-34 | 624-816 |
 | Enemy mirror | 60 − x | |
 | Path depth (view only) | 4 tiles | 96 px |
-| Keep premises (the builder's area, GDD 3.1) | −6 to 10 | −144 to 240 |
+| Keep premises (the builder's area, GDD 3.1; wider since v2.13) | −22 to 10 | −528 to 240 |
 
 ### 10.2 Base layout (sheet 09; Castle Fight dressing, v1.4)
 
-- The view adds 6 tiles of base behind the Keep (tiles −6 to 0, view only; the minimap shows them).
-- 14 build sockets of 2×2 tiles in two 3-column grids above and below the path (rows at 2.0, 4.25, 6.5 and 14.0, 16.25, 18.5 tiles from the top of the view).
-- 2 Mint sockets (2×2) in the last cells of those grids; Shrine (3×3) and Elite Hall (3×3) behind the Keep.
+- The view shows the whole Keep premises behind the Keep (tiles −22 to 0, plus a tile; the minimap shows them).
+- **The base grid** (owner, 2026-11-06; GDD v2.13, `balance.json` v0.5.1): every socket sits in a cell the size of its art, so no building overlaps another:
+  - a 2×2 socket in a 3×3-tile cell (its 72 px canvas), the Shrine in 4×5 (96×120), the Elite Hall in 4×4 (96×96);
+  - the anchor is the cell's bottom edge, the socket's front edge (14.3), and the art rises over the rest of the cell;
+  - half-tile streets between cells, and half a tile between the path and the first row;
+  - below the path, 5 columns × 2 rows from tile −9.5 to 7.5, clear of the lower tower; above it, 4 columns × 2 rows behind the Keep (tiles −16.5 to −3), because the Keep's 8-tile art covers the space above it;
+  - the 16 build cells (14 + 2 spares, safest first), the 2 Mint cells farthest back, the Shrine behind the upper grid and the Elite Hall behind the lower one.
+  `tools/validate_data.py` fails any layout whose art cells overlap each other or the Keep's art.
+- Simulation y is the distance from the path's edge to the socket's centre; the view draws the path 4 tiles deep and blends a unit's y in over the first tile (`view/lane_layout.gd`).
 - Towers on the path edges at their sim x: 8.0 (upper edge), 8.6 (lower edge), 9.2 (upper, one row back).
 - The reference pack's 640×360 wireframe draws the base about 25 tiles long; the sim's base is 10 tiles; this layout is the correction.
 - **Castle Fight dressing** (Appendix B #23, approved): each build grid, and the Shrine and Elite Hall sockets, sit inside a low fence, hedge or kerb in the faction's material, with the faction ground inside. Cobbles on the path from tile −6 to Home Ground (12), packed earth in the field. The Banner ring is the centre landmark, with a fountain or grove above it and a garden or statues below, off the path. Whole lane: `docs/art/proposals/owner-brief-2026-11-01/lane_map.png`.
-- **Keep premises:** tiles −6 to 10 with both plots. The builder never leaves them (GDD 3.1, 3.7).
+- **Keep premises:** tiles −22 to 10 with both plots. The builder never leaves them (GDD 3.1, 3.7).
 - **Simulation positions (GDD v2.12):** every unit can now attack every building, so the sockets get simulation positions; this grid is the proposal for them (GDD 3.1, 17 #9).
 
 ### 10.3 Conversions
@@ -991,7 +997,7 @@ Godot 4.7.2, GL Compatibility renderer; viewport 960×540 (640×360 before v1.4,
 ### 18.2 What the view must add
 
 - Wider and taller screens: widen the view at startup to fill the screen at the integer scale (GDD 12.2: 2560×1440 → 1280×720 at ×2). Not built yet.
-- The view layer itself: `view/` does not exist. Rendering reads the sim state and never writes to it (core/README.md).
+- The view layer itself: `view/` holds the match viewer since 2026-11-06 (`view/README.md`); rendering reads the sim state and never writes to it (core/README.md). Still to add: the HUD, player controls, effects and atlases.
 
 ### 18.3 The team shader (proposed, prototype in Phase 3)
 
@@ -1291,6 +1297,7 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 29 | 48 px is the minimum canvas, not a cap; a larger one at the same density when an animation needs room (2.1) | Yes | **Approved 2026-11-05 (Youssef), applied in v1.5.** Closes #11: the Skullsplitter's attack may take a larger canvas |
 | 30 | Oxblood #70001E is both a Goldbanner and Marrowkin body colour (5.1) and team B's dark (4.4); in the Gate 3 crowd about 39 ally pixels read as team B | Keep it if the team test (2.7) passes at 1× on the golden sample; otherwise move those body shadows one step off the team ramp | **Kept (owner, 2026-11-05, golden-sample review: "I like the colors")** |
 | 31 | Buildings draw only an idle loop; their actions (spawn, tower shot, sanctum trigger, Mint income, Shrine raise) are shown by the effects layer, not by drawn clips (14.8) | Yes: the drawn clips changed the building's look, and a stone gate has no door to open | **Approved 2026-11-06 (Youssef: the actions are "clunky"; chose effects only), applied:** 7.6, 14.8; `art_specs.json` 1.3.1 (the action clips leave the barracks, workshop, sanctum, mint, tower, shrine and elite_hall kinds). The Keep is unchanged |
+| 32 | The base grid: each socket in a cell the size of its art, streets between cells, a wider Keep premises (10.2) | Yes: the old sockets were 2.25 tiles apart for 3-tile art, so halls overlapped and hid behind the Keep | **Approved 2026-11-06 (Youssef: "the buildings should not overlap each other. Apply grid system"), applied:** 10.1, 10.2; GDD v2.13; `balance.json` v0.5.1; the validator's art-cell check |
 
 ## Appendix C. Phase 3 status (golden sample)
 

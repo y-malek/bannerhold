@@ -563,7 +563,7 @@ func second_tick() -> void:
 				_apply_auras(s, e, live.hs.auras)
 			# Retreat regen
 			if live.retreating and m.t - live.last_hurt >= RETREAT_CALM_MS:
-				e.hp = mini(e.maxhp, e.hp + e.maxhp * RETREAT_REGEN / 1000)
+				e.hp = mini(e.maxhp, e.hp + e.maxhp * RETREAT_REGEN / 1000 * m.d.unit_dmg_mult / 1000)
 			var rg: int = live.hs.base.get("regen_hp_per_s", 0)
 			if rg > 0:
 				e.hp = mini(e.maxhp, e.hp + m.heal_amount(e, rg))
@@ -1093,7 +1093,7 @@ func _effect(u, live, rec: Dictionary, e: Dictionary, targets: Array, ctx: Dicti
 		"shield":
 			for v in tg:
 				if v.alive and cond_ok(e.get("when", {}), u, v, ctx):
-					v.shield_hp = maxi(v.shield_hp, v.maxhp * Defs.fx(e["pct_max_hp"]) / 1000)
+					v.shield_hp = maxi(v.shield_hp, v.maxhp * Defs.fx(e["pct_max_hp"]) / 1000 * m.d.unit_dmg_mult / 1000)
 					v.shield_until = maxi(v.shield_until, t + Defs.fx(e["duration_s"]))
 		"stun":
 			for v in tg:

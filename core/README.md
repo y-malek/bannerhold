@@ -1,6 +1,6 @@
 # Bannerhold deterministic core
 
-The match simulation, with the GDD v2.12 (Castle Fight) rules. It is plain GDScript (RefCounted objects, no nodes), so it runs the same in the game, in headless batch runs, and in tests. Rendering and UI (`view/`, not started) will read its state and never change it.
+The match simulation, with the GDD v2.12 (Castle Fight) rules. It is plain GDScript (RefCounted objects, no nodes), so it runs the same in the game, in headless batch runs, and in tests. Rendering (`view/`, first milestone: the match viewer, see `view/README.md`) and the UI read its state and never change it.
 
 ## Rules (GDD section 11)
 

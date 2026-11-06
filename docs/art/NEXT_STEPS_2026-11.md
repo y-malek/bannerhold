@@ -347,3 +347,44 @@ from every building kind but the Keep's).
 **Owner review (2026-11-06): "Approve the Gate".** The Gate is `reviewed`, its height (−3 px) accepted as a
 `height_exception`. With it, every Sunmarch building is reviewed except the Keep, which waits only for a look at its
 slowed breach (`docs/art/batch1b/keep_loops.gif`).
+
+## 12. Sunmarch in the game: the match viewer (2026-11-06)
+
+**Owner: "Sunmarch's slow breach is fine, begin with in-game sunmarch".** The Keep is `reviewed`, so every Sunmarch
+asset is. Owner choices: watch AI vs AI first, in a Sunmarch mirror.
+
+- **What runs:** `view/match_view.tscn`, now the project's main scene, so Play in Godot opens it. The Architect AI
+  plays both sides of the real simulation, drawn with the reviewed art:
+  - troops with walk, attack and death, enemies mirrored and in red through the team shader;
+  - halls from scaffold to their idle loop, then d50, d25 and rubble; T2 halls after an upgrade;
+  - the Lantern Tower, the Cathedral, the Elite Halls, the Mint;
+  - the Keep with its attack and Breach loop;
+  - the Gate in its three Y-sorted pieces.
+  See `view/README.md` for the controls and how each piece reads the simulation.
+- **Placeholders:** the ground (no environment art yet), the guild heroes and the builder (labelled markers), and shot
+  streaks instead of projectiles. The building action effects (14.8) are still to make.
+- **Checks:** `tests/view_smoke.gd` (now in CI, after a texture import) follows 5 simulated minutes and confirms the
+  view leaves the match unchanged (300 checksums equal a plain run). `tests/view_capture.gd` saves review frames to
+  `out/view/`.
+- **Finding for the owner, the base is crowded:** the build sockets sit 2.25 tiles apart (`balance.json`
+  `match.buildings.sockets`), but a hall's art is about 3 tiles wide. The Keep's art (8 tiles) also spreads over the
+  first socket column. So neighbouring halls overlap, and halls near the Keep hide partly behind it. The Y-sorting is
+  right. The spacing is a layout question for the GDD (3.1, 17 #9; Bible 10.2's grid proposal differs from the data),
+  not changed here.
+
+**Owner, after watching it (2026-11-06):** "this space should be wider and also the buildings should not overlap each
+other. Applay grid system"; "the units seem to have huge health bars"; "the keep premise ... be big"; "the
+buildings should be clickable to upgrade and allow for multi selection"; "the mechanics that exist in castle fight
+should be there"; and the Gate "should be rendered facing the lane".
+
+- **The base grid** (GDD v2.13, `balance.json` v0.5.1, Bible 10.2, Appendix B #32): each socket sits in a cell the size
+  of its art, with half-tile streets between cells. The Keep premises are 22 tiles deep (were 6). The validator fails
+  any layout whose art cells overlap.
+- **Faster kills** (`balance.json` v0.5.2, `match.unit_damage_mult` 3; GDD 15.4 #18): units die 3× faster, and heals
+  keep pace. Duels take about 20 s instead of a minute; match length is unchanged.
+- **You play blue** (`view/player_controls.gd`):
+  - build on any plot, select with click, Shift-click, a dragged box or a double-click, then upgrade (U) or repair (R)
+    everything selected;
+  - click the Keep for the armory, boons, Wrathfall and hero buy-backs;
+  - F hands your side to the AI.
+- **Gate:** back to `review_requested_changes`, to redraw side-on, facing along the lane.

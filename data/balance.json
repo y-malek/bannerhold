@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.2",
   "notes": "Bannerhold balance data v0.4.1 (GDD v2.5). Single source of truth for match numbers. Faction troop stats re-tuned on the Godot core (full hero mode, 10 Hz sweeps; tools/autotune.py). 'tuning' records the cumulative factor per faction. v0.4.1: per-unit matchup fixes for the faction pairings (GDD 7.7), not included in 'tuning'. v0.4.2 (GDD v2.7): Mints have their own sockets (no build tile); Goldbanner Contracts 90 -> 125; Storm Harpooner dmg 37 -> 36 (GDD 15.4 #5). v0.5.0 (GDD v2.12): the core plays Castle Fight's rules: one builder per side, every building has a position, HP and armor, the Keep is the only win, overtime from 10:00; the Banner win and Banner Points, the Verdict, Gate Hold and Captain's Horns are removed.",
   "damage_matrix": {
     "armor_types": [
@@ -71,7 +71,7 @@
       9.2
     ],
     "premises": [
-      -6.0,
+      -22.0,
       10.0
     ],
     "builder": {
@@ -90,89 +90,89 @@
       "large_socket_tiles": 3,
       "sockets": [
         [
-          0.5,
-          -1.75
+          2.5,
+          2.5
         ],
         [
-          0.5,
-          1.75
+          -1.0,
+          2.5
         ],
         [
-          0.5,
-          -4.0
+          6.0,
+          2.5
         ],
         [
-          0.5,
-          4.0
+          -4.5,
+          -1.5
         ],
         [
-          0.5,
-          -6.25
+          -4.5,
+          2.5
         ],
         [
-          0.5,
-          6.25
+          2.5,
+          6.0
         ],
         [
-          2.75,
-          1.75
+          -1.0,
+          6.0
         ],
         [
-          2.75,
-          -4.0
+          6.0,
+          6.0
         ],
         [
-          2.75,
-          4.0
+          -4.5,
+          -5.0
         ],
         [
-          2.75,
-          -6.25
+          -4.5,
+          6.0
         ],
         [
-          5.0,
-          1.75
+          -8.0,
+          -1.5
         ],
         [
-          5.0,
-          -4.0
+          -8.0,
+          2.5
         ],
         [
-          5.0,
-          4.0
+          -8.0,
+          -5.0
         ],
         [
-          5.0,
-          -6.25
+          -8.0,
+          6.0
         ],
         [
-          2.75,
-          -1.75
+          -11.5,
+          -1.5
         ],
         [
-          2.75,
-          6.25
+          -11.5,
+          -5.0
         ]
       ],
       "mint_sockets": [
         [
-          5.0,
-          -1.75
+          -15.0,
+          -1.5
         ],
         [
-          5.0,
-          6.25
+          -15.0,
+          -5.0
         ]
       ],
       "shrine": [
-        -3.75,
-        -4.75
+        -19.5,
+        -2.0
       ],
       "elite_hall": [
-        -3.75,
-        3.75
+        -12.5,
+        3.0
       ],
-      "notes": "Barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall (GDD 3.8, 17 #9). HP = gold invested x hp_per_gold (towers average 10.7 HP per gold); an upgrade adds its price. Positions [x, y] in tiles: x from the own end of the lane, y from the path edge to the socket centre (- above the path, + below); layout from docs/art/ART_BIBLE.md 10.2. A unit reaches a building when it is within range of the socket's footprint (octile distance). sockets: the build tiles, safest first (the AI fills them in this order); the last 2 are spare cells, used only when an Edict adds build tiles."
+      "notes": "Barracks, workshops, the Sanctum, Mints, the Shrine and the Elite Hall (GDD 3.8, 17 #9). HP = gold invested x hp_per_gold (towers average 10.7 HP per gold); an upgrade adds its price. Positions [x, y] in tiles: x from the own end of the lane, y from the path edge to the socket centre (- above the path, + below); layout: the base grid of docs/art/ART_BIBLE.md 10.2 (v0.5.1, owner 2026-11-06: a wider base whose buildings never overlap), where each socket sits in a cell the size of its art (3x3 tiles for a 2x2 socket, 4x5 for the Shrine, 4x4 for the Elite Hall) with half-tile streets between cells. A unit reaches a building when it is within range of the socket's footprint (octile distance). sockets: the build tiles, safest first (the AI fills them in this order); the last 2 are spare cells, used only when an Edict adds build tiles."
     },
     "siege_bell": [
       [
@@ -244,6 +244,8 @@
     ],
     "gate_troop_mult": 0.25,
     "frontage": 6,
+    "unit_damage_mult": 3.0,
+    "unit_damage_notes": "Damage to units (troops, siege, heroes) x3, and every heal, regeneration and max-HP shield x3 with it, so units die 3x faster and every matchup and healer keeps its relative strength; structures are unchanged (GDD 15.4 #18; owner 2026-11-06: units took too long to kill). One Squire kills another in about 20 s (was 59 s). x4 dropped Goldbanner from 23% to 7%.",
     "muster_bell": {
       "min_enemies": 4,
       "spawn_mult": 1.25,
