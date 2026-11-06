@@ -465,7 +465,7 @@ Elites are sidegrades (GDD 7.6), so their tell is identity, not power: a distinc
 ### 7.6 Raised and spawned units
 
 - Raised units (Boneyard, Lich, Grave Call, Necropolis) play a 6-frame **rise** from the ground with the `raise` effect; their first 2 s show a faint cyan grave-light ring.
-- Barracks spawns appear at the spawn point (8.0) with a 4-frame dust puff; the producing barracks plays its `spawn_pulse` loop once (flag snap).
+- Barracks spawns appear at the spawn point (8.0) with a 4-frame dust puff. The producing building keeps its idle loop; since 2026-11-06 it plays no drawn spawn clip (14.8).
 
 ### 7.7 Consistency across frames
 
@@ -875,6 +875,10 @@ The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north to
 
 192×192, 5.5 H tall (v1.5). Idle loop of flags and lights; a 6-frame attack (the Astral shot leaves from the top, attack origin (96, 53)); a Breach loop while the Breach lasts (wards shattered, outline flashing).
 
+
+### 14.8 Building animation
+
+Every building but the Keep has one drawn clip, its **idle loop**, made from the master: pennants wave, banner hems ripple 1 px and the window light flickers, with every other pixel the master's (21.4; `docs/art/proposals/golden-sample-2026-11/building_loops.py`, `hall_loops.py`). When a building acts (a barracks or Elite Hall spawns, a tower fires, a sanctum triggers, a Mint pays, the Shrine raises), it keeps playing its idle loop and the **effects layer** shows the action at the building's door, lantern, altar, coin sign or rose window (13.6, 23). Owner, 2026-11-06: the drawn action clips (a door crack, a gold charge) were "clunky", and a building with a stone gate had no door to open (Appendix B #31). The Keep keeps its reviewed attack and Breach loop (14.7).
 ---
 
 ## 15. Siege standards
@@ -1286,6 +1290,7 @@ Known gaps in the blockouts: the Keep, Gate, tower and Shrine share one massing 
 | 28 | The production pipeline and tool verdicts (21.1, 21.2; `docs/art/PRODUCTION_RECOMMENDATION_2026-11.md`) | Yes | **Approved 2026-11-05 (Youssef, Gates 5-6), applied in v1.5** |
 | 29 | 48 px is the minimum canvas, not a cap; a larger one at the same density when an animation needs room (2.1) | Yes | **Approved 2026-11-05 (Youssef), applied in v1.5.** Closes #11: the Skullsplitter's attack may take a larger canvas |
 | 30 | Oxblood #70001E is both a Goldbanner and Marrowkin body colour (5.1) and team B's dark (4.4); in the Gate 3 crowd about 39 ally pixels read as team B | Keep it if the team test (2.7) passes at 1× on the golden sample; otherwise move those body shadows one step off the team ramp | **Kept (owner, 2026-11-05, golden-sample review: "I like the colors")** |
+| 31 | Buildings draw only an idle loop; their actions (spawn, tower shot, sanctum trigger, Mint income, Shrine raise) are shown by the effects layer, not by drawn clips (14.8) | Yes: the drawn clips changed the building's look, and a stone gate has no door to open | **Approved 2026-11-06 (Youssef: the actions are "clunky"; chose effects only), applied:** 7.6, 14.8; `art_specs.json` 1.3.1 (the action clips leave the barracks, workshop, sanctum, mint, tower, shrine and elite_hall kinds). The Keep is unchanged |
 
 ## Appendix C. Phase 3 status (golden sample)
 

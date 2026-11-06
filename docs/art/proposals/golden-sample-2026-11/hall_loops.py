@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Squire Hall idle_loop and spawn_pulse, made from the master itself (owner review 2026-11-05).
 
+Since 2026-11-06 only the idle loop is game art: the spawn pulse is retired to source/spawn_pulse_retired.png, as the
+building's action is an effect (ART_BIBLE.md 14.8, Appendix B #31).
+
 The PixelLab loops redrew the hall (the idle loop's 4 frames were identical, and 188 px off the master, so the
 building popped; the spawn pulse redrew the roof and spire). A building is an image with small animated parts
 (ART_BIBLE.md 21.4), so here only the parts move and every other pixel stays the master's:
@@ -88,7 +91,9 @@ def main():
         door(f, amount, soft=True)
         spawn.append(f)
     strip(idle).save(D + "idle_loop.png")
-    strip(spawn).save(D + "spawn_pulse.png")
+    # Retired 2026-11-06 (owner: building actions are "clunky"; the action is an effect, ART_BIBLE.md 14.8): the pulse
+    # is still made, for the record, into source/ only.
+    strip(spawn).save(D + "source/spawn_pulse_retired.png")
     for name, fr in (("idle_loop", idle), ("spawn_pulse", spawn)):
         diffs = [sum(1 for a, b in zip(f.getdata(), m.getdata()) if a != b) for f in fr]
         print(name, "pixels changed per frame vs the master:", diffs)

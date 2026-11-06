@@ -1,0 +1,161 @@
+{
+ "asset_id": "building.sunmarch.seraph_spire",
+ "name": "Seraph Spire",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "elite_hall",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  7,
+  6,
+  82,
+  87
+ ],
+ "height_h": 2.76,
+ "footprint": [
+  3,
+  3
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 15,
+ "team_slot": true,
+ "team_slot_pct": 5.2,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 pennant wave, 2 banner hems ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
+  "job_id": "4c45da0b-99f8-4d73-9ff4-ad59ab4dc23b",
+  "size": [
+   96,
+   92
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "generation_ids": [
+   "d0945b48-f634-4408-81d7-d20fccccebf2",
+   "4c45da0b-99f8-4d73-9ff4-ad59ab4dc23b",
+   "9f554d49-67d1-4e2f-aee8-3f10591a0a27",
+   "06a6e349-f51d-4534-8843-d0333cb7b751",
+   "98ea840c-7a3b-425c-9705-f5329f05c11d",
+   "01fdab0a-d495-4998-9ddc-6aa0caeb15c8"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": [
+   "source/master_s0 (96x92, no style image: 88 px and 70 px wide of 90; the spire did not read)"
+  ]
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 206,
+  "lone_after": 6,
+  "inner_lines_before": 197,
+  "inner_lines_recoloured": 173,
+  "lone_merged": 261,
+  "team_px_added": 0,
+  "team_px_before": 231,
+  "team_px_after": 231
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.2 hook: a walled compound with its Elite's sign (the spire's gold wings and sun). Visible 82x87 px (spec 90x85, +2); team slot 5.2 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "sun_seraph",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "9f554d49-67d1-4e2f-aee8-3f10591a0a27",
+  "full": "the master",
+  "d50": "06a6e349-f51d-4534-8843-d0333cb7b751",
+  "d25": "98ea840c-7a3b-425c-9705-f5329f05c11d",
+  "destroyed": "01fdab0a-d495-4998-9ddc-6aa0caeb15c8"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 1,
+  "banners": 2,
+  "windows": 5
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

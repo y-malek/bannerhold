@@ -1,0 +1,157 @@
+{
+ "asset_id": "building.sunmarch.sun_altar",
+ "name": "Sun Altar",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "sanctum",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  9,
+  11,
+  55,
+  58
+ ],
+ "height_h": 1.84,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 15,
+ "team_slot": true,
+ "team_slot_pct": 9.3,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "2 banner hems ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, no style image)",
+  "job_id": "23f82441-2590-4a6c-9960-61d018d73ac5",
+  "size": [
+   68,
+   60
+  ],
+  "seed": 0,
+  "max_colors": 20,
+  "generation_ids": [
+   "23f82441-2590-4a6c-9960-61d018d73ac5",
+   "8a7b5979-736e-4bb7-bdb8-6ad43edd5d12",
+   "1aa4a0d6-9c00-4f70-90ca-3d7e4401e0a5",
+   "c82d34d7-2d36-4fa7-a8e7-bc589605f5b0",
+   "cb5f05c8-fd9a-44dc-bef0-23d039d61252"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": []
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 222,
+  "lone_after": 22,
+  "inner_lines_before": 243,
+  "inner_lines_recoloured": 193,
+  "lone_merged": 445,
+  "team_px_added": 0,
+  "team_px_before": 195,
+  "team_px_after": 207
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.2 hook: an open-air monument. No style image: the 70x62 Squire Hall does not fit a 68x60 canvas. Visible 55x58 px (spec 60x57, +1); team slot 9.3 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, trigger). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "8a7b5979-736e-4bb7-bdb8-6ad43edd5d12",
+  "full": "the master",
+  "d50": "1aa4a0d6-9c00-4f70-90ca-3d7e4401e0a5",
+  "d25": "c82d34d7-2d36-4fa7-a8e7-bc589605f5b0",
+  "destroyed": "cb5f05c8-fd9a-44dc-bef0-23d039d61252"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 0,
+  "banners": 2,
+  "windows": 7
+ },
+ "retired_animations": {
+  "trigger": {
+   "file": "source/trigger_retired.png",
+   "was": {
+    "frames": 6,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the sun disc charges to a white core and the corner lanterns brighten, then it fades; the ability is an effect"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

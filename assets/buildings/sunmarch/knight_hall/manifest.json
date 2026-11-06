@@ -1,0 +1,161 @@
+{
+ "asset_id": "building.sunmarch.knight_hall",
+ "name": "Knight Hall",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "barracks_t2",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  2,
+  4,
+  70,
+  65
+ ],
+ "height_h": 2.12,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 13,
+ "team_slot": true,
+ "team_slot_pct": 5.1,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "1 banner hem ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "edit_image_pro_flash (text) on the approved Squire Hall master, palette correction on",
+  "job_id": "b0b2ba83-9500-4d2d-9037-e1dea8b5d082",
+  "size": [
+   72,
+   72
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "generation_ids": [
+   "c885c095-7b63-42f6-9009-7ba2d4f8588c",
+   "b0b2ba83-9500-4d2d-9037-e1dea8b5d082",
+   "e7825c84-db2b-43fa-83f5-30149ed18fb3",
+   "041050a3-c6ab-4949-b86e-831aab23e687",
+   "490c236f-17cb-4307-9616-20c3b6f59e0d",
+   "848a787d-43f7-4ef0-b580-45966d798c16"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": [
+   "source/master_e0 (68 px: the banner tower and pennant 5 over the 63 px spec)"
+  ]
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 138,
+  "lone_after": 6,
+  "inner_lines_before": 72,
+  "inner_lines_recoloured": 56,
+  "lone_merged": 156,
+  "team_px_added": 0,
+  "team_px_before": 186,
+  "team_px_after": 186
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Tier 2 of the Squire Hall (GDD 13.3); Bible 14.2: T2 adds a banner tower. Visible 70x65 px (spec 69x63, +2); team slot 5.1 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, spawn_pulse). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "unit": "sun_knight",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "e7825c84-db2b-43fa-83f5-30149ed18fb3",
+  "full": "the master",
+  "d50": "041050a3-c6ab-4949-b86e-831aab23e687",
+  "d25": "490c236f-17cb-4307-9616-20c3b6f59e0d",
+  "destroyed": "848a787d-43f7-4ef0-b580-45966d798c16"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 0,
+  "banners": 1,
+  "windows": 3
+ },
+ "retired_animations": {
+  "spawn_pulse": {
+   "file": "source/spawn_pulse_retired.png",
+   "was": {
+    "frames": 4,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the door opens a 3 px crack in the lighter navy for two frames as the unit marches out; the banners snap 1 px"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}

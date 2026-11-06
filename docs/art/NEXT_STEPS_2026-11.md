@@ -191,3 +191,126 @@ Sunmarch buildings with the Keep first.
   not per frame.
 
 **Owner review (2026-11-05): "All good".** Valen is `reviewed`. With him, every Sunmarch character is reviewed: 9 troops and the Legend. Next: batch 1b, the 14 Sunmarch buildings, with the Keep first.
+
+## 9. Batch 1b: the Sunmarch Keep (2026-11-05)
+
+- **Master:** made from the owner's concept (cream stone castle, four towers with navy cones, a gold sun gable, blue
+  banners), turned to face the camera, in the approved Squire Hall's materials. No style image, because no reviewed
+  asset is near its 192 px size. Five candidates on two canvas sizes: at 180×176 they came out 9–14 px short; at
+  188×188 seed 13 landed at 167 px (spec 166 + 2). Hand pass: lone pixels 1,579 to 19, with the masonry kept.
+- **States:** half health, badly damaged and destroyed, as edits of the master. Physical damage only; fire and smoke
+  are pooled effect loops on top (Bible 14.5). The Keep has no construction state.
+- **Loops:** from the master (`docs/art/proposals/golden-sample-2026-11/keep_loops.py`), the parts found
+  automatically:
+  - **idle:** 5 pennants wave, 4 banner hems ripple, the windows flicker;
+  - **attack:** the gable sun charges and releases (the Astral shot is an effect);
+  - **breach:** the outline pulses dark gold, gold, bright gold and back, once a second (8 frames at 8 fps). It was a
+    4-frame blink, four flashes a second, until the owner found it "quite fast" (2026-11-05).
+- **Review:** `docs/art/batch1b/keep_loops.gif` (the loops at their fps, ×2) and `keep_states.png`. A 192 px
+  building doesn't fit the review scene's rows.
+- **Cost:** 48 generations (master 30, states 18).
+
+**Owner review (2026-11-05): "All good, but the breach animation is quite fast, so slow it down and proceed."** The
+breach is slowed (above). The Keep's re-check of the breach goes with the next review.
+
+## 10. Batch 1b: the other Sunmarch building masters (2026-11-05)
+
+- **Route:** Pro Flash, palette-locked, the golden-style prompt with each building's Bible 14.2 hook in Sunmarch
+  materials (14.1), the front wall square to the camera. The approved Squire Hall master (70×62 crop) is the style
+  image wherever it fits the canvas. The Lantern Tower (48 px wide) and the Sun Altar (68×60) had none, and neither
+  did the first tries of the 96 px buildings.
+- **T2 halls are edits of their T1 master** (GDD 13.3): the Knight Hall of the approved Squire Hall (a banner tower),
+  the Lightbow Gallery of the Archer Lodge (a two-level gallery), the Dawn Chapel of the Chapel (a spirelet and two
+  braziers). If the owner changes a T1, its T2 is edited again from the new one.
+- **Installed (`master.png`, `manifest.json`, `prompt.md`, status `cleaned`):** 12 masters, hand-passed. Nine are
+  within the 2 px height tolerance. Three are outside it and are for the owner:
+  - **Lightbow Gallery and Dawn Chapel, +5 px:** the T2 addition is the extra height. Two edits each came out 5–6 over.
+    Either accept them with a T2 spec note (body +5), or edit them again to a lower gallery and spirelet.
+  - **Mint, −4 px:** three tries landed at −3, +5 (with a roof turret) and −4. Either accept, or try once more.
+- **Open choices** (`docs/art/batch1b/sunmarch_open_choices.png`):
+  - **Dawn Cathedral:** the installed version (−2 px) or an edit adding the owner concept's central crossing spire
+    (+6 px, nearer the concept, kept at `source/master_spire.png`).
+  - **Gate:** not installed. Two tries (`source/master_s0.png`, `master_s7.png`) read as a tower, an arch and a
+    tower stacked top to bottom, with the arch facing the camera. Units cross it left to right (14.6), and it must
+    split into three Y-sorted pieces. The question is whether the front-facing arch is an acceptable shorthand, or
+    whether the gateway should be drawn side-on as a passage between the towers.
+- **Review sheets:** `docs/art/batch1b/sunmarch_building_masters.png` (×3, by row) and `sunmarch_buildings_lineup.png`
+  (×2, with the Keep and a Squire for scale).
+- **Next, after the owner's review:** states (construct, d50, d25, destroyed) as edits of each master, and loops made
+  from the master like the Squire Hall's and the Keep's.
+- **Cost:** 137 generations (1,059 to 922 left until 2026-12-05).
+
+**Owner review (2026-11-06): "Approve, build states".** The 12 masters are approved as installed, with the Dawn
+Cathedral without the central spire. The three heights outside tolerance (Lightbow Gallery and Dawn Chapel +5 px, Mint
+−4 px) were accepted with them. Each manifest records the exact offset as a `height_exception`, and `check_sprites.py`
+reports that offset as a note, not an error; any other height still fails. The spec bodies are unchanged. The Gate stays
+open.
+
+### States (2026-11-06)
+
+- **Route:** construct, d50, d25 and destroyed for each of the 12, as edits of the master, like the Squire Hall's and
+  the Keep's. `full` is the master. Prompts name each building's own parts: the belfry leans, the trebuchet arm snaps,
+  the Seraph's wings fall, the coin sign hangs. Physical damage only; fire and smoke are pooled effects (14.5).
+  Strip-imported on the master's colours and floor row, then hand-passed.
+- **One redo:** the Archer Lodge's construct state drew its lower walls in navy. It was redone with the cream stone
+  named; the first try is kept at `source/construct_v1.png`.
+- **Known and kept:**
+  - The construct states have no banners yet, so no team colour, as on the Squire Hall. `check_sprites` notes it.
+    Ownership under construction is read from the socket and the build bar.
+  - The Lantern Tower's construct state kept its banner. The two Elite Hall compounds kept theirs on the finished
+    lower wall.
+  - At d25 the Knight Hall's banner tower and the Lightbow's gallery still stand, damaged rather than fallen.
+- **Review sheet:** `docs/art/batch1b/sunmarch_building_states.png` (×2: one row per building, construct to
+  destroyed, the approved Squire Hall first).
+- **Cost:** 249 generations (48 edits and one redo; 922 to 673 left).
+- **Next:** loops made from each master (idle, spawn pulse, the tower's attack, the altar's trigger, the Mint's
+  income, the Cathedral's raise), like `hall_loops.py` and `keep_loops.py`. Then the Gate, once its design is settled.
+
+**Owner review (2026-11-06): "Approve, build loops".** The states are approved.
+
+### Loops (2026-11-06)
+
+- **Route:** made from each master by `docs/art/proposals/golden-sample-2026-11/building_loops.py`. As with the
+  Squire Hall and the Keep, only parts move and nothing is redrawn (14.7, 21.4). No generations.
+- **Parts found automatically:**
+  - pennants: team cloth that flies, with most of its edge open sky; team shields on racks and walls stay still;
+  - banners: tall team cloth, counted together with the gold sun drawn on it;
+  - window light: gold clusters of 8–80 px;
+  - the door: the wooden piece at the foot of the front wall;
+  - the focus to charge: the lantern, the sun disc, the coin sign, or the rose window (all its spoked clusters together).
+  Three doors are measured by hand (`DOOR_BOX`): the Knight Hall's wood touches its weapon racks, the Lightbow's search
+  found the quiver stand, and the Lancer Stable's gate is stone.
+- **Clips (art_specs frames at fps):**
+
+  | Buildings | Idle loop | Action clip |
+  |---|---|---|
+  | Barracks, T2 halls, Sunforge, Elite Halls | 4 @ 6: pennants wave, banner hems ripple 1 px, windows flicker | spawn_pulse 4 @ 12: the door opens a 3 px crack for two frames (the Squire Hall's softened pulse), the banners snap |
+  | Lantern Tower | 4 @ 6 | attack 4 @ 12: the lantern flares to a full white core and fades (the shot is an effect) |
+  | Sun Altar | 4 @ 6 | trigger 6 @ 12: the sun disc charges to white and the corner lanterns brighten |
+  | Mint | 4 @ 6 | income 4 @ 12: the coin sign glints |
+  | Dawn Cathedral | 6 @ 6 | raise 12 @ 12: the rose window slowly charges to white and every window brightens |
+- **Checks:** every strip passes `check_sprites.py`, including bounds drift and the team-leak rule.
+- **Review:** `docs/art/batch1b/sunmarch_building_idle.gif` and `sunmarch_building_actions.gif` (×2, 4×3 grid; each
+  action plays at 12 fps, then rests on the master).
+- **Status:** all 12 are `animated`, waiting for the owner's review. With them and the Keep, every Sunmarch building
+  but the Gate has its master, states and loops.
+
+**Owner review (2026-11-06):** the idle loops are "what I like the most", but the building actions are "clunky and not
+what I need". The Lancer Stable's spawn pulse looked glitchy because its gate is stone, with no door to open.
+**Decision (owner's choice: effects only):** a building draws only its idle loop. When it acts, it keeps idling and
+the effects layer shows the action: the unit walking out, a flare at the lantern or altar, coins at the Mint, light at
+the rose window. Applied as Bible 14.8 and 7.6, Appendix B #31, and `art_specs.json` 1.3.1 (the action clips are gone
+from every building kind but the Keep's).
+
+- The 12 action strips and the Squire Hall's approved spawn pulse moved to each `source/` as `<clip>_retired.png`;
+  their manifests list them under `retired_animations`. `building_loops.py` now makes idle loops only, pixel for pixel
+  the same as the approved ones. `hall_loops.py` writes the spawn pulse to `source/` only.
+- All 12 buildings are `reviewed`: master, states and idle loop.
+- The Keep keeps its reviewed attack (the gable sun) and its Breach pulse. The breach marks a match state, not an
+  action. **Owner, 2026-11-06: "Keep it as is"**: the Keep's attack stays a drawn clip (14.7).
+- The new buildings' `source/` folders, the Keep's and the Gate's got the `.gdignore` that keeps Godot from importing
+  the raw candidates. Only the Squire Hall had one.
+- Plan and register rebuilt (4,248 generations before retries). Data validation, the 28 art-tool tests, the sprite
+  checks and the Godot suite (52) pass.
+- **Next:** the building action effects belong with the effects work (Bible 13.6, 23). Then the Gate, once its design
+  is settled.

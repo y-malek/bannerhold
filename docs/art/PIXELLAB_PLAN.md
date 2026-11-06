@@ -168,8 +168,7 @@ Sunmarch · structure · status: Reviewed · **batch 0, golden sample**
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
 - **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
@@ -1031,7 +1030,7 @@ Brimhorn · legend · status: Not started
 
 #### `knight_hall`: Knight Hall
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1041,17 +1040,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Knight Hall, a Sunmarch building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `archer_lodge`: Archer Lodge
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1061,17 +1059,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Archer Lodge, a Sunmarch building: an archer barracks: a long hall with target butts. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lightbow_gallery`: Lightbow Gallery
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1081,17 +1078,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lightbow Gallery, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `chapel`: Chapel
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1101,17 +1097,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Chapel, a Sunmarch building: a caster barracks: a small sanctuary. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `dawn_chapel`: Dawn Chapel
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1121,17 +1116,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Dawn Chapel, a Sunmarch building: a caster barracks: a small sanctuary, with a spire or brazier added. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `sunforge`: Sunforge
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1141,17 +1135,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/sunforge/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Sunforge, a Sunmarch building: a siege workshop: a yard with the Trebuchet's arm or head showing over the wall. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lantern_tower`: Lantern Tower
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1161,17 +1154,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
-| attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
-| **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 48×96, anchor 24,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 48×88, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lantern Tower, a Sunmarch building: a defence tower: tall and narrow, its attack origin at the top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `sun_altar`: Sun Altar
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1181,17 +1173,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Sun Altar, a Sunmarch building: an open-air monument. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `dawn_cathedral`: Dawn Cathedral
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1201,17 +1192,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
-| raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
-| **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
+| **Total** | | spec canvas 96×120, anchor 48,117 | **32** (×2.5 with retries: 80) |
 
 - **Master:** 96×112, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/dawn_cathedral/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/dawn_cathedral/source/concept_owner.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Dawn Cathedral, a Sunmarch building: the faction shrine, the tallest structure after the Keep. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `lancer_stable`: Lancer Stable
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1221,17 +1211,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lancer Stable, a Sunmarch building: a walled compound with the sign of its Elite, the Dawn Lancer. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `seraph_spire`: Seraph Spire
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1241,17 +1230,16 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Seraph Spire, a Sunmarch building: a walled compound with the sign of its Elite, the Sun Seraph. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `keep_sunmarch`: Keep (Sunmarch)
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Animated
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1261,11 +1249,11 @@ Sunmarch · structure · status: Not started
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
-| breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
-| **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
+| breach_loop 8 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 5 |
+| **Total** | | spec canvas 192×192, anchor 96,189 | **37** (×2.5 with retries: 93) |
 
 - **Master:** 180×176, palette `sunmarch` (27 colours, section 2), `max_colors` 24.
-- **Style reference:** `assets/buildings/sunmarch/keep_sunmarch/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/keep_sunmarch/source/concept_owner.png`; `assets/buildings/sunmarch/keep_sunmarch/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Keep (Sunmarch), a Sunmarch building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1282,13 +1270,13 @@ Sunmarch · structure · status: Not started
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
 - **Master:** 68×160, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Gate (Sunmarch), a Sunmarch building: the faction Gate: two gate towers and a raised portcullis spanning a road. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
 #### `mint_sunmarch`: Mint (Sunmarch)
 
-Sunmarch · structure · status: Not started
+Sunmarch · structure · status: Reviewed
 
 | Step | Tool | Size | Generations |
 |---|---|---|---:|
@@ -1298,11 +1286,10 @@ Sunmarch · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, clean breaks and fallen masonry | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `sunmarch` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mint (Sunmarch), a Sunmarch building: a small treasury with a coin sign. Pale dressed stone with gilded bronze fittings, navy slate roofs, tall and pitched, with spires, tall arched windows with warm light, square doors with a sun lintel, plinths and steps; tall narrow ivory banners with a gold sun; motif: the sun disc and lantern cages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1320,11 +1307,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Bone Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1340,11 +1326,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Rot Pit, a Marrowkin building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1360,11 +1345,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Archer Crypt, a Marrowkin building: an archer barracks: a long hall with target butts. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1380,11 +1364,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Ghost Crypt, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1400,11 +1383,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Witch Crypt, a Marrowkin building: a caster barracks: a small sanctuary. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1420,11 +1402,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lich Tomb, a Marrowkin building: a caster barracks: a small sanctuary, with a spire or brazier added. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1440,11 +1421,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Stitchery, a Marrowkin building: a siege workshop: a yard with the Stitch Giant's arm or head showing over the wall. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1460,11 +1440,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
-| attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
-| **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 48×96, anchor 24,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 48×88, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Skull Tower, a Marrowkin building: a defence tower: tall and narrow, its attack origin at the top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1480,11 +1459,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Wither Stone, a Marrowkin building: an open-air monument. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1500,11 +1478,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
-| raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
-| **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
+| **Total** | | spec canvas 96×120, anchor 48,117 | **32** (×2.5 with retries: 80) |
 
 - **Master:** 96×112, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/marrowkin/necropolis/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/marrowkin/necropolis/source/concept_owner.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Necropolis, a Marrowkin building: the faction shrine, the tallest structure after the Keep. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1520,11 +1497,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Colossus Pit, a Marrowkin building: a walled compound with the sign of its Elite, the Bone Colossus. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1540,11 +1516,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Wailing Tomb, a Marrowkin building: a walled compound with the sign of its Elite, the Banshee. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1560,11 +1535,11 @@ Marrowkin · structure · status: Not started
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
-| breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
-| **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
+| breach_loop 8 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 5 |
+| **Total** | | spec canvas 192×192, anchor 96,189 | **37** (×2.5 with retries: 93) |
 
 - **Master:** 180×176, palette `marrowkin` (27 colours, section 2), `max_colors` 24.
-- **Style reference:** `assets/buildings/marrowkin/keep_marrowkin/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/marrowkin/keep_marrowkin/source/concept_owner.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Keep (Marrowkin), a Marrowkin building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1581,7 +1556,7 @@ Marrowkin · structure · status: Not started
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
 - **Master:** 68×160, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Gate (Marrowkin), a Marrowkin building: the faction Gate: two gate towers and a raised portcullis spanning a road. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1597,11 +1572,10 @@ Marrowkin · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, crumbling stone with bones spilling out | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `marrowkin` (27 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mint (Marrowkin), a Marrowkin building: a small treasury with a coin sign. Cold crypt stone with bone lattice and ribs, flat mausoleum cornices and broken slate, narrow slit windows with a cyan glow, pointed arch doors, cracked plinths and tomb slabs; tattered burgundy shrouds; motif: skull keystones and ribcages. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1619,11 +1593,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Sellsword Hall, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1637,7 +1610,7 @@ Goldbanner · structure · status: Not started
 | **Total** | | spec canvas 72×72, anchor 36,69 | **5** (×2.5 with retries: 13) |
 
 - **Master:** 72×72, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Edit of the approved `sellsword_hall` master: add a Goldbanner company banner over the door and gold trim; nothing else changes.
 
@@ -1653,11 +1626,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Pike Yard, a Goldbanner building: an infantry barracks: a wide hall with weapon racks. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1671,7 +1643,7 @@ Goldbanner · structure · status: Not started
 | **Total** | | spec canvas 72×72, anchor 36,69 | **5** (×2.5 with retries: 13) |
 
 - **Master:** 72×72, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Edit of the approved `pike_yard` master: add a Goldbanner company banner over the door and gold trim; nothing else changes.
 
@@ -1687,11 +1659,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Crossbow Range, a Goldbanner building: an archer barracks: a long hall with target butts. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1705,7 +1676,7 @@ Goldbanner · structure · status: Not started
 | **Total** | | spec canvas 72×72, anchor 36,69 | **5** (×2.5 with retries: 13) |
 
 - **Master:** 72×72, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Edit of the approved `crossbow_range` master: add a Goldbanner company banner over the door and gold trim; nothing else changes.
 
@@ -1721,11 +1692,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mage Tent, a Goldbanner building: a caster barracks: a small sanctuary. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1739,7 +1709,7 @@ Goldbanner · structure · status: Not started
 | **Total** | | spec canvas 72×72, anchor 36,69 | **5** (×2.5 with retries: 13) |
 
 - **Master:** 72×72, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Edit of the approved `mage_tent` master: add a Goldbanner company banner over the door and gold trim; nothing else changes.
 
@@ -1755,11 +1725,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Ram Shed, a Goldbanner building: a siege workshop: a yard with the Ram's arm or head showing over the wall. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1775,11 +1744,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
-| attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
-| **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 48×96, anchor 24,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 48×88, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Guard Post, a Goldbanner building: a defence tower: tall and narrow, its attack origin at the top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1795,11 +1763,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Paymaster, a Goldbanner building: an open-air monument. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1815,11 +1782,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
-| raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
-| **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
+| **Total** | | spec canvas 96×120, anchor 48,117 | **32** (×2.5 with retries: 80) |
 
 - **Master:** 96×112, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Hall Of Gold, a Goldbanner building: the faction shrine, the tallest structure after the Keep. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1835,11 +1801,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Errant Hall, a Goldbanner building: a walled compound with the sign of its Elite, the Knight Errant. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1855,11 +1820,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Longbow Range, a Goldbanner building: a walled compound with the sign of its Elite, the Longbow Captain. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1875,11 +1839,11 @@ Goldbanner · structure · status: Not started
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
-| breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
-| **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
+| breach_loop 8 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 5 |
+| **Total** | | spec canvas 192×192, anchor 96,189 | **37** (×2.5 with retries: 93) |
 
 - **Master:** 180×176, palette `goldbanner` (29 colours, section 2), `max_colors` 24.
-- **Style reference:** `assets/buildings/goldbanner/keep_goldbanner/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/goldbanner/keep_goldbanner/source/concept_owner.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Keep (Goldbanner), a Goldbanner building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1896,7 +1860,7 @@ Goldbanner · structure · status: Not started
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
 - **Master:** 68×160, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Gate (Goldbanner), a Goldbanner building: the faction Gate: two gate towers and a raised portcullis spanning a road. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1912,11 +1876,10 @@ Goldbanner · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, torn canvas and splintered timber | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `goldbanner` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mint (Goldbanner), a Goldbanner building: a small treasury with a coin sign. A timber frame with canvas pavilions, striped crimson and cream canvas roofs, shuttered square windows with lamplight, tent flaps and wide yard gates, stakes and crates; striped company pennants; motif: coins, seals and stripes. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1934,11 +1897,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/brimhorn/ironjaw_den/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/brimhorn/ironjaw_den/source/concept_owner.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Ironjaw Den, a Brimhorn building: an infantry barracks: a wide hall with weapon racks. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1954,11 +1916,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Skullsplitter Pit, a Brimhorn building: an infantry barracks: a wide hall with weapon racks, with a banner tower added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1974,11 +1935,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Harpoon Lodge, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -1994,11 +1954,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Storm Lodge, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2014,11 +1973,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×64 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×64 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×64, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Ash Tent, a Brimhorn building: a caster barracks: a small sanctuary. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2034,11 +1992,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Flame Circle, a Brimhorn building: a caster barracks: a small sanctuary, with a spire or brazier added. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2054,11 +2011,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 72×68 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 72×68 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 72×68, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mammoth Pen, a Brimhorn building: a siege workshop: a yard with the War Mammoth's arm or head showing over the wall. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2074,11 +2030,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 48×88 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 48×88 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 48×96 | 1 |
-| attack 4 frames at 12 fps: fires from the top | animate_object (v3) on the master | 48×96 | 1 |
-| **Total** | | spec canvas 48×96, anchor 24,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 48×96, anchor 24,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 48×88, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Spike Tower, a Brimhorn building: a defence tower: tall and narrow, its attack origin at the top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2094,11 +2049,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| trigger 6 frames at 12 fps: the monument flares | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Quake Totem, a Brimhorn building: an open-air monument. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2114,11 +2068,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×112 | 6 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×112 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×120 | 2 |
-| raise 12 frames at 12 fps: the shrine flares and raises the fallen | animate_object (v3) on the master | 96×120 | 3 |
-| **Total** | | spec canvas 96×120, anchor 48,117 | **35** (×2.5 with retries: 88) |
+| **Total** | | spec canvas 96×120, anchor 48,117 | **32** (×2.5 with retries: 80) |
 
 - **Master:** 96×112, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > War Forge, a Brimhorn building: the faction shrine, the tallest structure after the Keep. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2134,11 +2087,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Lava Forge, a Brimhorn building: a walled compound with the sign of its Elite, the Lava Golem. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2154,11 +2106,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 96×92 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 96×92 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 96×96 | 1 |
-| spawn_pulse 4 frames at 12 fps: the door flag snaps as a unit marches out | animate_object (v3) on the master | 96×96 | 1 |
-| **Total** | | spec canvas 96×96, anchor 48,93 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 96×96, anchor 48,93 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 96×92, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Wyvern Roost, a Brimhorn building: a walled compound with the sign of its Elite, the Wyvern Rider. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 3x3-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2174,11 +2125,11 @@ Brimhorn · structure · status: Not started
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 180×176 | 6 |
 | idle_loop 6 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 192×192 | 4 |
 | attack 6 frames at 12 fps: fires from the top | animate_object (v3) on the master | 192×192 | 4 |
-| breach_loop 4 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 3 |
-| **Total** | | spec canvas 192×192, anchor 96,189 | **35** (×2.5 with retries: 88) |
+| breach_loop 8 frames at 8 fps: the wards shatter and the outline flashes | animate_object (v3) on the master | 192×192 | 5 |
+| **Total** | | spec canvas 192×192, anchor 96,189 | **37** (×2.5 with retries: 93) |
 
 - **Master:** 180×176, palette `brimhorn` (29 colours, section 2), `max_colors` 24.
-- **Style reference:** `assets/buildings/brimhorn/keep_brimhorn/source/concept_owner.png`; `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/brimhorn/keep_brimhorn/source/concept_owner.png`; `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Keep (Brimhorn), a Brimhorn building: the faction Keep: a fortress about six soldiers tall, flags and lights on top. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 4x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2195,7 +2146,7 @@ Brimhorn · structure · status: Not started
 | **Total** | | spec canvas 72×168, anchor 36,165 | **24** (×2.5 with retries: 60) |
 
 - **Master:** 68×160, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Gate (Brimhorn), a Brimhorn building: the faction Gate: two gate towers and a raised portcullis spanning a road. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x4-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2211,11 +2162,10 @@ Brimhorn · structure · status: Not started
 | d25 state: the same building badly damaged: holes, fire, falling debris | edit_image_pro_flash on the master | 68×60 | 5 |
 | destroyed state: the same building destroyed: rubble on its plot, cracks that glow and leak magma | edit_image_pro_flash on the master | 68×60 | 5 |
 | idle_loop 4 frames at 6 fps: flags wave and lights flicker | animate_object (v3) on the master | 72×72 | 1 |
-| income 4 frames at 12 fps: a coin glints over the sign | animate_object (v3) on the master | 72×72 | 1 |
-| **Total** | | spec canvas 72×72, anchor 36,69 | **27** (×2.5 with retries: 68) |
+| **Total** | | spec canvas 72×72, anchor 36,69 | **26** (×2.5 with retries: 65) |
 
 - **Master:** 68×60, palette `brimhorn` (29 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Mint (Brimhorn), a Brimhorn building: a small treasury with a coin sign. Rough basalt blocks with blackened iron bands and spikes, hide over stone with horned gables, forge mouths with an orange glow, low iron-bound doors, raw rock with magma seams; hide standards with horns; motif: ram horns and totems. Three-quarter top-down view, its roof and front wall visible, the front wall square to the camera, never corner-on, standing on a 2x2-tile plot. Team colour: bright blue banners and roof pennants. 1 pixel dark navy outline, transparent background.
 
@@ -2235,7 +2185,7 @@ Conclave · structure · status: Not started
 | **Total** | | spec canvas 48×96, anchor 24,93 | **17** (×2.5 with retries: 43) |
 
 - **Master:** 36×92, palette `conclave` (21 colours, section 2), `max_colors` 20.
-- **Style reference:** `assets/buildings/sunmarch/squire_hall/master.png` (same design and proportions; ignore its pixel size and its colours)
+- **Style reference:** `assets/buildings/sunmarch/archer_lodge/master.png`; `assets/buildings/sunmarch/chapel/master.png`; `assets/buildings/sunmarch/dawn_cathedral/master.png`; `assets/buildings/sunmarch/dawn_chapel/master.png`; `assets/buildings/sunmarch/knight_hall/master.png`; `assets/buildings/sunmarch/lancer_stable/master.png`; `assets/buildings/sunmarch/lantern_tower/master.png`; `assets/buildings/sunmarch/lightbow_gallery/master.png`; `assets/buildings/sunmarch/mint_sunmarch/master.png`; `assets/buildings/sunmarch/seraph_spire/master.png`; `assets/buildings/sunmarch/squire_hall/master.png`; `assets/buildings/sunmarch/sun_altar/master.png`; `assets/buildings/sunmarch/sunforge/master.png` (same design and proportions; ignore its pixel size and its colours)
 
 > Conclave Banner, a Conclave building: the Conclave Banner on a tall pole in a worn stone ring. A tall wooden pole in a ring of worn grey stone slabs with bronze fittings, a long cream banner with a gold Conclave crown hanging from a crossbar. Three-quarter top-down view, standing on a 1x1-tile plot. 1 pixel dark navy outline, transparent background.
 
@@ -2262,11 +2212,11 @@ Conclave · structure · status: Not started
 | Group | Before retries | With ×2.5 |
 |---|---:|---:|
 | Characters | 648 | 1,620 |
-| Buildings | 1,655 | 4,138 |
+| Buildings | 1,605 | 4,013 |
 | Environment | 528 | 1,320 |
 | Effects | 0 | 0 |
 | Icons and items | 985 | 2,463 |
 | Portraits and UI | 482 | 1,205 |
-| **Total** | **4,298** | **10,745** |
+| **Total** | **4,248** | **10,620** |
 
 Plans and what they cover: `docs/BUDGET.md`.

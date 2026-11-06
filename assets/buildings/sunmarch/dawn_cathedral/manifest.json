@@ -1,0 +1,167 @@
+{
+ "asset_id": "building.sunmarch.dawn_cathedral",
+ "name": "Dawn Cathedral",
+ "faction": "sunmarch",
+ "category": "structure",
+ "kind": "shrine",
+ "canvas": [
+  96,
+  120
+ ],
+ "visible_bounds": [
+  4,
+  12,
+  85,
+  105
+ ],
+ "height_h": 3.5,
+ "footprint": [
+  3,
+  3
+ ],
+ "anchor": [
+  48,
+  117
+ ],
+ "px_per_wu": 24,
+ "palette": "sunmarch",
+ "palette_exceptions": [],
+ "unique_colors": 16,
+ "team_slot": true,
+ "team_slot_pct": 4.3,
+ "animations": {
+  "idle_loop": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "2 pennants wave, 2 banner hems ripple, the window light flickers"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
+  "job_id": "47e45942-17a5-4c06-afce-db1fe0285935",
+  "size": [
+   96,
+   116
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "generation_ids": [
+   "0f809213-5e6a-4e57-b7d6-e61541a48f17",
+   "5c73273d-7557-41d4-9c8d-1b2846537151",
+   "79cca1a1-b946-4055-9955-27a3d12515f4",
+   "47e45942-17a5-4c06-afce-db1fe0285935",
+   "cd537509-0560-48a2-bbae-17d350dbfb49",
+   "cbef5715-133c-4b83-999c-ac1ae321c262",
+   "0c00d276-c77a-46b2-a297-b79ffddd9464",
+   "71f18937-1a89-4ac5-8449-fd04d4cd29b0",
+   "eaed622d-1bff-4dc8-8dd2-b489cb43649d"
+  ],
+  "prompt_file": "prompt.md",
+  "rejected": [
+   "source/master_s0 (96x112, no style image: 111 px, over the 107 px spec, busy)",
+   "source/master_h108 (96x108: 104 px)",
+   "source/master_s7 (96x112: 103 px)",
+   "source/master_spire (edit of h116 adding the concept's central crossing spire, job cd537509: 113 px, 6 over; offered to the owner as the alternative)"
+  ],
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 392,
+  "lone_after": 8,
+  "inner_lines_before": 0,
+  "inner_lines_recoloured": 0,
+  "lone_merged": 505,
+  "team_px_added": 0,
+  "team_px_before": 243,
+  "team_px_after": 243
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-05",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). From the owner's concept (source/concept_owner.png: two spired towers, gold sun rose windows, tall blue banners), turned to face the camera. Bible 14.2: the tallest after the Keep. Visible 85x105 px (spec 90x107, -2); team slot 4.3 %. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved as installed on the review sheets ('Approve, build states'); states and loops next. The installed version without the central crossing spire (source/master_spire.png stays an alternative)."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on the review sheet ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (idle_loop, raise). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Idle loop approved on sunmarch_building_idle.gif ('this is what I like the most'). The action clip was 'clunky' and is retired: the action is an effect (14.8)."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "cbef5715-133c-4b83-999c-ac1ae321c262",
+  "full": "the master",
+  "d50": "0c00d276-c77a-46b2-a297-b79ffddd9464",
+  "d25": "71f18937-1a89-4ac5-8449-fd04d4cd29b0",
+  "destroyed": "eaed622d-1bff-4dc8-8dd2-b489cb43649d"
+ },
+ "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row (--skip 1, --islands 4), hand-passed",
+ "loop_parts": {
+  "pennants": 2,
+  "banners": 2,
+  "windows": 10
+ },
+ "retired_animations": {
+  "raise": {
+   "file": "source/raise_retired.png",
+   "was": {
+    "frames": 12,
+    "fps": 12,
+    "loop": false,
+    "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+    "note": "the rose window slowly charges to a white core and every window brightens, then it fades; the raise is an effect"
+   },
+   "why": "Retired 2026-11-06 (owner: the building actions are \"clunky\"; the Lancer Stable's stone gate has no door): the building keeps its idle loop and the effects layer shows the action (ART_BIBLE.md 14.8, Appendix B #31)"
+  }
+ }
+}
