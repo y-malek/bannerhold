@@ -9,7 +9,9 @@ The regions are found on the master and applied to every state, so a piece cover
 - north_tower: the rows above the gatehouse (the first row wider than 70 % of the canvas), within the north tower's
   own columns on the master;
 - south_tower: the 4-connected opaque region grown from the middle of the bottom row. Inside the arch, open passage
-  separates it from the gatehouse; plus every row below the gatehouse's lowest row (rubble at its foot);
+  separates it from the gatehouse; plus every row below the gatehouse's lowest row (rubble at its foot). When a
+  wall-walk joins it to the gatehouse (the side-on Gate since 2026-11-06), it is every row below the gatehouse's last
+  wide row instead;
 - portcullis: everything else.
 Each state's pixels go to the region they fall in; the three pieces add back up to the whole image exactly.
 
@@ -35,8 +37,15 @@ def regions(m):
     rows = {}
     for x, y in px:
         rows.setdefault(y, []).append(x)
-    wide = [y for y in sorted(rows) if max(rows[y]) - min(rows[y]) + 1 > 0.7 * W]
-    top, bottom = wide[0], wide[-1]                 # the gatehouse's first and last wide rows
+    width = {y: max(rows[y]) - min(rows[y]) + 1 for y in rows}
+    wide = [y for y in sorted(rows) if width[y] > 0.7 * W]
+    bottom = wide[-1]                               # the gatehouse's last wide row
+    # its first row: the first one clearly wider than the north tower (its median width over the top quarter), so the
+    # whole gatehouse block is one piece and a unit in its tunnel never shows above its roof
+    ys = sorted(rows)
+    head = sorted(width[y] for y in ys[: max(4, len(ys) // 4)])
+    tower_w = head[len(head) // 2]
+    top = next(y for y in ys if width[y] > 1.6 * tower_w and y <= bottom)
     last = max(rows)
     xs = sorted(rows[last])
     seed = xs[len(xs) // 2], last
@@ -47,7 +56,12 @@ def regions(m):
             if q in px and q not in south:
                 south.add(q)
                 stack.append(q)
-    assert min(y for _, y in south) > top, "the south tower reached the gatehouse's top: the regions are not separable"
+    cut = "grown"
+    if min(y for _, y in south) <= bottom:
+        # a wall-walk joins the south tower to the gatehouse (the side-on Gate, facing the lane): cut by rows instead,
+        # the south tower taking everything below the gatehouse's last wide row
+        south = {(x, y) for (x, y) in px if y > bottom}
+        cut = "rows"
     # the gatehouse's own lowest row: below it, everything is the south tower's (and its rubble)
     gate_rows = [y for (x, y) in px - south if y >= top]
     gate_low = max(gate_rows)
@@ -65,7 +79,7 @@ def regions(m):
             return "south_tower"
         return "portcullis"
     return piece_of, {"gatehouse_top": top, "gatehouse_wide_bottom": bottom, "gatehouse_low": gate_low,
-                      "north_columns": [n0, n1]}
+                      "north_columns": [n0, n1], "south_cut": cut}
 
 
 def split(im, piece_of):

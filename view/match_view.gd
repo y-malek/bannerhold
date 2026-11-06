@@ -46,6 +46,7 @@ var _units := {}             # unit id -> {view, prev, cur, t_atk, hp}
 var _builders: Array = []    # per side: {view, prev, cur}
 var _keeps: Array = []
 var _gates: Array = []       # per side: [piece views]
+var _passes: Array = []      # per side: [Gate x milli, world y of its tunnel floor] (funnel), or empty
 var _sites := {}             # "side:place:idx" -> {view, id, built}
 var _towers := {}            # "side:slot" -> {view, t_atk}
 var _shots: Array = []       # [Line2D, from, to, t]
@@ -104,6 +105,7 @@ func start(p_seed: int) -> void:
 	_builders.clear()
 	_keeps.clear()
 	_gates.clear()
+	_passes.clear()
 	_sites.clear()
 	_towers.clear()
 	_shots.clear()
@@ -172,6 +174,8 @@ func _add_keep_and_gate(s) -> void:
 		pv.show_state("full")
 		pieces.append(pv)
 	_gates.append(pieces)
+	if ge != null and ge["man"].has("passage_row"):
+		_passes.append([s.gate.x, anchor.y - (ge["anchor"].y - float(ge["man"]["passage_row"]))])
 
 
 ## SpriteFrames for one Gate piece: one frame per state; a piece that fell (no file) gets an empty animation.
@@ -236,7 +240,7 @@ func _sync_units(first: bool) -> void:
 			if not u.alive:
 				continue
 			seen[u.id] = true
-			var p := L.unit_pos(u.x, u.y, u.id)
+			var p := _funnel(L.unit_pos(u.x, u.y, u.id), u.x, u.y)
 			if not _units.has(u.id):
 				var v := UnitView.new()
 				v.name = "Unit%d" % u.id
@@ -265,6 +269,23 @@ func _sync_units(first: bool) -> void:
 	for s in m.sides:
 		var b: Dictionary = _builders[s.idx]
 		b["cur"] = L.unit_pos(s.bx, s.by, 0)
+
+
+## Near a Gate, units on the path converge on its tunnel and spread out again after it (view only: the simulation's
+## path is a line). Within FUNNEL tiles of the Gate the depth slot blends toward the tunnel's floor row.
+const FUNNEL := 3.0
+
+
+func _funnel(p: Vector2, x_milli: int, y_milli: int) -> Vector2:
+	if y_milli != 0:
+		return p
+	for g in _passes:
+		var dx: float = absf(x_milli - int(g[0])) / 1000.0
+		if dx < FUNNEL:
+			var w: float = 1.0 - dx / FUNNEL
+			var spread: float = (p.y - L.PATH_Y) * 0.2
+			p.y = lerpf(p.y, float(g[1]) + spread, w * w * (3.0 - 2.0 * w))
+	return p
 
 
 func _target_px(t) -> Vector2:

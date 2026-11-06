@@ -388,3 +388,78 @@ should be there"; and the Gate "should be rendered facing the lane".
   - click the Keep for the armory, boons, Wrathfall and hero buy-backs;
   - F hands your side to the AI.
 - **Gate:** back to `review_requested_changes`, to redraw side-on, facing along the lane.
+
+## 13. The Gate facing the lane, and Marrowkin batch 2a masters (2026-11-06)
+
+**Owner: "Redraw the gate and proceed with the Marrowkin afterwards".**
+
+### The Gate, redrawn
+
+- **Design:** the wall crosses the road from top to bottom, its wall-walk seen from above, with a round tower at each
+  end. The gatehouse's tunnel opens to the left and right, with raised portcullis teeth (`source/master_side_c31.png`,
+  72×156, seed 31). Seven tries:
+  - a3 and a11 turned the arch back toward the camera;
+  - b5 was side-on but 7 px short, with no exit on the right;
+  - b17 mixed both;
+  - c5 was 5 px over;
+  - c23 was like c31, with smaller arches.
+  The front-facing Gate, with its states, pieces and manifest, is kept in `source/front_facing/`.
+- **States:** d50, d25 and destroyed, as edits of the new master.
+- **Pieces:** `gate_pieces.py` now finds the gatehouse as the first row clearly wider than the north tower. It cuts by
+  rows when a wall-walk joins the south tower to the gatehouse, so the gatehouse piece holds the whole block (rows
+  66–108) and hides a unit in its tunnel. Sort rows: 66, 109, 165.
+- **In the match:** near a Gate the view draws units narrowing into its tunnel floor (`passage_row` 106 in its
+  manifest, view only). Review sheet: `docs/art/batch1b/sunmarch_gate.png`; the old one is
+  `sunmarch_gate_front_facing.png`. Bible 14.6 updated.
+- **Cost:** 60 generations. **Status:** `cleaned`, for the owner's review.
+
+### Marrowkin batch 2a: the troop and Legend masters
+
+- **Masters:** 7 troops (Bone Archer, Ghost Archer, Grave Witch, Lich, Rotbelly, Banshee, Stitch Giant) and the Legend,
+  Sable the Pale Queen, beside the approved Boneling and Bone Colossus.
+- **Method:** each is drawn from the owner's concept crop (Sable has none), in the golden finish. The style image is the
+  approved Sunmarch master of the same size, with colour transfer off (another faction), and the Marrowkin palette is
+  locked:
+  - Bowman for the Bone Archer;
+  - Lightbow for the Ghost Archer;
+  - Dawn Priest for the Grave Witch;
+  - Sun Knight for the Lich, Rotbelly and Banshee;
+  - Valen for Sable.
+  The ghosts use Marrowkin's spectral teal, never the team blue.
+- **Team colour:** the Lich's sash, Rotbelly's belt and the Stitch Giant's loincloth came out teal, so they would not turn
+  red. The new `tools/art/team_cloth.py` recodes a cloth's connected pieces to the team ramp, leaving small accents such
+  as eyes. An edit with palette correction cannot recolour: it holds the source's colours.
+- **Stitch Giant:** every style reference that fit sized it short, so it has no style image, on a 60×80 canvas
+  (`master_t7`). Kept as an alternative: `master_w7.png`, with a clearer tombstone but 5 px short.
+- **For the owner:**
+  - Rotbelly's skin is grey-brown, not the concept's green. Marrowkin's greens are the bright toxic ramp, which would
+    dominate a body that size.
+  - The Bone Archer's team strap is small (1.8 %).
+- **Review sheet:** `docs/art/batch2a/marrowkin_masters.png` (concepts above, masters ×3 below, the approved Marrowkin
+  units and a Squire for scale).
+- **Cost:** 70 generations (8 masters 40, fixes 30). 507 are left until 2026-12-05; Marrowkin's animations come next,
+  after the owner's review.
+
+### Marrowkin batch 2a: the animations
+
+- **Owner:** the masters were approved ("All good, animate"), grey-brown Rotbelly included.
+- **Clips:** 40 strips across the 8 units, each hand-passed per frame, with the picks and job ids in each manifest
+  (`review_status` `reviewed`: the owner approved them, "Approve, commit and PR"):
+  - every troop: idle 4, walk 6, attack 6, death 6 (Rotbelly 8). Hit is the shader flash, except the Banshee, Stitch
+    Giant and Sable, who have a short recoil strip;
+  - the Banshee's wail signature; Sable's cast, signature, Legend signature and deploy.
+- **Fixes made while assembling:**
+  - Rotbelly's attack is key-posed (wind-up and impact edits, three pinned segments), because one clip turned the
+    cleaver into a pickaxe. The Stitch Giant's attack and death skip the frames where the maul became a swoosh or a
+    sledgehammer.
+  - Painted rings, orbs and lightning above Sable's head (and specks above the Banshee in her walk) are cut away; the
+    effects layer carries them (Bible 14.8). Her first Legend signature drew a ring on her body and was re-rolled.
+  - The Ghost Archer and Banshee never fell in their generated deaths, so they dissolve procedurally from the feet up.
+  - Recoil hits are pasted straight, not blended, so the team codes in the alpha stay exact.
+- **Checks:** `check_sprites.py` is clean except bounds drift on the hovering ghosts and the Banshee's trailing wisps, the
+  known false positive for a bobbing figure.
+- **Left for the owner's eye:** Sable's deploy is a quiet rise (the effects will do most of the work); a small white wisp
+  in one Ghost Archer walk frame.
+- **Review sheet:** `docs/art/batch2a/marrowkin_clips.gif` (team A, ×2, at each clip's fps) and
+  `marrowkin_clips_still.png`.
+- **Cost:** 64 generations. 443 are left until 2026-12-05. Marrowkin's buildings (about 470) wait for the refill.

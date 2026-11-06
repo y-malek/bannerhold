@@ -1,0 +1,237 @@
+{
+ "asset_id": "unit.marrowkin.stitch_giant",
+ "name": "Stitch Giant",
+ "faction": "marrowkin",
+ "category": "siege",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  37,
+  24,
+  57,
+  69
+ ],
+ "height_h": 2.2,
+ "footprint": [
+  2.0,
+  1.28
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 3.2,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 5,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "cc6bf239-b38c-4786-8651-c5b30e075e63"
+   ],
+   "frames_from": [
+    "stitch_giant_idle:1",
+    "stitch_giant_idle:2",
+    "stitch_giant_idle:3",
+    "stitch_giant_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "route": "pixellab:animate_image; a second tombstone drifting behind it removed (islands)",
+   "job_ids": [
+    "16364928-2110-4609-ab6d-903d52c47069"
+   ],
+   "frames_from": [
+    "stitch_giant_walk:1",
+    "stitch_giant_walk:2",
+    "stitch_giant_walk:3",
+    "stitch_giant_walk:4",
+    "stitch_giant_walk:5",
+    "stitch_giant_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     7,
+     8,
+     9,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image (pinned at both ends); frames 3-4 with a painted swoosh skipped",
+   "job_ids": [
+    "6032d25f-6b1c-4a18-87bc-86b56412410d"
+   ],
+   "frames_from": [
+    "stitch_giant_attack:1",
+    "stitch_giant_attack:2",
+    "stitch_giant_attack:2",
+    "stitch_giant_attack:5",
+    "stitch_giant_attack:6",
+    "stitch_giant_attack:6",
+    "stitch_giant_attack:7",
+    "stitch_giant_attack:8"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     12,
+     6,
+     6,
+     6,
+     6,
+     6,
+     13,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 8,
+   "fps": 9,
+   "loop": false,
+   "route": "pixellab:animate_image, clean frames with holds: it sags, then falls (frames 4-6 swapped the maul for a sledgehammer; the re-roll threw the maul away)",
+   "job_ids": [
+    "ef309e8e-be6e-4c9f-b2ac-f4b34a514c31",
+    "26751eb8-29f4-4f6c-8dba-643acefba389"
+   ],
+   "frames_from": [
+    "stitch_giant_death:1",
+    "stitch_giant_death:2",
+    "stitch_giant_death:3",
+    "stitch_giant_death:3",
+    "stitch_giant_death:7",
+    "stitch_giant_death:7",
+    "stitch_giant_death:8",
+    "stitch_giant_death:8"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     8,
+     6,
+     6,
+     6,
+     6,
+     5,
+     5
+    ]
+   }
+  },
+  "hit": {
+   "frames": 2,
+   "fps": 12,
+   "loop": false,
+   "route": "procedural: a 1-2 px recoil of the master (the flash is the shader's)",
+   "job_ids": [],
+   "frames_from": null,
+   "raw": null,
+   "hand_pass": null
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png",
+  "hit": "hit.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; no style image)",
+  "job_id": "a1e9611c-b8ef-43f6-8ff1-614b4f6592f1",
+  "size": [
+   60,
+   80
+  ],
+  "seed": 7,
+  "max_colors": 14,
+  "generation_ids": [
+   "adb4eb70-98f6-4cfb-a049-2a7c23a042f2",
+   "a093230a-36d9-4674-b081-7a7ae3fbf222",
+   "76c89576-6461-4257-9261-6cdf5d2c47f7",
+   "0a923c17-cd5f-4152-9a48-6fcf7d8f5f86",
+   "a1e9611c-b8ef-43f6-8ff1-614b4f6592f1"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [
+   "source/master_s0 (Sun Seraph style: 53 px, 15 short)",
+   "source/master_s7 (52x72, no style: cut off at the canvas edge)",
+   "source/master_c0 (shrunk Colossus style: 64 px)",
+   "source/master_w7 (60x72: 63 px, 5 short; the clearest tombstone)"
+  ],
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 267,
+  "lone_after": 6,
+  "inner_lines_before": 258,
+  "inner_lines_recoloured": 12,
+  "lone_merged": 290,
+  "team_px_added": 0,
+  "team_px_before": 73,
+  "team_px_after": 77
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 57x69 px (spec 45x68, +1); team slot 3.2 %. No style image: every reference that fits sized it short (the Sun Seraph: 53 px of 68; the Bone Colossus shrunk to 66 px: 64 px). The loincloth came out teal; recoded to the team ramp (team_cloth.py). Kept: source/master_w7.png (60x72, a clearer tombstone, 5 px short), master_s7.png (cut off at its canvas edge). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

@@ -1,0 +1,388 @@
+{
+ "asset_id": "legend.marrowkin.sable_pale_queen",
+ "name": "Sable, the Pale Queen",
+ "faction": "marrowkin",
+ "category": "legend",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  39,
+  50,
+  27,
+  43
+ ],
+ "height_h": 1.1,
+ "footprint": [
+  0.9,
+  0.64
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 15,
+ "team_slot": true,
+ "team_slot_pct": 5.6,
+ "animations": {
+  "idle": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "833c7eb9-2578-4a83-a03f-09095f1b403c"
+   ],
+   "frames_from": [
+    "sable_pale_queen_idle:1",
+    "sable_pale_queen_idle:2",
+    "sable_pale_queen_idle:3",
+    "sable_pale_queen_idle:4",
+    "sable_pale_queen_idle:5",
+    "sable_pale_queen_idle:6"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "746123b9-1e6b-4462-9d5d-357337b9efac"
+   ],
+   "frames_from": [
+    "sable_pale_queen_walk:1",
+    "sable_pale_queen_walk:2",
+    "sable_pale_queen_walk:3",
+    "sable_pale_queen_walk:4",
+    "sable_pale_queen_walk:5",
+    "sable_pale_queen_walk:6",
+    "sable_pale_queen_walk:7",
+    "sable_pale_queen_walk:8"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     5,
+     5,
+     6,
+     5,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "c520a4da-de45-46a3-ab50-a7258dd1a48e"
+   ],
+   "frames_from": [
+    "sable_pale_queen_attack:1",
+    "sable_pale_queen_attack:2",
+    "sable_pale_queen_attack:3",
+    "sable_pale_queen_attack:4",
+    "sable_pale_queen_attack:5",
+    "sable_pale_queen_attack:6",
+    "sable_pale_queen_attack:7",
+    "sable_pale_queen_attack:8"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     5,
+     4,
+     6,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "23d9a4c5-8171-417e-a5e6-c6fa01477c46"
+   ],
+   "frames_from": [
+    "sable_pale_queen_death:1",
+    "sable_pale_queen_death:2",
+    "sable_pale_queen_death:3",
+    "sable_pale_queen_death:4",
+    "sable_pale_queen_death:5",
+    "sable_pale_queen_death:6",
+    "sable_pale_queen_death:7",
+    "sable_pale_queen_death:8"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     5,
+     6,
+     6,
+     5,
+     6,
+     5,
+     6,
+     6
+    ]
+   }
+  },
+  "cast": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "a34ab6c4-0324-4f7b-9632-e28eeeded578"
+   ],
+   "frames_from": [
+    "sable_pale_queen_cast:1",
+    "sable_pale_queen_cast:2",
+    "sable_pale_queen_cast:3",
+    "sable_pale_queen_cast:4",
+    "sable_pale_queen_cast:5",
+    "sable_pale_queen_cast:6",
+    "sable_pale_queen_cast:7",
+    "sable_pale_queen_cast:8"
+   ],
+   "raw": "source/cast_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "signature": {
+   "frames": 12,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "d60b57d3-0498-4039-b907-f3aaed688ba7"
+   ],
+   "frames_from": [
+    "sable_pale_queen_signature:1",
+    "sable_pale_queen_signature:2",
+    "sable_pale_queen_signature:3",
+    "sable_pale_queen_signature:4",
+    "sable_pale_queen_signature:5",
+    "sable_pale_queen_signature:6",
+    "sable_pale_queen_signature:7",
+    "sable_pale_queen_signature:8",
+    "sable_pale_queen_signature:9",
+    "sable_pale_queen_signature:10",
+    "sable_pale_queen_signature:11",
+    "sable_pale_queen_signature:12"
+   ],
+   "raw": "source/signature_frames/",
+   "hand_pass": {
+    "lone_after": [
+     8,
+     4,
+     6,
+     5,
+     6,
+     6,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "deploy": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image; painted pieces above her head removed",
+   "job_ids": [
+    "717e59b4-b5ce-460c-bf3c-a3dd341b5c03"
+   ],
+   "frames_from": [
+    "sable_pale_queen_deploy:1",
+    "sable_pale_queen_deploy:2",
+    "sable_pale_queen_deploy:3",
+    "sable_pale_queen_deploy:3",
+    "sable_pale_queen_deploy:5",
+    "sable_pale_queen_deploy:6"
+   ],
+   "raw": "source/deploy_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "legend_signature": {
+   "frames": 16,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image (the first try painted a ring over her); specks under 4 px removed",
+   "job_ids": [
+    "81b8d5c7-4afd-4d83-8eaf-4ab7482f57f7",
+    "0ec16add-c7bd-423f-ba43-4f5b9903d533"
+   ],
+   "frames_from": [
+    "sable_pale_queen_legend_signature2:1",
+    "sable_pale_queen_legend_signature2:2",
+    "sable_pale_queen_legend_signature2:3",
+    "sable_pale_queen_legend_signature2:4",
+    "sable_pale_queen_legend_signature2:5",
+    "sable_pale_queen_legend_signature2:6",
+    "sable_pale_queen_legend_signature2:7",
+    "sable_pale_queen_legend_signature2:8",
+    "sable_pale_queen_legend_signature2:9",
+    "sable_pale_queen_legend_signature2:10",
+    "sable_pale_queen_legend_signature2:11",
+    "sable_pale_queen_legend_signature2:12",
+    "sable_pale_queen_legend_signature2:13",
+    "sable_pale_queen_legend_signature2:14",
+    "sable_pale_queen_legend_signature2:15",
+    "sable_pale_queen_legend_signature2:16"
+   ],
+   "raw": "source/legend_signature_frames/",
+   "hand_pass": {
+    "lone_after": [
+     9,
+     6,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     4,
+     6,
+     6
+    ]
+   }
+  },
+  "hit": {
+   "frames": 4,
+   "fps": 15,
+   "loop": false,
+   "route": "procedural: a 1-2 px recoil of the master (the flash is the shader's)",
+   "job_ids": [],
+   "frames_from": null,
+   "raw": null,
+   "hand_pass": null
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png",
+  "cast": "cast.png",
+  "signature": "signature.png",
+  "deploy": "deploy.png",
+  "legend_signature": "legend_signature.png",
+  "hit": "hit.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed valen master (another faction, color_palette off))",
+  "job_id": "dc066145-c757-4fc0-b958-54fee819223e",
+  "size": [
+   32,
+   44
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "dc066145-c757-4fc0-b958-54fee819223e"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/legends/valen_the_bright/master.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 59,
+  "lone_after": 5,
+  "inner_lines_before": 86,
+  "inner_lines_recoloured": 27,
+  "lone_merged": 71,
+  "team_px_added": 0,
+  "team_px_before": 29,
+  "team_px_after": 36
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 27x43 px (spec 26x41, +2); team slot 5.6 %. No owner concept crop: from her spec (bone crown, hovering, rune tablets of bone) and the Marrowkin palette. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, cast, signature, deploy, legend_signature, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}
