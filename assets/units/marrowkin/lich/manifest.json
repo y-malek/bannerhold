@@ -1,0 +1,214 @@
+{
+ "asset_id": "unit.marrowkin.lich",
+ "name": "Lich",
+ "faction": "marrowkin",
+ "category": "troop_t2",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  16,
+  2,
+  28,
+  43
+ ],
+ "height_h": 1.2,
+ "footprint": [
+  0.9,
+  0.64
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 8.2,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "d21b06b6-c7fc-4264-9780-c4e75fe522f9"
+   ],
+   "frames_from": [
+    "lich_idle:1",
+    "lich_idle:2",
+    "lich_idle:3",
+    "lich_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     5,
+     6
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "acbd1630-5153-4321-a4cd-42481611c01d"
+   ],
+   "frames_from": [
+    "lich_walk:1",
+    "lich_walk:2",
+    "lich_walk:3",
+    "lich_walk:4",
+    "lich_walk:5",
+    "lich_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "25608a40-e015-4784-b3c3-25adba363667"
+   ],
+   "frames_from": [
+    "lich_attack:1",
+    "lich_attack:2",
+    "lich_attack:3",
+    "lich_attack:4",
+    "lich_attack:5",
+    "lich_attack:6"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "8020880a-f18d-4c1a-bffc-14cc69b387c6"
+   ],
+   "frames_from": [
+    "lich_death:1",
+    "lich_death:2",
+    "lich_death:3",
+    "lich_death:4",
+    "lich_death:5",
+    "lich_death:6"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     5,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed sun knight master (another faction, color_palette off))",
+  "job_id": "6ce99084-d182-454a-a985-89b10f39400e",
+  "size": [
+   32,
+   44
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "6ce99084-d182-454a-a985-89b10f39400e",
+   "c7b27deb-6a90-4b94-8ca8-72a314c6d33a"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/units/sunmarch/sun_knight/master.png",
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 35,
+  "lone_after": 6,
+  "inner_lines_before": 94,
+  "inner_lines_recoloured": 9,
+  "lone_merged": 34,
+  "team_px_added": 0,
+  "team_px_before": 48,
+  "team_px_after": 51
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 28x43 px (spec 23x41, +2); team slot 8.2 %. The sash came out teal (not team-coded); recoded to the team ramp by tools/art/team_cloth.py (source/master_t.png from master_s0). An edit to recolour it (job c7b27deb) returned it unchanged: its palette correction holds the source's colours. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

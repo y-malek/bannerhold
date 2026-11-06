@@ -1,0 +1,222 @@
+{
+ "asset_id": "unit.marrowkin.rotbelly",
+ "name": "Rotbelly",
+ "faction": "marrowkin",
+ "category": "troop_t2",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  24,
+  28,
+  33,
+  41
+ ],
+ "height_h": 1.3,
+ "footprint": [
+  1.1,
+  0.78
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 10,
+ "team_slot": true,
+ "team_slot_pct": 5.2,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "1363c65a-c678-4ab1-a94b-77c0e960300c"
+   ],
+   "frames_from": [
+    "rotbelly_idle:1",
+    "rotbelly_idle:2",
+    "rotbelly_idle:3",
+    "rotbelly_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     5,
+     5,
+     5
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "2c99cb05-88fa-4755-bb77-acc09cb8e3d9"
+   ],
+   "frames_from": [
+    "rotbelly_walk:1",
+    "rotbelly_walk:2",
+    "rotbelly_walk:3",
+    "rotbelly_walk:4",
+    "rotbelly_walk:5",
+    "rotbelly_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "key-posed: edit_image_pro_flash wind-up and impact keys, animate_image segments between them; frames with a painted swoosh skipped (the single clip turned the cleaver into a pickaxe)",
+   "job_ids": [
+    "862ae7e0-8ccb-4ea2-bbfa-212f1aeccaec",
+    "bae8211a-355a-4190-bba5-afa015b2a2af",
+    "3e5339fb-a5db-436d-b608-f9b2e364d01e",
+    "a96d3b6c-011c-43c9-a04b-f1765b3ac133",
+    "1972ef5f-9868-4ce4-853d-12f718433e1a"
+   ],
+   "frames_from": [
+    "rotbelly_seg1:2",
+    "rotbelly_seg1:4",
+    "rotbelly_seg2:3",
+    "rotbelly_seg2:4",
+    "rotbelly_seg3:2",
+    "rotbelly_seg3:3"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "068600ad-90e3-4002-9fc6-50cce458f822"
+   ],
+   "frames_from": [
+    "rotbelly_death:1",
+    "rotbelly_death:2",
+    "rotbelly_death:3",
+    "rotbelly_death:4",
+    "rotbelly_death:5",
+    "rotbelly_death:6",
+    "rotbelly_death:7",
+    "rotbelly_death:8"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed sun knight master (another faction, color_palette off))",
+  "job_id": "4520a634-79bb-48d2-9029-88083f5b603e",
+  "size": [
+   36,
+   44
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "4520a634-79bb-48d2-9029-88083f5b603e",
+   "74ea6485-d014-407f-9794-c28ac988ef70"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/units/sunmarch/sun_knight/master.png",
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 109,
+  "lone_after": 6,
+  "inner_lines_before": 53,
+  "inner_lines_recoloured": 9,
+  "lone_merged": 103,
+  "team_px_added": 0,
+  "team_px_before": 41,
+  "team_px_after": 44
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 33x41 px (spec 30x41, +0); team slot 5.2 %. The belt came out teal; recoded to the team ramp (team_cloth.py). Its skin is grey-brown, not the concept's green: Marrowkin's greens are the bright toxic ramp, for the owner to decide. An edit (job 74ea6485) returned it unchanged (palette correction). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

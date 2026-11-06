@@ -1,0 +1,213 @@
+{
+ "asset_id": "unit.marrowkin.bone_archer",
+ "name": "Bone Archer",
+ "faction": "marrowkin",
+ "category": "troop_t1",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  15,
+  14,
+  23,
+  31
+ ],
+ "height_h": 1.0,
+ "footprint": [
+  0.8,
+  0.57
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 7,
+ "team_slot": true,
+ "team_slot_pct": 1.8,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "1f60e7a8-4b15-4e7e-84f2-cd914ed6e0b4"
+   ],
+   "frames_from": [
+    "bone_archer_idle:1",
+    "bone_archer_idle:2",
+    "bone_archer_idle:3",
+    "bone_archer_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     5,
+     5,
+     6,
+     5
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "181bb150-0573-4f34-8d6a-d576e1e34b88"
+   ],
+   "frames_from": [
+    "bone_archer_walk:1",
+    "bone_archer_walk:2",
+    "bone_archer_walk:3",
+    "bone_archer_walk:4",
+    "bone_archer_walk:5",
+    "bone_archer_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     3,
+     5,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "0521de7b-b12e-4229-a82f-c58ca06d53b9"
+   ],
+   "frames_from": [
+    "bone_archer_attack:1",
+    "bone_archer_attack:2",
+    "bone_archer_attack:3",
+    "bone_archer_attack:4",
+    "bone_archer_attack:5",
+    "bone_archer_attack:6"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     3,
+     3,
+     6,
+     3,
+     4,
+     4
+    ]
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "ac723289-e48d-4673-939c-2084c321cfb6"
+   ],
+   "frames_from": [
+    "bone_archer_death:1",
+    "bone_archer_death:2",
+    "bone_archer_death:3",
+    "bone_archer_death:4",
+    "bone_archer_death:5",
+    "bone_archer_death:6"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     5,
+     6
+    ]
+   }
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed bowman master (another faction, color_palette off))",
+  "job_id": "9382169e-3415-42b5-a74e-418be99ac3ad",
+  "size": [
+   24,
+   36
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "9382169e-3415-42b5-a74e-418be99ac3ad"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/units/sunmarch/bowman/master.png",
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2, then --keep 3 --inner-steps 0 (9 lone pixels left after the first pass)",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 35,
+  "lone_after": 3,
+  "inner_lines_before": 26,
+  "inner_lines_recoloured": 8,
+  "lone_merged": 107,
+  "team_px_added": 0,
+  "team_px_before": 6,
+  "team_px_after": 6
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 23x31 px (spec 18x32, -1); team slot 1.8 %. The team strap is small (1.8 % of the figure). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

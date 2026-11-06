@@ -1,0 +1,213 @@
+{
+ "asset_id": "unit.marrowkin.grave_witch",
+ "name": "Grave Witch",
+ "faction": "marrowkin",
+ "category": "troop_t1",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  16,
+  8,
+  23,
+  37
+ ],
+ "height_h": 0.95,
+ "footprint": [
+  0.8,
+  0.57
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "team_slot_pct": 8.4,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "046e445b-6526-4451-ba19-2fe740765c27"
+   ],
+   "frames_from": [
+    "grave_witch_idle:1",
+    "grave_witch_idle:2",
+    "grave_witch_idle:3",
+    "grave_witch_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "f67618c0-e70b-4978-96b9-98b4e023ee84"
+   ],
+   "frames_from": [
+    "grave_witch_walk:1",
+    "grave_witch_walk:2",
+    "grave_witch_walk:3",
+    "grave_witch_walk:4",
+    "grave_witch_walk:5",
+    "grave_witch_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "3024b147-d544-4d3f-b59b-9a22430abb93"
+   ],
+   "frames_from": [
+    "grave_witch_attack:1",
+    "grave_witch_attack:2",
+    "grave_witch_attack:3",
+    "grave_witch_attack:4",
+    "grave_witch_attack:5",
+    "grave_witch_attack:6"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "c684f223-9c82-4a7d-87b0-9923dec1e48f"
+   ],
+   "frames_from": [
+    "grave_witch_death:1",
+    "grave_witch_death:2",
+    "grave_witch_death:3",
+    "grave_witch_death:4",
+    "grave_witch_death:5",
+    "grave_witch_death:6"
+   ],
+   "raw": "source/death_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed dawn priest master (another faction, color_palette off))",
+  "job_id": "a29fa3b4-0295-4c7c-b60e-b3e42db8466a",
+  "size": [
+   24,
+   40
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "a29fa3b4-0295-4c7c-b60e-b3e42db8466a"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/units/sunmarch/dawn_priest/master.png",
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 38,
+  "lone_after": 6,
+  "inner_lines_before": 64,
+  "inner_lines_recoloured": 1,
+  "lone_merged": 35,
+  "team_px_added": 0,
+  "team_px_before": 39,
+  "team_px_after": 40
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 23x37 px (spec 20x37, +0); team slot 8.4 %.  Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}

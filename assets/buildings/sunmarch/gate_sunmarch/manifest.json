@@ -9,10 +9,10 @@
   168
  ],
  "visible_bounds": [
-  3,
-  17,
-  66,
-  148
+  6,
+  12,
+  58,
+  153
  ],
  "height_h": 4.14,
  "footprint": [
@@ -28,7 +28,7 @@
  "palette_exceptions": [],
  "unique_colors": 14,
  "team_slot": true,
- "team_slot_pct": 4.6,
+ "team_slot_pct": 2.7,
  "animations": {},
  "vfx_refs": [],
  "sheet_files": {
@@ -42,12 +42,12 @@
  "generator": {
   "tool": "PixelLab",
   "operation": "create_image_pro_flash (palette-locked, with the approved Squire Hall master (70x62 crop) as style image, color_palette on)",
-  "job_id": "899d14b7-80db-492c-839b-27d5c3334674",
+  "job_id": "94b74bed-fa3e-4dc7-a03d-0c3b3cf10f33",
   "size": [
    72,
-   152
+   156
   ],
-  "seed": 13,
+  "seed": 31,
   "max_colors": 20,
   "generation_ids": [
    "3718cdb3-2702-4fdc-942c-9f810fc560c2",
@@ -55,12 +55,25 @@
    "899d14b7-80db-492c-839b-27d5c3334674",
    "1a610892-d858-455d-8632-edb60fdd0886",
    "7cb83f9c-c85a-4fc4-ad80-19b502d878ad",
-   "d6229df3-7c3c-48c2-9809-4816fddf7e43",
-   "c1975215-6fa7-4e86-898f-4b954963e6da",
-   "dbb44d25-6be0-4917-bae1-5046af00eefb"
+   "71637239-e1b1-4b1d-8ece-bdf9c3e784f7",
+   "424d3ab1-e384-4ed1-9b30-0c832aa0c295",
+   "eda20356-9a71-4251-b029-5500ed9e395d",
+   "83c8c782-82f7-4db4-9f9e-48b84fc00d78",
+   "274b79f8-bae4-49fc-ba7f-05f9e6844160",
+   "b04be826-3c40-4808-b338-57c9b5a6f579",
+   "94b74bed-fa3e-4dc7-a03d-0c3b3cf10f33",
+   "b8a0589b-fabb-4915-9659-b57e858210b0",
+   "70af7e28-2582-4414-907c-215be13a5eb9",
+   "35453ff1-bd0c-48b9-af4b-d20d81b90e3e"
   ],
   "prompt_file": "prompt.md",
   "rejected": [
+   "source/front_facing/ (the front-facing arch, approved then rejected in the match: 'it feels weird and unnatural. it should be rendered facing the lane'; master s13)",
+   "source/master_side_a3, side_a11 (the arch turned back to face the camera)",
+   "source/master_side_b5 (side-on, but 7 px short and no tunnel exit on the right)",
+   "source/master_side_b17 (mixed: a camera-facing arch with side walls)",
+   "source/master_side_c5 (5 px over, camera-facing arch)",
+   "source/master_side_c23 (side-on like c31, smaller side arches)",
    "source/master_s0 (72x164: 160 px, 9 over; the south pennant stretched into a long blue bar)",
    "source/master_s7 (72x152: 49 px wide of 60, the arch on thin legs, the south pennant smeared)",
    "source/master_s21 (72x152: 144 px, 7 short)",
@@ -70,40 +83,34 @@
  "hand_pass": {
   "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
   "before": "source/master_before_hand_pass.png",
-  "lone_before": 201,
-  "lone_after": 8,
-  "inner_lines_before": 232,
-  "inner_lines_recoloured": 168,
-  "lone_merged": 292,
+  "lone_before": 365,
+  "lone_after": 6,
+  "inner_lines_before": 140,
+  "inner_lines_recoloured": 108,
+  "lone_merged": 392,
   "team_px_added": 0,
-  "team_px_before": 239,
-  "team_px_after": 244
+  "team_px_before": 119,
+  "team_px_after": 119
  },
- "review_status": "review_requested_changes",
+ "review_status": "reviewed",
  "review_log": [
   {
    "date": "2026-11-05",
    "by": "Claude (PixelLab MCP)",
    "stage": "cleaned",
-   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.6: spans the 4-tile path, three Y-sorted pieces; the arch faces the camera (owner, 2026-11-06: 'front-facing arch is better i guess'). The north tower stands behind the crenellated gatehouse, the south tower in front of its arch; one pennant. Visible 66x148 px (spec 60x151, -3: outside the 2 px tolerance, for the owner to decide); team slot 4.6 %. Not yet reviewed by the owner."
+   "notes": "Batch 1b master (owner: 'proceed' after the Keep). Bible 14.6, redrawn facing the lane (owner, 2026-11-06: 'it should be rendered facing the lane not front facing to me'): the wall runs across the road from top to bottom, its wall-walk seen from above, and the gatehouse's tunnel opens to the left and right, with raised portcullis teeth, so units walk through it. Visible 58x153 px (spec 60x151, +2); team slot 2.7 %. Not yet reviewed by the owner."
   },
   {
    "date": "2026-11-06",
    "by": "Claude (PixelLab MCP)",
    "stage": "states",
-   "notes": "States made as edits of the master and split into the three pieces. Visible height 148 px is 3 under the spec's 151 (outside the 2 px tolerance), for the owner to decide. Not yet reviewed by the owner."
+   "notes": "States made as edits of the side-on master and split into the three pieces. Not yet reviewed by the owner. The front-facing Gate's history (approved, then rejected in the match) is in source/front_facing/manifest.json."
   },
   {
    "date": "2026-11-06",
    "by": "Youssef",
    "stage": "reviewed",
-   "notes": "Approved on sunmarch_gate.png ('Approve the Gate'): the front-facing arch, the states and the three pieces, with its height (-3 px against the spec) accepted."
-  },
-  {
-   "date": "2026-11-06",
-   "by": "Youssef",
-   "stage": "review_requested_changes",
-   "notes": "Seen in the match viewer: 'I hate the gate looks. it feels weird and unnatural. it should be rendered facing the lane not front facing to me.' To redo side-on: the gateway's passage faces along the lane, as units walk through it."
+   "notes": "Approved: the side-on Gate, its states and pieces ('All good, animate')."
   }
  ],
  "integration_status": "not_integrated",
@@ -115,9 +122,9 @@
  ],
  "state_jobs": {
   "full": "the master",
-  "d50": "d6229df3-7c3c-48c2-9809-4816fddf7e43",
-  "d25": "c1975215-6fa7-4e86-898f-4b954963e6da",
-  "destroyed": "dbb44d25-6be0-4917-bae1-5046af00eefb"
+  "d50": "b8a0589b-fabb-4915-9659-b57e858210b0",
+  "d25": "70af7e28-2582-4414-907c-215be13a5eb9",
+  "destroyed": "35453ff1-bd0c-48b9-af4b-d20d81b90e3e"
  },
  "state_route": "edit_image_pro_flash on the master, palette correction on; physical damage only (fire and smoke are pooled effect loops on top, Bible 14.5); strip-imported on the master's colours and floor row, hand-passed",
  "pieces": {
@@ -127,14 +134,14 @@
     "full": "north_tower_full.png",
     "d50": "north_tower_d50.png",
     "d25": "north_tower_d25.png",
-    "destroyed": null
+    "destroyed": "north_tower_destroyed.png"
    },
-   "sort_row": 65,
+   "sort_row": 66,
    "bbox_master": [
-    22,
-    17,
-    50,
-    65
+    24,
+    12,
+    47,
+    66
    ]
   },
   "portcullis": {
@@ -145,12 +152,12 @@
     "d25": "portcullis_d25.png",
     "destroyed": "portcullis_destroyed.png"
    },
-   "sort_row": 121,
+   "sort_row": 109,
    "bbox_master": [
-    3,
-    65,
-    69,
-    121
+    6,
+    66,
+    64,
+    109
    ]
   },
   "south_tower": {
@@ -163,19 +170,15 @@
    },
    "sort_row": 165,
    "bbox_master": [
-    22,
-    103,
-    50,
+    23,
+    109,
+    48,
     165
    ]
   }
  },
- "pieces_route": "docs/art/proposals/golden-sample-2026-11/gate_pieces.py: regions found on the master (cuts {\"gatehouse_top\": 65, \"gatehouse_wide_bottom\": 120, \"gatehouse_low\": 120, \"north_columns\": [20, 51]}) and applied to every state; each piece is on the full 72x168 canvas, so they share the Gate's origin and anchor and add back up to the image exactly",
- "pieces_note": "Y-sort each piece on its sort_row (the canvas row under its lowest pixel): the north tower at the top of the path, the gatehouse across its middle, the south tower at its bottom. Units on the path pass in front of the north tower and the gatehouse and behind the south tower. The destroyed north tower is empty: it fell.",
- "height_exception": {
-  "off_px": -3,
-  "approved_by": "Youssef",
-  "date": "2026-11-06",
-  "why": "approved as installed; the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
- }
+ "pieces_route": "docs/art/proposals/golden-sample-2026-11/gate_pieces.py: regions found on the master (cuts {\"gatehouse_top\": 66, \"gatehouse_wide_bottom\": 108, \"gatehouse_low\": 108, \"north_columns\": [22, 48], \"south_cut\": \"rows\"}) and applied to every state; each piece is on the full 72x168 canvas, so they share the Gate's origin and anchor and add back up to the image exactly",
+ "pieces_note": "Y-sort each piece on its sort_row. The gatehouse holds the whole block (rows 66-108), so a unit in its tunnel is hidden by it; the north tower stands behind it, the south tower and its stretch of wall in front. Units cross through the tunnel. The destroyed state has no tower pieces that fell.",
+ "passage_row": 106,
+ "passage_note": "Canvas row of the tunnel's floor: the view funnels units on the path through it near the Gate (view/match_view.gd). Measured on the master (the tunnel mouths span rows 91-109)."
 }

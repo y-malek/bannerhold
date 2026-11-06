@@ -875,7 +875,7 @@ Construct (scaffold over the lower half), 100 %, 50 % (cracks, a missing roof se
 
 ### 14.6 The Gate
 
-The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north tower, portcullis, south tower) in a 72×168 canvas, so units walk between them. The portcullis stays raised for its own units: GDD v2.12 removed Hold and Release, so it needs no animation (`art_specs.json` lists none). A destroyed Gate stays down (GDD 3.9).
+The Gate spans the 4-tile path at tile 10. It is three Y-sorted pieces (north tower, portcullis, south tower) in a 72×168 canvas, so units walk between them. **It faces along the lane** (owner, 2026-11-06: the front-facing arch felt "weird and unnatural"): the wall runs across the road from top to bottom with its wall-walk seen from above, and the gatehouse's tunnel opens to the left and the right, so the road passes through it. The gatehouse piece holds the whole block, so a unit in the tunnel is hidden by it; near the Gate the view draws units narrowing into the tunnel's floor row (`passage_row` in its manifest), view only. The portcullis stays raised for its own units: GDD v2.12 removed Hold and Release, so it needs no animation (`art_specs.json` lists none). A destroyed Gate stays down (GDD 3.9).
 
 ### 14.7 The Keep
 

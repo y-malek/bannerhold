@@ -1,0 +1,204 @@
+{
+ "asset_id": "unit.marrowkin.ghost_archer",
+ "name": "Ghost Archer",
+ "faction": "marrowkin",
+ "category": "troop_t2",
+ "canvas": [
+  48,
+  48
+ ],
+ "visible_bounds": [
+  18,
+  8,
+  22,
+  37
+ ],
+ "height_h": 1.0,
+ "footprint": [
+  0.8,
+  0.57
+ ],
+ "anchor": [
+  24,
+  45
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 8,
+ "team_slot": true,
+ "team_slot_pct": 5.2,
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "b86e26c2-8027-44ae-95ae-2030368225f5"
+   ],
+   "frames_from": [
+    "ghost_archer_idle:1",
+    "ghost_archer_idle:2",
+    "ghost_archer_idle:3",
+    "ghost_archer_idle:4"
+   ],
+   "raw": "source/idle_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true,
+   "route": "pixellab:animate_image",
+   "job_ids": [
+    "76a7aed4-15d6-4180-a684-bc8f13c33ede"
+   ],
+   "frames_from": [
+    "ghost_archer_walk:1",
+    "ghost_archer_walk:2",
+    "ghost_archer_walk:3",
+    "ghost_archer_walk:4",
+    "ghost_archer_walk:5",
+    "ghost_archer_walk:6"
+   ],
+   "raw": "source/walk_frames/",
+   "hand_pass": {
+    "lone_after": [
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "pixellab:animate_image (pinned to the master at both ends)",
+   "job_ids": [
+    "86671632-772c-4c0a-800f-fb1fab3ed742"
+   ],
+   "frames_from": [
+    "ghost_archer_attack:1",
+    "ghost_archer_attack:2",
+    "ghost_archer_attack:3",
+    "ghost_archer_attack:4",
+    "ghost_archer_attack:5",
+    "ghost_archer_attack:6"
+   ],
+   "raw": "source/attack_frames/",
+   "hand_pass": {
+    "lone_after": [
+     5,
+     6,
+     6,
+     6,
+     5,
+     6
+    ]
+   }
+  },
+  "death": {
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "route": "procedural: sinks and crumbles from the bottom up (mk_clips.py dissolve); the generated death (job 930a2073-2588-4b4d-a951-4799e731daf6) never fell",
+   "job_ids": [],
+   "frames_from": null,
+   "raw": null,
+   "hand_pass": {
+    "lone_after": [
+     5,
+     6,
+     6,
+     6,
+     3,
+     4
+    ]
+   }
+  },
+  "hit": {
+   "route": "shader",
+   "note": "shader: 2-frame white flash and 1 px recoil (GDD v2.9)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "idle": "idle.png",
+  "walk": "walk.png",
+  "attack": "attack.png",
+  "death": "death.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to Marrowkin; style image: the owner-reviewed lightbow master (another faction, color_palette off))",
+  "job_id": "f8f5b396-7cf6-4909-91cb-4eaf737fbc07",
+  "size": [
+   24,
+   40
+  ],
+  "seed": 0,
+  "max_colors": 14,
+  "generation_ids": [
+   "f8f5b396-7cf6-4909-91cb-4eaf737fbc07"
+  ],
+  "prompt_file": "prompt.md",
+  "import": "tools/art/import_pixellab.py (master)",
+  "rejected": [],
+  "style_image": "assets/units/sunmarch/lightbow/master.png",
+  "concept": "source/concept_owner.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 19,
+  "lone_after": 6,
+  "inner_lines_before": 47,
+  "inner_lines_recoloured": 18,
+  "lone_merged": 21,
+  "team_px_added": 0,
+  "team_px_before": 18,
+  "team_px_after": 18
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2a master (owner: 'proceed with the Marrowkin'). From the owner's concept where there is one, in the golden finish. Visible 22x37 px (spec 20x35, +2); team slot 5.2 %.  Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Master approved on marrowkin_masters.png ('All good, animate'), grey-brown Rotbelly included."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "animated",
+   "notes": "Clips idle, walk, attack, death, hit, from animate_image on the approved master (frame picks, painted effects and above-head rings removed, hand-passed per frame; see each clip's frames_from). Review sheet docs/art/batch2a/marrowkin_clips.gif. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-06",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Batch 2a animations approved on marrowkin_clips.gif: 'Approve, commit and PR'."
+  }
+ ],
+ "integration_status": "not_integrated"
+}
