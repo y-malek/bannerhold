@@ -1,0 +1,138 @@
+{
+ "asset_id": "building.marrowkin.ghost_crypt",
+ "name": "Ghost Crypt",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "barracks_t2",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  0,
+  1,
+  72,
+  68
+ ],
+ "height_h": 2.12,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 4.7,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Lightbow Gallery master (cropped to 71x68) as style image, color_palette off: another faction)",
+  "job_id": "1a7d679b-3813-47ae-9cf3-3f497ba018db",
+  "size": [
+   72,
+   68
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 73,
+  "lone_after": 6,
+  "inner_lines_before": 1097,
+  "inner_lines_recoloured": 185,
+  "lone_merged": 87,
+  "team_px_added": 0,
+  "team_px_before": 206,
+  "team_px_after": 206
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 72x68 px (spec 71x63, +5). build_pixellab_plan.py files the Ghost Crypt as a caster hall (\"a spire or brazier\") because the Ghost Archer's ranged attack is arcane; it is the archer line's Tier 2 (balance.json), so the prompt gives it the archer gallery (Bible 14.2). The plan block above still has the builder's wording. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "unit": "ghost_archer",
+ "height_exception": {
+  "off_px": 5,
+  "approved_by": "Youssef",
+  "date": "2026-11-10",
+  "why": "approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'); the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
+ },
+ "state_jobs": {
+  "construct": "a1ef668b-2408-4371-9349-0f8120f52001",
+  "full": "the master",
+  "d50": "9386e202-9ada-4ce2-8ae4-af368df83dcb",
+  "d25": "1d1d5946-faf7-4f4c-8fc2-c201caf8f795",
+  "destroyed": "da81ab7e-4e1e-4ac9-9b72-ac2386230c9c"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

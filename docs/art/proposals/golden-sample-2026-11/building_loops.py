@@ -16,7 +16,7 @@ action clips were "clunky", and the Lancer Stable's stone gate had no door to op
 first version also drew those clips (a door crack, a gold charge); they are kept in each building's source/ as
 <clip>_retired.png.
 
-Usage (from the repository root): python docs/art/proposals/golden-sample-2026-11/building_loops.py [id ...]
+Usage (from the repository root): python docs/art/proposals/golden-sample-2026-11/building_loops.py [--faction marrowkin] [id ...]
 """
 import json
 import math
@@ -28,12 +28,26 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, "tools/art")
 import check_sprites as CS  # noqa: E402
 
-B = "assets/buildings/sunmarch/"
-IDS = ["knight_hall", "archer_lodge", "lightbow_gallery", "chapel", "dawn_chapel", "sunforge", "lantern_tower", "sun_altar",
-       "dawn_cathedral", "lancer_stable", "seraph_spire", "mint_sunmarch"]
 TEAM = (252, 253, 254)
 GOLD, BRIGHT = (0xEF, 0xA3, 0x23), (0xFA, 0xC0, 0x53)
 DARK_GOLD = (0x8A, 0x56, 0x1C)
+# Per faction: the folder, the default ids, the colours drawn on a banner (counted with its team cloth so a banner is one
+# piece), and the window light (its base colour flickers to the bright one). Marrowkin (batch 2b, 2026-11-10): bone
+# emblems on the banners, spectral teal slit windows (Bible 14.1).
+FACTIONS = {
+    "sunmarch": {"dir": "assets/buildings/sunmarch/",
+                 "ids": ["knight_hall", "archer_lodge", "lightbow_gallery", "chapel", "dawn_chapel", "sunforge",
+                         "lantern_tower", "sun_altar", "dawn_cathedral", "lancer_stable", "seraph_spire", "mint_sunmarch"],
+                 "emblem": (GOLD, BRIGHT, DARK_GOLD), "window": (GOLD, BRIGHT)},
+    "marrowkin": {"dir": "assets/buildings/marrowkin/",
+                  "ids": ["bone_pit", "rot_pit", "archer_crypt", "ghost_crypt", "witch_crypt", "lich_tomb", "stitchery",
+                          "skull_tower", "wither_stone", "necropolis", "colossus_pit", "wailing_tomb", "mint_marrowkin"],
+                  "emblem": ((0xCC, 0xC7, 0xAA), (0xA7, 0xA0, 0x84), (0xFF, 0xFF, 0xFF)),
+                  "window": ((0x00, 0x85, 0x89), (0x00, 0xA8, 0xA5)), "window_min": 4},  # narrow slits
+}
+F = FACTIONS["sunmarch"]
+B = F["dir"]
+IDS = F["ids"]
 N8 = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))
 
 
@@ -65,7 +79,7 @@ def parts(m):
     p = m.load()
     px = {(x, y) for y in range(m.height) for x in range(m.width) if p[x, y][3]}
     teamset = {q for q in px if p[q][3] in TEAM}
-    cloth = teamset | {q for q in px if p[q][:3] in (GOLD, BRIGHT, DARK_GOLD)
+    cloth = teamset | {q for q in px if p[q][:3] in F["emblem"]
                        and any((q[0] + dx, q[1] + dy) in teamset for dx, dy in N8)}
     pennants, banners = [], []
     for c in components(px, lambda q: q in cloth):
@@ -84,8 +98,8 @@ def parts(m):
             pennants.append(c)
         elif h > 12:
             banners.append(c)
-    golds = components(px, lambda q: p[q][:3] in (GOLD, BRIGHT))
-    windows = [c for c in golds if 8 <= len(c) <= 80]
+    golds = components(px, lambda q: p[q][:3] in F["window"])
+    windows = [c for c in golds if F.get("window_min", 8) <= len(c) <= 80]
     return pennants, banners, windows
 
 
@@ -125,10 +139,11 @@ def ripple_banner(src, dst, c, dx, rows=4):
 
 def flicker(dst, windows, parity):
     p = dst.load()
+    base, bright = F["window"]
     for c in windows:
         for x, y in c:
-            if p[x, y][:3] == GOLD and (x + y) % 2 == parity:
-                p[x, y] = BRIGHT + (255,)
+            if p[x, y][:3] == base and (x + y) % 2 == parity:
+                p[x, y] = bright + (255,)
 
 
 def strip(frames):
@@ -175,7 +190,13 @@ def overlay(m, pennants, banners, windows, z=4):
 
 
 def main():
-    for eid in sys.argv[1:] or IDS:
+    global F, B
+    args = sys.argv[1:]
+    if args[:1] == ["--faction"]:
+        F = FACTIONS[args[1]]
+        B = F["dir"]
+        args = args[2:]
+    for eid in args or F["ids"]:
         rep, dbg = build(eid)
         print(json.dumps(rep))
         if os.environ.get("LOOPS_DEBUG"):

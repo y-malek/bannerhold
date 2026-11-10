@@ -7,7 +7,7 @@ pixels (so small accents such as glowing eyes stay), and maps their colours, dar
 with its alpha codes (252 dark, 253 mid, 254 light). Every other pixel is unchanged.
 
 Usage:
-    python tools/art/team_cloth.py IN.png --colors 008589,00A8A5,00CBC0 [--min 15] [--out OUT.png]
+    python tools/art/team_cloth.py IN.png --colors 008589,00A8A5,00CBC0 [--min 15] [--box X0,Y0,X1,Y1] [--out OUT.png]
 Prints {"recoded": n, "pieces": [...]} as JSON.
 """
 import argparse
@@ -23,7 +23,8 @@ def luma(c):
     return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
 
 
-def recode(im, colors, min_px):
+def recode(im, colors, min_px, box=None):
+    """box (x0, y0, x1, y1), inclusive: only pieces lying wholly inside it are recoded (a banner, not a basin)."""
     im = im.convert("RGBA")
     p = im.load()
     want = set(colors)
@@ -42,7 +43,8 @@ def recode(im, colors, min_px):
                 if q in cells and q not in seen:
                     seen.add(q)
                     stack.append(q)
-        if len(part) >= min_px:
+        inside = box is None or all(box[0] <= x <= box[2] and box[1] <= y <= box[3] for x, y in part)
+        if len(part) >= min_px and inside:
             pieces.append(part)
     used = sorted({p[q][:3] for part in pieces for q in part}, key=luma)
     # darkest to the dark code, lightest to the light code, anything between to the mid
@@ -64,10 +66,12 @@ def main():
     ap.add_argument("image")
     ap.add_argument("--colors", required=True, help="comma-separated hex colours of the cloth")
     ap.add_argument("--min", type=int, default=15, help="smallest piece recoded (smaller pieces are accents)")
+    ap.add_argument("--box", type=lambda s: tuple(int(v) for v in s.split(",")),
+                    help="x0,y0,x1,y1 (inclusive): recode only pieces wholly inside this box")
     ap.add_argument("--out")
     a = ap.parse_args()
     cols = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in a.colors.replace("#", "").split(",")]
-    im, n, pieces = recode(Image.open(a.image), cols, a.min)
+    im, n, pieces = recode(Image.open(a.image), cols, a.min, a.box)
     im.save(a.out or a.image)
     print(json.dumps({"recoded": n, "pieces": pieces}))
 

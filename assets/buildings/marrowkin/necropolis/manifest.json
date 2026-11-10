@@ -1,0 +1,137 @@
+{
+ "asset_id": "building.marrowkin.necropolis",
+ "name": "Necropolis",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "shrine",
+ "canvas": [
+  96,
+  120
+ ],
+ "visible_bounds": [
+  8,
+  7,
+  82,
+  110
+ ],
+ "height_h": 3.5,
+ "footprint": [
+  3,
+  3
+ ],
+ "anchor": [
+  48,
+  117
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 2.2,
+ "animations": {
+  "idle_loop": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Dawn Cathedral master (cropped to 85x105) as style image, color_palette off: another faction)",
+  "job_id": "4d38f2b6-167e-4b96-861c-c94777eb408a",
+  "size": [
+   96,
+   112
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 269,
+  "lone_after": 6,
+  "inner_lines_before": 383,
+  "inner_lines_recoloured": 160,
+  "lone_merged": 278,
+  "team_px_added": 0,
+  "team_px_before": 143,
+  "team_px_after": 143
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 82x110 px (spec 92x107, +3). From the owner's concept (source/concept_owner.png, described in words), turned to face the camera. 6 generations. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. destroyed redone (seed 2): the first one left the towers standing, too close to d25; it is source/pixellab_destroyed_v1.png. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "height_exception": {
+  "off_px": 3,
+  "approved_by": "Youssef",
+  "date": "2026-11-10",
+  "why": "approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'); the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
+ },
+ "state_jobs": {
+  "construct": "91554e6d-52c7-46f9-bbd9-e1f0390897b6",
+  "full": "the master",
+  "d50": "ccabcb19-e26b-4fc6-81b9-508b085c6af2",
+  "d25": "3eb2980d-861c-4460-bf39-758420552e25",
+  "destroyed": "5a53d7a2-a0a9-4b70-9a56-ece107ded77f"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

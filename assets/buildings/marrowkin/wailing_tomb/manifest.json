@@ -1,0 +1,138 @@
+{
+ "asset_id": "building.marrowkin.wailing_tomb",
+ "name": "Wailing Tomb",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "elite_hall",
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  5,
+  5,
+  85,
+  88
+ ],
+ "height_h": 2.76,
+ "footprint": [
+  3,
+  3
+ ],
+ "anchor": [
+  48,
+  93
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 12,
+ "team_slot": true,
+ "team_slot_pct": 6.5,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Seraph Spire master (cropped to 82x87) as style image, color_palette off: another faction)",
+  "job_id": "b8dfe71d-2a21-4f23-b388-7e0398e2b820",
+  "size": [
+   96,
+   92
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 139,
+  "lone_after": 6,
+  "inner_lines_before": 858,
+  "inner_lines_recoloured": 197,
+  "lone_merged": 148,
+  "team_px_added": 0,
+  "team_px_before": 281,
+  "team_px_after": 281
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 85x88 px (spec 92x85, +3). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "unit": "banshee",
+ "height_exception": {
+  "off_px": 3,
+  "approved_by": "Youssef",
+  "date": "2026-11-10",
+  "why": "approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'); the spec body is unchanged (a spec change goes through ART_BIBLE.md Appendix B)"
+ },
+ "state_jobs": {
+  "construct": "fc615c8c-8ea3-4ead-bea5-e3b9ce744691",
+  "full": "the master",
+  "d50": "0b2ba015-974b-4374-9c98-a258616f13c8",
+  "d25": "778a44ba-3fce-4304-8727-000693c27103",
+  "destroyed": "543cca3e-5b6a-4a7c-9423-b60f5a6dd07a"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

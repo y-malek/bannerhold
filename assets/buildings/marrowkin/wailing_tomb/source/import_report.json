@@ -1,0 +1,30 @@
+{
+ "id": "wailing_tomb",
+ "out": "assets/buildings/marrowkin/wailing_tomb/source/master_before_hand_pass.png",
+ "mirrored": false,
+ "px_per_wu": 24,
+ "canvas": [
+  96,
+  96
+ ],
+ "visible_bounds": [
+  5,
+  5,
+  85,
+  88
+ ],
+ "spec_visible": [
+  92,
+  85
+ ],
+ "unique_colors": 12,
+ "budget": 20,
+ "team_slot_pct": 6.5,
+ "merged_colours": [],
+ "edge_pixels_set_to_outline": 3,
+ "orphans_fixed": 0,
+ "orphans_left": 132,
+ "interior_outline_pixels": 858,
+ "clipped_px": 0,
+ "feet_offset_px": -0.5
+}

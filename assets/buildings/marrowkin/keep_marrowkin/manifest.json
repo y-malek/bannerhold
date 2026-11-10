@@ -1,0 +1,145 @@
+{
+ "asset_id": "building.marrowkin.keep_marrowkin",
+ "name": "Keep (Marrowkin)",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "keep",
+ "canvas": [
+  192,
+  192
+ ],
+ "visible_bounds": [
+  15,
+  20,
+  158,
+  169
+ ],
+ "height_h": 5.52,
+ "footprint": [
+  4,
+  4
+ ],
+ "anchor": [
+  96,
+  189
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 14,
+ "team_slot": true,
+ "team_slot_pct": 4.4,
+ "animations": {
+  "idle_loop": {
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "3 pennants wave, 5 banner hems ripple, 31 teal window slits flicker"
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "the gable's giant ribcage fills with spectral teal, white at its core under the attack origin, and fades; the shot itself is the effects layer's"
+  },
+  "breach_loop": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/keep_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 21.4)",
+   "note": "one slow pulse a second: the outline turns spectral teal and back (the shatter is an effect)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png",
+  "attack": "attack.png",
+  "breach_loop": "breach_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Keep Sunmarch master (cropped to 151x167) as style image, color_palette off: another faction)",
+  "job_id": "635e5fe3-8cb1-44f8-8aac-fa3e076453c3",
+  "size": [
+   180,
+   176
+  ],
+  "seed": 7,
+  "max_colors": 24,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 2038,
+  "lone_after": 20,
+  "inner_lines_before": 2630,
+  "inner_lines_recoloured": 290,
+  "lone_merged": 2450,
+  "team_px_added": 0,
+  "team_px_before": 879,
+  "team_px_after": 879
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 158x169 px (spec 170x168, +1). From the owner's concept (source/concept_owner.png, described in words: the crop is larger than the canvas), turned to face the camera. 6 generations (longest side over 96 px). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Loops made from the master (keep_loops.py --faction marrowkin): idle, attack (ribcage charge, as there is no light at the attack origin) and Breach pulse in spectral teal. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "full": "the master",
+  "d50": "7632c69c-9b96-4e5d-b17c-a1f31c204062",
+  "d25": "80f9ad75-7ab1-4f03-a74f-b4f8ccb66109",
+  "destroyed": "293c31f4-b034-4778-b7bf-05b8b41130d0"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

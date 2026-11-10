@@ -1,0 +1,30 @@
+{
+ "id": "necropolis",
+ "out": "assets/buildings/marrowkin/necropolis/source/master_before_hand_pass.png",
+ "mirrored": false,
+ "px_per_wu": 24,
+ "canvas": [
+  96,
+  120
+ ],
+ "visible_bounds": [
+  8,
+  7,
+  82,
+  110
+ ],
+ "spec_visible": [
+  92,
+  107
+ ],
+ "unique_colors": 12,
+ "budget": 20,
+ "team_slot_pct": 2.2,
+ "merged_colours": [],
+ "edge_pixels_set_to_outline": 425,
+ "orphans_fixed": 0,
+ "orphans_left": 255,
+ "interior_outline_pixels": 383,
+ "clipped_px": 0,
+ "feet_offset_px": 0.2
+}
