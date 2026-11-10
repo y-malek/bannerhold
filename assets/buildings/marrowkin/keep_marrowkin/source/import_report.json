@@ -1,0 +1,30 @@
+{
+ "id": "keep_marrowkin",
+ "out": "assets/buildings/marrowkin/keep_marrowkin/source/master_before_hand_pass.png",
+ "mirrored": false,
+ "px_per_wu": 24,
+ "canvas": [
+  192,
+  192
+ ],
+ "visible_bounds": [
+  15,
+  20,
+  158,
+  169
+ ],
+ "spec_visible": [
+  170,
+  168
+ ],
+ "unique_colors": 14,
+ "budget": 24,
+ "team_slot_pct": 4.4,
+ "merged_colours": [],
+ "edge_pixels_set_to_outline": 367,
+ "orphans_fixed": 0,
+ "orphans_left": 1853,
+ "interior_outline_pixels": 2630,
+ "clipped_px": 0,
+ "feet_offset_px": 0.1
+}

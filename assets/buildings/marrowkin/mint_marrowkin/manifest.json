@@ -1,0 +1,131 @@
+{
+ "asset_id": "building.marrowkin.mint_marrowkin",
+ "name": "Mint (Marrowkin)",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "mint",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  7,
+  13,
+  65,
+  56
+ ],
+ "height_h": 1.84,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 11,
+ "team_slot": true,
+ "team_slot_pct": 3.6,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Mint Sunmarch master (cropped to 63x53) as style image, color_palette off: another faction)",
+  "job_id": "3f22a9c9-281c-493f-83fa-19d44ff96efe",
+  "size": [
+   68,
+   60
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 108,
+  "lone_after": 6,
+  "inner_lines_before": 562,
+  "inner_lines_recoloured": 140,
+  "lone_merged": 128,
+  "team_px_added": 0,
+  "team_px_before": 107,
+  "team_px_after": 107
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 65x56 px (spec 62x57, -1). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "state_jobs": {
+  "construct": "abe9a1d6-1a64-406f-a458-befc29e53393",
+  "full": "the master",
+  "d50": "552cc03c-cbe8-413b-88f7-48fd6507b910",
+  "d25": "180df165-16a4-431f-a4c4-dadfd82c13de",
+  "destroyed": "eee8f065-04e8-4623-ad98-7eaa1dcc3c63"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

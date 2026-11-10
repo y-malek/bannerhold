@@ -1,0 +1,30 @@
+{
+ "id": "mint_marrowkin",
+ "out": "assets/buildings/marrowkin/mint_marrowkin/source/master_before_hand_pass.png",
+ "mirrored": false,
+ "px_per_wu": 24,
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  7,
+  13,
+  65,
+  56
+ ],
+ "spec_visible": [
+  62,
+  57
+ ],
+ "unique_colors": 11,
+ "budget": 20,
+ "team_slot_pct": 3.6,
+ "merged_colours": [],
+ "edge_pixels_set_to_outline": 28,
+ "orphans_fixed": 0,
+ "orphans_left": 93,
+ "interior_outline_pixels": 562,
+ "clipped_px": 0,
+ "feet_offset_px": 0.0
+}

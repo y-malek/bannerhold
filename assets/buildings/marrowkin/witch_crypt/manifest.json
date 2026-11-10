@@ -1,0 +1,132 @@
+{
+ "asset_id": "building.marrowkin.witch_crypt",
+ "name": "Witch Crypt",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "barracks",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  1,
+  7,
+  69,
+  62
+ ],
+ "height_h": 1.93,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 13,
+ "team_slot": true,
+ "team_slot_pct": 4.2,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Chapel master (cropped to 66x62) as style image, color_palette off: another faction)",
+  "job_id": "e038f856-2273-42d8-9b57-e8d70afd7888",
+  "size": [
+   72,
+   64
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 115,
+  "lone_after": 6,
+  "inner_lines_before": 212,
+  "inner_lines_recoloured": 26,
+  "lone_merged": 127,
+  "team_px_added": 0,
+  "team_px_before": 133,
+  "team_px_after": 133
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 69x62 px (spec 68x60, +2). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "unit": "grave_witch",
+ "state_jobs": {
+  "construct": "2d6f3783-f3ab-4676-b773-38eeca1f3b39",
+  "full": "the master",
+  "d50": "56222bef-b4a2-4f2b-9bc7-82b8ccd65f83",
+  "d25": "4afbc960-b171-4eb9-8df3-2956a45920a9",
+  "destroyed": "f2ce2612-fa01-4b1d-9a9a-d2e38b296eaa"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}

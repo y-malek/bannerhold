@@ -1,0 +1,30 @@
+{
+ "id": "archer_crypt",
+ "out": "assets/buildings/marrowkin/archer_crypt/source/master_before_hand_pass.png",
+ "mirrored": false,
+ "px_per_wu": 24,
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  1,
+  14,
+  71,
+  55
+ ],
+ "spec_visible": [
+  68,
+  60
+ ],
+ "unique_colors": 16,
+ "budget": 20,
+ "team_slot_pct": 2.9,
+ "merged_colours": [],
+ "edge_pixels_set_to_outline": 63,
+ "orphans_fixed": 0,
+ "orphans_left": 182,
+ "interior_outline_pixels": 729,
+ "clipped_px": 0,
+ "feet_offset_px": 0.3
+}

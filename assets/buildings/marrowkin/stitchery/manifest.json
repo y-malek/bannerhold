@@ -1,0 +1,132 @@
+{
+ "asset_id": "building.marrowkin.stitchery",
+ "name": "Stitchery",
+ "faction": "marrowkin",
+ "category": "structure",
+ "kind": "workshop",
+ "canvas": [
+  72,
+  72
+ ],
+ "visible_bounds": [
+  3,
+  5,
+  69,
+  64
+ ],
+ "height_h": 2.02,
+ "footprint": [
+  2,
+  2
+ ],
+ "anchor": [
+  36,
+  69
+ ],
+ "px_per_wu": 24,
+ "palette": "marrowkin",
+ "palette_exceptions": [],
+ "unique_colors": 14,
+ "team_slot": true,
+ "team_slot_pct": 1.3,
+ "animations": {
+  "idle_loop": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "route": "procedural: docs/art/proposals/golden-sample-2026-11/building_loops.py --faction marrowkin, parts of the master move, nothing redrawn (Bible 14.7, 14.8, 21.4)"
+  }
+ },
+ "vfx_refs": [],
+ "sheet_files": {
+  "master": "master.png",
+  "construct": "construct.png",
+  "full": "full.png",
+  "d50": "d50.png",
+  "d25": "d25.png",
+  "destroyed": "destroyed.png",
+  "idle_loop": "idle_loop.png"
+ },
+ "source": "pixellab",
+ "generator": {
+  "tool": "PixelLab",
+  "operation": "create_image_pro_flash (palette-locked to the Marrowkin subset, with the owner-reviewed Sunmarch Sunforge master (cropped to 69x63) as style image, color_palette off: another faction)",
+  "job_id": "438214de-5051-449a-8c4b-03a635ed1383",
+  "size": [
+   72,
+   68
+  ],
+  "seed": 7,
+  "max_colors": 20,
+  "prompt_file": "prompt.md",
+  "raw": "source/pixellab_pro_flash_s7.png"
+ },
+ "hand_pass": {
+  "tool": "tools/art/hand_pass.py --keep 6 --inner-steps 2",
+  "before": "source/master_before_hand_pass.png",
+  "lone_before": 231,
+  "lone_after": 11,
+  "inner_lines_before": 727,
+  "inner_lines_recoloured": 145,
+  "lone_merged": 255,
+  "team_px_added": 0,
+  "team_px_before": 44,
+  "team_px_after": 49
+ },
+ "review_status": "reviewed",
+ "review_log": [
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "cleaned",
+   "notes": "Batch 2b master (owner: 'Yes, start Marrowkin'). Visible 69x64 px (spec 71x63, +1). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "master_approved",
+   "notes": "Masters approved as installed on docs/art/batch2b/marrowkin_building_masters.png ('Approve, build states'), heights as drawn; states next."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude (PixelLab MCP)",
+   "stage": "states",
+   "notes": "States made as edits of the approved master: construct, d50, d25, destroyed; full is the master. Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "states_approved",
+   "notes": "States approved on docs/art/batch2b/marrowkin_building_states.png ('Approve, build loops')."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Claude",
+   "stage": "animated",
+   "notes": "The gate banner was drawn mostly in spectral teal (49 team pixels scattered on it), so it barely turned red on the enemy side: team_cloth.py --box 22,44,36,68 recoded it in master, full, d50, d25 and destroyed (originals in source/*_before_team_cloth.png). Idle loop made from the master (building_loops.py --faction marrowkin): banner hems ripple, pennants wave, the teal window slits flicker. Its actions are effects (14.8). Not yet reviewed by the owner."
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Youssef",
+   "stage": "reviewed",
+   "notes": "Loops approved on docs/art/batch2b/marrowkin_building_idle.gif and marrowkin_keep_loops.gif ('Approve, commit + PR')."
+  }
+ ],
+ "integration_status": "not_integrated",
+ "states": [
+  "construct",
+  "full",
+  "d50",
+  "d25",
+  "destroyed"
+ ],
+ "unit": "stitch_giant",
+ "state_jobs": {
+  "construct": "20309598-5bba-4529-961c-0e4edc7a4750",
+  "full": "the master",
+  "d50": "c18156d9-8c2a-4f0a-8272-d01d34db8bd6",
+  "d25": "d90448c6-1872-40c3-82bc-d84397f5dbe4",
+  "destroyed": "116c397c-d24e-4eb6-b5f4-db3d6b17e596"
+ },
+ "state_route": "edit_image_pro_flash on the master (team codes flattened to opaque for the upload), palette correction on, seed 1; physical damage only, Marrowkin damage character: crumbling, bones spill out (Bible 14.1, 14.5; fire and smoke are pooled effect loops on top); strip-imported on the master's colours and floor row (--islands 4), hand-passed (--keep 6 --inner-steps 2)"
+}
